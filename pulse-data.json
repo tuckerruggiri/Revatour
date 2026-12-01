@@ -1,45 +1,45 @@
 {
-  "asof": "Nov 30, 2026 (Cyber Monday, premarket)",
-  "headline": "Futures edged higher (S&P 500 +0.44%, Nasdaq-100 +0.95% at 6:38am ET) after the S&P 500's best week since April 2025 (+5.6% to 7,297.49); a Tesla-SpaceX merger report, Lindblad's $41 buyout and AI encryption fears lead the movers, while the 10-year sits near 4.94% with a Dec 9 hike close to certain.",
-  "regime": "Hiking regime with a sharp rebound: the Fed funds target is 3.75-4.00% and a 25bp hike on Dec 9 is about 98% priced (CME FedWatch, Nov 25); the 10-year jumped to about 4.94% from 4.85%, the VIX eased to about 23.7-24 and oil is on track for a roughly 19% November loss. The Fed is in its blackout until Dec 10.",
+  "asof": "Dec 1, 2026 (morning, before the 10am data)",
+  "headline": "Futures rose (S&P 500 +0.66%, Nasdaq-100 +0.93% at 6:20am ET) after a Semafor report that Trump floated a US stake in Nvidia, while the S&P 500 and Nasdaq closed out their worst November since 2008; the 10-year is near 4.98% and a Dec 9 hike is about 94-96% priced.",
+  "regime": "Hiking regime under pressure: the Fed funds target is 3.75-4.00% and CME FedWatch (Nov 30) puts a 25bp hike on Dec 9 at 94-96% with a 4-6% chance of 50bp; the 10-year is near 4.98%, the dollar index sits at a 19-month high near 104.3, the VIX eased to 21.96, and gold and bitcoin both fell more than 6% in November. The Fed is in its blackout until Dec 10.",
   "lean": [
     {
       "h": "Today",
       "sub": "day trades",
-      "s": 20,
-      "t": "Modest gap up, theme-driven",
-      "why": "S&P futures +0.44% and Nasdaq-100 +0.95% (JBizNews, 6:38am ET); Micron +4.1% and Sandisk +6.1% premarket, Nvidia about -1% ahead of Huang's congressional appearances (Forbes). Big single-stock gaps: Lindblad (buyout), SEALSQ and Arqit (encryption fears)."
+      "s": 25,
+      "t": "Gap up on Nvidia headline",
+      "why": "S&P futures +0.66% and Nasdaq-100 +0.93% at 6:20am ET (Company Chronicle); Nvidia up more than 4% early on the stake report (Bloomberg). ISM manufacturing (consensus about 55) and JOLTS land at 10am; Marvell, Okta, MongoDB and Credo report after the close."
     },
     {
       "h": "Next 2-4 weeks",
       "sub": "swing trades",
       "s": -10,
       "t": "Jobs, Fed and CPI in 10 days",
-      "why": "Payrolls Dec 4 (consensus about 90K vs 165K prior), a Dec 9 hike about 98% priced, and CPI Dec 10; the 10-year rose 9bp Friday to 4.94%. December has risen 72% of the time over five decades (Equity Clock)."
+      "why": "Payrolls Dec 4 (consensus about 90K vs 165K prior, Kiplinger), a Dec 9 hike 94-96% priced and CPI Dec 10 (forecast about 3.9% y/y, Continuum). The S&P has closed below its 200-day average (7,354) for seven sessions (Schwab)."
     },
     {
       "h": "6-12 months",
       "sub": "investing",
       "s": -5,
       "t": "Growth strong, policy tight",
-      "why": "The S&P 500 is still 6.7% below its Oct 6 high and the Nasdaq 12.6% below its record; a hiking Fed and a 10-year near 4.9% pressure valuations, while oil's 19% November drop eases one inflation source."
+      "why": "November ended -3.1% for the S&P 500 and -3.8% for the Nasdaq (Zacks); the chip index lost about 10% or more for a second straight month, a run last seen in 2008 (24/7 Wall St). Traders price up to three more hikes this cycle (Saxo)."
     }
   ],
   "rates": [
     {
       "l": "Fed funds target",
       "v": "3.75-4.00%",
-      "n": "FOMC Dec 8-9; blackout Nov 28 to Dec 10. Waller (Nov 20) is open to a 50bp hike; Cook and Hammack dissented for a hike in October (The National, Nov 29)"
+      "n": "FOMC Dec 8-9; blackout Nov 28 to Dec 10. Waller (Nov 20) is open to a 50bp move; Cook and Hammack dissented for a hike in October (The National, Nov 29)"
     },
     {
       "l": "Dec hike odds",
-      "v": "~98% (25bp)",
-      "n": "CME FedWatch 97.8% for 25bp, 2.2% no change (Nov 25 snapshot via MarketSpeaker); Polymarket 95.5% (Rio Times, Nov 29); no Nov 30 CME figure found"
+      "v": "~94-96% (25bp)",
+      "n": "CME FedWatch Nov 30: 25bp 94.1-95.8%, 50bp 4.2-5.9%, hold 0% (Jin10; MarketSpeaker); Bloomberg via TipRanks 96% (Dec 1)"
     },
     {
       "l": "10-year yield",
-      "v": "~4.94%",
-      "n": "Closed Nov 27 at 4.94% from 4.85% (AP); 4.936% early Nov 30 (Yahoo); 2-year 4.72%, 30-year 5.33% Nov 27 (Yahoo)"
+      "v": "~4.98%",
+      "n": "4.98% (+3bp) Dec 1 (Bloomberg via swissinfo); 4.93% Treasury curve close Nov 30; 2-year 4.74%, 30-year 5.31% (Company Chronicle)"
     },
     {
       "l": "30-yr mortgage",
@@ -48,23 +48,23 @@
     },
     {
       "l": "Dollar index",
-      "v": "~104.0",
-      "n": "104.01 on Nov 27, after a 22-month high of 104.53 earlier in the week (Yahoo; Investrade)"
+      "v": "~104.3",
+      "n": "104.35 on Nov 30 (Schwab), a 19-month high after its best month since March (Saxo); Bloomberg's dollar gauge -0.2% early Dec 1"
     },
     {
       "l": "Gold",
-      "v": "~$3,674",
-      "n": "Spot $3,673.99 (+0.6%) early Nov 30, down about 5.4% in November; 15-month low $3,426.35 on Nov 25 (Startup Fortune citing Reuters)"
+      "v": "~$3,660",
+      "n": "Spot $3,660.07 (+0.9%) Dec 1 (Bloomberg); closed Nov 30 at $3,626.32, about -6.3% for November (BigGo)"
     },
     {
       "l": "WTI oil",
-      "v": "~$83.9",
-      "n": "$83.90 (+0.99%) at 07:27 GMT Nov 30; settled $82.81-83.08 Nov 27; on track for about -19% in November after OPEC+ held output (Grafa; The National)"
+      "v": "~$83.5",
+      "n": "About $83.2-83.9 Dec 1 (TipRanks, Investing.com); Nov 30 settle reported at $82.40-83.70 depending on source; U.S. crude fell 21% in November (Zacks)"
     },
     {
       "l": "VIX",
-      "v": "~23.7",
-      "n": "23.70 early Nov 30 (Yahoo); Nov 27 close reported at 23.81-24.57 depending on source, from 28.29 on Nov 25"
+      "v": "~21.96",
+      "n": "Closed Nov 30 at 21.96 (-7.8%) (Zacks, Saxo); about 20.5-20.8 premarket Dec 1"
     }
   ],
   "sectors": [
@@ -76,7 +76,7 @@
         0,
         1
       ],
-      "why": "Micron +7.6% and SMH +4.17% Friday; premarket Micron +4.1%, Sandisk +6.1%, SK Hynix +5.5%, Marvell +3.9%, but Nvidia about -1% before Huang's Dec 1 House interview and Dec 3 Senate hearing."
+      "why": "SOX +2.74% to 9,438.71 Nov 30 and Nvidia up more than 4% early Dec 1 on the stake report, but SMH lost 15.78% in November (24/7 Wall St; TechFlow). Marvell and Credo report tonight."
     },
     {
       "s": "Software and cloud",
@@ -86,17 +86,17 @@
         0,
         0
       ],
-      "why": "Salesforce is down about 25% since Sep 3; Marvell, Okta, MongoDB and Credo report Dec 1 and Salesforce and Snowflake Dec 2. Snowflake raised its product growth guide to 36%."
+      "why": "Box -5.6%, Asana -4.8% and DocuSign -4.0% Nov 30 (24/7 Wall St); Rubrik fell 15.7% after hours despite a beat. Salesforce and Snowflake report Dec 2."
     },
     {
       "s": "Cybersecurity and quantum-safe",
       "etf": "CIBR",
       "d": [
-        1,
+        0,
         0,
         0
       ],
-      "why": "AI encryption-break fears sent SEALSQ +71.5% and Arqit about +22% premarket; a 21-expert review group launched Nov 29 and no breakthrough is confirmed (TipRanks)."
+      "why": "Palo Alto +10.1% and CrowdStrike +8.4% Nov 30 on an unproven RSA-2048 rumor (QuantisNow); Anthropic said encryption flaws it found pose no imminent threat (Bloomberg)."
     },
     {
       "s": "Banks",
@@ -106,7 +106,7 @@
         1,
         1
       ],
-      "why": "No major US bank story; a hike about 98% priced supports lending margins. Brazil banks jumped Friday (Bradesco ADR +15.2%, Itau +11.3%) on the finance-minister pick."
+      "why": "XLF -0.59% Nov 30; Goldman +2.05% while Bank of America -0.98% and Wells Fargo -1.09% (TechFlow, QuantisNow). Higher short rates help margins."
     },
     {
       "s": "Homebuilders and mortgage",
@@ -116,507 +116,502 @@
         0,
         0
       ],
-      "why": "The 10-year rose 9bp Friday to 4.94%; the 30-year mortgage is 7.21% (Nov 25) and October pending home sales hit a record-low index of 63.0 (NAR)."
+      "why": "The 10-year near 4.98% and a 7.21% 30-year mortgage (Freddie Mac, Nov 25) keep pressure on housing; no Nov 30 builder ETF figure found."
     },
     {
       "s": "Gold and miners",
       "etf": "GLD GDX",
       "d": [
-        0,
+        1,
         -1,
         0
       ],
-      "why": "Gold is up 0.6% to about $3,674 but heading for a third monthly loss (-5.4% in November) as hike bets and a strong dollar weigh."
+      "why": "Gold +0.9% to $3,660 Dec 1 (Bloomberg) after a 6.3% November drop and a third straight monthly loss (BigGo); a hiking Fed and strong dollar weigh."
     },
     {
       "s": "Energy",
       "etf": "XLE",
       "d": [
+        1,
         0,
-        -1,
         0
       ],
-      "why": "OPEC+ held Q1 2027 targets and delayed 2027 quotas to June; WTI about $83.90, set for a roughly 19% November drop after topping $110 in October."
+      "why": "XLE +0.86% Nov 30; Brent about $91 after Hormuz tanker attacks, while OPEC+ held output and set no 2027 targets (AP; Zacks). Crude still fell 21% in November."
     },
     {
       "s": "Retail and consumer",
       "etf": "XLY XRT",
       "d": [
-        1,
+        0,
         0,
         0
       ],
-      "why": "Record $13.1B Black Friday online sales (+11%, Adobe); Cyber Monday forecast $15.1B (+6.2%); in-store traffic -2.2%. Amazon +4% and discretionary +2.72% Friday."
+      "why": "XLY +0.29% but staples XLP -1.63% Nov 30; Shopify -3.5% as Black Friday growth slowed (Saxo). Costco reports Dec 10."
     },
     {
       "s": "Health care and biotech",
       "etf": "XLV XBI",
       "d": [
-        0,
+        1,
         0,
         1
       ],
-      "why": "Health care +0.21% Friday; Vertex -5.24% after its FDA delay; DBV -25% premarket on a standard review; Novartis had mixed remibrutinib results."
+      "why": "XLV -0.47% Nov 30, but Summit +92% on Phase 3 data and Vaxcyte up about 16% after hours on infant vaccine data (Motley Fool; RTTNews)."
     },
     {
       "s": "Small caps",
       "etf": "IWM",
       "d": [
+        0,
+        -1,
+        0
+      ],
+      "why": "IWM -0.11% Nov 30 (QuantisNow) while megacaps led; equal-weight RSP -0.27% vs SPY +0.45% shows narrow breadth."
+    },
+    {
+      "s": "Crypto and miners",
+      "etf": "IBIT",
+      "d": [
         1,
         -1,
         0
       ],
-      "why": "Russell 2000 +1.7% Friday to 2,750.30 and +6.2% on the week; futures +0.35% early. Small caps are most exposed to a hotter jobs report and higher yields."
+      "why": "Bitcoin +4.2% to about $61,400 Dec 1 (Bloomberg) after a 22% November drop and record $6.2B spot ETF outflows (The Block); miners rose as AI data-center plays."
     },
     {
-      "s": "Autos and EVs",
-      "etf": "CARZ",
+      "s": "Utilities and power",
+      "etf": "XLU",
       "d": [
-        1,
         0,
-        0
-      ],
-      "why": "Tesla +5.2% Friday to $400 and +1.6% premarket on a WSJ report of an all-stock SpaceX merger; Tesla's shareholder meeting is Dec 3."
-    },
-    {
-      "s": "Airlines and travel",
-      "etf": "JETS",
-      "d": [
-        1,
         0,
-        0
+        1
       ],
-      "why": "WTI down about 19% in November eases fuel costs; Lindblad +20% premarket on a $41-a-share buyout by Advance."
+      "why": "XLU -0.39% Nov 30, but AI power names jumped: Bloom Energy +18% on a SpaceX permit filing and Vicor up on a hyperscaler license (FinanceFeeds; StockTitan)."
     }
   ],
   "news": [
     {
-      "id": "futures-nov30",
-      "cat": "stocks",
-      "head": "Futures edge up after the S&P 500's best week since April 2025",
-      "when": "Nov 30",
-      "src": "https://jbiznews.com/dow-futures-point-to-a-113-point-gain-nasdaq-100-futures-up-0-95-as-wall-street-opens-cyber-monday-after-last-weeks-rally/",
-      "srcN": "JBizNews, Nov 30; Yahoo Finance live, Nov 30",
-      "mean": "At about 6:38am ET Dow futures were 50,934 (+0.22%), S&P futures 7,340.50 (+0.44%) and Nasdaq-100 futures 27,019.75 (+0.95%). Asia rallied: Nikkei +2.32%, Kospi +6.21%. Markets price a Dec 9 hike and up to three more moves this cycle (Yahoo).",
-      "react": [
-        [
-          "S&P futures",
-          1,
-          "+0.44%"
-        ],
-        [
-          "Nasdaq-100 futures",
-          1,
-          "+0.95%"
-        ],
-        [
-          "Asia",
-          1,
-          "Kospi +6.21%"
-        ]
-      ],
-      "hist": "Over the past five decades the S&P 500 averaged +1.2% in December and rose 72% of the time, with gains clustered in the second half of the month.",
-      "histN": "Equity Clock, Nov 27",
-      "histU": "https://equityclock.com/2026/11/27/stock-market-outlook-for-november-30-2026/",
-      "today": "Month-end flows: the S&P 500 needs a strong close to avoid its worst November since 2008 (24/7 Wall St).",
-      "later": "Seasonality helps, but the Dec 4 jobs report and Dec 9 Fed decision matter more.",
-      "conf": 3
-    },
-    {
-      "id": "friday-close",
-      "cat": "stocks",
-      "head": "S&P 500 gains 5.6% in its best week since April 2025",
-      "when": "Nov 27",
-      "src": "https://spectrumlocalnews.com/us/snplus/business/2026/11/27/stocks-rally-wall-street-best-week-in-over-a-year",
-      "srcN": "AP via Spectrum News, Nov 27; The Company Chronicle, Nov 27",
-      "mean": "The S&P 500 rose 1.6% to 7,297.49, the Dow 1.2% to 50,774.94 and the Nasdaq 2.3% to 24,129.50 in the half-day session; about 4 in 5 stocks rose. For November the S&P is still -3.7% and 6.7% below its Oct 6 high.",
-      "react": [
-        [
-          "S&P 500",
-          1,
-          "+5.6% week"
-        ],
-        [
-          "Nasdaq",
-          1,
-          "+6.7% week"
-        ],
-        [
-          "Russell 2000",
-          1,
-          "+1.7% to 2,750.30"
-        ]
-      ],
-      "hist": "Rule of thumb: a rally in thin holiday trading often gets tested in the first full session after it.",
       "histN": "",
       "histU": "",
-      "today": "Watch whether Friday's highs hold with full volume back.",
-      "later": "The index is still well below its October record; a rebound is not yet a new uptrend.",
-      "conf": 3
-    },
-    {
-      "id": "tsla-spacex",
-      "cat": "stocks",
-      "head": "WSJ: Tesla and SpaceX near an all-stock merger",
-      "when": "Nov 29",
-      "src": "https://www.investing.com/news/stock-market-news/spacex-and-tesla-near-allstock-merger-deal-wsj-reports-5054864",
-      "srcN": "Investing.com, Nov 29; Gulf News; Forbes, Nov 30",
-      "mean": "The combination would be worth about $3.4T (SpaceX about $1.8T, Tesla about $1.6T); no exchange ratio is set and a deal could come by the end of 2026 or soon after. Tesla was +1.6% premarket at $406.25 and SpaceX about -1% at $132.30.",
-      "react": [
-        [
-          "TSLA",
-          1,
-          "+1.6% premarket"
-        ],
-        [
-          "SPCX",
-          -1,
-          "about -1%"
-        ]
-      ],
-      "hist": "Rule of thumb: the acquirer and target in a merger of unequal valuations often move in opposite directions on the first report.",
-      "histN": "",
-      "histU": "",
-      "today": "Tesla's shareholder meeting is Dec 3; Norway's wealth fund will vote against Musk's pay package (Newsquawk).",
-      "later": "Any merger needs a majority of Tesla shares and sets a relative valuation that matters more than the headline.",
-      "conf": 2
-    },
-    {
-      "id": "lind-deal",
-      "cat": "stocks",
-      "head": "Advance to buy Lindblad Expeditions for $41 a share",
-      "when": "Nov 30",
-      "src": "https://ph.investing.com/news/stock-market-news/advance-to-acquire-lindblad-expeditions-for-41share-in-32b-deal-93CH-2725463",
-      "srcN": "Investing.com, Nov 30; Seeking Alpha, Nov 30",
-      "mean": "The all-cash deal values Lindblad at about $3.2B including debt, a 26% premium to the Nov 27 close, with no financing contingency and closing expected in spring 2027. Shares were about +20% premarket.",
-      "react": [
-        [
-          "LIND",
-          1,
-          "+20% premarket"
-        ],
-        [
-          "Travel",
-          0,
-          "Single-stock deal"
-        ]
-      ],
-      "hist": "Rule of thumb: cash-deal targets usually trade just under the offer until closing.",
-      "histN": "",
-      "histU": "",
-      "today": "The spread to $41 shows how much risk traders see in the deal.",
-      "later": "Upside is capped near the deal price.",
-      "conf": 3
-    },
-    {
-      "id": "encryption-fears",
-      "cat": "stocks",
-      "head": "AI encryption fears send SEALSQ up 71% and Arqit up 22% premarket",
-      "when": "Nov 30",
-      "src": "https://www.tipranks.com/news/sealsq-stock-soars-80-and-arqit-jumps-22-as-ai-encryption-fears-spread",
-      "srcN": "TipRanks, Nov 30; Cryptonomist, Nov 30",
-      "mean": "SEALSQ was $2.35 (+71.5%) premarket after +28% Friday; Arqit about +22% after +24% Friday. A 21-expert Cryptography Incident Review Group launched Nov 29 with a statement still to come; no breakthrough is confirmed and Coinbase saw no immediate threat.",
-      "react": [
-        [
-          "LAES",
-          1,
-          "+71.5% premarket"
-        ],
-        [
-          "ARQQ",
-          1,
-          "about +22%"
-        ],
-        [
-          "Crypto stocks",
-          0,
-          "Coinbase sees no immediate threat"
-        ]
-      ],
-      "hist": "Rule of thumb: theme spikes with no company news tend to fade once the story is clarified.",
-      "histN": "",
-      "histU": "",
-      "today": "Watch for the review group's statement and for share offerings into the spike.",
-      "later": "Post-quantum security is a real long-term theme, but these moves price in a headline.",
-      "conf": 2
-    },
-    {
-      "id": "nvda-congress",
+      "id": "nvda-stake",
       "cat": "politics",
-      "head": "Nvidia's Huang faces House and Senate questions on China chips",
-      "when": "Nov 30",
-      "src": "https://www.investing.com/news/stock-market-news/nvidias-huang-to-testify-before-us-senate-on-dec-3-5046191",
-      "srcN": "Investing.com, Nov 23; TipRanks, Nov 24; Forbes, Nov 30",
-      "mean": "Huang has a closed-door House interview Dec 1 and a Senate Banking hearing Dec 3 on export controls; pending bills would block Blackwell sales to China for 18 months. Nvidia was about -1% premarket at $149.03, still about 38% below its Oct 6 high.",
+      "head": "Trump privately floated a US government stake in Nvidia, Semafor reports",
+      "when": "Dec 1",
+      "src": "https://www.swissinfo.ch/eng/stocks-rise-on-report-trump-floats-us-nvidia-stake:-markets-wrap/92464882",
+      "srcN": "Bloomberg via swissinfo, Dec 1",
+      "mean": "Nvidia rose more than 4% early; there have been no direct talks with the company yet. Nasdaq 100 futures +0.9%, S&P +0.6-0.7%; the 10-year rose 3bp to 4.98% and bitcoin gained 4.2% to $61,413.",
       "react": [
         [
           "NVDA",
-          -1,
-          "about -1% premarket"
+          1,
+          "+4% early"
         ],
         [
-          "AMD",
+          "Nasdaq 100 futures",
           1,
-          "+2.1% premarket"
+          "+0.9%"
+        ],
+        [
+          "10-year yield",
+          -1,
+          "Up 3bp to 4.98%"
         ]
       ],
-      "hist": "Rule of thumb: congressional hearings rarely change fundamentals but can add headline volatility.",
-      "histN": "",
-      "histU": "",
-      "today": "Headlines from the Dec 1 interview could move Nvidia intraday.",
-      "later": "Export rules on China are the key long-term risk to watch.",
+      "hist": "Rule of thumb: government-stake headlines lift a stock first and draw questions about control and dividends later.",
+      "today": "Watch whether Nvidia holds the gap through Huang's closed-door House interview.",
+      "later": "A state stake could change governance and export policy for the AI chip leader; details are not known.",
       "conf": 2
     },
     {
-      "id": "opec-hold",
+      "histN": "",
+      "histU": "",
+      "id": "huang-hearings",
+      "cat": "politics",
+      "head": "Huang sits for a House interview under oath; Senate Banking hearing Thursday",
+      "when": "Dec 1",
+      "src": "https://thecompanychronicle.com/story/before-the-bell-december-1-2026",
+      "srcN": "The Company Chronicle, Dec 1; Investing.com, Dec 1",
+      "mean": "Dec 1 is a closed-door transcribed interview with House Foreign Affairs and the China select committee; Dec 3 is a public Senate Banking hearing with Huang as sole witness. Semafor also reported Nvidia is weighing board changes.",
+      "react": [
+        [
+          "NVDA",
+          0,
+          "Headline risk both ways"
+        ],
+        [
+          "AI chips",
+          0,
+          "Policy read-through"
+        ]
+      ],
+      "hist": "Rule of thumb: congressional hearings rarely move a megacap for long unless they lead to new export rules.",
+      "today": "Headlines from the interview can swing Nvidia and chip peers intraday.",
+      "later": "Export-control or governance changes would matter more than the testimony itself.",
+      "conf": 2
+    },
+    {
+      "histN": "",
+      "histU": "",
+      "id": "ism-jolts",
+      "cat": "economy",
+      "head": "ISM manufacturing and JOLTS due at 10am",
+      "when": "Dec 1",
+      "src": "https://www.tmgm.com/en-eu/analysis/market-news/article/us-ism-manufacturing-pmi-set-to-show-a-moderate-slowdown-in-business-activity-202612011200",
+      "srcN": "TMGM/FXStreet preview, Dec 1; Yahoo Finance live, Dec 1",
+      "mean": "ISM is expected near 55.0 vs 55.5 prior with prices paid near 71 vs 75.2; JOLTS openings are expected near 7.33-7.45M vs 7.52M. Results were not out when this page was updated.",
+      "react": [
+        [
+          "10-year yield",
+          0,
+          "Hot ISM lifts yields"
+        ],
+        [
+          "Industrials",
+          0,
+          "Orders read"
+        ]
+      ],
+      "hist": "Rule of thumb: ISM matters most when prices paid surprise, because that feeds rate-hike bets.",
+      "today": "A prices-paid reading near or above 75 would add to hike bets; below 71 would ease them.",
+      "later": "Manufacturing has been in expansion; a sharp drop would hint at slowing growth.",
+      "conf": 2
+    },
+    {
+      "histN": "",
+      "histU": "",
+      "id": "btc-etf-outflows",
       "cat": "commodities",
-      "head": "OPEC+ holds output; oil heads for a 19% monthly drop",
-      "when": "Nov 30",
-      "src": "https://grafa.com/en/news/united-states/oil-prices-rebound-19-percent-monthly-loss-november",
-      "srcN": "Grafa, Nov 30; The National, Nov 29",
-      "mean": "OPEC+ kept Q1 2027 targets unchanged and pushed 2027 quotas to June after a capacity-audit dispute. WTI rose 0.99% to $83.90, but WTI and Brent are on track for about -19% in November, their first monthly loss since June, after topping $110 in October.",
+      "head": "Spot bitcoin ETFs post their worst month on record",
+      "when": "Dec 1",
+      "src": "https://www.theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656",
+      "srcN": "The Block, Dec 1",
+      "mean": "About $6.2B left spot bitcoin ETFs in November (IBIT -$5.24B), topping June 2026's -$4.51B; bitcoin fell about 22% to about $60,400. Miners rose Nov 30 (Cipher +11%, IREN +9%) as AI data-center plays.",
       "react": [
         [
-          "Energy stocks",
+          "IBIT",
           -1,
-          "Oil down about 19% in November"
+          "Record outflows"
         ],
         [
-          "Airlines",
-          1,
-          "Lower fuel costs"
+          "COIN MSTR",
+          -1,
+          "-2.5% to -3% Nov 30"
         ],
         [
-          "Inflation",
+          "CIFR IREN",
           1,
-          "Eases one source"
+          "+9-11% Nov 30"
         ]
       ],
-      "hist": "Rule of thumb: an OPEC+ hold that markets expected usually has little lasting price effect.",
-      "histN": "",
-      "histU": "",
-      "today": "Oil is bouncing slightly; energy stocks follow crude intraday.",
-      "later": "Lower oil helps headline inflation ahead of the Dec 10 CPI.",
+      "hist": "Rule of thumb: record outflow months often come near the end of a selloff, but not always at the low.",
+      "today": "Bitcoin was up about 4% early Dec 1 (Bloomberg); watch whether miners keep decoupling.",
+      "later": "Higher rates and a strong dollar remain headwinds for crypto.",
       "conf": 3
     },
     {
-      "id": "fed-blackout",
-      "cat": "fed",
-      "head": "Fed enters its blackout with a December hike almost fully priced",
-      "when": "Nov 29",
-      "src": "https://www.thenationalnews.com/business/economy/2026/11/29/us-fed-enters-quiet-period-as-policymakers-see-inflation-broadening/",
-      "srcN": "The National, Nov 29; MarketSpeaker, Nov 25",
-      "mean": "The blackout runs Nov 28 to Dec 10. Waller said Nov 20 he is \"very, very concerned about inflation\" and is open to a 50bp hike; October PCE inflation was 3.8% (core 3.3%). CME FedWatch showed 97.8% odds of a 25bp hike on Nov 25.",
-      "react": [
-        [
-          "2-year yield",
-          1,
-          "4.72%"
-        ],
-        [
-          "Dollar",
-          1,
-          "Near a 20-month high"
-        ],
-        [
-          "Growth stocks",
-          -1,
-          "Higher discount rate"
-        ]
-      ],
-      "hist": "Rule of thumb: when a move is fully priced, the statement and projections drive the reaction more than the decision.",
       "histN": "",
       "histU": "",
-      "today": "No Fed speakers this week, so data (ISM, JOLTS, payrolls) moves rate odds.",
-      "later": "A hike to 4.00-4.25% and talk of more moves keep pressure on long-duration assets.",
+      "id": "gold-dips",
+      "cat": "commodities",
+      "head": "Gold ends November down about 6% as hike bets and the dollar weigh",
+      "when": "Dec 1",
+      "src": "https://finance.biggo.com/news/fd334f9e-f6ad-4f9a-a4ff-abef2929a61a",
+      "srcN": "BigGo Finance, Dec 1; Bloomberg via swissinfo, Dec 1",
+      "mean": "Spot gold closed Nov 30 at $3,626.32 (-0.74%), a third straight monthly loss of about 6.3%, after touching $3,426.35 last week; it rebounded 0.9% to $3,660 on Dec 1. Gold is down more than 31% since late February.",
+      "react": [
+        [
+          "GLD",
+          -1,
+          "-0.66% Nov 30"
+        ],
+        [
+          "Gold miners",
+          -1,
+          "Pressured"
+        ]
+      ],
+      "hist": "Rule of thumb: gold tends to struggle while real yields and the dollar rise together.",
+      "today": "Watch the dollar after ISM; a softer dollar helps gold bounce.",
+      "later": "Gold's long-term case rests on a pause in hikes, which markets do not yet price.",
       "conf": 3
     },
     {
-      "id": "ten-year",
+      "histN": "",
+      "histU": "",
+      "id": "dollar-high",
       "cat": "fed",
-      "head": "10-year yield jumps to 4.94% as hike bets firm",
-      "when": "Nov 27",
-      "src": "https://finance.yahoo.com/markets/currencies/articles/weekly-spread-shaped-us-treasury-235226152.html",
-      "srcN": "Yahoo Finance, Nov 27; AP, Nov 27",
-      "mean": "The 10-year closed at 4.94% from 4.85%, the 2-year at 4.72% (+7bp on the week) and the 30-year at 5.33%; the dollar index ended at 104.01 after a 22-month high of 104.53.",
+      "head": "Dollar sits at a 19-month high after its best month since March",
+      "when": "Dec 1",
+      "src": "https://www.home.saxo/en-mena/content/articles/macro/market-quick-take---alphabet-lifts-the-nasdaq-as-kospi-extends-its-rally---1-december-2026-01122026",
+      "srcN": "Saxo, Dec 1; Schwab, Nov 30",
+      "mean": "The dollar index gained more than 2% in November to about 104.35; the 10-year ended the week just below 5% and USDJPY sits just below 160, a possible intervention level. Markets see about 80% odds of a Bank of Japan hike Dec 17-18.",
       "react": [
         [
-          "Homebuilders",
-          -1,
-          "Higher mortgage rates"
-        ],
-        [
-          "Banks",
+          "DXY",
           1,
-          "Steeper curve"
+          "19-month high"
         ],
         [
-          "Gold",
+          "USDJPY",
+          1,
+          "Near 160"
+        ],
+        [
+          "Exporters",
           -1,
           "Strong dollar"
         ]
       ],
-      "hist": "Rule of thumb: a 10-year near 5% tends to weigh on housing, utilities and small caps first.",
-      "histN": "",
-      "histU": "",
-      "today": "Watch whether the 10-year pushes toward 5% after ISM manufacturing on Dec 1.",
-      "later": "Freddie Mac's Dec 3 survey will show whether mortgage rates turn back up from 7.21%.",
-      "conf": 3
+      "hist": "Rule of thumb: a dollar near 160 yen raises the chance of Japanese intervention, which can reverse the move quickly.",
+      "today": "Watch yen headlines; intervention would hit the dollar across the board.",
+      "later": "A strong dollar trims overseas earnings for U.S. multinationals.",
+      "conf": 2
     },
     {
-      "id": "black-friday",
-      "cat": "economy",
-      "head": "Record $13.1B Black Friday online sales; Cyber Monday seen at $15.1B",
-      "when": "Nov 28",
-      "src": "https://www.thestar.com.my/tech/tech-news/2026/11/28/us-black-friday-online-sales-to-cross-13-billion-adobe-says",
-      "srcN": "Reuters via The Star, Nov 28; ValueAdd VC; Admiral Markets",
-      "mean": "Adobe counted $13.1B of Black Friday online spending (+11%), beating its $12.9B forecast; it sees Cyber Monday at $15.1B (+6.2%) and $47.5B for Thanksgiving through Cyber Monday. Salesforce counted $18.7B US (+4%). In-store traffic fell 2.2%.",
-      "react": [
-        [
-          "AMZN",
-          1,
-          "+4% Friday"
-        ],
-        [
-          "Online retail",
-          1,
-          "Record spend"
-        ],
-        [
-          "Malls and stores",
-          -1,
-          "Traffic -2.2%"
-        ]
-      ],
-      "hist": "Rule of thumb: early holiday tallies grab headlines, but retailers' guidance in December earnings moves the stocks more.",
-      "histN": "",
-      "histU": "",
-      "today": "Cyber Monday tallies come out tonight; Five Below (Dec 2) and Ulta (Dec 3) report this week.",
-      "later": "NRF forecasts Nov-Dec sales of $1.013T (+4.2%).",
-      "conf": 3
-    },
-    {
-      "id": "mchp-spin",
+      "histN": "QuantisNow recap citing Motley Fool, Nov 30",
+      "histU": "https://www.quantisnow.com/articles/alphabet-lifts-the-index-while-the-average-stock-falls-and-cyber-shares-chase-a-rumor",
+      "id": "nov-close",
       "cat": "stocks",
-      "head": "Microchip to spin off its data-center unit as PMC Solutions",
+      "head": "S&P 500 and Nasdaq post their worst November since 2008",
       "when": "Nov 30",
-      "src": "https://dataconomy.com/2026/11/30/microchip-to-spin-off-data-center-unit-plans-pmc-solutions/",
-      "srcN": "Dataconomy, Nov 30",
-      "mean": "The unit becomes independent from Apr 1, 2027, with an IPO within 12-18 months and Microchip keeping at least 80%; the unit's revenue is about $500M in 2026 vs $302.7M in 2025. Microchip also raised December-quarter guidance.",
+      "src": "https://www.metatrader.com/en/news/zacks/5153399-stock-market-news-for-dec-1-2026",
+      "srcN": "Zacks via MetaTrader, Dec 1; Motley Fool, Nov 30",
+      "mean": "Nov 30: Dow 50,823.73 (+0.1%), S&P 500 7,344.73 (+0.7%), Nasdaq 24,479.21 (+1.5%). For November the Nasdaq fell 3.8%, the S&P 3.1% and the Dow 1.8%. Chicago PMI was 57.4 vs 55.7 expected.",
       "react": [
         [
-          "MCHP",
+          "Nasdaq",
           1,
-          "Guidance raised"
+          "+1.5% Nov 30"
         ],
         [
-          "Analog chips",
-          0,
-          "Single-company news"
+          "S&P 500",
+          1,
+          "+0.7%"
+        ],
+        [
+          "Equal-weight RSP",
+          -1,
+          "-0.27%, narrow breadth"
         ]
       ],
-      "hist": "Rule of thumb: spin-offs can unlock value over time, but the parent's guidance usually drives the first-day move.",
-      "histN": "",
-      "histU": "",
-      "today": "Watch Microchip's open for the guidance reaction.",
-      "later": "The IPO is 12-18 months away.",
-      "conf": 2
-    },
-    {
-      "id": "tariffs-301",
-      "cat": "politics",
-      "head": "New Section 301 tariffs proposed on 14 economies; Asia shrugs",
-      "when": "Nov 30",
-      "src": "https://fortune.com/2026/11/30/asia-markets-trump-tariffs-vietnam-china/",
-      "srcN": "Fortune, Nov 30; Al Jazeera, Nov 25",
-      "mean": "Proposed rates include China 20% (up to 40% if talks fail), Vietnam up to 35%, India 25% and Japan 20%; comments are due Jan 5. Asian markets rallied anyway (TAIEX +4.6%, KOSPI +6.2%). Section 232 polysilicon tariffs start Dec 4 (Newsquawk).",
-      "react": [
-        [
-          "Importers",
-          -1,
-          "Cost risk"
-        ],
-        [
-          "Asian stocks",
-          1,
-          "Rallied anyway"
-        ],
-        [
-          "Solar",
-          -1,
-          "Polysilicon tariffs Dec 4"
-        ]
-      ],
-      "hist": "Rule of thumb: proposed tariffs with long comment periods usually move markets less than enacted ones.",
-      "histN": "",
-      "histU": "",
-      "today": "Little immediate effect; watch solar names into Dec 4.",
-      "later": "The Jan 5 comment deadline and later hearing set the final rates.",
-      "conf": 2
-    },
-    {
-      "id": "gold-month",
-      "cat": "commodities",
-      "head": "Gold heads for a third monthly loss as hike bets swamp war fears",
-      "when": "Nov 30",
-      "src": "https://startupfortune.com/gold-price-heads-for-third-monthly-fall-as-fed-hike-bets-swamp-war-fears/",
-      "srcN": "Startup Fortune citing Reuters, Nov 30",
-      "mean": "Spot gold was $3,673.99 (+0.6%) but down about 5.4% in November; it hit a 15-month low of $3,426.35 on Nov 25 and is far below the $5,594.82 record from Jan 29. The dollar is near a 20-month high.",
-      "react": [
-        [
-          "Gold",
-          -1,
-          "-5.4% in November"
-        ],
-        [
-          "Miners",
-          -1,
-          "Follow gold"
-        ],
-        [
-          "Dollar",
-          1,
-          "Near 20-month high"
-        ]
-      ],
-      "hist": "Rule of thumb: rising real yields and a strong dollar are headwinds for gold.",
-      "histN": "",
-      "histU": "",
-      "today": "Gold is bouncing early; a strong ISM print could cap it.",
-      "later": "A weaker jobs report or softer CPI would ease the pressure.",
+      "hist": "The S&P 500 and Nasdaq Composite posted their worst November since 2008.",
+      "today": "The S&P has closed below its 200-day average (7,354) for seven sessions (Schwab); a close above it is the level to watch.",
+      "later": "A weak month inside a hiking cycle argues for patience and position sizing.",
       "conf": 3
     },
     {
-      "id": "china-pmi",
-      "cat": "economy",
-      "head": "China's factory PMI holds at 49.4; banks cut deposit rates",
+      "histN": "24/7 Wall St, Nov 30",
+      "histU": "https://247wallst.com/investing/2026/11/30/chip-stocks-havent-done-this-since-the-2008-crash/",
+      "id": "chip-2008",
+      "cat": "stocks",
+      "head": "Chip stocks log back-to-back double-digit monthly drops, a run last seen in 2008",
       "when": "Nov 30",
-      "src": "https://www.newsquawk.com/headlines/newsquawk-daily-european-equity-opening-news---30th-november-2026",
-      "srcN": "Newsquawk, Nov 30",
-      "mean": "China's official manufacturing PMI was 49.4 (as expected) and non-manufacturing 49.7, both in contraction; Chinese banks cut interbank demand deposit rates to 1.25% from 1.4%. Shanghai rose 1.89%.",
+      "src": "https://247wallst.com/investing/2026/11/30/chip-stocks-havent-done-this-since-the-2008-crash/",
+      "srcN": "24/7 Wall St, Nov 30; TechFlow via KuCoin, Dec 1",
+      "mean": "The SOX fell 15.36% in October and closed Nov 30 at 9,438.71, below the 9,619.92 level that locks in another double-digit monthly loss. SMH lost 15.78% in November; Nvidia -26.5%, Micron -26.9%, Marvell -28.4%.",
       "react": [
         [
-          "China stocks",
-          1,
-          "Shanghai +1.89%"
+          "SMH",
+          -1,
+          "-15.8% in November"
         ],
         [
-          "Metals",
-          0,
-          "Demand still soft"
+          "NVDA",
+          -1,
+          "-26.5% in November"
         ],
         [
-          "RIO",
+          "QCOM",
           1,
-          "UBS upgrade premarket"
+          "+8.8% in November"
         ]
       ],
-      "hist": "Rule of thumb: PMIs below 50 signal contraction; markets react more to surprises than to in-line prints.",
+      "hist": "The last time chip stocks had back-to-back double-digit monthly drops was September through November 2008 (-13.0%, -22.0%, -17.2%).",
+      "today": "Marvell and Credo after the close test whether AI demand still supports the group.",
+      "later": "Deep drawdowns in leaders can set up long-term entries, but the 2008 run kept falling for three months.",
+      "conf": 3
+    },
+    {
       "histN": "",
       "histU": "",
-      "today": "US ISM manufacturing (Dec 1, consensus 55.2) is the next factory read.",
-      "later": "More Chinese easing would support metals and miners.",
+      "id": "googl-bloom",
+      "cat": "stocks",
+      "head": "Alphabet jumps 7.35% and Bloom Energy 18% on SpaceX-linked AI news",
+      "when": "Nov 30",
+      "src": "https://www.home.saxo/en-mena/content/articles/macro/market-quick-take---alphabet-lifts-the-nasdaq-as-kospi-extends-its-rally---1-december-2026-01122026",
+      "srcN": "Saxo, Dec 1; TradingKey, Dec 1; FinanceFeeds, Dec 1",
+      "mean": "Alphabet rose 7.35% to $295.16, its best day since Apr 30, after Musk said Google wanted more SpaceX computing capacity; Bloom rose 18% after a SpaceX permit filing listed about 4.3 GW of its fuel cells. Shopify fell 3.5% as Black Friday growth slowed.",
+      "react": [
+        [
+          "GOOGL",
+          1,
+          "+7.35%"
+        ],
+        [
+          "BE",
+          1,
+          "+18%"
+        ],
+        [
+          "SHOP",
+          -1,
+          "-3.5%"
+        ]
+      ],
+      "hist": "Rule of thumb: stocks that gap on a single partner headline often retest part of the gap within days.",
+      "today": "Alphabet's $307 level and Bloom's after-hours $207.80 are the day-two tests.",
+      "later": "A permit filing is not an order; watch for a signed contract.",
+      "conf": 3
+    },
+    {
+      "histN": "",
+      "histU": "",
+      "id": "tsla-spacex",
+      "cat": "stocks",
+      "head": "Tesla and SpaceX rise on a WSJ merger report",
+      "when": "Nov 30",
+      "src": "https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-shares-rise-merger-212143716.html",
+      "srcN": "Yahoo Finance, Nov 30; Fast Company, Nov 30",
+      "mean": "Tesla rose about 3.4% to $413.73 and SpaceX about 3.2% after the WSJ said the two are nearing an all-stock merger worth about $3.4T combined; advisers expect at least a 20% premium. Tesla holds its annual meeting Dec 3.",
+      "react": [
+        [
+          "TSLA",
+          1,
+          "+3.4%"
+        ],
+        [
+          "SPCX",
+          1,
+          "+3.2%"
+        ]
+      ],
+      "hist": "Rule of thumb: unconfirmed merger reports fade if no deal terms follow within a few weeks.",
+      "today": "Any confirmation or denial before the Dec 3 meeting moves both stocks.",
+      "later": "The exchange ratio and regulatory review decide who benefits.",
       "conf": 2
+    },
+    {
+      "histN": "Zacks via MetaTrader, Dec 1",
+      "histU": "https://www.metatrader.com/en/news/zacks/5153399-stock-market-news-for-dec-1-2026",
+      "id": "opec-hormuz",
+      "cat": "commodities",
+      "head": "Oil rebounds on Hormuz attacks as OPEC+ sets no 2027 targets",
+      "when": "Nov 30",
+      "src": "https://www.ttnews.com/articles/opec-no-2027-targets",
+      "srcN": "AP via Transport Topics, Nov 30; Zacks, Dec 1",
+      "mean": "The OPEC+ subgroup left output unchanged and gave no 2027 targets, warning of attacks on energy infrastructure and record shipping costs. Zacks says WTI rose 1.6% to $83.70 after a tanker explosion in the Strait of Hormuz; U.S. crude still fell 21% in November.",
+      "react": [
+        [
+          "XLE",
+          1,
+          "+0.86%"
+        ],
+        [
+          "WTI",
+          1,
+          "About $83-84"
+        ],
+        [
+          "Airlines",
+          -1,
+          "Fuel costs"
+        ]
+      ],
+      "hist": "U.S. crude's 21% November loss was its largest monthly decline since March 2020.",
+      "today": "Shipping and Gulf headlines drive intraday oil swings.",
+      "later": "OPEC+ holding output keeps supply steady; geopolitics is the swing factor.",
+      "conf": 2
+    },
+    {
+      "histN": "",
+      "histU": "",
+      "id": "fed-blackout",
+      "cat": "fed",
+      "head": "Fed enters its blackout with a Dec 9 hike nearly fully priced",
+      "when": "Nov 30",
+      "src": "https://www.binance.com/en/square/post/11-30-2026-cme-fedwatch-94-1-probability-of-a-25-basis-point-fed-hike-in-december-393974695997130",
+      "srcN": "Jin10 via Binance Square, Nov 30; The National, Nov 29",
+      "mean": "CME FedWatch shows a 94.1% chance of a 25bp hike on Dec 9, 5.9% for 50bp and 0% for a hold; for January the cumulative odds are 64.6% for 50bp. Waller is 'very, very concerned about inflation'; October PCE ran at 3.8%, core 3.3%.",
+      "react": [
+        [
+          "2-year yield",
+          -1,
+          "About 4.74-4.78%"
+        ],
+        [
+          "Banks",
+          1,
+          "Margin tailwind"
+        ],
+        [
+          "Growth stocks",
+          -1,
+          "Valuation pressure"
+        ]
+      ],
+      "hist": "Rule of thumb: when a move is fully priced, the dot plot and press conference drive the reaction more than the decision.",
+      "today": "No Fed speakers until Dec 10; data releases carry the rate story.",
+      "later": "Markets price up to three more hikes this cycle (Saxo), which caps valuations.",
+      "conf": 3
+    },
+    {
+      "histN": "",
+      "histU": "",
+      "id": "banks-mixed",
+      "cat": "banks",
+      "head": "Bank stocks split as Goldman gains and Wells Fargo slips",
+      "when": "Nov 30",
+      "src": "https://www.kucoin.com/news/flash/u-s-stocks-rise-on-11-30-ai-and-storage-chip-stocks-surge",
+      "srcN": "TechFlow via KuCoin, Dec 1; QuantisNow, Nov 30",
+      "mean": "Goldman +2.05%, Citi +1.27% and Morgan Stanley +0.73%, while JPMorgan -0.17%, Bank of America -0.98% and Wells Fargo -1.09%; XLF fell 0.59%.",
+      "react": [
+        [
+          "GS",
+          1,
+          "+2.05%"
+        ],
+        [
+          "WFC",
+          -1,
+          "-1.09%"
+        ],
+        [
+          "XLF",
+          -1,
+          "-0.59%"
+        ]
+      ],
+      "hist": "Rule of thumb: rising short rates help bank margins until they start to slow loan demand.",
+      "today": "A hot ISM or JOLTS print tends to lift lenders with the 2-year.",
+      "later": "Trading-heavy banks have outperformed deposit-heavy lenders in this tape.",
+      "conf": 2
+    },
+    {
+      "histN": "",
+      "histU": "",
+      "id": "mortgage-721",
+      "cat": "housing",
+      "head": "30-year mortgage rate dips to 7.21%",
+      "when": "Nov 25",
+      "src": "https://freddiemac.gcs-web.com/news-releases/news-release-details/mortgage-rates-dip-721",
+      "srcN": "Freddie Mac, Nov 25",
+      "mean": "The 30-year fixed averaged 7.21%, down from 7.28% (6.23% a year ago); the 15-year was 6.54%. The next survey is due Thursday Dec 3, and the 10-year has since risen toward 4.98%.",
+      "react": [
+        [
+          "Homebuilders",
+          0,
+          "Small relief"
+        ],
+        [
+          "Mortgage lenders",
+          0,
+          "Little change"
+        ]
+      ],
+      "hist": "Rule of thumb: mortgage rates follow the 10-year with a lag of a few days.",
+      "today": "Builders trade off the 10-year; a move toward 5% hurts.",
+      "later": "Rates above 7% keep housing turnover low.",
+      "conf": 3
     }
   ],
   "cats": [
@@ -655,48 +650,53 @@
   ],
   "calendar": [
     {
-      "d": "2026-11-30",
-      "t": "Cyber Monday (Adobe forecast $15.1B); Chicago PMI (56.4 expected); Rubrik earnings after the close; Nvidia GTC DC begins",
-      "usual": "Online sales tallies move e-commerce names; Chicago PMI rarely moves markets."
-    },
-    {
       "d": "2026-12-01",
-      "t": "ISM manufacturing (55.2 consensus) and JOLTS (10am ET); Huang House interview; Marvell, Okta, MongoDB, Credo, NetApp, GitLab earnings (after the close)",
-      "usual": "A strong ISM supports the hike case; Marvell reads through to AI chips."
+      "t": "ISM manufacturing (about 55.0 expected) and JOLTS (10am ET); Huang House interview; Marvell, Okta, MongoDB, Credo, NetApp, GitLab earnings (after the close)",
+      "usual": "A hot ISM prices-paid reading supports the hike case; Marvell reads through to AI chips."
     },
     {
       "d": "2026-12-02",
-      "t": "ADP employment (about 77.5K expected); Macy's, BMO, BNS (before the open); Salesforce, Snowflake, Five Below (after the close)",
+      "t": "ADP employment; Macy's, Signet (before the open); Salesforce, Snowflake, Five Below (after the close); Nvidia general counsel House interview",
       "usual": "ADP previews Friday's jobs report; Salesforce is a software sentiment check."
     },
     {
       "d": "2026-12-03",
-      "t": "Jobless claims, ISM services (10am ET); Freddie Mac mortgage rates; Huang Senate Banking hearing; Tesla shareholder meeting; Kroger, Dollar General (before), Ulta, DocuSign, Veeva (after)",
-      "usual": "Claims rarely move markets unless far from trend; the Tesla vote and Huang hearing add single-stock headlines."
+      "t": "Jobless claims, ISM services (about 55.1 expected); Freddie Mac mortgage rates; Huang Senate Banking hearing; Tesla shareholder meeting; Kroger, Dollar General, RBC, TD (before), Ulta, DocuSign (after)",
+      "usual": "Claims rarely move markets unless far from trend; Tesla and Huang add single-stock headlines."
     },
     {
       "d": "2026-12-04",
-      "t": "November jobs report (8:30am ET; consensus about 85-90K, unemployment 4.1%); UMich sentiment; Section 232 polysilicon tariffs take effect",
+      "t": "November jobs report (8:30am ET; consensus about 90K, unemployment 4.1%); UMich sentiment",
       "usual": "A strong report raises 50bp odds; a weak one eases them."
     },
     {
       "d": "2026-12-08",
-      "t": "FOMC meeting begins",
+      "t": "FOMC meeting begins; Lululemon (after the close)",
       "usual": "Blackout continues; positioning into the decision."
     },
     {
       "d": "2026-12-09",
-      "t": "FOMC decision (25bp hike about 98% priced); Broadcom earnings (after the close)",
-      "usual": "With a hike priced, guidance and projections drive the reaction."
+      "t": "FOMC decision and projections (25bp hike about 94-96% priced); Broadcom, Adobe earnings",
+      "usual": "With a hike priced, the dot plot and press conference drive the reaction."
     },
     {
       "d": "2026-12-10",
-      "t": "November CPI (8:30am ET)",
-      "usual": "First inflation read after the decision; a hot print raises early-2027 hike bets."
+      "t": "November CPI (8:30am ET; forecasts about 3.9% y/y headline, core 3.0%); Costco earnings (after the close); Fed blackout ends",
+      "usual": "A hot print raises early-2027 hike bets."
+    },
+    {
+      "d": "2026-12-14",
+      "t": "Oracle earnings (after the close)",
+      "usual": "AI cloud spending read-through."
+    },
+    {
+      "d": "2026-12-15",
+      "t": "November PPI (8:30am ET)",
+      "usual": "Rarely moves markets unless far from CPI's message."
     }
   ],
   "scen": {
-    "title": "What if November payrolls (Dec 4, 8:30am ET) are... (consensus about 85-90K vs October's +165K; unemployment 4.1%)",
+    "title": "What if November payrolls (Dec 4, 8:30am ET) are... (consensus about +90K vs October's +165K; unemployment 4.1%, Kiplinger)",
     "opts": [
       {
         "k": "hot",
@@ -736,7 +736,7 @@
       },
       {
         "k": "mid",
-        "l": "In line (payrolls near 85-90K, unemployment near 4.1%)",
+        "l": "In line (payrolls near 90K, unemployment near 4.1%)",
         "out": [
           [
             "10-year yield",
@@ -746,7 +746,7 @@
           [
             "Dec hike odds",
             0,
-            "25bp stays near 98%"
+            "25bp stays near 95%"
           ],
           [
             "Stocks",
@@ -772,7 +772,7 @@
       },
       {
         "k": "cold",
-        "l": "Cold (payrolls well below 85K or unemployment above 4.1%)",
+        "l": "Cold (payrolls well below 90K or unemployment above 4.1%)",
         "out": [
           [
             "10-year yield",

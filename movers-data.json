@@ -1,33 +1,29 @@
 {
-  "asof": "Nov 30, 2026",
+  "asof": "Dec 1, 2026",
   "tape": [
     {
       "l": "S&P 500",
-      "v": "7,297.49",
-      "d": 1.6
+      "v": "7,344.73",
+      "d": 0.65
     },
     {
       "l": "Dow",
-      "v": "50,774.94",
-      "d": 1.2
+      "v": "50,823.73",
+      "d": 0.1
     },
     {
       "l": "Nasdaq",
-      "v": "24,129.50",
-      "d": 2.3
+      "v": "24,479.21",
+      "d": 1.45
     },
     {
-      "l": "Russell 2000",
-      "v": "2,750.30",
-      "d": 1.7
+      "l": "Gold",
+      "v": "$3,651",
+      "d": -0.48
     }
   ],
-  "tapeSrc": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-184551517.html",
+  "tapeSrc": "https://www.fool.com/coverage/stock-market-today/2026/11/30/stock-market-today-nov-30-ai-stocks-rebound-but-s-and-p-500-and-nasdaq-post-worst-november-since-2008/",
   "events": [
-    {
-      "d": "2026-11-30",
-      "l": "Cyber Monday; Chicago PMI; Rubrik earnings"
-    },
     {
       "d": "2026-12-01",
       "l": "ISM manufacturing, JOLTS; Marvell, Okta, MongoDB, Credo earnings"
@@ -38,218 +34,218 @@
     },
     {
       "d": "2026-12-03",
-      "l": "Jobless claims, ISM services; Huang Senate hearing; Tesla meeting"
+      "l": "Jobless claims, ISM services; Huang Senate hearing; Tesla meeting; Ulta"
     },
     {
       "d": "2026-12-04",
       "l": "November jobs report"
     },
     {
+      "d": "2026-12-08",
+      "l": "FOMC meeting begins; Lululemon earnings"
+    },
+    {
       "d": "2026-12-09",
-      "l": "FOMC decision; Broadcom earnings"
+      "l": "FOMC decision; Broadcom, Adobe earnings"
     },
     {
       "d": "2026-12-10",
-      "l": "November CPI"
+      "l": "November CPI; Costco earnings"
+    },
+    {
+      "d": "2026-12-14",
+      "l": "Oracle earnings"
+    },
+    {
+      "d": "2026-12-15",
+      "l": "November PPI"
     }
   ],
   "picks": [
     {
       "kind": "radar",
-      "t": "GLXY",
-      "n": "Galaxy Digital",
-      "theme": "Insider cluster buying",
-      "pxN": "Not set: latest reference is the CEO's Nov 25 buy at $10.99 (Nov 27 close not found)",
-      "cat": "CEO, CFO and a director buying through November; extra $200M buyback",
-      "setup": "Stock fell about 41% from Oct 6 to about $13 by Nov 5 while three insiders kept buying",
+      "t": "SEI",
+      "n": "Solaris Energy Infrastructure",
+      "theme": "AI power, insider cluster",
+      "px": 64.02,
+      "pxN": "Nov 30 (MarketBeat options alert)",
+      "cat": "Insider cluster buys Nov 20; ex-dividend Dec 8",
+      "catDate": "2026-12-08",
+      "setup": "Between its 50-day ($66.21) and 200-day ($63.89) averages, well below the $86.19 high",
       "stage": 2,
-      "stageN": "Waking up: insiders buying into a drawdown, price not yet turning in the sources opened.",
-      "v": {
-        "inst": -1,
-        "ins": 1,
-        "vol": -1,
-        "base": 0,
-        "cat": 1
-      },
-      "why": "Per a Form 4 digest, CEO Michael Novogratz bought 760,000 shares at $12.98 (Nov 5), 415,000 at $11.73 (Nov 20) and 86,913 at $10.99 (Nov 25); CFO Anthony Paquette bought 25,000 at $10.738 (Nov 25) and director Douglas Deason bought three times Nov 6-18. The board also approved an extra $200M buyback (KuCoin, Nov 6).",
-      "risk": "Buys were each lower than the last, so insiders have been catching a falling price; crypto prices (bitcoin about $59K) drive the stock and the Form 4s were not opened this run.",
-      "src": "https://massive.com/quote/glxy/insider-trading.md",
-      "srcN": "Massive Form 4 list; Investing.com Nov 26; KuCoin Nov 6",
-      "ins": "CEO Novogratz 760,000 @ $12.98 (Nov 5), 415,000 @ $11.73 (Nov 20), 86,913 @ $10.99 (Nov 25); CFO Paquette 25,000 @ $10.738 (Nov 25), per digests; codes not verified in the filings",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "radar",
-      "t": "IESC",
-      "n": "IES Holdings",
-      "theme": "Insider buy after earnings beat",
-      "px": 181,
-      "pxN": "Nov 27 close (MarketBeat)",
-      "chg": 5.2,
-      "cat": "Director buy Nov 24 after a Nov 20 earnings beat",
-      "catDate": "2026-11-24",
-      "setup": "Rebounding off a deep drawdown: 52-week range $142.66-$408.26",
-      "stage": 2,
-      "stageN": "Waking up: +5.2% Friday after a director buy, still far below the high.",
-      "v": {
-        "inst": 1,
-        "ins": 1,
-        "vol": -1,
-        "base": 1,
-        "cat": 1
-      },
-      "why": "Director David Gendell bought 4,000 shares at $163.25 on Nov 24 (about $653K, +33% to his position) after the Nov 20 report showed EPS of $4.07 vs $2.81 expected and revenue up 54.8% to $1.39B. Allworth opened a new stake and Toth, Optiver and Parallel added (MarketBeat).",
-      "risk": "Consensus is only Hold (average target $314.50) and the stock is less than half its 52-week high; the Form 4 was not opened this run.",
-      "src": "https://www.marketbeat.com/instant-alerts/insider-insider-buying-ies-nasdaq-iesc-director-acquires-4000-shares-of-stock-2026-11-24/",
-      "srcN": "MarketBeat, Nov 27",
-      "ins": "Director David Gendell bought 4,000 @ $163.25 on Nov 24 (per MarketBeat; Form 4 not opened)",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "radar",
-      "t": "PLBY",
-      "n": "PLBY Group",
-      "theme": "10% holder serial buying",
-      "px": 1.15,
-      "pxN": "Nov 25 midday (MarketBeat)",
-      "chg": 0,
-      "cat": "Director Docler Holding buying almost daily since Oct 30",
-      "setup": "Sub-$2 stock near the bottom of a $0.95-$2.75 52-week range with a big holder accumulating",
-      "stage": 1,
-      "stageN": "Asleep: flat price while a large holder accumulates.",
+      "stageN": "Waking up: insider buys, call volume and new fund stakes line up; price not yet breaking out.",
       "v": {
         "inst": 1,
         "ins": 1,
         "vol": 1,
         "base": 1,
-        "cat": 0
-      },
-      "why": "Docler Holding bought 79,461 to 886,000 shares on seven dates Nov 13-25 at $1.14-$1.31, after 4.76M shares at $1.05 on Oct 30 (about $5.0M). Volume was 2.99M shares vs a 946,854 average; Goldman raised its Q3 stake 107.6% (MarketBeat).",
-      "risk": "Analysts rate it Reduce; Docler also has financing ties to the company, and the Oct 30 block could be a private placement rather than an open-market buy (Form 4s not opened).",
-      "src": "https://www.marketbeat.com/instant-alerts/insider-plby-group-nasdaq-plby-director-acquires-298000-shares-of-stock-2026-11-25/",
-      "srcN": "MarketBeat, Nov 25",
-      "ins": "Director/holder Docler Holding: 886,000 @ $1.15 (Nov 25), 298,000 @ $1.14 (Nov 23), 191,000 @ $1.16 (Nov 20) and more, per MarketBeat",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "radar",
-      "t": "BORR",
-      "n": "Borr Drilling",
-      "theme": "Big director buy in offshore drilling",
-      "pxN": "Not set: director bought at $3.94 on Nov 24 (Nov 27 close not found)",
-      "cat": "Director Tor Olav Troim bought $34.4M of stock Nov 20-24",
-      "setup": "Buy prices rose from $3.38 to $3.94 in four days",
-      "stage": 2,
-      "stageN": "Waking up: a very large insider purchase with the price already rising.",
-      "v": {
-        "inst": -1,
-        "ins": 1,
-        "vol": -1,
-        "base": -1,
         "cat": 1
       },
-      "why": "Director Tor Olav Troim, via Drew Holdings, bought 9,000,000 shares at $3.3835 (Nov 20) and 1,000,000 at $3.9373 (Nov 24), about $34.4M in total, at market and with no trading plan per the digest. He also bought in August.",
-      "risk": "Offshore drilling follows oil, which is down about 19% in November; Borr is a foreign issuer, so the buys are disclosed outside Form 4 and were not checked in filings.",
-      "src": "https://amberallocates.substack.com/p/insider-flow-week-of-november-2128",
-      "srcN": "Amber Voss insider flow, Nov 30; AlphaYou",
-      "ins": "Director Troim (Drew Holdings) 9,000,000 @ $3.3835 Nov 20 and 1,000,000 @ $3.9373 Nov 24, per digest",
+      "why": "Co-CEOs Brock (5,000 @ $53.78) and Zartler (4,000 @ $53.11) and President Ramachandran (3,000 @ $53.25) each bought on Nov 20, and director Teague bought small lots through November; calls hit 7,612 on Nov 30 vs a 3,213 average, and Two Seas and PSP opened new Q3 stakes (MarketBeat).",
+      "risk": "P/E about 67 and share volume was light (909,832 vs 2.78M average); large holders sold about 4M shares in May.",
+      "src": "https://www.marketbeat.com/instant-alerts/options-solaris-energy-infrastructure-sees-unusually-large-options-volume-nyse-sei-2026-11-30/",
+      "srcN": "MarketBeat, Nov 30; InsiderPrint, Nov 20",
+      "opt": "7,612 calls Nov 30 vs 3,213 daily average (+137%), per MarketBeat",
+      "ins": "Brock 5,000 @ $53.78, Zartler 4,000 @ $53.11, Ramachandran 3,000 @ $53.25 (all Nov 20); Teague small lots Nov 9-24; listed as purchases, code not confirmed",
       "dd": [
         {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "f": "Form 4",
+          "d": "Nov 20",
+          "s": "Chairman and co-CEO William Zartler bought 4,000 shares at $53.11 on Nov 20, leaving 1,318,883 held directly (per StockTitan and Massive digests; filing not opened)."
+        },
+        {
+          "f": "Form 4",
+          "d": "Nov 20",
+          "s": "Co-CEO Amanda Brock bought 5,000 at $53.78 and President Kyle Ramachandran 3,000 at $53.25 on Nov 20; the digests label them purchases but do not show the code letter (per StockTitan)."
+        },
+        {
+          "f": "Form 4",
+          "d": "Nov 18",
+          "s": "Brock had 14,750 shares withheld for taxes on a Nov 15 vesting, which is not a sale or a buy (per StockTitan)."
+        },
+        {
+          "f": "Form 4",
+          "d": "May 2026",
+          "s": "KTR Management and Yorktown Energy Partners X each sold 2,000,000 shares at $70.75-$74.50 in May; no open-market sales are listed Aug-Nov (per StockTitan)."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "radar",
-      "t": "PAM",
-      "n": "Pampa Energia",
-      "theme": "Insider cluster in Argentine energy",
-      "pxN": "Not set: insiders paid about $61-62 Nov 18-20",
-      "cat": "Three insiders bought $11.38M Nov 18-20",
-      "setup": "Cluster buy by the chairman's family and a VP",
-      "stage": 2,
-      "stageN": "Waking up: cluster insider buying.",
-      "v": {
-        "inst": -1,
-        "ins": 1,
-        "vol": -1,
-        "base": -1,
-        "cat": 0
-      },
-      "why": "Director and 10% owner Marcos Mindlin bought 117,952 shares ($7.3M), VP Gustavo Mariani 32,743 ($2.04M) and VP Damian Mindlin 32,464 ($2.02M), about $61-62 each, Nov 18-20 ($11.38M in total).",
-      "risk": "Whether the counts are ADSs or local shares was not checked (1 ADS = 25 local shares); Argentine policy and currency swings dominate.",
-      "src": "https://amberallocates.substack.com/p/insider-flow-week-of-november-2128",
-      "srcN": "Amber Voss insider flow, Nov 30; AlphaYou",
-      "ins": "Marcos Mindlin 117,952 sh ($7.3M); Gustavo Mariani 32,743 ($2.04M); Damian Mindlin 32,464 ($2.02M), Nov 18-20, per digest",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "radar",
-      "t": "UPST",
-      "n": "Upstart",
-      "theme": "Co-founder buy in fintech lending",
-      "pxN": "Not set: director bought at $15.85 on Nov 20",
-      "cat": "Director Dave Girouard bought $951K Nov 20",
-      "catDate": "2026-11-20",
-      "setup": "Single large insider buy in a beaten-down lender",
+      "t": "TMC",
+      "n": "TMC the metals company",
+      "theme": "Deep-sea minerals",
+      "px": 2.13,
+      "pxN": "Nov 30 (MarketBeat)",
+      "cat": "Director and CEO buys Nov 24-25; call volume",
+      "setup": "Far below its 50-day ($2.81) and 200-day ($4.42) averages; 52-week range $1.49-$10.05",
       "stage": 1,
-      "stageN": "Asleep: one insider signal so far.",
+      "stageN": "Asleep, starting to stir: insider buys and calls, but price is still in a downtrend.",
       "v": {
         "inst": -1,
         "ins": 1,
-        "vol": -1,
-        "base": -1,
+        "vol": 0,
+        "base": 0,
         "cat": 0
       },
-      "why": "Director and 10% owner Dave Girouard bought 60,000 shares at $15.8498 on Nov 20, about $950,988 (Investing.com insider roundup, Nov 23).",
-      "risk": "A Fed hike on Dec 9 (about 98% priced) hurts consumer lenders; whether the trade is code P was not checked in the Form 4.",
-      "src": "https://www.investing.com/news/stock-market-news/top-insider-buys-and-sells-disclosed-on-friday-93CH-5045782",
-      "srcN": "Investing.com, Nov 23",
-      "ins": "Director/10% owner Girouard 60,000 @ $15.8498 on Nov 20, per Investing.com",
+      "why": "Per MarketBeat, director Andrei Karkar bought 500,000 shares at $1.61 on Nov 24 and CEO Gerard Barron 20,000 at $1.67 on Nov 25; calls hit 25,198 on Nov 30 vs a 13,975 average.",
+      "risk": "Pre-revenue with permitting risk; share volume (2.22M) was below its 6.15M average and HC Wainwright cut its target to $5.50 from $11.75.",
+      "src": "https://www.marketbeat.com/instant-alerts/options-investors-purchase-high-volume-of-call-options-on-tmc-the-metals-nasdaq-tmc-2026-11-30/",
+      "srcN": "MarketBeat, Nov 30",
+      "opt": "25,198 calls Nov 30 vs 13,975 average (+80%), per MarketBeat",
+      "ins": "Director Karkar 500,000 @ $1.61 (Nov 24); CEO Barron 20,000 @ $1.67 (Nov 25), per MarketBeat; code not verified",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "radar",
-      "t": "TROX",
-      "n": "Tronox",
-      "theme": "Too late: already ran",
-      "pxN": "Not set: Trefis gives % moves only",
-      "cat": "New 52-week-high list Nov 28 after a 43% week",
-      "setup": "Example of what a radar name looks like after the run (stage 4)",
-      "stage": 4,
-      "stageN": "Too late: already ran +43% in a week.",
+      "t": "COHR",
+      "n": "Coherent",
+      "theme": "Optical networking, insider cluster",
+      "cat": "Director Pagliuca added about $2.2M on Nov 30 after a $16.4M cluster Nov 9-20",
+      "setup": "About 47% below its $440 high after the AI-capex selloff",
+      "stage": 2,
+      "stageN": "Waking up: repeated insider buying into a deep drawdown; rose more than 8% on Nov 30 (TechFlow).",
+      "v": {
+        "inst": -1,
+        "ins": 1,
+        "vol": -1,
+        "base": 1,
+        "cat": 1
+      },
+      "why": "InsiderPrint counts $16.4M of insider buys Nov 9-20 at an average $186.81, led by director Stephen Pagliuca ($15.2M) and CEO Jim Anderson (5,000 @ $199.48 on Nov 9); a Callisto roundup lists another $2.2M Pagliuca buy on Nov 30. FQ1 revenue rose 50% to $2.37B.",
+      "risk": "Free cash flow was about -$1.0B in FY2026, insiders sold heavily at $270-$373 from May to September, and no Nov 30 closing price was found.",
+      "src": "https://www.tikr.com/blog/no-signs-of-attenuation-coherent-is-47-below-its-high-and-two-insiders-just-bought-1-2-million",
+      "srcN": "TIKR, Nov 13; InsiderPrint, Nov 25; Callisto, Nov 30",
+      "ins": "Pagliuca $15.2M (Nov 9-20) and about $2.2M (Nov 30); CEO Anderson 5,000 @ $199.48 (Nov 9); Chair DiGirolamo 1,000 @ $222.89 (Nov 10), per digests",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "radar",
+      "t": "EQPT",
+      "n": "EquipmentShare.com",
+      "theme": "Equipment rental, insider cluster",
+      "px": 16.74,
+      "pxN": "Nov 30 close (StockAnalysis)",
+      "chg": 2.76,
+      "cat": "CEO, President and a director bought Nov 11-17 after a 22% post-earnings drop",
+      "setup": "Bouncing off the post-earnings low; 52-week range $12.41-$35.50",
+      "stage": 2,
+      "stageN": "Waking up: about 16% above the insiders' average cost.",
+      "v": {
+        "inst": -1,
+        "ins": 1,
+        "vol": -1,
+        "base": 1,
+        "cat": 0
+      },
+      "why": "InsiderPrint counts $1.3M of buys Nov 11-17 at an average $14.46 by CEO Jabbok Schlacks ($563K), director W Bryan Hill ($554K) and President William Schlacks ($145K); the stock closed at $16.74 on Nov 30 on 2.6M shares.",
+      "risk": "January 2026 IPO in a cyclical business; UBS cut its target to $17 after Q3.",
+      "src": "https://stockanalysis.com/stocks/EQPT",
+      "srcN": "StockAnalysis, Nov 30; InsiderPrint, Nov 19",
+      "ins": "CEO J. Schlacks $563K, director Hill $554K, President W. Schlacks $145K, Nov 11-17 (InsiderPrint); code not verified",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "radar",
+      "t": "API",
+      "n": "Agora",
+      "theme": "CEO buying streak",
+      "px": 3.41,
+      "pxN": "Nov 30 midday (MarketBeat)",
+      "cat": "CEO's 11th open-market buy since Nov 9; Q3 beat Nov 16",
+      "setup": "Below its 50-day ($4.09) and 200-day ($4.10); 52-week range $2.94-$5.49",
+      "stage": 1,
+      "stageN": "Asleep: steady CEO buying, price still below its averages.",
+      "v": {
+        "inst": 1,
+        "ins": 1,
+        "vol": 0,
+        "base": 1,
+        "cat": 1
+      },
+      "why": "MarketBeat says CEO Bin Zhao has bought about 203,400 shares ($718K) in 11 trades since Nov 9, most recently 36,732 at $3.44 on Nov 27, and Marshall Wace opened a Q3 stake; Q3 EPS was $0.03 vs a -$0.18 forecast.",
+      "risk": "Small cap (about $298M) with average volume and a Hold consensus.",
+      "src": "https://www.marketbeat.com/instant-alerts/insider-agora-nasdaq-api-ceo-buys-36732-shares-of-stock-2026-11-30/",
+      "srcN": "MarketBeat, Nov 30",
+      "ins": "CEO Bin Zhao 36,732 @ $3.44 (Nov 27), 11 buys since Nov 9, holds 2,465,796 (MarketBeat); code not verified",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "radar",
+      "t": "BULL",
+      "n": "Webull",
+      "theme": "Insiders flip from selling to buying",
+      "px": 4.11,
+      "pxN": "Earnings Whispers quote (time not stated)",
+      "cat": "CFO, President and GC bought Nov 23-24",
+      "setup": "Downtrend; price below the insiders' buy prices",
+      "stage": 1,
+      "stageN": "Asleep: first insider buys after months of plan sales.",
       "v": {
         "inst": -1,
         "ins": 1,
@@ -257,28 +253,203 @@
         "base": 0,
         "cat": 0
       },
-      "why": "Tronox rose 15.8% in a day and 43.3% in a week (Trefis, Nov 28) after an insider cluster: CEO John Romano $139,320, CFO John Srivisal $48,517 and Jeffrey Engle $19,874 (dates not stated).",
-      "risk": "Chasing after a 43% week means buying where early buyers take profits; the insider buy dates were not verified.",
-      "src": "https://www.trefis.com/stock/spy/articles/629563/50-small-cap-stocks-just-made-new-52-week-highs/2026-11-28",
-      "srcN": "Trefis, Nov 28; Amber Voss, Nov 30",
-      "ins": "CEO Romano $139,320, CFO Srivisal $48,517, Engle $19,874 (dates not stated), per digest",
+      "why": "Earnings Whispers lists CFO Haichen Wang buying 20,000 at $4.50 and President Anthony Denier 10,000 at $4.47 (Nov 23) and 5,000 at $4.23 (Nov 24); Denier had sold 53,846 shares every two weeks under a 10b5-1 plan from September to Nov 4.",
+      "risk": "Trend is still down and the quote has no timestamp.",
+      "src": "https://www.earningswhispers.com/whales/BULL/insiders",
+      "srcN": "Earnings Whispers; InsiderPrint, Nov 24",
+      "ins": "CFO Wang 20,000 @ $4.50; President Denier 10,000 @ $4.47 and 5,000 @ $4.23; GC James 5,000 @ $4.39 (Nov 23-24)",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "radar",
+      "t": "INR",
+      "n": "Infinity Natural Resources",
+      "theme": "Appalachian gas, director buy",
+      "px": 11.85,
+      "pxN": "Nov 30 (MarketBeat)",
+      "cat": "Director bought 18,091 shares Nov 25",
+      "setup": "Near the 52-week low ($10.69); below its 50-day ($13.09)",
+      "stage": 1,
+      "stageN": "Asleep: one insider signal near the lows.",
+      "v": {
+        "inst": -1,
+        "ins": 1,
+        "vol": 0,
+        "base": 1,
+        "cat": 0
+      },
+      "why": "Director Steven Gray bought 18,091 shares at $11.06 (about $200K) on Nov 25, raising his stake 45% to 58,091 (MarketBeat); consensus target is $21.83.",
+      "risk": "Q3 EPS was -$0.37 vs +$0.82 expected; only one insider is buying.",
+      "src": "https://www.marketbeat.com/instant-alerts/insider-insider-buying-infinity-natural-resources-nyse-inr-director-acquires-18091-shares-of-stock-2026-11-30/",
+      "srcN": "MarketBeat, Nov 30",
+      "ins": "Director Gray 18,091 @ $11.06 (Nov 25), per MarketBeat; code not verified",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "radar",
+      "t": "ANVS",
+      "n": "Annovis Bio",
+      "theme": "Biotech, insider and calls",
+      "px": 0.89,
+      "pxN": "Nov 27 close (MarketBeat)",
+      "cat": "Call volume spike; director's $5M buy at $1.00 (Nov 6)",
+      "setup": "Below the director's $1.00 cost and both averages",
+      "stage": 1,
+      "stageN": "Asleep: signals present, price still falling.",
+      "v": {
+        "inst": 1,
+        "ins": 1,
+        "vol": -1,
+        "base": 0,
+        "cat": 0
+      },
+      "why": "MarketBeat reports 3,450 calls vs a 1,552 average, director Michael Hoffman buying 5,000,000 shares at $1.00 on Nov 6, and Morgan Stanley raising its stake to 199,351 shares.",
+      "risk": "Whether the director's $5M was an open-market buy or a financing could not be verified; micro-cap biotech with binary trial risk.",
+      "src": "https://www.marketbeat.com/instant-alerts/options-traders-purchase-high-volume-of-call-options-on-annovis-bio-nyse-anvs-2026-11-27/",
+      "srcN": "MarketBeat, Nov 27",
+      "opt": "3,450 calls vs 1,552 average (+122%), per MarketBeat",
+      "ins": "Director Hoffman 5,000,000 @ $1.00 (Nov 6), per MarketBeat; not confirmed as code P",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "radar",
+      "t": "WETO",
+      "n": "Webus International",
+      "theme": "Too late: already ran",
+      "px": 0.58,
+      "pxN": "Nov 23 close (Tapeboard)",
+      "chg": 262.5,
+      "cat": "No catalyst found for the Nov 23 spike",
+      "setup": "Example of a stock that already went parabolic",
+      "stage": 4,
+      "stageN": "Too late: +262.5% in one day on 297M shares; shown for study, not as a setup.",
+      "v": {
+        "inst": -1,
+        "ins": -1,
+        "vol": 1,
+        "base": 0,
+        "cat": 0
+      },
+      "why": "Tapeboard's November archive lists Webus up 262.5% on Nov 23 to $0.58 on 297.0M shares, with no catalyst given; it spiked again on Nov 27.",
+      "risk": "Moves with no stated cause tend to reverse; sub-$1 Nasdaq names face bid-price and dilution risk.",
+      "src": "https://tapeboard.com/movers/archive/2026-11",
+      "srcN": "Tapeboard November gainers archive",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "day",
-      "t": "LIND",
-      "n": "Lindblad Expeditions",
-      "theme": "Buyout",
-      "pxN": "Not set: deal price $41 cash; premarket about +20% (no price given)",
-      "cat": "Advance to buy Lindblad for $41 a share in cash, announced Nov 30",
+      "t": "SMMT",
+      "n": "Summit Therapeutics",
+      "theme": "Phase 3 cancer data",
+      "px": 20.41,
+      "pxN": "Nov 30 close (Motley Fool)",
+      "chg": 92,
+      "hi": 20.6,
+      "lo": 16.3,
+      "hiN": "Nov 30 range",
+      "cat": "Phase 3 ivonescimab result Nov 30",
       "catDate": "2026-11-30",
-      "setup": "Merger-arb gap: price should pin just under $41",
+      "setup": "Day-2 after a near-double; $16.30 gap low is the line",
+      "v": {
+        "news": 1,
+        "gap": 1,
+        "vol": 1,
+        "iv": -1,
+        "liq": 1
+      },
+      "why": "Summit jumped 92% to $20.41 on about 63M shares (vs 6.6-7.5M average) after ivonescimab cut the risk of progression or death 30% vs a Keytruda regimen in Phase 3 (Motley Fool).",
+      "risk": "The FDA issued a Complete Response Letter on Nov 16 and overall survival is not yet significant; the company keeps selling stock.",
+      "src": "https://www.fool.com/coverage/stock-market-today/2026/11/30/stock-market-today-nov-30-summit-therapeutics-just-delivered-a-major-cancer-drug-breakthrough-is-the-stock-a-buy/",
+      "srcN": "Motley Fool, Nov 30",
+      "dd": [
+        {
+          "f": "8-K",
+          "d": "Nov 16",
+          "s": "The FDA issued a Complete Response Letter on the ivonescimab application in EGFR-mutated lung cancer, saying it cannot be approved in its present form (per StockTitan; filing not opened)."
+        },
+        {
+          "f": "8-K",
+          "d": "Nov 30",
+          "s": "HARMONi-3 squamous cohort (603 patients): median PFS improved 4.0 months (HR 0.70); overall survival trend favorable but not significant at the interim (per StockTitan)."
+        },
+        {
+          "f": "424B / 8-K 2.02",
+          "d": "Nov 4",
+          "s": "A prospectus supplement under the automatic shelf was filed the same day Q3 showed a $208.4M net loss, $629.8M cash and $94.1M raised through the ATM in Q3 (per StockTitan and the Q3 release)."
+        },
+        {
+          "f": "Equity sale",
+          "d": "Sep 28",
+          "s": "AstraZeneca agreed to buy $2.0B of convertible preferred converting into about 109M common shares at $18.3561, and authorized shares were doubled to 2B (per StockTitan)."
+        }
+      ],
+      "ddv": "red"
+    },
+    {
+      "kind": "day",
+      "t": "BE",
+      "n": "Bloom Energy",
+      "theme": "AI power, SpaceX permit",
+      "px": 192.42,
+      "pxN": "Nov 30 close (FinanceFeeds)",
+      "chg": 18.03,
+      "cat": "SpaceX air-permit filing lists about 4.3 GW of Bloom fuel cells",
+      "catDate": "2026-11-30",
+      "setup": "Second-day gap-and-go vs fade; about $207.80 after hours",
+      "v": {
+        "news": 1,
+        "gap": 1,
+        "vol": 1,
+        "iv": -1,
+        "liq": 1
+      },
+      "why": "Bloom rose 18.03% to $192.42 on 26.8M shares (1.6x average) after a SpaceX TCEQ permit filing listed about 4.3 GW of Bloom fuel cells for a $24B Starbase AI site; it traded near $207.80 after hours (FinanceFeeds).",
+      "risk": "A permit filing is not a purchase order and no contract value was disclosed.",
+      "src": "https://financefeeds.com/bloom-energy-stock-spacex-starbase-fuel-cells/",
+      "srcN": "FinanceFeeds, Dec 1",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "day",
+      "t": "PCVX",
+      "n": "Vaxcyte",
+      "theme": "Vaccine data",
+      "px": 65.04,
+      "pxN": "Nov 30 close (RTTNews); about $75.49 after hours",
+      "chg": 2.55,
+      "cat": "VAX-31 infant Phase 2 data Dec 1",
+      "catDate": "2026-12-01",
+      "setup": "Gap up on data; sell-the-news risk",
       "v": {
         "news": 1,
         "gap": 1,
@@ -286,29 +457,62 @@
         "iv": -1,
         "liq": 1
       },
-      "why": "Advance agreed to buy Lindblad for $41 a share in cash, about $3.2B enterprise value and a 26% premium to the Nov 27 close; the board approved it unanimously, there is no financing contingency and closing is expected in spring 2027 (Investing.com). Shares were about +20% premarket (Seeking Alpha, 6:43am ET).",
-      "risk": "Upside is capped near $41; the trade is a spread bet on the deal closing, and a regulatory or financing hiccup would hit the stock hard.",
-      "src": "https://ph.investing.com/news/stock-market-news/advance-to-acquire-lindblad-expeditions-for-41share-in-32b-deal-93CH-2725463",
-      "srcN": "Investing.com, Nov 30; Seeking Alpha, Nov 30",
+      "why": "Vaxcyte said VAX-31 met its benchmark for 12 of 12 unique serotypes and 16 of 20 shared serotypes in infants, with safety similar to PCV20; shares were up about 16% after hours Nov 30 (RTTNews).",
+      "risk": "It missed four shared serotypes (6A, 6B, 12F, 18C) and the comparison was descriptive, not formal non-inferiority.",
+      "src": "https://www.globenewswire.com/news-release/2026/12/01/3412718/0/en/vaxcyte-announces-positive-topline-safety-tolerability-and-post-dose-3-igg-results-from-vax-31-infant-phase-2-dose-finding-study.html",
+      "srcN": "GlobeNewswire, Dec 1; RTTNews, Nov 30",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "day",
-      "t": "TSLA",
-      "n": "Tesla",
-      "theme": "SpaceX merger report",
-      "px": 406.25,
-      "pxN": "Nov 30 premarket, about 5:25am ET (Forbes); Nov 27 close $400.00",
-      "chg": 1.6,
-      "cat": "WSJ: SpaceX and Tesla near an all-stock merger; shareholder meeting Dec 3",
-      "catDate": "2026-12-03",
-      "setup": "Gap up on a weekend report, with a vote three days out",
+      "t": "RBRK",
+      "n": "Rubrik",
+      "theme": "Earnings gap down",
+      "px": 98.5,
+      "pxN": "Nov 30 after hours (Finexus)",
+      "chg": -15.71,
+      "cat": "FQ3 results Nov 30 after the close",
+      "catDate": "2026-11-30",
+      "setup": "Beat-and-raise that gapped down; watch for a dip-buy reversal",
+      "v": {
+        "news": 1,
+        "gap": 1,
+        "vol": -1,
+        "iv": 1,
+        "liq": 1
+      },
+      "why": "Rubrik beat (EPS $0.27 vs $0.08; revenue $462M vs $430M; subscription ARR +32% to $1.78B) and raised FY revenue to $1.732-1.734B, but guided Q4 revenue below Q3 and fell 15.7% after hours; the implied move was 14.8% (24/7 Wall St).",
+      "risk": "The stock was up 54% this year going in, so expectations were high.",
+      "src": "https://247wallst.com/cards/rubrik-q3-2027-earnings-rbrk-01m8q4wckdvhdhkp3y7a55vb10",
+      "srcN": "24/7 Wall St, Nov 30; Finexus; Oninvest, Dec 1",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "day",
+      "t": "VICR",
+      "n": "Vicor",
+      "theme": "AI power licensing",
+      "px": 151.82,
+      "pxN": "StockTitan quote (time not stated)",
+      "chg": 9.73,
+      "hi": 155.5,
+      "lo": 133.52,
+      "hiN": "StockTitan day range",
+      "cat": "Patent license with a major hyperscaler Nov 30",
+      "catDate": "2026-11-30",
+      "setup": "AI-power momentum; premarket up 6%+ Dec 1 (Oninvest)",
       "v": {
         "news": 1,
         "gap": 1,
@@ -316,162 +520,73 @@
         "iv": -1,
         "liq": 1
       },
-      "why": "A Nov 29 WSJ report says Tesla and SpaceX are nearing an all-stock merger valuing the pair at about $3.4T (SpaceX about $1.8T, Tesla about $1.6T); no exchange ratio is set. Tesla rose 5.2% to $400 Friday and was about +1.6% premarket.",
-      "risk": "It is a report, not a signed deal, and any merger needs a majority of Tesla shares; Norway's wealth fund says it will vote against Musk's pay package at the Dec 3 meeting.",
-      "src": "https://www.forbes.com/sites/siladityaray/2026/11/30/stock-futures-rise-as-ai-shares-extend-recovery-but-nvidia-dips-ahead-of-ceo-congressional-testimony/",
-      "srcN": "Forbes, Nov 30; Investing.com, Nov 29; Gulf News",
-      "soc": "AltIndex WallStreetBets tracker (Nov 30): 196 mentions, +684%, Bullish",
+      "why": "Vicor signed a non-exclusive license on its vertical power delivery patents with an unnamed major hyperscaler, effective Jan 1, 2027; StockTitan shows the stock up 9.73% at $151.82.",
+      "risk": "No payment terms were disclosed and the quote time is unclear.",
+      "src": "https://www.stocktitan.net/news/VICR/vicor-announces-new-vpd-nnchfpm72zik.html",
+      "srcN": "StockTitan, Nov 30; Oninvest, Dec 1",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "day",
-      "t": "SKHY",
-      "n": "SK Hynix (US listing)",
-      "theme": "Memory chips",
-      "px": 126.1,
-      "pxN": "Nov 30 premarket, 5:27am ET (stocksetups, 15-min delay)",
-      "chg": 5.52,
-      "cat": "Buyback doubled to 700,000 shares; Nov 30 Q3 dividend record date",
-      "catDate": "2026-11-30",
-      "setup": "Premarket gap with memory names (Micron +4.1%, Sandisk +6.1% premarket)",
+      "t": "NIO",
+      "n": "NIO",
+      "theme": "EV earnings, weak guide",
+      "px": 2.89,
+      "pxN": "Nov 30 close (TipRanks)",
+      "cat": "Q3 results Dec 1 before the open",
+      "catDate": "2026-12-01",
+      "setup": "Beat on Q3 but lower Q4 guide; fade candidate",
       "v": {
         "news": 1,
         "gap": 1,
         "vol": -1,
-        "iv": -1,
-        "liq": -1
+        "iv": 1,
+        "liq": 1
       },
-      "why": "SK Hynix doubled its buyback to 700,000 shares and Nov 30 is the Q3 dividend record date; its US listing was $126.10 (+5.52%) premarket after an 11.4% gain in Seoul (Stocktwits).",
-      "risk": "US-listed volume and options depth were not stated; memory stocks swung hard all November.",
-      "src": "https://stocktwits.com/news-articles/markets/equity/nasdaq-futures-rise-as-tech-stocks-extend-gains-nvda-skhy-mrvl-sndk-in-focus/cNR4aSiR9FL",
-      "srcN": "Stocktwits, Nov 30; stocksetups premarket, Nov 30",
+      "why": "NIO earned an adjusted RMB 0.33 a share vs a RMB 0.03 loss expected on revenue of RMB 33.95B (+55.8%), but guided Q4 deliveries to 101k-104k (down 16.7-19.1%); shares fell premarket and the implied move was 14.2% (TipRanks).",
+      "risk": "Weak Q4 guidance and a sub-$3 price make large swings likely.",
+      "src": "https://www.tipranks.com/news/nio-stock-falls-despite-q3-beat-on-weak-q4-revenue-and-delivery-outlook",
+      "srcN": "TipRanks, Dec 1",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "day",
-      "t": "ARQQ",
-      "n": "Arqit Quantum",
-      "theme": "AI encryption fears",
-      "px": 13.77,
-      "pxN": "Nov 27 close (stocksetups); about +22% premarket Nov 30 (TipRanks)",
-      "chg": 24.12,
-      "cat": "AI encryption-break fears; a 21-expert Cryptography Incident Review Group launched Nov 29",
-      "catDate": "2026-11-29",
-      "setup": "Second-day gap on a theme, not on company news",
-      "v": {
-        "news": 0,
-        "gap": 1,
-        "vol": -1,
-        "iv": -1,
-        "liq": -1
-      },
-      "why": "Arqit closed up 24.12% Friday at $13.77 and was about +22% premarket as fears spread that AI could break encryption; a 21-member review group launched Sunday with a statement still to come (TipRanks).",
-      "risk": "No breakthrough has been confirmed and Coinbase saw no immediate threat; theme gaps without company news often fade, and a foreign issuer's offering filings were not checked.",
-      "src": "https://www.tipranks.com/news/sealsq-stock-soars-80-and-arqit-jumps-22-as-ai-encryption-fears-spread",
-      "srcN": "TipRanks, Nov 30",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "day",
-      "t": "DBVT",
-      "n": "DBV Technologies",
-      "theme": "FDA filing letdown",
-      "pxN": "Not set: down nearly 25% premarket (no price given)",
-      "cat": "FDA accepted the Viaskin Peanut application with standard review; target date Sept 29, 2027",
+      "t": "GOOGL",
+      "n": "Alphabet",
+      "theme": "Megacap breakout",
+      "px": 295.16,
+      "pxN": "Nov 30 close (TradingKey)",
+      "chg": 7.35,
+      "cat": "Search agent plan; SpaceX compute post",
       "catDate": "2026-11-30",
-      "setup": "Gap down to an 18-month low on a slower-than-hoped review",
+      "setup": "Falling-channel breakout; trigger is a close above $307, support $284.35",
       "v": {
         "news": 1,
         "gap": 1,
-        "vol": -1,
-        "iv": -1,
-        "liq": -1
-      },
-      "why": "The FDA accepted the Viaskin Peanut Patch application but gave it standard rather than priority review, setting a Sept 29, 2027 target date; shares fell nearly 25% premarket to an 18-month low (Stocktwits).",
-      "risk": "The decision is ten months away, so cash runway and possible financing matter more than the headline; filings were not opened this run.",
-      "src": "https://stocktwits.com/news-articles/markets/equity/dbv-technologies-clears-key-fda-hurdle-for-needle-free-peanut-allergy-treatment-but-dbvt-stock-slumps-25-premarket/cNR4g5PR9Fn",
-      "srcN": "Stocktwits, Nov 30",
-      "soc": "Stocktwits (Nov 30): sentiment moved to bullish from neutral; message volume high",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "day",
-      "t": "RIO",
-      "n": "Rio Tinto",
-      "theme": "Upgrade",
-      "pxN": "Not set: nearly +2% premarket (no price given)",
-      "chg": 2,
-      "cat": "UBS upgraded to Buy from Neutral",
-      "catDate": "2026-11-30",
-      "setup": "Analyst-upgrade gap in a large-cap miner",
-      "v": {
-        "news": 1,
-        "gap": 1,
-        "vol": -1,
+        "vol": 1,
         "iv": -1,
         "liq": 1
       },
-      "why": "UBS upgraded Rio Tinto to Buy from Neutral, citing valuation and its outlook for industrial-metal prices through 2028; the ADR was nearly 2% higher premarket (CNBC via MyAllies).",
-      "risk": "Upgrade gaps in mega-caps are usually small and can fade with metals prices or China data.",
-      "src": "https://news.apps.myallies.com/article/629215/pre-market-trading-analysis-tesla-rio-tinto-and-logitech-experience-significant",
-      "srcN": "CNBC via MyAllies, Nov 30",
+      "why": "Alphabet gained 7.35% to $295.16 on about 70.3M shares, its biggest daily gain since Apr 30, after plans to turn Search into a personal knowledge agent and a Musk post that Google wants more SpaceX compute (TradingKey, Trefis).",
+      "risk": "Capex is near operating cash flow and debt has risen to $141.9B (Trefis).",
+      "src": "https://www.tradingkey.com/analysis/stocks/us-stocks/262329067-alphabet-jumps-7-percent-falling-channel-breakout-307-hurdle-december-1-2026-tradingkey",
+      "srcN": "TradingKey, Dec 1; Trefis, Dec 1",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "day",
-      "t": "LOGI",
-      "n": "Logitech",
-      "theme": "Downgrade",
-      "pxN": "Not set: -2.9% premarket (no price given)",
-      "chg": -2.9,
-      "cat": "JPMorgan downgraded to Underweight, $79 target",
-      "catDate": "2026-11-30",
-      "setup": "Analyst-downgrade gap down",
-      "v": {
-        "news": 1,
-        "gap": 1,
-        "vol": -1,
-        "iv": -1,
-        "liq": 1
-      },
-      "why": "JPMorgan cut Logitech to Underweight with a $79 target, citing revenue headwinds and goods and freight costs; shares were 2.9% lower premarket (CNBC via MyAllies).",
-      "risk": "A single downgrade can be bought on the dip if the broad tech rebound continues.",
-      "src": "https://news.apps.myallies.com/article/629215/pre-market-trading-analysis-tesla-rio-tinto-and-logitech-experience-significant",
-      "srcN": "CNBC via MyAllies, Nov 30",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
@@ -482,26 +597,107 @@
       "n": "Marvell Technology",
       "theme": "AI chip earnings",
       "px": 140.54,
-      "pxN": "Nov 27 close (QuiverQuant); $146.00 premarket Nov 30 (stocksetups)",
-      "chg": 7.34,
+      "pxN": "Close cited Nov 30 (Tickeron; likely Nov 27)",
       "cat": "Q3 FY27 results Dec 1 after the close",
       "catDate": "2026-12-01",
-      "setup": "Rebound into earnings after a 30%+ slide since the Lumentum deal",
+      "setup": "Down 28% in November and 46% from late October into earnings",
       "v": {
         "cat": 1,
         "low": 1,
         "sel": 1,
-        "mom": 1,
+        "mom": 0,
         "thm": 1
       },
-      "why": "Marvell reports Dec 1 with EPS expected at $1.10 on $3.15B revenue (Newsquawk/Kiplinger); it closed up 7.34% Friday at $140.54 but is still down more than 30% since the Nov 2 Lumentum deal announcement.",
-      "risk": "Susquehanna cut its target to $225 from $300; earnings gaps cut both ways and the AI chip group is volatile.",
-      "src": "https://www.stocktitan.net/articles/earnings-calendar-week-of-november-30-2026",
-      "srcN": "StockTitan earnings calendar, Nov 27; Tickeron; HeyGoTrade",
+      "why": "Consensus is EPS $1.10 on $3.15-3.17B revenue (+52%); options imply an 11-14% move. The stock fell 28% in November after the all-stock Lumentum deal (4.5 MRVL shares per LITE share).",
+      "risk": "The Lumentum deal means large share issuance; BofA cut to Neutral ($225).",
+      "src": "https://www.tradingkey.com/analysis/stocks/us-stocks/262327161-stock-marvell-lumentum-mrvl-earnings-preview-tradingkey",
+      "srcN": "TradingKey, Nov 30; Tickeron, Nov 30",
       "dd": [
         {
+          "f": "8-K (Lumentum's) 1.01",
+          "d": "Nov 2",
+          "s": "Each Lumentum share converts into 4.5 Marvell shares; termination fees are $5.8B if Marvell walks and $2.9B if Lumentum does, plus a $3.2B regulatory fee, with an outside date of Nov 1, 2027.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm"
+        },
+        {
+          "f": "Form 4",
+          "d": "Nov 17",
+          "s": "CEO Matt Murphy sold 7,500 shares (code S) on Nov 16 at about $146.54 under a 10b5-1 plan, keeping 770,863 (per the copy on investor.marvell.com)."
+        },
+        {
+          "f": "Form 4",
+          "d": "Nov 3",
+          "s": "President Chris Koopmans sold 10,000 shares (code S) on Nov 2 at about $186.97 under a 10b5-1 plan (per investor.marvell.com)."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "swing",
+      "t": "CRDO",
+      "n": "Credo Technology",
+      "theme": "AI connectivity earnings",
+      "px": 115.57,
+      "pxN": "Close cited Nov 30 (Tickeron; likely Nov 27)",
+      "cat": "FQ2 results Dec 1 after the close",
+      "catDate": "2026-12-01",
+      "setup": "About 55% below late-August levels into earnings",
+      "v": {
+        "cat": 1,
+        "low": 1,
+        "sel": 1,
+        "mom": 0,
+        "thm": 1
+      },
+      "why": "Consensus is EPS $1.28-1.29 on about $530M revenue; options imply a 14-19% move after a 23.5% November drop (Seeking Alpha, TECHi).",
+      "risk": "Top four customers were 84% of revenue and officers sold over $50M of stock in September and October.",
+      "src": "https://seekingalpha.com/news/4677423-credo-technology-q2-2027-earnings-preview",
+      "srcN": "Seeking Alpha; TECHi, Nov 29",
+      "dd": [
+        {
+          "f": "Form 4s",
+          "d": "Sep 9-Oct 29",
+          "s": "CTO Chi Fung Cheng sold 27,500 shares roughly weekly, COO Yat Tung Lam sold 150,000 (about $30.9M) and the CEO and CFO also sold, mostly under 10b5-1 plans, with no purchases (per Massive; filings not opened)."
+        },
+        {
+          "f": "Form 4s",
+          "d": "Sep 21 / Oct 2",
+          "s": "Chief Legal Officer James Laufman sold 5,000 shares twice (about $925K and $1.0M), not marked as plan sales (per Massive)."
+        }
+      ],
+      "ddv": "red"
+    },
+    {
+      "kind": "swing",
+      "t": "MDB",
+      "n": "MongoDB",
+      "theme": "Database earnings",
+      "px": 320.12,
+      "pxN": "Close cited Nov 30 (Tickeron; likely Nov 27)",
+      "cat": "FQ3 results Dec 1 after the close",
+      "catDate": "2026-12-01",
+      "setup": "Earnings with an interim CEO",
+      "v": {
+        "cat": 1,
+        "low": 0,
+        "sel": -1,
+        "mom": 0,
+        "thm": 0
+      },
+      "why": "Consensus is EPS $1.60 (whisper $1.79) on about $760M revenue; options imply a 14-17% move (Tickeron, TECHi).",
+      "risk": "CEO Desai left Sep 28 and Atlas growth is the swing factor.",
+      "src": "https://tickeron.com/trading-investing-101/q3-2026-earnings-preview-november-30--december-3-2026--crm-mrvl-snow-ry-td-okta",
+      "srcN": "Tickeron, Nov 30; TECHi, Nov 29",
+      "dd": [
+        {
+          "f": "Form 4 / 144",
+          "d": "Oct 6-9",
+          "s": "StockTitan lists Form 144 planned-sale notices on Oct 6, 8 and 9 and Form 4s on Oct 8-9; who sold and how much could not be verified."
+        },
+        {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "d": "Dec 1",
+          "s": "The latest 10-Q and 8-Ks were not opened this run."
         }
       ],
       "ddv": "watch"
@@ -511,11 +707,12 @@
       "t": "CRM",
       "n": "Salesforce",
       "theme": "Software earnings",
-      "px": 198.21,
-      "pxN": "Nov 27 close (StockScan)",
-      "cat": "Q3 FY27 results Dec 2 after the close",
+      "px": 193.56,
+      "pxN": "Nov 30 close (Alpha Vantage)",
+      "chg": -2.35,
+      "cat": "FQ3 results Dec 2 after the close",
       "catDate": "2026-12-02",
-      "setup": "Beaten-down software leader into earnings",
+      "setup": "Down 13.4% in November into earnings",
       "v": {
         "cat": 1,
         "low": 1,
@@ -523,14 +720,20 @@
         "mom": 0,
         "thm": 0
       },
-      "why": "Salesforce reports Dec 2 with EPS expected at $3.45 on $11.46B revenue (Zacks); the stock is down about 25% since Sep 3 (Kiplinger), and Oppenheimer rates it Outperform with a $275 target.",
-      "risk": "Software has lagged the AI hardware rebound; a soft outlook would extend the slide.",
-      "src": "https://www.stocktitan.net/articles/earnings-calendar-week-of-november-30-2026",
-      "srcN": "StockTitan earnings calendar, Nov 27; Kiplinger; HeyGoTrade",
+      "why": "Consensus is EPS $3.43-3.45 (whisper $3.65) on $11.46B revenue; options imply 10.5-11.6% vs a 6.8% historical average (TECHi). Agentforce ARR and cRPO are the focus.",
+      "risk": "Software has been weak and the implied move is larger than usual.",
+      "src": "https://www.techi.com/ai-earnings-week-salesforce-snowflake-mongodb-credo-options-implied-moves/",
+      "srcN": "TECHi, Nov 29; Tickeron, Nov 30",
       "dd": [
         {
+          "f": "Form 4s",
+          "d": "Nov 23",
+          "s": "StockTitan lists five Salesforce Form 4s dated Nov 23; the insiders and codes could not be verified."
+        },
+        {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "d": "Dec 1",
+          "s": "The latest 10-Q was not opened this run."
         }
       ],
       "ddv": "watch"
@@ -539,83 +742,33 @@
       "kind": "swing",
       "t": "SNOW",
       "n": "Snowflake",
-      "theme": "Software earnings",
+      "theme": "Data cloud earnings",
       "px": 276.29,
-      "pxN": "Nov 27 close (QuiverQuant)",
-      "cat": "Q3 FY27 results Dec 2 after the close",
+      "pxN": "Close cited Nov 30 (Tickeron; likely Nov 27)",
+      "cat": "FQ3 results Dec 2 after the close",
       "catDate": "2026-12-02",
-      "setup": "Growth name with a raised guide into earnings",
+      "setup": "History of big post-earnings moves (+16.6% Sep, +36.5% May)",
       "v": {
         "cat": 1,
-        "low": -1,
+        "low": 0,
         "sel": -1,
-        "mom": -1,
+        "mom": 1,
         "thm": 1
       },
-      "why": "Snowflake reports Dec 2 with EPS expected at $0.60 on $1.65B revenue (Newsquawk); it raised its FY27 product-revenue growth guide to 36% from 31% (StreetSignal, Nov 29).",
-      "risk": "A raised guide sets a high bar; high-multiple software reacts sharply to any miss.",
-      "src": "https://www.stocktitan.net/articles/earnings-calendar-week-of-november-30-2026",
-      "srcN": "StockTitan earnings calendar, Nov 27; StreetSignal, Nov 29",
+      "why": "Consensus is EPS $0.60 (whisper $0.67) on $1.65B revenue; options imply a 12.5-14.9% move (Tickeron, TECHi).",
+      "risk": "Insiders filed planned-sale notices Nov 18-19 and expectations are high after past gaps.",
+      "src": "https://tickeron.com/trading-investing-101/q3-2026-earnings-preview-november-30--december-3-2026--crm-mrvl-snow-ry-td-okta",
+      "srcN": "Tickeron, Nov 30; TECHi, Nov 29",
       "dd": [
         {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "swing",
-      "t": "OKTA",
-      "n": "Okta",
-      "theme": "Security earnings",
-      "pxN": "Not set: Nov 27 close not found",
-      "cat": "Q3 results Dec 1 after the close",
-      "catDate": "2026-12-01",
-      "setup": "Identity-security name into earnings",
-      "v": {
-        "cat": 1,
-        "low": -1,
-        "sel": -1,
-        "mom": -1,
-        "thm": 1
-      },
-      "why": "Okta reports Dec 1 after the close; Newsquawk has EPS at $0.93 on $816M revenue (Nasdaq's basis shows $0.43) and Yahoo's average target is $214.72.",
-      "risk": "Security peers are consolidating (CrowdStrike agreed to buy Zscaler), raising the bar on growth; price not verified this run.",
-      "src": "https://www.stocktitan.net/articles/earnings-calendar-week-of-november-30-2026",
-      "srcN": "StockTitan earnings calendar, Nov 27; Newsquawk, Nov 27",
-      "dd": [
+          "f": "Form 144 / Form 4",
+          "d": "Nov 18-20",
+          "s": "StockTitan lists three Form 144 planned-sale notices on Nov 18-19 and two Form 4s on Nov 20; names and sizes could not be verified."
+        },
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "swing",
-      "t": "ULTA",
-      "n": "Ulta Beauty",
-      "theme": "Holiday retail earnings",
-      "pxN": "Not set: Nov 27 close not found",
-      "cat": "Q3 results Dec 3 after the close",
-      "catDate": "2026-12-03",
-      "setup": "Retail earnings after a record Black Friday",
-      "v": {
-        "cat": 1,
-        "low": -1,
-        "sel": -1,
-        "mom": -1,
-        "thm": 1
-      },
-      "why": "Ulta reports Dec 3 with EPS expected at $5.64-$5.67 on $3.00B revenue; Adobe counted a record $13.1B in Black Friday online sales (+11%).",
-      "risk": "In-store foot traffic fell 2.2% (PassBy), and holiday guidance matters more than the quarter.",
-      "src": "https://www.stocktitan.net/articles/earnings-calendar-week-of-november-30-2026",
-      "srcN": "StockTitan earnings calendar, Nov 27; ValueAdd VC",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "d": "Dec 1",
+          "s": "The latest 10-Q was not opened this run."
         }
       ],
       "ddv": "watch"
@@ -624,69 +777,188 @@
       "kind": "swing",
       "t": "AVGO",
       "n": "Broadcom",
-      "theme": "AI pullback into earnings",
-      "px": 312.34,
-      "pxN": "Nov 27 close (Alpha Vantage)",
-      "cat": "Q4 results Dec 9 after the close",
+      "theme": "AI chips into earnings",
+      "px": 324.3,
+      "pxN": "Nov 30 close (FinanceFeeds)",
+      "chg": 3.83,
+      "hi": 328.25,
+      "lo": 318.84,
+      "hiN": "Nov 30 range",
+      "cat": "FQ4 results Dec 9 after the close",
       "catDate": "2026-12-09",
-      "setup": "Sharp pullback in a strong theme: 35% below its June 3 high",
+      "setup": "Testing the 20/50-day area ($328.90-329.23); 200-day at $371.59",
       "v": {
         "cat": 1,
         "low": 1,
-        "sel": 1,
+        "sel": -1,
         "mom": 1,
         "thm": 1
       },
-      "why": "Broadcom hit a 60-day low of $278 on Nov 25 on reports Google is cutting TPU orders, then closed the week at $312.34 (+2.61%); it reports Dec 9 with EPS expected near $3.18 on $34.9B revenue, and 47 of 51 analysts rate it Buy (Longbridge).",
-      "risk": "Earnings land the same day as the Fed decision; confirmation of lower Google orders would hurt.",
-      "src": "https://longbridge.com/en/news/307074203",
-      "srcN": "Longbridge, Nov 28; Motley Fool, Nov 24",
+      "why": "Morgan Stanley made Broadcom its top semi pick with a $505 target; consensus for Dec 9 is EPS $3.83 on $34.90B revenue, with AI semi revenue guided to $21.7B (FinanceFeeds, TradingNews).",
+      "risk": "A reported Google TPU 2027 order cut sank it 12% on Nov 20.",
+      "src": "https://financefeeds.com/avgo-stock-morgan-stanley-fresh-money-buy-list/",
+      "srcN": "FinanceFeeds, Dec 1; TradingNews, Nov 30",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "swing",
+      "t": "ULTA",
+      "n": "Ulta Beauty",
+      "theme": "Retail earnings",
+      "px": 642.5,
+      "pxN": "Close cited Nov 30 (Tickeron; date not stated)",
+      "cat": "FQ3 results Dec 3 after the close",
+      "catDate": "2026-12-03",
+      "setup": "Holiday-quarter read into earnings",
+      "v": {
+        "cat": 1,
+        "low": 0,
+        "sel": -1,
+        "mom": 0,
+        "thm": 0
+      },
+      "why": "Consensus is EPS $5.64-5.67 on $3.00B revenue, with FY EPS guided to $28.70-29.00 (Tickeron).",
+      "risk": "Transactions were flat in Q2 and the second-half comp guide is 2-3%.",
+      "src": "https://tickeron.com/trading-investing-101/q3-2026-earnings-preview-november-30--december-3-2026--crm-mrvl-snow-ry-td-okta",
+      "srcN": "Tickeron, Nov 30",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "swing",
+      "t": "COST",
+      "n": "Costco",
+      "theme": "Retail earnings",
+      "px": 1087.73,
+      "pxN": "Nov 30 about 10:10am (JournalArta)",
+      "chg": -0.92,
+      "cat": "FQ1 results Dec 10 after the close",
+      "catDate": "2026-12-10",
+      "setup": "Slipping from near its $1,113.74 one-year high into earnings",
+      "v": {
+        "cat": 1,
+        "low": 0,
+        "sel": -1,
+        "mom": 1,
+        "thm": 0
+      },
+      "why": "Estimates are EPS $4.89 on $74.44B revenue with an implied move near 4.7% (earnings-watcher); shares slipped to $1,087.73 Nov 30 morning (JournalArta).",
+      "risk": "A rich valuation leaves little room for a miss.",
+      "src": "https://journalarta.com/en/2026/11/30/costco-shares-slip-to-1087-73-as-broader-market-gains/",
+      "srcN": "JournalArta, Nov 30; earnings-watcher",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "invest",
-      "t": "AAPL",
-      "n": "Apple",
-      "theme": "Quality at a new high",
-      "pxN": "Nov 27 close $358.54 per 247 Wall St (52-week high); not re-checked",
-      "px": 358.54,
-      "cat": "New 52-week high Nov 27",
-      "catDate": "2026-11-27",
-      "setup": "Leader making highs while the Nasdaq is 12.6% off its record",
+      "t": "AMZN",
+      "n": "Amazon",
+      "theme": "Cloud and AI",
+      "px": 258.74,
+      "pxN": "Nov 30 close (Motley Fool)",
+      "cat": "Named a best stock for December (Motley Fool, Nov 27)",
+      "setup": "Long-term holding pick",
       "v": {
-        "gro": -1,
+        "gro": 1,
         "moat": 1,
-        "val": -1,
+        "val": 1,
         "mar": 1,
         "dur": 1
       },
-      "why": "Apple closed at a 52-week high of $358.54 on Nov 27 (247 Wall St), and the $8.3B fund Blue Sparrow raised its stake 28% in Q3 to 664,990 shares (Motley Fool via Yahoo, Nov 22).",
-      "risk": "Buying at a high leaves less margin of safety; new tariff proposals on Asian suppliers are pending.",
-      "src": "https://247wallst.com/cards/apple-aapl-enriched-price-move-01m8fpdg9ay406pshc2gg2xby9",
-      "srcN": "24/7 Wall St, Nov 27; Motley Fool via Yahoo, Nov 22",
+      "why": "AWS grew 39% in Q3 and Trainium/Graviton commitments rose more than 20x; the Fool puts it near 23x 2027 earnings with a 51.4% gross margin.",
+      "risk": "About $220B of capex has pushed trailing free cash flow to -$42.4B.",
+      "src": "https://www.fool.com/investing/2026/11/27/the-best-3-stocks-to-buy-in-december-to-hold-into-2027/",
+      "srcN": "Motley Fool, Nov 27",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "invest",
-      "t": "META",
-      "n": "Meta Platforms",
-      "theme": "Funds buying the dip",
-      "px": 628.96,
-      "pxN": "Nov 27 close (Alpha Vantage)",
-      "cat": "Q3 13F filings: five big funds added",
-      "setup": "Fell 17.6% from Sep 30 to Nov 23 while funds bought",
+      "t": "NFLX",
+      "n": "Netflix",
+      "theme": "Streaming",
+      "px": 61.58,
+      "pxN": "Nov 30 close (Motley Fool)",
+      "cat": "Named a best stock for December (Motley Fool, Nov 27)",
+      "setup": "Long-term holding pick",
+      "v": {
+        "gro": 1,
+        "moat": 1,
+        "val": 1,
+        "mar": 1,
+        "dur": 1
+      },
+      "why": "Q3 revenue rose 11.8% with an 11.5% Q4 guide and lower churn; the Fool puts it near 16x 2027 earnings with a 51% gross margin.",
+      "risk": "Revenue growth is slowing.",
+      "src": "https://www.fool.com/investing/2026/11/27/the-best-3-stocks-to-buy-in-december-to-hold-into-2027/",
+      "srcN": "Motley Fool, Nov 27",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "invest",
+      "t": "PLTR",
+      "n": "Palantir",
+      "theme": "AI software",
+      "px": 168.39,
+      "pxN": "Nov 30 close (Motley Fool)",
+      "cat": "Named a best stock for December (Motley Fool, Nov 27)",
+      "setup": "Author prefers buying below $160",
+      "v": {
+        "gro": 1,
+        "moat": 1,
+        "val": 0,
+        "mar": 1,
+        "dur": 1
+      },
+      "why": "Q3 revenue rose 96% to $2.31B with a 53% adjusted FCF margin and an 84.7% gross margin; 2026 adjusted FCF is guided to $4.8-5.0B (Motley Fool).",
+      "risk": "About 65x 2027 earnings leaves little room for disappointment.",
+      "src": "https://www.fool.com/investing/2026/11/27/the-best-3-stocks-to-buy-in-december-to-hold-into-2027/",
+      "srcN": "Motley Fool, Nov 27",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "invest",
+      "t": "CRWD",
+      "n": "CrowdStrike",
+      "theme": "Cybersecurity",
+      "px": 235.67,
+      "pxN": "Motley Fool list price (data as of Nov 30)",
+      "chg": 8.31,
+      "cat": "On the Motley Fool best-stocks list",
+      "setup": "Long-term holding pick; jumped 8.3% Nov 30",
       "v": {
         "gro": 1,
         "moat": 1,
@@ -694,516 +966,626 @@
         "mar": 1,
         "dur": 1
       },
-      "why": "Third Point opened a $475M stake and Coatue, Soros, Bridgewater and Lone Pine added in Q3 (Unusual Whales, Nov 24); the stock fell 17.6% from Sep 30 to Nov 23.",
-      "risk": "13F data is up to two months old; heavy AI spending and higher rates weigh on the multiple.",
-      "src": "https://unusualwhales.com/news/alphabet-most-cut-meta-danaher-most-added-third-quarter-13f-roundup-2026-11-24",
-      "srcN": "Unusual Whales, Nov 24; uCapital, Nov 27",
+      "why": "ARR is above $5.8B with a 78% subscription gross margin and a target market the company sizes at $149B, rising to $325B by 2030 (Motley Fool).",
+      "risk": "Part of the Nov 30 jump rode an unproven online encryption rumor (QuantisNow).",
+      "src": "https://www.fool.com/investing/top-stocks-to-buy-and-hold/",
+      "srcN": "Motley Fool best stocks list (data as of Nov 30)",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "invest",
-      "t": "DHR",
-      "n": "Danaher",
-      "theme": "Funds adding in life sciences",
-      "pxN": "Not set: Nov 27 close not found",
-      "cat": "Q3 13F filings: five big funds added",
-      "setup": "Steady compounder quietly accumulated",
-      "v": {
-        "gro": -1,
-        "moat": 1,
-        "val": -1,
-        "mar": 1,
-        "dur": 1
-      },
-      "why": "Tiger Global nearly tripled its stake and Bridgewater, Lone Pine, Viking and D1 added in Q3 (Unusual Whales, Nov 24); the stock was up 1.9% from Sep 30 to Nov 23.",
-      "risk": "No fresh analyst support found this run; 13F positions may have changed since Sep 30.",
-      "src": "https://unusualwhales.com/news/alphabet-most-cut-meta-danaher-most-added-third-quarter-13f-roundup-2026-11-24",
-      "srcN": "Unusual Whales, Nov 24; BBAE, Nov 19",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "invest",
-      "t": "MU",
-      "n": "Micron",
-      "theme": "Memory leader, funds adding",
-      "px": 646.95,
-      "pxN": "Nov 27 close (Alpha Vantage)",
-      "chg": 7.6,
-      "cat": "Q1 FY27 results week of Dec 14-18 (Schwab)",
-      "setup": "Big funds raised stakes; stock rebounding",
+      "t": "ISRG",
+      "n": "Intuitive Surgical",
+      "theme": "Robotic surgery",
+      "px": 431.2,
+      "pxN": "Motley Fool list price (data as of Nov 30)",
+      "cat": "On the Motley Fool best-stocks list",
+      "setup": "Long-term holding pick",
       "v": {
         "gro": 1,
         "moat": 1,
         "val": -1,
         "mar": 1,
-        "dur": 0
+        "dur": 1
       },
-      "why": "In Q3 Bridgewater more than doubled its Micron stake, Renaissance raised its stake more than 7x to $1.62B and Appaloosa added 28% to $1.33B (BBAE, Nov 19); the stock rose 7.6% Friday to $646.95 and was +4.1% premarket.",
-      "risk": "Memory is cyclical and the stock was cut hard in November; it is well below the $803.71 logged on Nov 4.",
-      "src": "https://www.bbae.com/blog/13f-highlights-where-top-investors-moved-in-q3-2026/",
-      "srcN": "BBAE, Nov 19; Forbes, Nov 30",
+      "why": "Procedures grew 14% in Q3 and the company holds about 80% share of robotic surgery (Motley Fool).",
+      "risk": "Premium valuation; hospital capex cycles can slow system sales.",
+      "src": "https://www.fool.com/investing/top-stocks-to-buy-and-hold/",
+      "srcN": "Motley Fool best stocks list (data as of Nov 30)",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "invest",
-      "t": "MSI",
-      "n": "Motorola Solutions",
-      "theme": "Quality at a new high",
-      "pxN": "Not set: Trefis gives % moves only",
-      "cat": "New 52-week high Nov 27",
-      "catDate": "2026-11-27",
-      "setup": "Steady compounder breaking out",
+      "t": "GOOGL",
+      "n": "Alphabet",
+      "theme": "Search, cloud and AI",
+      "px": 295.16,
+      "pxN": "Nov 30 close (TradingKey)",
+      "chg": 7.35,
+      "cat": "On the Motley Fool best-stocks list; Trefis Hold",
+      "setup": "Long-term holding pick after a 7% breakout day",
       "v": {
-        "gro": -1,
+        "gro": 1,
         "moat": 1,
-        "val": -1,
-        "mar": -1,
+        "val": 0,
+        "mar": 1,
         "dur": 1
       },
-      "why": "Motorola Solutions made a new 52-week high Nov 27, up 12.7% over a month and 49.2% over a year (Trefis, Nov 28).",
-      "risk": "Little fresh analyst coverage was found; buying at highs after a 49% year leaves less cushion.",
-      "src": "https://www.trefis.com/stock/spy/articles/629566/29-sp-500-stocks-just-made-new-52-week-highs-2/2026-11-28",
-      "srcN": "Trefis, Nov 28",
+      "why": "Google Cloud revenue more than doubled in Q3 and trailing-four-quarter sales reached $471.1B vs $385.5B a year earlier (Trefis).",
+      "risk": "2026 capex of $195-205B turned Q3 free cash flow to -$9.1B.",
+      "src": "https://www.trefis.com/stock/googl/articles/629956/why-did-alphabet-stock-jump-7-on-monday/2026-12-01",
+      "srcN": "Trefis, Dec 1; Motley Fool list",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"
+    },
+    {
+      "kind": "penny",
+      "t": "HMR",
+      "n": "Heidmar Maritime Holdings",
+      "theme": "Shipping earnings beat",
+      "px": 1.63,
+      "pxN": "Nov 30 premarket (Investing.com)",
+      "chg": 11.64,
+      "cat": "Q3 results Nov 30; B. Riley target raised to $4",
+      "catDate": "2026-11-30",
+      "setup": "Real catalyst: beat with no debt",
+      "stage": 1,
+      "stageN": "Real catalyst: earnings beat and a target raise.",
+      "v": {
+        "news": 1,
+        "vol": -1,
+        "list": 1,
+        "cash": 1,
+        "dil": 0
+      },
+      "why": "Q3 revenue rose 19.9% to $18.7M vs a $13.6M forecast, with net income of $6.8M, $27.0M cash and no debt; B. Riley raised its target to $4 from $3 (GlobeNewswire, Investing.com).",
+      "risk": "A B. Riley equity line lets the company sell stock, and shares already rose about 57% in a week.",
+      "src": "https://www.globenewswire.com/news-release/2026/11/30/3411928/0/en/heidmar-maritime-holdings-corp-reports-results-for-the-third-quarter-ended-september-30-2026.html",
+      "srcN": "GlobeNewswire, Nov 30; Investing.com",
+      "dd": [
+        {
+          "f": "6-K",
+          "d": "Mar 24",
+          "s": "FY2025 revenue was $55.85M with a $22.56M net loss and $18.65M cash; 215,272 shares were sold under the B. Riley equity line at about $1.26 (per StockTitan; filing not opened)."
+        },
+        {
+          "f": "6-K",
+          "d": "Sep 9",
+          "s": "Furnished the first-half 2026 results release; the Q3 6-K was not found.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0002029471/000091957426006212/p15076634_6-k.htm"
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "penny",
+      "t": "CALC",
+      "n": "CalciMedica",
+      "theme": "Biotech upgrade",
+      "px": 1.28,
+      "pxN": "Nov 30 after hours (TradingView)",
+      "chg": 15.32,
+      "cat": "H.C. Wainwright upgrade to Buy, $8 target (Dec 1)",
+      "catDate": "2026-12-01",
+      "setup": "Analyst upgrade on a small biotech",
+      "stage": 1,
+      "stageN": "Real catalyst, modest: an upgrade, not data.",
+      "v": {
+        "news": 1,
+        "vol": -1,
+        "list": 1,
+        "cash": 0,
+        "dil": 0
+      },
+      "why": "H.C. Wainwright upgraded CalciMedica to Buy from Neutral with an $8 target and shares rose 8.1% before the open (Investing.com); Q3 cash was $13.8M with runway into 2H 2027.",
+      "risk": "Shares outstanding more than doubled in 2026 after a 1-for-5 reverse split, and the Phase 2b start needs more financing.",
+      "src": "https://www.investing.com/news/stock-market-news/why-is-calcimedica-stock-rallying-today-93CH-5058094",
+      "srcN": "Investing.com, Dec 1",
+      "dd": [
+        {
+          "f": "8-K 2.02",
+          "d": "Nov 10",
+          "s": "Q3 cash and short-term investments were $13.8M at Sep 30 with a $1.67M net loss and runway into 2H 2027.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0001534133/000119312526454430/ck0001534133-20261110.htm"
+        },
+        {
+          "f": "8-K Ex 99.1",
+          "d": "Nov 10",
+          "s": "Shares outstanding rose to 6,894,649 at Sep 30 from 3,087,348 at Dec 31, after a 1-for-5 reverse split effective Aug 31; the Phase 2b start depends on new financing.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0001534133/000119312526454430/ck0001534133-20261110.htm"
+        }
+      ],
+      "ddv": "red"
+    },
+    {
+      "kind": "penny",
+      "t": "EVAX",
+      "n": "Evaxion",
+      "theme": "AI vaccine data at ASH",
+      "px": 2.44,
+      "pxN": "Nov 30 close (Yahoo)",
+      "cat": "EVX-04 AML poster at ASH, Dec 13",
+      "catDate": "2026-12-13",
+      "setup": "Scheduled event; not moving yet",
+      "stage": 2,
+      "stageN": "Speculative: a dated poster, not a decision.",
+      "v": {
+        "news": 1,
+        "vol": -1,
+        "list": 1,
+        "cash": 0,
+        "dil": 0
+      },
+      "why": "Evaxion presents EVX-04 target validation data at ASH on Dec 13 (StockTitan); Q3 cash was $13.3M with runway toward end-2027.",
+      "risk": "Runway relies on at-the-market sales and a going-concern note sits in its interim report.",
+      "src": "https://www.stocktitan.net/news/EVAX/evaxion-will-present-new-target-validation-data-for-evx-04-an-off-q0ucmp3m5gs3.html",
+      "srcN": "StockTitan; Yahoo quote Nov 30",
+      "dd": [
+        {
+          "f": "6-K",
+          "d": "Nov 19",
+          "s": "Q3: cash $13.3M at Sep 30, net loss $3.5M, $2.2M raised through the ATM, runway toward end-2027 (per finviz copy of the release; filing not opened)."
+        },
+        {
+          "f": "6-K (interim)",
+          "d": "Aug 20",
+          "s": "The H1 2026 report includes a liquidity and going-concern note (per last10k; text not seen)."
+        },
+        {
+          "f": "F-1/A",
+          "d": "not stated",
+          "s": "Registers resale of shares underlying EIB warrants from a 2025 debt-for-warrants deal, adding overhang (per the company release)."
+        }
+      ],
+      "ddv": "red"
     },
     {
       "kind": "penny",
       "t": "LAES",
       "n": "SEALSQ",
-      "theme": "AI encryption fears",
-      "px": 2.35,
-      "pxN": "Nov 30 premarket, 5:27am ET (stocksetups); Nov 27 close $1.37",
-      "chg": 71.53,
-      "cat": "AI encryption-break fears lift post-quantum security names",
-      "catDate": "2026-11-29",
-      "setup": "Two-day theme run: +28% Friday, +71.5% premarket on 16.02M shares",
+      "theme": "Quantum-safe chips",
+      "px": 1.77,
+      "pxN": "Nov 30 intraday (MarketBeat)",
+      "cat": "Quantum conference Dec 1; encryption headlines",
+      "catDate": "2026-12-01",
+      "setup": "High-volume momentum on encryption headlines",
       "stage": 3,
-      "stageN": "Spike already ran: +120% in two sessions on a theme, not company news.",
+      "stageN": "Spike already ran: about 10x average volume on Nov 30.",
       "v": {
         "news": 0,
         "vol": 1,
         "list": 1,
         "cash": -1,
-        "dil": -1
+        "dil": 0
       },
-      "why": "SEALSQ closed at $1.37 (+28.04%) on 15.29M shares Friday and was $2.35 (+71.53%) premarket on 16.02M shares as AI encryption fears spread (TipRanks says about +77-80%). Its own recent news: a Euronext Growth Paris listing of existing shares approved Nov 25 (no new shares).",
-      "risk": "No encryption breakthrough has been confirmed; a gap this large on a theme is a typical window for share sales, and the company's F-3/ATM status was not checked this run.",
-      "src": "https://en.cryptonomist.ch/2026/11/30/sealsq-stock-analysis-close-1-37-nov/",
-      "srcN": "Cryptonomist, Nov 30; TipRanks, Nov 30; stocksetups premarket",
-      "soc": "AltIndex trending penny list (Nov 30): 15 Reddit mentions in 24 hours",
+      "why": "SEALSQ traded at $1.77 (+$0.40) on 109.3M shares vs a 10.8M average on Nov 30 as encryption fears swept quantum-safe names; it presents at Maxim's quantum conference Dec 1 (MarketBeat, StockTitan).",
+      "risk": "About 60.8M warrants at $5.50 from a $125M March offering overhang the stock.",
+      "src": "https://www.marketbeat.com/instant-alerts/list-promising-penny-stocks-to-watch-today-november-30th-2026-11-30/",
+      "srcN": "MarketBeat, Nov 30; StockTitan",
       "dd": [
         {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "f": "6-K",
+          "d": "Mar 17",
+          "s": "Registered direct offering of about $125M: 30.4M shares or pre-funded warrants at $4.11 plus Class E warrants for 60.8M shares at $5.50 expiring 2033 (per StockTitan; filing not opened)."
+        },
+        {
+          "f": "6-K / Form 4s",
+          "d": "Nov 18-19",
+          "s": "A 6-K and four Form 4s were filed alongside an LOI to buy QuintessenceLabs; contents and codes could not be seen."
         }
       ],
       "ddv": "watch"
     },
     {
       "kind": "penny",
-      "t": "BBD",
-      "n": "Banco Bradesco (ADR)",
-      "theme": "Brazil banks rally",
-      "px": 2.8,
-      "pxN": "Nov 27 close (stocksetups)",
-      "chg": 15.23,
-      "cat": "Chairman Luiz Carlos Trabuco named Brazil's next finance minister",
-      "catDate": "2026-11-27",
-      "setup": "Large, liquid bank ADR priced under $5 gapping on political news",
-      "stage": 1,
-      "stageN": "Real catalyst: a specific, dated policy headline in a large bank.",
-      "v": {
-        "news": 1,
-        "vol": 1,
-        "list": 1,
-        "cash": 1,
-        "dil": -1
-      },
-      "why": "Bradesco rose 15.23% to $2.80 on 114.32M shares Friday, the top penny name by dollar volume ($320.1M), after its chairman was named finance minister; XP rose 18.07% and Itau 11.34% (Swingfolio).",
-      "risk": "Political optimism can reverse quickly; the 6-K confirming the appointment was not opened.",
-      "src": "https://swingfolio.com/daily/us/2026-11-27/afternoon",
-      "srcN": "Swingfolio, Nov 27; stocksetups penny movers",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "penny",
-      "t": "PYPD",
-      "n": "PolyPid",
-      "theme": "FDA approval, sell-the-news",
-      "px": 4.4,
-      "pxN": "Nov 27 close (Tickeron)",
-      "chg": -3.72,
-      "cat": "FDA approved BACFENSSI (D-PLEX100) Nov 24, ahead of the Nov 28 date",
-      "catDate": "2026-11-24",
-      "setup": "Sold off more than 20% after approval; watch for a base",
-      "stage": 1,
-      "stageN": "Real catalyst: FDA approval already in hand.",
-      "v": {
-        "news": 1,
-        "vol": -1,
-        "list": 1,
-        "cash": -1,
-        "dil": -1
-      },
-      "why": "The FDA approved BACFENSSI after the close on Nov 24, four days early; shares then fell more than 20% and closed at $4.40 on Nov 27, about 39% below the $7.25 52-week high (Tickeron).",
-      "risk": "A launch costs money, so a financing after approval is common; cash runway and warrants were not checked this run.",
-      "src": "https://tickeron.com/ticker/PYPD/",
-      "srcN": "Tickeron, Nov 27",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "penny",
-      "t": "ALVO",
-      "n": "Alvotech",
-      "theme": "Biosimilar FDA decision",
-      "px": 3.69,
-      "pxN": "Nov 27 close (stocksetups)",
-      "chg": -12.35,
-      "cat": "FDA decision on AVT16 (Entyvio biosimilar) expected in December (date not confirmed)",
-      "setup": "Sold off 12% Friday with no stated reason ahead of a decision",
-      "stage": 2,
-      "stageN": "Speculative: the decision month is listed, the exact date is not.",
-      "v": {
-        "news": 0,
-        "vol": -1,
-        "list": 1,
-        "cash": -1,
-        "dil": -1
-      },
-      "why": "Alvotech fell 12.35% to $3.69 Friday with no reason given; CatalystAlert lists a December FDA decision on AVT16 (marked AI-detected, no day) and BioPharmaWatch lists three Alvotech biosimilar decisions for Q4 2026.",
-      "risk": "The catalyst date is unconfirmed and the drop is unexplained; debt and any guidance change were not checked in filings.",
-      "src": "https://catalystalert.io/pdufa/december-2026",
-      "srcN": "CatalystAlert; BioPharmaWatch; stocksetups, Nov 27",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "penny",
-      "t": "MNDR",
-      "n": "Mobile-health Network Solutions",
-      "theme": "Study example: no-news spike",
-      "px": 1.37,
-      "pxN": "Nov 30 premarket, 5:27am ET (stocksetups); Nov 27 close $0.9216",
-      "chg": 48.65,
-      "cat": "No company news found; equity line raised to up to $30M on Nov 11",
-      "setup": "Trap study: +82.6% Friday on 59.26M shares, +48.7% more premarket, with an equity line ready to sell into it",
+      "t": "LICN",
+      "n": "Lichen International",
+      "theme": "Study example: post-split spike",
+      "px": 2.29,
+      "pxN": "Dec 1 premarket (TradingView)",
+      "chg": 69.63,
+      "cat": "Hong Kong unit to apply for SFC licences (approval 6-9 months away)",
+      "setup": "Trap example: reverse split, offering and a far-off licence",
       "stage": 4,
-      "stageN": "Likely trap: no-news spike with an active equity line.",
+      "stageN": "Likely trap: ultra-low float after a 1-for-100 split.",
       "v": {
         "news": 0,
         "vol": 1,
+        "list": 1,
+        "cash": -1,
+        "dil": 0
+      },
+      "why": "Lichen ran from $1.41 on 42.2M shares (vs 237,840 average) Nov 30 to $2.29 premarket Dec 1 after saying it will apply for Hong Kong SFC licences; a 1-for-100 reverse split came about Nov 20.",
+      "risk": "A Nov 10 unit offering with cashless warrants could lift the share count about sevenfold, and licence approval is 6-9 months away.",
+      "src": "https://www.investing.com/news/company-news/lichen-international-sets-up-hong-kong-unit-plans-sfc-licenses-93CH-5055349",
+      "srcN": "Investing.com, Nov 30; MarketBeat; TradingView",
+      "dd": [
+        {
+          "f": "6-K",
+          "d": "Nov 30",
+          "s": "Furnishes the release saying SFC Type 1 and Type 6 licence applications will be filed shortly; it is incorporated into F-3 shelf 333-291878 and S-8 333-291376.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0001876766/000118518526005670/licn6k113026.htm"
+        },
+        {
+          "f": "Offering",
+          "d": "Nov 10",
+          "s": "Reported unit offering of up to $3.5M at $0.20 pre-split with cashless warrants (per Kalkine; the filing was not opened)."
+        }
+      ],
+      "ddv": "red"
+    },
+    {
+      "kind": "penny",
+      "t": "JEM",
+      "n": "707 Cayman Holdings",
+      "theme": "Study example: MOU spike",
+      "px": 3.12,
+      "pxN": "Dec 1 premarket (TradingView)",
+      "chg": 68.65,
+      "cat": "Non-binding MOU on AI and crypto computing (Dec 1)",
+      "setup": "Trap example: buzzword MOU on a tiny float",
+      "stage": 4,
+      "stageN": "Likely trap: the MOU commits neither party to invest.",
+      "v": {
+        "news": 0,
+        "vol": 1,
+        "list": 1,
+        "cash": -1,
+        "dil": 0
+      },
+      "why": "707 Cayman rose 68.65% premarket to $3.12 on a market cap near $1.2M after a non-binding MOU with Precious Choice Global; the release says it commits neither party to invest.",
+      "risk": "A 424B4 offering prospectus was filed Nov 13 and a share consolidation took effect in July.",
+      "src": "https://www.globenewswire.com/news-release/2026/12/01/3412642/0/en/707-cayman-holdings-nasdaq-jem-signs-mou-with-precious-choice-global-to-explore-computing-infrastructure-for-ai-and-cryptocurrency-projects.html",
+      "srcN": "GlobeNewswire, Dec 1; TradingView",
+      "dd": [
+        {
+          "f": "424B4",
+          "d": "Nov 13",
+          "s": "An offering prospectus was filed Nov 13; size and terms could not be seen (per StockTitan)."
+        },
+        {
+          "f": "6-K",
+          "d": "Jul 14",
+          "s": "A share consolidation announced Jul 9 took effect Jul 14; the ratio could not be confirmed (per StockTitan)."
+        },
+        {
+          "f": "6-K",
+          "d": "Aug 13, 2025",
+          "s": "An earlier MOU with the same counterparty on a crypto treasury had terms still under negotiation (per StockTitan)."
+        }
+      ],
+      "ddv": "red"
+    },
+    {
+      "kind": "penny",
+      "t": "MEDS",
+      "n": "DataMEDS AI",
+      "theme": "Study example: convertible overhang",
+      "px": 1.56,
+      "pxN": "Dec 1 premarket (RTTNews)",
+      "chg": 34.17,
+      "cat": "Convertible notes converted into preferred; resale registration effective Nov 30",
+      "catDate": "2026-11-30",
+      "setup": "Trap example: floating-price preferred after a 96% fall",
+      "stage": 4,
+      "stageN": "Likely trap: dilution resets with the price.",
+      "v": {
+        "news": 1,
+        "vol": -1,
         "list": 1,
         "cash": 0,
         "dil": 0
       },
-      "why": "MNDR closed at $0.9216 (+82.57%) on 59.26M shares Friday and was $1.37 premarket, but its newest press release is from Oct 30. On Nov 11 it raised its Yorkville equity line from $10M to up to $30M (TipRanks).",
-      "risk": "Yorkville had already bought about $5.49M of shares, and sales start once a resale registration is effective; equity lines tend to sell into spikes like this.",
-      "src": "https://www.tipranks.com/news/company-announcements/mobile-health-network-solutions-amends-yorkville-equity-commitment-to-30-million",
-      "srcN": "TipRanks; StockTitan; stocksetups, Nov 27-30",
+      "why": "DataMEDS closed Nov 30 at $1.17 (-26.9%) then rose 34% premarket after about $21.13M of notes converted into Series A preferred; on Dec 1 it cut its covered-lives figure to 1.5M from 2.5M (RTTNews, Investing.com).",
+      "risk": "The preferred converts at the prior close with a $1.00 floor that can later fall to 20% of the close, plus 10% dividends.",
+      "src": "https://www.rttnews.com/3719409/datameds-ai-meds-converts-21-13m-convertible-debt-into-preferred-stock-to-strengthen-balance-sheet.aspx",
+      "srcN": "RTTNews, Dec 1; Investing.com, Dec 1",
+      "ins": "Co-CEO Gerald Commissiong bought 5,000 @ $1.09 (Nov 20) and 5,000 @ $1.55 (Nov 27), per 8-K Item 8.01",
       "dd": [
         {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "penny",
-      "t": "TRUG",
-      "n": "TruGolf",
-      "theme": "Study example: reverse split",
-      "pxN": "Not set: price not found",
-      "cat": "1-for-5 reverse split effective Dec 1",
-      "catDate": "2026-12-01",
-      "setup": "Trap study: a split to regain Nasdaq's $1 minimum bid",
-      "stage": 4,
-      "stageN": "Likely trap: reverse split for listing compliance.",
-      "v": {
-        "news": 1,
-        "vol": -1,
-        "list": 0,
-        "cash": -1,
-        "dil": 0
-      },
-      "why": "TruGolf announced Nov 27 a 1-for-5 reverse split effective Dec 1 to regain compliance with Nasdaq's minimum bid rule (Investing.com; TipRanks splits list).",
-      "risk": "Compliance splits often come before more share sales, and post-split prices frequently drift lower; filings were not opened this run.",
-      "src": "https://www.investing.com/news/company-news/trugolf-announces-1for5-reverse-stock-split-effective-dec-1-93CH-5053577",
-      "srcN": "Investing.com, Nov 27; TipRanks, Nov 29",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "micro",
-      "t": "WETO",
-      "n": "Webus International",
-      "theme": "No-news volume spike",
-      "px": 0.6885,
-      "pxN": "Nov 27 close (stocksetups)",
-      "chg": 29.32,
-      "cat": "Reason not found in sources opened; named a Nov 27 premarket mover",
-      "setup": "+29% on 67.46M shares",
-      "stage": 2,
-      "stageN": "Speculative: big volume, cause unknown.",
-      "v": {
-        "news": -1,
-        "vol": 1,
-        "buzz": -1,
-        "buy": -1,
-        "dil": -1
-      },
-      "why": "Webus rose 29.32% to $0.6885 on 67.46M shares Friday; stocksetups listed it as a top premarket mover, but its recap page with the reason could not be opened.",
-      "risk": "The cause of the move is unverified; sub-$1 Nasdaq names face bid-price deficiency and dilution risk.",
-      "src": "https://stocksetups.com/movers/penny-stocks",
-      "srcN": "stocksetups penny movers, Nov 27",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "micro",
-      "t": "NXAT",
-      "n": "NXAT",
-      "theme": "No-news volume spike",
-      "px": 0.8604,
-      "pxN": "Nov 27 close (stocksetups)",
-      "chg": 33.44,
-      "cat": "Reason not found in sources opened; named a Nov 27 premarket mover",
-      "setup": "+33% on 47.58M shares",
-      "stage": 2,
-      "stageN": "Speculative: big volume, cause unknown.",
-      "v": {
-        "news": -1,
-        "vol": 1,
-        "buzz": -1,
-        "buy": -1,
-        "dil": -1
-      },
-      "why": "NXAT rose 33.44% to $0.8604 on 47.58M shares Friday; it was on stocksetups' Nov 27 premarket mover list, whose explanation page could not be opened.",
-      "risk": "Cause unverified and the company profile was not checked this run; treat as a lottery ticket.",
-      "src": "https://stocksetups.com/movers/penny-stocks",
-      "srcN": "stocksetups penny movers, Nov 27",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "micro",
-      "t": "DOGZ",
-      "n": "Dogness",
-      "theme": "Study example: no-news spike",
-      "px": 0.352,
-      "pxN": "Nov 27 close (stocksetups)",
-      "chg": 54.25,
-      "cat": "No reason found in sources opened",
-      "setup": "Trap study: +54% on 91.41M shares with no stated news",
-      "stage": 4,
-      "stageN": "Likely trap: big spike, no news found.",
-      "v": {
-        "news": 0,
-        "vol": 1,
-        "buzz": -1,
-        "buy": -1,
-        "dil": -1
-      },
-      "why": "Dogness jumped 54.25% to $0.352 on 91.41M shares Friday; no news for the move was found in the sources opened.",
-      "risk": "No-news spikes in sub-$0.50 foreign issuers usually fade; a stock this far under $1 faces Nasdaq bid-price rules and likely a reverse split.",
-      "src": "https://stocksetups.com/movers/penny-stocks",
-      "srcN": "stocksetups penny movers, Nov 27",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "micro",
-      "t": "PDC",
-      "n": "PDC",
-      "theme": "Study example: no-news spike",
-      "px": 0.77,
-      "pxN": "Nov 27 close (stocksetups)",
-      "chg": 48.51,
-      "cat": "No reason found in sources opened",
-      "setup": "Trap study: +48.5% on 18.67M shares",
-      "stage": 4,
-      "stageN": "Likely trap: spike with no news found.",
-      "v": {
-        "news": 0,
-        "vol": 1,
-        "buzz": -1,
-        "buy": -1,
-        "dil": -1
-      },
-      "why": "PDC rose 48.51% to $0.77 on 18.67M shares Friday; no news for the move was found and the company name was not confirmed in the sources opened.",
-      "risk": "An unexplained spike on modest volume is easy to reverse.",
-      "src": "https://stocksetups.com/movers/penny-stocks",
-      "srcN": "stocksetups penny movers, Nov 27",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "micro",
-      "t": "RYDE",
-      "n": "Ryde Group",
-      "theme": "Collapse",
-      "px": 0.293,
-      "pxN": "Nov 27 close (stocksetups)",
-      "chg": -57.55,
-      "cat": "No reason found in sources opened for a 57.6% one-day drop",
-      "setup": "Study example of the other side of the lottery: a sub-$1 name losing more than half in a day",
-      "stage": 4,
-      "stageN": "Likely trap: collapse with no explanation found.",
-      "v": {
-        "news": 0,
-        "vol": -1,
-        "buzz": -1,
-        "buy": -1,
-        "dil": -1
-      },
-      "why": "Ryde fell 57.55% to $0.293 on Nov 27, after $1.07 when it was logged as a penny pick on Nov 23 (stocksetups; ledger).",
-      "risk": "The cause of the drop was not found; it can keep falling or be halted.",
-      "src": "https://stocksetups.com/movers/penny-stocks",
-      "srcN": "stocksetups penny movers, Nov 27",
-      "dd": [
-        {
-          "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
-        }
-      ],
-      "ddv": "watch"
-    },
-    {
-      "kind": "micro",
-      "t": "SXTP",
-      "n": "60 Degrees Pharmaceuticals",
-      "theme": "Study example: delisting + reverse split",
-      "pxN": "Not set: price not found",
-      "cat": "Nasdaq delisting determination Nov 19; hearing requested; reverse split expected Dec 2",
-      "catDate": "2026-12-02",
-      "setup": "Trap study: third reverse split in about 22 months",
-      "stage": 4,
-      "stageN": "Likely trap: delisting notice plus a serial reverse split.",
-      "v": {
-        "news": 1,
-        "vol": -1,
-        "buzz": -1,
-        "buy": -1,
-        "dil": 0
-      },
-      "why": "Nasdaq moved to delist SXTP after its bid stayed under $1 for 30 business days (Oct 8 to Nov 18), with no grace period because of earlier 1-for-5 (Feb 2025) and 1-for-4 (Jan 2026) splits; the company requested a hearing and expects another reverse split on Dec 2 (8-K).",
-      "risk": "The ratio is not yet disclosed, the Panel may still delist, and serial splits usually come with more dilution.",
-      "src": "https://www.sec.gov/Archives/edgar/data/0001946563/000121390026122759/ea0313095-8k_60degrees.htm",
-      "srcN": "SEC 8-K filed Nov 20",
-      "dd": [
-        {
-          "f": "8-K Item 3.01",
-          "d": "Nov 19",
-          "s": "Nasdaq Staff determined to delist SXTP after the bid closed under $1.00 for 30 straight business days (Oct 8 to Nov 18, 2026); no compliance period because of prior reverse splits totaling 1-for-20.",
-          "u": "https://www.sec.gov/Archives/edgar/data/0001946563/000121390026122759/ea0313095-8k_60degrees.htm"
+          "f": "8-K 5.03",
+          "d": "Nov 30",
+          "s": "Series A preferred converts at the lesser of $6.00 and the prior close with a $1.00 floor, later resetting so the floor can fall to the lesser of $1.00 and 20% of the close; 10% dividends accrue after six months.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0002030763/000149315226054680/form8-k.htm"
         },
         {
-          "f": "8-K Item 3.01/7.01",
-          "d": "Nov 20",
-          "s": "The company requested a Hearings Panel hearing and paid the $20,000 fee, staying the Dec 1 suspension; it says there is no assurance the Panel will grant continued listing.",
-          "u": "https://www.sec.gov/Archives/edgar/data/0001946563/000121390026122759/ea0313095-8k_60degrees.htm"
+          "f": "8-K 8.01",
+          "d": "Nov 27",
+          "s": "Co-CEO Gerald Commissiong bought 5,000 shares at $1.55 on Nasdaq.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0002030763/000149315226054450/form8-k.htm"
         },
         {
-          "f": "8-K Item 8.01",
+          "f": "8-K 8.01",
           "d": "Nov 20",
-          "s": "A reverse split is expected to take effect Dec 2, 2026 under the same symbol with a new CUSIP; the ratio was not yet disclosed.",
-          "u": "https://www.sec.gov/Archives/edgar/data/0001946563/000121390026122759/ea0313095-8k_60degrees.htm"
+          "s": "Co-CEO Commissiong bought 5,000 shares at $1.09.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0002030763/000149315226053451/form8-k.htm"
+        },
+        {
+          "f": "8-K 1.01/2.03/3.02",
+          "d": "Sep 16",
+          "s": "The Helomics purchase included a $1.36M 7% convertible note at $1.00 with full-ratchet anti-dilution, due 2029.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0002030763/000149315226042951/form8-k.htm"
         }
       ],
       "ddv": "red"
     },
     {
       "kind": "micro",
-      "t": "TOVX",
-      "n": "Theriva Biologics",
-      "theme": "Study example: halt + reverse split",
-      "pxN": "Not set: halted below $0.10",
-      "cat": "NYSE American halted trading below $0.10; 1-for-30 reverse split effective late Dec 1",
-      "catDate": "2026-12-01",
-      "setup": "Trap study: trading expected to resume Dec 2 if the exchange approves",
-      "stage": 4,
-      "stageN": "Likely trap: halt, sub-$0.10, reverse split.",
+      "t": "EVRL",
+      "n": "Everli Global Holdings",
+      "theme": "Holder takes stock over cash",
+      "px": 0.8445,
+      "pxN": "Nov 27 close (TradingView); +22.97% premarket Nov 30",
+      "cat": "CEO-controlled majority holder took a $500K bonus as 500,000 shares at $1.00 (Nov 30)",
+      "catDate": "2026-11-30",
+      "setup": "Insider-alignment signal at a premium to market",
+      "stage": 1,
+      "stageN": "Real catalyst, modest: stock taken above the market price.",
+      "v": {
+        "news": 1,
+        "vol": -1,
+        "buzz": -1,
+        "buy": 1,
+        "dil": 1
+      },
+      "why": "Palella Holdings, controlled by the CEO and chairman, took its $500K listing bonus as 500,000 shares at $1.00, above the Nov 27 close, with a six-month lock-up; the stock rose about 23% premarket Nov 30 (GlobeNewswire, TradingView).",
+      "risk": "Newly listed and sub-$1; the filings could not be checked this run.",
+      "src": "https://www.globenewswire.com/news-release/2026/11/30/3411925/0/en/everli-s-majority-stockholder-converts-bonus-into-everli-shares.html",
+      "srcN": "GlobeNewswire, Nov 30",
+      "ins": "Majority holder Palella Holdings (CEO-controlled) took 500,000 shares at $1.00 in lieu of cash, per the company release",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "micro",
+      "t": "ICCM",
+      "n": "IceCure Medical",
+      "theme": "Medicare payment increase",
+      "px": 0.85,
+      "pxN": "Nov 27 close (TradingView); +7.06% premarket Nov 30",
+      "cat": "2027 Medicare facility payment for breast cryoablation up 12.54%",
+      "catDate": "2026-11-30",
+      "setup": "Reimbursement tailwind for a US launch",
+      "stage": 1,
+      "stageN": "Real catalyst: a reimbursement rise.",
       "v": {
         "news": 1,
         "vol": -1,
         "buzz": -1,
         "buy": -1,
+        "dil": -1
+      },
+      "why": "The 2027 Medicare facility payment for breast-cancer cryoablation rises 12.54% to $4,502.30, and IceCure's U.S. sales grew 83% in the first nine months of 2026 (TradingView News).",
+      "risk": "Funding and dilution were not checked this run; sub-$1 Nasdaq listing.",
+      "src": "https://www.tradingview.com/news/tradingview:788373d6d959d:0-icecure-medical-ltd-iccm-medicare-payment-rate-rises-12-54-to-4-502-30/",
+      "srcN": "TradingView News, Nov 30",
+      "dd": [
+        {
+          "f": "6-K",
+          "d": "Nov 30",
+          "s": "Reports the 12.54% increase in the 2027 Medicare facility payment for breast-cancer cryoablation; cash, runway and any ATM were not checked.",
+          "u": "https://www.sec.gov/Archives/edgar/data/1584371/000121390026124708/ea0313859-6k_icecure.htm"
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "micro",
+      "t": "CIRC",
+      "n": "Circle8 Group",
+      "theme": "Debt wipe-out spike",
+      "px": 0.4279,
+      "pxN": "Nov 30 after hours (TradingView)",
+      "chg": 18.86,
+      "cat": "Restructuring resolving about $173M of debt (Nov 30 8-K)",
+      "catDate": "2026-11-30",
+      "setup": "About 85x average volume on a balance-sheet reset",
+      "stage": 3,
+      "stageN": "Spike already ran: roughly tripled from $0.137 on Nov 27.",
+      "v": {
+        "news": 1,
+        "vol": 1,
+        "buzz": -1,
+        "buy": -1,
         "dil": 0
       },
-      "why": "NYSE American halted Theriva after the price fell below $0.10; a 1-for-30 reverse split takes effect late Dec 1, with trading expected to resume Dec 2 if the exchange approves (TipRanks splits list, Nov 29).",
-      "risk": "Resumption is not guaranteed, and stocks that need a split to escape sub-$0.10 territory often keep falling afterward.",
-      "src": "https://www.tipranks.com/news/upcoming-stock-splits-this-week-november-30-to-december-4-stay-invested",
-      "srcN": "TipRanks, updated Nov 29",
+      "why": "Circle8 traded 518M shares (vs 6.1M average) on Nov 30 after an 8-K said creditors sold its staffing unit's assets, wiping out about $173M of debt, and it issued $15M of convertible preferred to SPP (MarketBeat; SEC 8-K).",
+      "risk": "The operating business went to creditors, Nasdaq flagged its bid price in August, and the preferred can become a $22.5M note.",
+      "src": "https://www.marketbeat.com/instant-alerts/list-promising-penny-stocks-to-watch-today-november-30th-2026-11-30/",
+      "srcN": "MarketBeat, Nov 30; SEC 8-K Nov 30",
+      "dd": [
+        {
+          "f": "8-K 1.01/2.01/2.03",
+          "d": "Nov 30",
+          "s": "Lender SLR ran an Article 9 sale of substantially all of Lyneer Staffing's assets, extinguishing about $173M of debt and liabilities.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0001605888/000121390026124626/ea0313817-8k_circle8.htm"
+        },
+        {
+          "f": "8-K 3.02",
+          "d": "Nov 30",
+          "s": "15,000 Series C preferred ($15M) went to SPP, converting at $2.50 with a 1.5x liquidation preference; if unconverted in three years it becomes a note of up to $22.5M at 16%.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0001605888/000121390026124626/ea0313817-8k_circle8.htm"
+        },
+        {
+          "f": "8-K 3.01",
+          "d": "Aug 13",
+          "s": "Nasdaq notice for trading below the $1.00 minimum bid; 21,983,926 new shares went to SPP under an Aug 7 settlement.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0001605888/000121390026089264/ea0301845-8k_circle8.htm"
+        }
+      ],
+      "ddv": "red"
+    },
+    {
+      "kind": "micro",
+      "t": "TPST",
+      "n": "Tempest Therapeutics",
+      "theme": "Study example: insider-tied rescue raise",
+      "px": 0.3933,
+      "pxN": "Nov 30 after hours (TradingView)",
+      "chg": 29.72,
+      "cat": "$1.0M private placement to Factor Bioscience (Nov 30)",
+      "catDate": "2026-11-30",
+      "setup": "Trap example: tiny raise against a delisting determination",
+      "stage": 4,
+      "stageN": "Likely trap: delisting determination and going-concern doubt.",
+      "v": {
+        "news": 1,
+        "vol": 1,
+        "buzz": -1,
+        "buy": 1,
+        "dil": 0
+      },
+      "why": "Tempest sold 3,683,241 shares at $0.2715 (about $1.0M) to Factor Bioscience, whose CEO is Tempest CEO Matthew Angel, and jumped about 30% after hours (TradingView; SEC 8-K).",
+      "risk": "Nasdaq issued a delisting determination on Nov 17 and cash was $0.9M at Sep 30 with going-concern doubt.",
+      "src": "https://www.sec.gov/Archives/edgar/data/1544227/000121390026124969/ea0313913-8k_tempest.htm",
+      "srcN": "SEC 8-K, Nov 30; TradingView",
+      "ins": "Factor Bioscience (led by CEO Matthew Angel) bought 3,683,241 shares at $0.2715 in a private placement, per the 8-K; no Form 4 for it was found",
+      "dd": [
+        {
+          "f": "8-K 1.01/3.02",
+          "d": "Nov 30",
+          "s": "Factor Bioscience bought 3,683,241 shares at $0.2715 (about $1.0M) in a private placement closing Nov 30; the 8-K does not mention the CEO tie.",
+          "u": "https://www.sec.gov/Archives/edgar/data/1544227/000121390026124969/ea0313913-8k_tempest.htm"
+        },
+        {
+          "f": "8-K 3.01",
+          "d": "Nov 20",
+          "s": "Nasdaq Staff issued a delisting determination on Nov 17 under the $2.5M stockholders' equity rule; the company plans a hearing, which stays suspension.",
+          "u": "https://www.sec.gov/Archives/edgar/data/0001544227/000121390026122694/ea0313132-8k_tempest.htm"
+        },
+        {
+          "f": "Q3 release",
+          "d": "Nov 13",
+          "s": "Cash was $0.9M at Sep 30, down from $7.7M at year-end, with substantial doubt about continuing as a going concern (per finviz copy; 10-Q not opened)."
+        },
+        {
+          "f": "Form 4",
+          "d": "Mar 2026",
+          "s": "CEO Angel reported a code P buy of 231,482 shares at $2.16 held indirectly through Factor Bioscience (per StockTitan; outside the 90-day window)."
+        }
+      ],
+      "ddv": "red"
+    },
+    {
+      "kind": "micro",
+      "t": "SRTM",
+      "n": "Stratum Holdings",
+      "theme": "Study example: shell-like pivot",
+      "px": 0.5351,
+      "pxN": "Dec 1 premarket (TradingView)",
+      "chg": 114.04,
+      "cat": "Sold its real-estate unit to a director; consulting deal paid in convertible preferred",
+      "catDate": "2026-11-30",
+      "setup": "Trap example: data-center buzzword pivot with no revenue",
+      "stage": 4,
+      "stageN": "Likely trap: no operating revenue left and VWAP-priced preferred.",
+      "v": {
+        "news": 1,
+        "vol": 1,
+        "buzz": -1,
+        "buy": -1,
+        "dil": 0
+      },
+      "why": "Stratum more than doubled premarket to $0.5351 on a market cap near $164K after an 8-K said it sold its real-estate business to a board member and signed an offshore data-center consulting deal prepaid with $3M of convertible preferred (TradingView; SEC 8-K).",
+      "risk": "The preferred converts at the 10-day VWAP with a $1.00 floor, and the company has no operating revenue.",
+      "src": "https://www.sec.gov/Archives/edgar/data/1879403/000121390026125023/ea0313923-8k_stratum.htm",
+      "srcN": "SEC 8-K, Nov 30; TradingView",
+      "dd": [
+        {
+          "f": "8-K 1.01/5.02",
+          "d": "Nov 30",
+          "s": "The real-estate unit was sold to board member Joseph La Rosa, whose only payment was assuming about $1,882,000 of liabilities.",
+          "u": "https://www.sec.gov/Archives/edgar/data/1879403/000121390026125023/ea0313923-8k_stratum.htm"
+        },
+        {
+          "f": "8-K 3.02/3.03",
+          "d": "Nov 30",
+          "s": "A consulting fee of up to $250K a month is prepaid with 3,000 Series G preferred ($3M) converting at the 10-day VWAP with a $1.00 floor and a 9.99% cap.",
+          "u": "https://www.sec.gov/Archives/edgar/data/1879403/000121390026125023/ea0313923-8k_stratum.htm"
+        }
+      ],
+      "ddv": "red"
+    },
+    {
+      "kind": "micro",
+      "t": "VIVK",
+      "n": "Vivakor",
+      "theme": "Study example: reverse split",
+      "pxN": "Pre-split $0.137 (TradingView, undated); 1-for-15 split effective Dec 1",
+      "cat": "1-for-15 reverse split effective Dec 1 to keep the Nasdaq listing",
+      "catDate": "2026-12-01",
+      "setup": "Trap example: the post-split price looks above $1 but nothing changed",
+      "stage": 4,
+      "stageN": "Likely trap: reported to be its third reverse split of 2026.",
+      "v": {
+        "news": 1,
+        "vol": 1,
+        "buzz": -1,
+        "buy": -1,
+        "dil": 0
+      },
+      "why": "Vivakor's 1-for-15 reverse split took effect at the open Dec 1, cutting shares to about 718,683 from about 10.78M to keep its Nasdaq listing; it fell 22% to $0.137 on 85.8M shares before the split (Nasdaq release, TradingView).",
+      "risk": "Serial reverse splits usually precede more share sales; a GuruFocus headline calls this the third split of 2026 (not verified).",
+      "src": "https://www.nasdaq.com/press-release/vivakor-announces-1-15-reverse-stock-split-2026-11-25",
+      "srcN": "Nasdaq press release, Nov 25",
       "dd": [
         {
           "f": "Filings",
-          "s": "Could not open the SEC filings this run (sec.gov fetches were blocked); digest only."
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
+        }
+      ],
+      "ddv": "watch"
+    },
+    {
+      "kind": "micro",
+      "t": "LOOP",
+      "n": "Loop Industries",
+      "theme": "Study example: turmoil spikes",
+      "px": 0.1583,
+      "pxN": "Dec 1 premarket (TradingView)",
+      "chg": 26.64,
+      "cat": "Corporate update call Nov 30 after the CEO resigned",
+      "catDate": "2026-11-30",
+      "setup": "Trap example: repeated spikes and fades on leadership news",
+      "stage": 4,
+      "stageN": "Likely trap: financing terms unknown.",
+      "v": {
+        "news": 0,
+        "vol": 1,
+        "buzz": -1,
+        "buy": -1,
+        "dil": -1
+      },
+      "why": "Loop jumped 56% after hours Nov 30 and 27% premarket Dec 1 after a corporate update call on its leadership change, financing and joint ventures; it had also spiked 55% after the CEO resigned around Nov 25 (StockTitan, TradingView).",
+      "risk": "The Nov 30 8-K and financing terms could not be read; market cap is about $6M.",
+      "src": "https://www.stocktitan.net/news/LOOP/loop-industries-to-host-corporate-update-conference-call-on-monday-th5ubgkwcqxb.html",
+      "srcN": "StockTitan; TradingView, Dec 1",
+      "dd": [
+        {
+          "f": "Filings",
+          "s": "Could not open the SEC filings this run (sec.gov and filing mirrors were blocked or the search budget ran out); digest only."
         }
       ],
       "ddv": "watch"

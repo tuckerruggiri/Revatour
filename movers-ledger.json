@@ -1,9 +1,9 @@
 {
   "started": "2026-11-04",
-  "asof": "2026-11-30",
+  "asof": "2026-12-01",
   "bench": "SPY",
-  "spyLast": 728.32,
-  "spyLastD": "2026-11-27",
+  "spyLast": 732.92,
+  "spyLastD": "2026-11-30",
   "horizon": {
     "day": 1,
     "radar": 10,
@@ -258,8 +258,8 @@
       "entry": 331.37,
       "entryN": "Nov 4, 10:13 am ET",
       "spy": 766.81,
-      "last": 312.34,
-      "lastD": "2026-11-27",
+      "last": 324.3,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -282,8 +282,8 @@
       "entry": 290.3,
       "entryN": "Nov 4, 11:24 am ET",
       "spy": 766.81,
-      "last": 274.96,
-      "lastD": "2026-11-27",
+      "last": 295.16,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -603,8 +603,8 @@
       "entry": 266.03,
       "entryN": "Nov 4 close",
       "spy": 766.81,
-      "last": 254.12,
-      "lastD": "2026-11-27",
+      "last": 258.74,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -774,8 +774,8 @@
       "entry": 466.13,
       "entryN": "Nov 5 (Motley Fool)",
       "spy": 733,
-      "last": 430.18,
-      "lastD": "2026-11-27",
+      "last": 431.2,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -1710,8 +1710,8 @@
       "entry": 361.73,
       "entryN": "Nov 19 close (Alpha Vantage)",
       "spy": 715.87,
-      "last": 366.76,
-      "lastD": "2026-11-27",
+      "last": 403.96,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -1722,8 +1722,8 @@
       "entry": 339.01,
       "entryN": "Nov 17 close (Alpha Vantage)",
       "spy": 732.44,
-      "last": 362.15,
-      "lastD": "2026-11-27",
+      "last": 355.29,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -1734,8 +1734,8 @@
       "entry": 351.41,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 351.41,
-      "lastD": "2026-11-27",
+      "last": 355.13,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -1746,8 +1746,8 @@
       "entry": 74.18,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 74.18,
-      "lastD": "2026-11-27",
+      "last": 73.24,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -1758,8 +1758,8 @@
       "entry": 84.19,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 84.19,
-      "lastD": "2026-11-27",
+      "last": 83.07,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -1770,8 +1770,8 @@
       "entry": 31.26,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 31.26,
-      "lastD": "2026-11-27",
+      "last": 31.18,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2037,8 +2037,8 @@
       "entry": 271.94,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 271.94,
-      "lastD": "2026-11-27",
+      "last": 270.54,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2049,8 +2049,8 @@
       "entry": 95.41,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 95.41,
-      "lastD": "2026-11-27",
+      "last": 94.74,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2061,8 +2061,8 @@
       "entry": 190.4,
       "entryN": "Nov 18 close (Alpha Vantage)",
       "spy": 730.2,
-      "last": 198.21,
-      "lastD": "2026-11-27",
+      "last": 193.56,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2073,8 +2073,8 @@
       "entry": 295.28,
       "entryN": "Nov 24 close",
       "spy": 718.78,
-      "last": 316.96,
-      "lastD": "2026-11-27",
+      "last": 328.4,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2238,8 +2238,8 @@
       "entry": 88.56,
       "entryN": "Nov 25 close (first sourced price)",
       "spy": 716.7,
-      "last": 89.44,
-      "lastD": "2026-11-27",
+      "last": 87.99,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2250,8 +2250,8 @@
       "entry": 346,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 346,
-      "lastD": "2026-11-27",
+      "last": 350.87,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2262,8 +2262,8 @@
       "entry": 295.28,
       "entryN": "Nov 24 close",
       "spy": 718.78,
-      "last": 316.96,
-      "lastD": "2026-11-27",
+      "last": 328.4,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2274,8 +2274,8 @@
       "entry": 654.24,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 654.24,
-      "lastD": "2026-11-27",
+      "last": 658.96,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2286,8 +2286,8 @@
       "entry": 91.12,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 91.12,
-      "lastD": "2026-11-27",
+      "last": 89.11,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2298,8 +2298,8 @@
       "entry": 564.12,
       "entryN": "Nov 25 close (first sourced price)",
       "spy": 716.7,
-      "last": 534.57,
-      "lastD": "2026-11-27",
+      "last": 517.73,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -2580,8 +2580,8 @@
       "entry": 181.93,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 181.93,
-      "lastD": "2026-11-27",
+      "last": 177.6,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -3294,9 +3294,12 @@
       "entry": 1.01,
       "entryN": "Nov 27 close (set Nov 30; no earlier sourced price)",
       "spy": 728.32,
-      "last": 1.01,
-      "lastD": "2026-11-27",
-      "status": "open"
+      "last": 0.76,
+      "lastD": "2026-11-30",
+      "status": "closed",
+      "closed": 0.76,
+      "closedD": "2026-12-01",
+      "spyClosed": 732.92
     },
     {
       "id": "micro-ALDX-20261126",
@@ -3306,9 +3309,12 @@
       "entry": 0.98,
       "entryN": "Nov 24 intraday (Benzinga via Longbridge)",
       "spy": 718.78,
-      "last": 1.12,
-      "lastD": "2026-11-27",
-      "status": "open"
+      "last": 0.9594,
+      "lastD": "2026-11-30",
+      "status": "closed",
+      "closed": 0.9594,
+      "closedD": "2026-12-01",
+      "spyClosed": 732.92
     },
     {
       "id": "micro-EYPT-20261126",
@@ -3489,11 +3495,11 @@
       "t": "GLXY",
       "kind": "radar",
       "posted": "2026-11-30",
-      "entry": null,
-      "entryN": "Not set: latest reference is the CEO's Nov 25 buy at $10.99 (Nov 27 close not found)",
-      "spy": null,
-      "last": null,
-      "lastD": null,
+      "entry": 11.89,
+      "entryN": "Nov 30 close (first sourced price)",
+      "spy": 732.92,
+      "last": 11.89,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -3504,7 +3510,7 @@
       "entry": 181,
       "entryN": "Nov 27 close (MarketBeat)",
       "spy": 728.32,
-      "last": 181,
+      "last": 191.25,
       "lastD": "2026-11-30",
       "status": "open"
     },
@@ -3516,7 +3522,7 @@
       "entry": 1.15,
       "entryN": "Nov 25 midday (MarketBeat)",
       "spy": 728.32,
-      "last": 1.15,
+      "last": 1.42,
       "lastD": "2026-11-30",
       "status": "open"
     },
@@ -3525,11 +3531,11 @@
       "t": "BORR",
       "kind": "radar",
       "posted": "2026-11-30",
-      "entry": null,
-      "entryN": "Not set: director bought at $3.94 on Nov 24 (Nov 27 close not found)",
-      "spy": null,
-      "last": null,
-      "lastD": null,
+      "entry": 4.42,
+      "entryN": "Nov 30 close (first sourced price)",
+      "spy": 732.92,
+      "last": 4.42,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -3537,11 +3543,11 @@
       "t": "PAM",
       "kind": "radar",
       "posted": "2026-11-30",
-      "entry": null,
-      "entryN": "Not set: insiders paid about $61-62 Nov 18-20",
-      "spy": null,
-      "last": null,
-      "lastD": null,
+      "entry": 64.95,
+      "entryN": "Nov 30 close (first sourced price)",
+      "spy": 732.92,
+      "last": 64.95,
+      "lastD": "2026-11-30",
       "status": "open"
     },
     {
@@ -3549,11 +3555,11 @@
       "t": "UPST",
       "kind": "radar",
       "posted": "2026-11-30",
-      "entry": null,
-      "entryN": "Not set: director bought at $15.85 on Nov 20",
-      "spy": null,
-      "last": null,
-      "lastD": null,
+      "entry": 17.58,
+      "entryN": "Nov 27 close (QuiverQuant)",
+      "spy": 728.32,
+      "last": 17.58,
+      "lastD": "2026-11-27",
       "status": "open"
     },
     {
@@ -3573,12 +3579,15 @@
       "t": "LIND",
       "kind": "day",
       "posted": "2026-11-30",
-      "entry": null,
-      "entryN": "Not set: deal price $41 cash; premarket about +20% (no price given)",
-      "spy": null,
-      "last": null,
-      "lastD": null,
-      "status": "open"
+      "entry": 32.49,
+      "entryN": "Nov 27 close (QuiverQuant/TipRanks)",
+      "spy": 728.32,
+      "last": 40.56,
+      "lastD": "2026-11-30",
+      "status": "closed",
+      "closed": 40.56,
+      "closedD": "2026-12-01",
+      "spyClosed": 732.92
     },
     {
       "id": "day-TSLA-20261130",
@@ -3588,9 +3597,12 @@
       "entry": 406.25,
       "entryN": "Nov 30 premarket, about 5:25am ET (Forbes); Nov 27 close $400.00",
       "spy": 728.32,
-      "last": 406.25,
+      "last": 413.73,
       "lastD": "2026-11-30",
-      "status": "open"
+      "status": "closed",
+      "closed": 413.73,
+      "closedD": "2026-12-01",
+      "spyClosed": 732.92
     },
     {
       "id": "day-SKHY-20261130",
@@ -3600,9 +3612,12 @@
       "entry": 126.1,
       "entryN": "Nov 30 premarket, 5:27am ET (stocksetups, 15-min delay)",
       "spy": 728.32,
-      "last": 126.1,
+      "last": 127.46,
       "lastD": "2026-11-30",
-      "status": "open"
+      "status": "closed",
+      "closed": 127.46,
+      "closedD": "2026-12-01",
+      "spyClosed": 732.92
     },
     {
       "id": "day-ARQQ-20261130",
@@ -3612,45 +3627,57 @@
       "entry": 13.77,
       "entryN": "Nov 27 close (stocksetups); about +22% premarket Nov 30 (TipRanks)",
       "spy": 728.32,
-      "last": 13.77,
+      "last": 16.34,
       "lastD": "2026-11-30",
-      "status": "open"
+      "status": "closed",
+      "closed": 16.34,
+      "closedD": "2026-12-01",
+      "spyClosed": 732.92
     },
     {
       "id": "day-DBVT-20261130",
       "t": "DBVT",
       "kind": "day",
       "posted": "2026-11-30",
-      "entry": null,
-      "entryN": "Not set: down nearly 25% premarket (no price given)",
-      "spy": null,
-      "last": null,
-      "lastD": null,
-      "status": "open"
+      "entry": 10.42,
+      "entryN": "Nov 27 close (Investing.com)",
+      "spy": 728.32,
+      "last": 9.12,
+      "lastD": "2026-11-30",
+      "status": "closed",
+      "closed": 9.12,
+      "closedD": "2026-12-01",
+      "spyClosed": 732.92
     },
     {
       "id": "day-RIO-20261130",
       "t": "RIO",
       "kind": "day",
       "posted": "2026-11-30",
-      "entry": null,
-      "entryN": "Not set: nearly +2% premarket (no price given)",
-      "spy": null,
-      "last": null,
-      "lastD": null,
-      "status": "open"
+      "entry": 77.29,
+      "entryN": "Nov 30 close (first sourced price)",
+      "spy": 732.92,
+      "last": 77.29,
+      "lastD": "2026-11-30",
+      "status": "closed",
+      "closed": 77.29,
+      "closedD": "2026-12-01",
+      "spyClosed": 732.92
     },
     {
       "id": "day-LOGI-20261130",
       "t": "LOGI",
       "kind": "day",
       "posted": "2026-11-30",
-      "entry": null,
-      "entryN": "Not set: -2.9% premarket (no price given)",
-      "spy": null,
-      "last": null,
-      "lastD": null,
-      "status": "open"
+      "entry": 103.46,
+      "entryN": "Nov 27 close (StockAlarm)",
+      "spy": 728.32,
+      "last": 97.49,
+      "lastD": "2026-11-30",
+      "status": "closed",
+      "closed": 97.49,
+      "closedD": "2026-12-01",
+      "spyClosed": 732.92
     },
     {
       "id": "swing-OKTA-20261130",
@@ -3684,7 +3711,7 @@
       "entry": 312.34,
       "entryN": "Nov 27 close (Alpha Vantage)",
       "spy": 728.32,
-      "last": 312.34,
+      "last": 324.3,
       "lastD": "2026-11-30",
       "status": "open"
     },
@@ -3696,7 +3723,7 @@
       "entry": 358.54,
       "entryN": "Nov 27 close $358.54 per 247 Wall St (52-week high); not re-checked",
       "spy": 728.32,
-      "last": 358.54,
+      "last": 356.41,
       "lastD": "2026-11-30",
       "status": "open"
     },
@@ -3878,6 +3905,390 @@
       "spy": null,
       "last": null,
       "lastD": null,
+      "status": "open"
+    },
+    {
+      "id": "radar-SEI-20261201",
+      "t": "SEI",
+      "kind": "radar",
+      "posted": "2026-12-01",
+      "entry": 64.02,
+      "entryN": "Nov 30 (MarketBeat options alert)",
+      "spy": 732.92,
+      "last": 64.02,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "radar-TMC-20261201",
+      "t": "TMC",
+      "kind": "radar",
+      "posted": "2026-12-01",
+      "entry": 2.13,
+      "entryN": "Nov 30 (MarketBeat)",
+      "spy": 732.92,
+      "last": 2.13,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "radar-EQPT-20261201",
+      "t": "EQPT",
+      "kind": "radar",
+      "posted": "2026-12-01",
+      "entry": 16.74,
+      "entryN": "Nov 30 close (StockAnalysis)",
+      "spy": 732.92,
+      "last": 16.74,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "radar-API-20261201",
+      "t": "API",
+      "kind": "radar",
+      "posted": "2026-12-01",
+      "entry": 3.41,
+      "entryN": "Nov 30 midday (MarketBeat)",
+      "spy": 732.92,
+      "last": 3.41,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "radar-BULL-20261201",
+      "t": "BULL",
+      "kind": "radar",
+      "posted": "2026-12-01",
+      "entry": null,
+      "entryN": "Not set: Earnings Whispers quote (time not stated)",
+      "spy": null,
+      "last": null,
+      "lastD": null,
+      "status": "open"
+    },
+    {
+      "id": "radar-INR-20261201",
+      "t": "INR",
+      "kind": "radar",
+      "posted": "2026-12-01",
+      "entry": 11.85,
+      "entryN": "Nov 30 (MarketBeat)",
+      "spy": 732.92,
+      "last": 11.85,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "radar-ANVS-20261201",
+      "t": "ANVS",
+      "kind": "radar",
+      "posted": "2026-12-01",
+      "entry": 0.89,
+      "entryN": "Nov 27 close (MarketBeat)",
+      "spy": 728.32,
+      "last": 0.89,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "radar-WETO-20261201",
+      "t": "WETO",
+      "kind": "radar",
+      "posted": "2026-12-01",
+      "entry": null,
+      "entryN": "Not set: Nov 23 close (Tapeboard)",
+      "spy": null,
+      "last": null,
+      "lastD": null,
+      "status": "open"
+    },
+    {
+      "id": "day-SMMT-20261201",
+      "t": "SMMT",
+      "kind": "day",
+      "posted": "2026-12-01",
+      "entry": 20.41,
+      "entryN": "Nov 30 close (Motley Fool)",
+      "spy": 732.92,
+      "last": 20.41,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "day-BE-20261201",
+      "t": "BE",
+      "kind": "day",
+      "posted": "2026-12-01",
+      "entry": 192.42,
+      "entryN": "Nov 30 close (FinanceFeeds)",
+      "spy": 732.92,
+      "last": 192.42,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "day-PCVX-20261201",
+      "t": "PCVX",
+      "kind": "day",
+      "posted": "2026-12-01",
+      "entry": 65.04,
+      "entryN": "Nov 30 close (RTTNews); about $75.49 after hours",
+      "spy": 732.92,
+      "last": 65.04,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "day-RBRK-20261201",
+      "t": "RBRK",
+      "kind": "day",
+      "posted": "2026-12-01",
+      "entry": 98.5,
+      "entryN": "Nov 30 after hours (Finexus)",
+      "spy": 732.92,
+      "last": 98.5,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "day-VICR-20261201",
+      "t": "VICR",
+      "kind": "day",
+      "posted": "2026-12-01",
+      "entry": null,
+      "entryN": "Not set: StockTitan quote (time not stated)",
+      "spy": null,
+      "last": null,
+      "lastD": null,
+      "status": "open"
+    },
+    {
+      "id": "day-NIO-20261201",
+      "t": "NIO",
+      "kind": "day",
+      "posted": "2026-12-01",
+      "entry": 2.89,
+      "entryN": "Nov 30 close (TipRanks)",
+      "spy": 732.92,
+      "last": 2.89,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "day-GOOGL-20261201",
+      "t": "GOOGL",
+      "kind": "day",
+      "posted": "2026-12-01",
+      "entry": 295.16,
+      "entryN": "Nov 30 close (TradingKey)",
+      "spy": 732.92,
+      "last": 295.16,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "swing-COST-20261201",
+      "t": "COST",
+      "kind": "swing",
+      "posted": "2026-12-01",
+      "entry": 1087.73,
+      "entryN": "Nov 30 about 10:10am (JournalArta)",
+      "spy": 732.92,
+      "last": 1087.73,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "invest-NFLX-20261201",
+      "t": "NFLX",
+      "kind": "invest",
+      "posted": "2026-12-01",
+      "entry": 61.58,
+      "entryN": "Nov 30 close (Motley Fool)",
+      "spy": 732.92,
+      "last": 61.58,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "invest-PLTR-20261201",
+      "t": "PLTR",
+      "kind": "invest",
+      "posted": "2026-12-01",
+      "entry": 168.39,
+      "entryN": "Nov 30 close (Motley Fool)",
+      "spy": 732.92,
+      "last": 168.39,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "invest-CRWD-20261201",
+      "t": "CRWD",
+      "kind": "invest",
+      "posted": "2026-12-01",
+      "entry": 235.67,
+      "entryN": "Motley Fool list price (data as of Nov 30)",
+      "spy": 732.92,
+      "last": 235.67,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "penny-HMR-20261201",
+      "t": "HMR",
+      "kind": "penny",
+      "posted": "2026-12-01",
+      "entry": 1.63,
+      "entryN": "Nov 30 premarket (Investing.com)",
+      "spy": 732.92,
+      "last": 1.63,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "penny-CALC-20261201",
+      "t": "CALC",
+      "kind": "penny",
+      "posted": "2026-12-01",
+      "entry": 1.28,
+      "entryN": "Nov 30 after hours (TradingView)",
+      "spy": 732.92,
+      "last": 1.28,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "penny-EVAX-20261201",
+      "t": "EVAX",
+      "kind": "penny",
+      "posted": "2026-12-01",
+      "entry": 2.44,
+      "entryN": "Nov 30 close (Yahoo)",
+      "spy": 732.92,
+      "last": 2.44,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "penny-LICN-20261201",
+      "t": "LICN",
+      "kind": "penny",
+      "posted": "2026-12-01",
+      "entry": 2.29,
+      "entryN": "Dec 1 premarket (TradingView)",
+      "spy": 732.92,
+      "last": 2.29,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "penny-JEM-20261201",
+      "t": "JEM",
+      "kind": "penny",
+      "posted": "2026-12-01",
+      "entry": 3.12,
+      "entryN": "Dec 1 premarket (TradingView)",
+      "spy": 732.92,
+      "last": 3.12,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "penny-MEDS-20261201",
+      "t": "MEDS",
+      "kind": "penny",
+      "posted": "2026-12-01",
+      "entry": 1.56,
+      "entryN": "Dec 1 premarket (RTTNews)",
+      "spy": 732.92,
+      "last": 1.56,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "micro-EVRL-20261201",
+      "t": "EVRL",
+      "kind": "micro",
+      "posted": "2026-12-01",
+      "entry": 0.8445,
+      "entryN": "Nov 27 close (TradingView); +22.97% premarket Nov 30",
+      "spy": 732.92,
+      "last": 0.8445,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "micro-ICCM-20261201",
+      "t": "ICCM",
+      "kind": "micro",
+      "posted": "2026-12-01",
+      "entry": 0.85,
+      "entryN": "Nov 27 close (TradingView); +7.06% premarket Nov 30",
+      "spy": 732.92,
+      "last": 0.85,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "micro-CIRC-20261201",
+      "t": "CIRC",
+      "kind": "micro",
+      "posted": "2026-12-01",
+      "entry": 0.4279,
+      "entryN": "Nov 30 after hours (TradingView)",
+      "spy": 732.92,
+      "last": 0.4279,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "micro-TPST-20261201",
+      "t": "TPST",
+      "kind": "micro",
+      "posted": "2026-12-01",
+      "entry": 0.3933,
+      "entryN": "Nov 30 after hours (TradingView)",
+      "spy": 732.92,
+      "last": 0.3933,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "micro-SRTM-20261201",
+      "t": "SRTM",
+      "kind": "micro",
+      "posted": "2026-12-01",
+      "entry": 0.5351,
+      "entryN": "Dec 1 premarket (TradingView)",
+      "spy": 732.92,
+      "last": 0.5351,
+      "lastD": "2026-12-01",
+      "status": "open"
+    },
+    {
+      "id": "micro-VIVK-20261201",
+      "t": "VIVK",
+      "kind": "micro",
+      "posted": "2026-12-01",
+      "entry": null,
+      "entryN": "Not set: Pre-split $0.137 (TradingView, undated); 1-for-15 split effective Dec 1",
+      "spy": null,
+      "last": null,
+      "lastD": null,
+      "status": "open"
+    },
+    {
+      "id": "micro-LOOP-20261201",
+      "t": "LOOP",
+      "kind": "micro",
+      "posted": "2026-12-01",
+      "entry": 0.1583,
+      "entryN": "Dec 1 premarket (TradingView)",
+      "spy": 732.92,
+      "last": 0.1583,
+      "lastD": "2026-12-01",
       "status": "open"
     }
   ]
