@@ -527,6 +527,7 @@ body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
   <button class="nav" id="navpulse" type="button">Market pulse</button>
   <button class="nav" id="navguru" type="button">Mark Minervini</button>
   <button class="nav" id="navbudget" type="button">Budget Review</button>
+  <button class="nav" id="navwhatif" type="button">What If…</button>
   <button class="nav" id="navnews" type="button">News</button>
   <button class="nav" id="navrl" type="button">Risk Ladder</button>
   <button class="nav" id="navinv" type="button">Investments</button>
@@ -571,6 +572,7 @@ body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
 <div class="wrap" id="pulsev" hidden></div>
 <div class="wrap" id="guruv" hidden></div>
 <div class="wrap" id="budgetv" hidden></div>
+<div class="wrap" id="whatifv" hidden></div>
 <div class="wrap" id="dayv" hidden></div>
 <div class="wrap" id="invv" hidden></div>
 <div class="wrap" id="flipv" hidden></div>
@@ -2965,6 +2967,8 @@ function showGuru(){hideViews();$("navguru").classList.add("on");$("guruv").hidd
 $("navguru").addEventListener("click",showGuru);
 function showBudget(){hideViews();$("navbudget").classList.add("on");$("budgetv").hidden=false;if(window.Budget)window.Budget.mount($("budgetv"));else $("budgetv").textContent="Budget Review could not load. Click the browser's refresh button.";window.scrollTo(0,0)}
 $("navbudget").addEventListener("click",showBudget);
+function showWhatIf(){hideViews();$("navwhatif").classList.add("on");$("whatifv").hidden=false;if(window.WhatIf)window.WhatIf.mount($("whatifv"));else $("whatifv").textContent="What If could not load. Click the browser's refresh button.";window.scrollTo(0,0)}
+$("navwhatif").addEventListener("click",showWhatIf);
 function showFlip(){hideViews();$("navflip").classList.add("on");$("flipv").hidden=false;if(window.Flipbook)window.Flipbook.mount($("flipv"));else $("flipv").textContent="Flipbook could not load. Refresh the page."}
 $("navflip").addEventListener("click",showFlip);
 function showFbs(pg){hideViews();$("fbsv").hidden=false;if(window.FbSite)window.FbSite.mount($("fbsv"),pg);else $("fbsv").textContent="Flipbook could not load. Refresh the page.";window.scrollTo(0,0)}
@@ -3275,8 +3279,8 @@ async function saveProfile(){if(store.db)await store.db.doc("meta/profile").set(
 function myAvUrl(){return prof.src||(prof.aid?blobUrl(prof.aid):"")}
 function avatarHTML(cls,url,name){var A=window.stockspotAuth||{},u=url!=null?url:myAvUrl(),nm=name||A.username||A.email||"?";
  return '<div class="pf-av'+(cls?" "+cls:"")+'">'+(u?'<img alt="" src="'+esc(u)+'">':esc((nm.charAt(0)||"?").toUpperCase()))+'</div>'}
-function hideViews(){["fbsv","home","studio","entry","pagev","settingsv","profilev","tickerv","pubv","notifv","planv","alv","scv","labv","zonev","pracv","futv","optv","trafficv","chartsv","movv","pulsev","guruv","budgetv","invv","flipv","gdv","rlv","newsv","dayv"].forEach(function(i){$(i).hidden=true});
- ["navfbhome","navfbex","navfbbuild","navfbclear","navfbproof","navfbprice","navfbgoals","navfbideas","navfbcoach","navfbprop","navbudget","navday","navhome","navstudio","navset","navprofile","navpub","navcoach","navnotif","navplan","navinv","navgd","navrl","navnews","navsc","navlab","navzone","navprac","navfut","navopt","navtraffic","navcharts","navmov","navpulse","navguru","navbudget","navflip"].forEach(function(i){$(i).classList.remove("on")});curDate="";curPage=""}
+function hideViews(){["fbsv","home","studio","entry","pagev","settingsv","profilev","tickerv","pubv","notifv","planv","alv","scv","labv","zonev","pracv","futv","optv","trafficv","chartsv","movv","pulsev","guruv","budgetv","whatifv","invv","flipv","gdv","rlv","newsv","dayv"].forEach(function(i){$(i).hidden=true});
+ ["navfbhome","navfbex","navfbbuild","navfbclear","navfbproof","navfbprice","navfbgoals","navfbideas","navfbcoach","navfbprop","navbudget","navwhatif","navday","navhome","navstudio","navset","navprofile","navpub","navcoach","navnotif","navplan","navinv","navgd","navrl","navnews","navsc","navlab","navzone","navprac","navfut","navopt","navtraffic","navcharts","navmov","navpulse","navguru","navbudget","navwhatif","navflip"].forEach(function(i){$(i).classList.remove("on")});curDate="";curPage=""}
 function paintProfNav(){$("navprofile").classList.toggle("on",profTab!=="coach");$("navcoach").classList.toggle("on",profTab==="coach")}
 function tipTile(v,l,c,tip){return '<div class="hm-tile tipw" tabindex="0"><b'+(c?' class="'+c+'"':'')+'>'+v+'</b><span>'+l+' <i class="tipq" aria-hidden="true">?</i></span><div class="tipb" role="tooltip">'+tip+'</div></div>'}
 function recordBlock(){var all=allTrades();if(!all.length)return '<div class="pf-panel hint" style="margin:8px 0">No saved trades yet. Save a day in Studio and your record shows here.</div>';
@@ -4062,6 +4066,7 @@ restore();try{vidPaint()}catch(e){}loadImgs();showStats();renderImgs();initStore
 <script src="pulse.js"></script>
 <script src="gurus.js"></script>
 <script src="budget.js"></script>
+<script src="whatif.js"></script>
 <script src="flipbook-data.js"></script>
 <script src="flipbook.js"></script>
 <script src="rec.js"></script>
