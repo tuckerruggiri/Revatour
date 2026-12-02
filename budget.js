@@ -77,7 +77,7 @@
     return w || "OTHER";
   }
   var ALIAS = { "WHOLEFDS": "Whole Foods", "WHOLE FOODS": "Whole Foods", "BKOFAMERICA ATM": "Bank of America ATM", "AMZN": "Amazon", "AMAZON": "Amazon", "DOORDASH": "DoorDash", "UBER EATS": "Uber Eats", "UBEREATS": "Uber Eats", "TJMAXX": "TJ Maxx", "AT&T": "AT&T", "ATT": "AT&T", "T MOBILE": "T-Mobile", "TMOBILE": "T-Mobile", "MCDONALD": "McDonald's", "DRAFTKINGS": "DraftKings", "FANDUEL": "FanDuel", "PAYPAL": "PayPal" };
-  function nice(k) { if (ALIAS[k]) return ALIAS[k]; return k.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }); }
+  function nice(k) { if (ALIAS[k]) return ALIAS[k]; return k.toLowerCase().replace(/(^|[\s&-])[a-z]/g, function (c) { return c.toUpperCase(); }); }
   function categorize(t) {
     var D = ST.D || {}, rules = D.rules || {}, k = mkey(t.descr);
     if (rules[k]) return rules[k];
@@ -575,5 +575,5 @@
     var st = document.createElement("style"); st.id = "bu-css"; st.textContent = c; document.head.appendChild(st);
   }
 
-  window.Budget = { mount: mount, _parse: readBankFile, _mkey: mkey, _cat: function (d, a) { return categorize({ descr: d, amt: a }); } };
+  window.Budget = { mount: mount, _css: css, _parse: readBankFile, _mkey: mkey, _nice: nice, _cats: CATS, _data: function () { return { tx: ST.tx, D: ST.D, demo: ST.demo }; }, _demo: demoData, _cat: function (d, a) { return categorize({ descr: d, amt: a }); } };
 })();
