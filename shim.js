@@ -206,6 +206,21 @@
     quotes: async function (syms) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
       var r = await fetch('/api/quotes?symbols=' + encodeURIComponent((syms || []).join(',')), { headers: { Authorization: 'Bearer ' + tok } });
       if (!r.ok) throw new Error('quotes failed'); return r.json(); },
+    budget: {
+      load: async function () { await ready; var r = await sb.from('ss_budget').select('data,updated_at').eq('user_id', uid).maybeSingle(); if (r.error) throw r.error; return r.data ? r.data.data : null; },
+      save: async function (data) { await ready; var r = await sb.from('ss_budget').upsert({ user_id: uid, data: data, updated_at: new Date().toISOString() }); if (r.error) throw r.error; return true; },
+      txList: async function () { await ready; var out = [], from = 0;
+        while (true) { var r = await sb.from('ss_budget_tx').select('id,d,descr,amt,cat,acct,src,note').eq('user_id', uid).order('d', { ascending: false }).range(from, from + 999);
+          if (r.error) throw r.error; out = out.concat(r.data || []); if (!r.data || r.data.length < 1000 || out.length >= 20000) break; from += 1000; }
+        return out; },
+      txUpsert: async function (rows) { await ready; for (var i = 0; i < rows.length; i += 500) {
+          var r = await sb.from('ss_budget_tx').upsert(rows.slice(i, i + 500).map(function (x) { return Object.assign({ user_id: uid }, x); }), { onConflict: 'user_id,id' }); if (r.error) throw r.error; } return true; },
+      txUpdate: async function (id, f) { await ready; var r = await sb.from('ss_budget_tx').update(f).eq('user_id', uid).eq('id', id); if (r.error) throw r.error; return true; },
+      txDelete: async function (ids) { await ready; for (var i = 0; i < ids.length; i += 200) { var r = await sb.from('ss_budget_tx').delete().eq('user_id', uid).in('id', ids.slice(i, i + 200)); if (r.error) throw r.error; } return true; },
+      bank: async function (action, body) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
+        var r = await fetch('/api/schwab/bank-' + action, { method: body ? 'POST' : 'GET', headers: Object.assign({ Authorization: 'Bearer ' + tok }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
+        var j = await r.json().catch(function () { return {}; }); if (!r.ok && !j.error) j.error = 'Bank request failed'; return j; }
+    },
     candles: async function (q) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
       var r = await fetch('/api/candles?' + new URLSearchParams(q || {}).toString(), { headers: { Authorization: 'Bearer ' + tok } });
       var j = await r.json().catch(function () { return {}; }); if (!r.ok && !j.error) j.error = 'Could not load candles.'; return j; },
