@@ -97,7 +97,7 @@
       '<div class="bu-grid2"><section class="bu-card"><h3>Money spent vs. what it could be worth</h3><div class="wi-chart"></div><div class="bu-legend"><span><i style="background:#fb923c"></i>Spent (adds up)</span><span><i style="background:#10b981"></i>Worth if invested in SPY</span></div></section>' +
       '<section class="bu-card"><h3>That money could have been… 🤯</h3><div class="wi-comps">' + comps(tot, perMo) + '</div></section></div>' +
       '<section class="bu-card"><h3>By month</h3>' + monthBars(L) + '<button type="button" class="bu-link" data-list>' + (W.showList ? "Hide" : "Show") + ' all ' + L.length + ' purchases</button>' + (W.showList ? '<div class="bu-tw" style="margin-top:10px"><table class="bu-t"><thead><tr><th>Date</th><th>Description</th><th class="r">Amount</th></tr></thead><tbody>' + L.slice().reverse().slice(0, 400).map(function (t) { return '<tr><td>' + t.d + '</td><td class="bu-desc">' + esc(t.descr) + '</td><td class="r">' + $m(-t.amt) + '</td></tr>'; }).join("") + '</tbody></table></div>' : '') + '</section>' +
-      '<section class="bu-card wi-cta"><div><b>Want to actually keep this money?</b><span>Set a limit for it in Budget Review, or cut it in the Spend scanner.</span></div><button class="bu-btn" type="button" data-go-budget>Open Budget Review →</button></section>';
+      '<section class="bu-card wi-cta"><div><b>Want to actually keep this money?</b><span>Swipe it away in Budget Review and watch your savings jar fill up.</span></div><button class="bu-btn" type="button" data-go-budget>Open Budget Review →</button></section>';
   }
   function fmtD(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
   function comps(tot, perMo) {
