@@ -229,11 +229,14 @@
   function saveD() { if (ST.demo) return; clearTimeout(saveT); saveT = setTimeout(function () { API().save(ST.D).catch(function (e) { toast(tableMsg(e)); }); }, 700); }
   function tableMsg(e) { var m = String((e && e.message) || e || ""); return /ss_budget|relation|does not exist|schema cache/.test(m) ? "One-time setup needed: run supabase/budget.sql in Supabase (steps on the Add data tab)." : "Couldn't save: " + m.slice(0, 120); }
   function defaults() { return { v: 1, rules: {}, decisions: {}, budgets: {}, goals: [], rate: 7, years: 10 }; }
+  var WAIT = [], LOADING = false;
+  function ensure(cb) { if (ST.loaded) return cb(); WAIT.push(cb); if (!LOADING) load(); }
   function load() {
-    var A = API(); if (!A) { ST.err = "Please log in to use Budget Review."; ST.loaded = true; paint(); return; }
+    LOADING = true;
+    var A = API(); if (!A) { ST.err = "Please log in to use Budget Review."; ST.loaded = true; LOADING = false; paint(); WAIT.splice(0).forEach(function (f) { f(); }); return; }
     Promise.all([A.load().catch(function (e) { ST.err = tableMsg(e); return null; }), A.txList().catch(function (e) { ST.err = tableMsg(e); return []; })]).then(function (r) {
       ST.D = Object.assign(defaults(), r[0] || {}); ST.tx = r[1].map(function (t) { t.amt = +t.amt; return t; }); ST.loaded = true;
-      var ms = months(); ST.month = ms[ms.length - 1] || ""; paint(); bankStatus();
+      var ms = months(); ST.month = ms[ms.length - 1] || ""; LOADING = false; paint(); bankStatus(); WAIT.splice(0).forEach(function (f) { try { f(); } catch (e) {} });
     });
   }
 
@@ -282,7 +285,7 @@
   function mount(el) {
     host = el; css();
     el.innerHTML = '<div class="bu"><div class="bu-body"><p class="bu-note">Loading your budget…</p></div></div>';
-    if (!ST.loaded) load(); else paint();
+    if (!ST.loaded) ensure(function () {}); else paint();
   }
   function paint() {
     if (!host || !ST.loaded) return;
@@ -769,5 +772,5 @@
     var st = document.createElement("style"); st.id = "bu-css"; st.textContent = c; document.head.appendChild(st);
   }
 
-  window.Budget = { mount: mount, _css: css, _parse: readBankFile, _mkey: mkey, _nice: nice, _cats: CATS, _data: function () { return { tx: ST.tx, D: ST.D, demo: ST.demo }; }, _demo: demoData, _cat: function (d, a) { return categorize({ descr: d, amt: a }); } };
+  window.Budget = { mount: mount, _css: css, _ensure: ensure, _save: function () { saveD(); }, _avg: function () { return avgOf(recentMonths()); }, _recurring: function () { return recurring(); }, _ready: function () { return ST.loaded; }, _err: function () { return ST.err; }, _parse: readBankFile, _mkey: mkey, _nice: nice, _cats: CATS, _data: function () { return { tx: ST.tx, D: ST.D, demo: ST.demo }; }, _demo: demoData, _cat: function (d, a) { return categorize({ descr: d, amt: a }); } };
 })();
