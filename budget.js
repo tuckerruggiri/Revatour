@@ -242,8 +242,20 @@
   var TIPS = { "Food delivery": "Pick it up yourself or cook on weeknights. Delivery adds fees and tips.", "Coffee": "Brew at home most days; keep a café treat for Fridays.", "Dining out": "Plan 2 meals out a week instead of 5.", "Shopping": "Leave it in the cart for 48 hours. Most of it you won't miss.", "Rides & transit": "Walk or take transit for short trips.", "Betting & gaming": "That's money that could be compounding for you instead.", "Entertainment": "Hunt for free or cheaper nights out.", "Fees": "Turn on low-balance alerts and use your own bank's ATMs.", "Cash & ATM": "Pay by card for a month so you can see where it goes.", "Travel": "Book earlier, travel off-peak.", "Personal care": "Stretch the time between appointments a little.", "Giving": "Generous! Keep it if it matters to you.", "Other": "Tap “See all transactions” to sort these into the right type." };
   var MILES = [50, 100, 250, 500, 1000, 2000];
   function recentMonths() { return fullMonths().slice(-3); }
+  function isTyp() { return !ST.view || ST.view === "typical"; }
+  function bm() { return isTyp() ? recentMonths() : [ST.view]; }
+  function avgOf(keys) {
+    var n = keys.length || 1, o = { income: 0, spend: 0, need: 0, want: 0, save: 0, cats: {}, n: keys.length };
+    keys.forEach(function (k) { var x = sumMonth(k); ["income", "spend", "need", "want", "save"].forEach(function (f) { o[f] += x[f] / n; }); Object.keys(x.cats).forEach(function (c) { o.cats[c] = (o.cats[c] || 0) + x.cats[c] / n; }); });
+    return o;
+  }
+  function mLabel() { return isTyp() ? "a typical month" : mName(ST.view); }
+  function monthBar() {
+    var ms = months().slice(-12).reverse();
+    return '<div class="bu-mbarwrap"><span>📅 Show me</span><div class="bu-mpills"><button type="button" data-act="view" data-v="typical" class="' + (isTyp() ? "on" : "") + '">✨ Typical month</button>' + ms.map(function (k) { return '<button type="button" data-act="view" data-v="' + k + '" class="' + (ST.view === k ? "on" : "") + '">' + mName(k, true) + '</button>'; }).join("") + '</div></div>';
+  }
   function deck() {
-    var avg = avgMonth(), rm = recentMonths(), n = Math.max(1, rm.length);
+    var rm = bm(), avg = avgOf(rm), n = Math.max(1, rm.length);
     return Object.keys(avg.cats).filter(function (c) { return CATS[c] && CATS[c][1] === "want" && !SKIP_CARD[c] && avg.cats[c] >= 5; })
       .sort(function (a, b) { return avg.cats[b] - avg.cats[a]; }).map(function (c) {
         var L = ST.tx.filter(function (t) { return t.cat === c && t.amt < 0 && rm.indexOf(ym(t.d)) > -1; }), by = {};
@@ -253,11 +265,11 @@
   }
   function subs() {
     var rec = {}; recurring().forEach(function (r) { rec[r.key] = r; });
-    var last = ST.tx.reduce(function (a, t) { return t.d > a ? t.d : a; }, "0"), cut = new Date(Date.parse(last) - 75 * 864e5).toISOString().slice(0, 10), by = {};
+    var last = ST.tx.reduce(function (a, t) { return t.d > a ? t.d : a; }, "0"), cut = new Date(Date.parse(last) - 75 * 864e5).toISOString().slice(0, 10), by = {}, mo = isTyp() ? null : ST.view;
     ST.tx.forEach(function (t) { if (t.cat !== "Subscriptions" || t.amt >= 0) return; var k = mkey(t.descr); (by[k] = by[k] || []).push(t); });
     return Object.keys(by).map(function (k) {
       var L = by[k].sort(function (a, b) { return a.d < b.d ? -1 : 1; }), lt = L[L.length - 1];
-      if (lt.d < cut) return null;
+      if (mo) { var inM = L.filter(function (t) { return ym(t.d) === mo; }); if (!inM.length) return null; lt = inM[inM.length - 1]; } else if (lt.d < cut) return null;
       var r = rec[k]; return { key: "sub:" + k, name: nice(k), last: -lt.amt, lastDate: lt.d, monthly: r ? r.monthly : -lt.amt, n: L.length, up: r && r.up ? r.up : 0 };
     }).filter(Boolean).sort(function (a, b) { return b.monthly - a.monthly; });
   }
@@ -276,8 +288,8 @@
     if (!host || !ST.loaded) return;
     tpClose(); var b = host.querySelector(".bu-body"), has = ST.tx.length > 0;
     b.innerHTML = (ST.demo ? '<div class="bu-demo">🧪 You’re playing with <b>sample data</b>. Nothing is saved. <button type="button" class="bu-link" data-act="demo-off">Use my own data</button></div>' : '') +
-      hero(has) + (has ? glance() + game() + subsView() + addsUp() : '') +
-      '<div class="bu-more"><button type="button" class="bu-pill' + (ST.showAdd || !has ? " on" : "") + '" data-act="toggle-add">📥 Add or update transactions</button>' + (has ? '<button type="button" class="bu-pill' + (ST.showTx ? " on" : "") + '" data-act="toggle-tx">🧾 See all transactions</button><button type="button" class="bu-pill" data-act="whatif">🔮 What If…</button>' : '') + '</div>' +
+      hero(has) + (has ? monthBar() + alertsView() + glance() + game() + subsView() + addsUp() : '') +
+      '<div class="bu-more"><button type="button" class="bu-pill' + (ST.showAdd || !has ? " on" : "") + '" data-act="toggle-add">📥 Add or update transactions</button>' + (has ? '<button type="button" class="bu-pill' + (ST.showTx ? " on" : "") + '" data-act="toggle-tx">🧾 Sort transactions' + (needQueue().length ? ' <b class="bu-badge">' + needQueue().length + '</b>' : '') + '</button><button type="button" class="bu-pill" data-act="whatif">🔮 What If…</button>' : '') + '</div>' +
       (ST.showAdd || !has ? addPanel() : '') + (ST.showTx && has ? txPanel() : '');
     countUp();
   }
@@ -285,7 +297,7 @@
     if (!has) return '<header class="bu-hero"><div class="bu-hl"><p class="bu-eye">Money · Budget Review</p><h1>How much could you <span>save?</span></h1><p class="bu-sub">Add your bank transactions, then swipe through your spending. Cut what you don’t need and watch your savings pile up.</p><div class="bu-row"><button class="bu-btn gold big" type="button" data-act="demo-on">🧪 Try it with sample data</button></div></div><div class="bu-jarwrap">' + jar(0) + '</div></header>' + (ST.err ? '<p class="bu-warn">' + esc(ST.err) + '</p>' : '');
     var s = savings(), extras = deck().reduce(function (a, c) { return a + c.monthly; }, 0) + subs().reduce(function (a, c) { return a + c.monthly; }, 0), f = extras ? Math.min(1, s / extras) : 0;
     var next = MILES.filter(function (m) { return m > s; })[0];
-    return '<header class="bu-hero"><div class="bu-hl"><p class="bu-eye">💰 You could save</p><h1 class="bu-save"><b data-count="' + s.toFixed(2) + '">' + $m(ST.lastSave || 0, 0) + '</b><span>/ month</span></h1>' +
+    return '<header class="bu-hero"><div class="bu-hl"><p class="bu-eye">💰 ' + (isTyp() ? 'You could save' : 'In ' + mName(ST.view) + ' you could have saved') + '</p><h1 class="bu-save"><b data-count="' + s.toFixed(2) + '">' + $m(ST.lastSave || 0, 0) + '</b><span>/ month</span></h1>' +
       '<p class="bu-sub">That’s <b>' + $m(s * 12, 0) + '</b> a year. Invested for 10 years at 7% a year (an assumption, not a promise), about <b>' + $m(fv(s, 10, 7), 0) + '</b>.</p>' +
       (next ? '<div class="bu-mile"><div class="bu-mbar"><i style="width:' + Math.min(100, s / next * 100) + '%"></i></div><small>' + (s ? $m(next - s, 0) + ' more to reach the <b>$' + next + '/mo club</b> 🏅' : 'Cut your first thing below to start saving 👇') + '</small></div>' : '<p class="bu-sub">🏆 You’re in the $2,000/mo club!</p>') +
       '</div><div class="bu-jarwrap">' + jar(f) + '<small>' + (extras ? Math.round(f * 100) + '% of your extras cut' : '') + '</small></div></header>';
@@ -296,10 +308,10 @@
       '<clipPath id="bujc"><path d="M52 34h116c8 0 12 6 12 14v128c0 11-8 19-19 19H59c-11 0-19-8-19-19V48c0-8 4-14 12-14z"/></clipPath><g clip-path="url(#bujc)"><rect class="bu-fill" x="30" y="' + y + '" width="160" height="' + (h + 10) + '" fill="#34d399"/>' + coins + '</g><text x="110" y="125" text-anchor="middle" font-size="44">' + (f >= 0.5 ? "🤑" : f > 0 ? "😊" : "🐷") + '</text></svg>';
   }
   function glance() {
-    var a = avgMonth(), cats = Object.keys(a.cats).filter(function (c) { return CATS[c] && /need|want/.test(CATS[c][1]); }).sort(function (x, y) { return a.cats[y] - a.cats[x]; }), mx = a.cats[cats[0]] || 1;
+    var a = avgOf(bm()), cats = Object.keys(a.cats).filter(function (c) { return CATS[c] && /need|want/.test(CATS[c][1]); }).sort(function (x, y) { return a.cats[y] - a.cats[x]; }), mx = a.cats[cats[0]] || 1;
     var tile = function (cls, ico, lab, v, sub) { return '<div class="bu-tile ' + cls + '"><i>' + ico + '</i><small>' + lab + '</small><b>' + $m(v, 0) + '</b>' + (sub ? '<em>' + sub + '</em>' : '') + '</div>'; };
     var left = a.income - a.spend;
-    return '<section class="bu-card"><h2>Your typical month 📅</h2><p class="bu-note">Based on your last ' + recentMonths().length + ' month(s).</p><div class="bu-tiles">' +
+    return '<section class="bu-card"><h2>' + (isTyp() ? 'Your typical month 📅' : mName(ST.view) + ' 📅') + '</h2><p class="bu-note">' + (isTyp() ? 'Average of your last ' + recentMonths().length + ' month(s).' : 'Just this month.') + '</p><div class="bu-tiles">' +
       tile("in", "💵", "Coming in", a.income) + tile("need", "🏠", "Must-haves", a.need, "rent, bills, groceries…") + tile("want", "🎉", "Extras", a.want, "the fun stuff") + tile("sv", "📈", "Saved & invested", a.save) + tile(left >= 0 ? "pos" : "neg", left >= 0 ? "😎" : "😬", "Left over", left) +
       '</div><div class="bu-types">' + cats.slice(0, 12).map(function (c, i) { return '<div class="bu-type" style="--d:' + i * 50 + 'ms"><span>' + CATS[c][0] + '</span><b>' + esc(c) + '</b><div class="bu-tbar"><i style="width:' + (a.cats[c] / mx * 100) + '%;background:' + CATS[c][2] + '"></i></div><em>' + $m(a.cats[c], 0) + '</em><small>' + (CATS[c][1] === "need" ? "must-have" : "extra") + '</small></div>'; }).join("") + '</div></section>';
   }
@@ -318,7 +330,7 @@
       (L.length ? '<div class="bu-subs">' + L.map(function (s, i) { var on = dec[s.key] !== "cut"; return '<label class="bu-subrow' + (on ? "" : " off") + '" style="--d:' + i * 40 + 'ms"><span class="bu-logo">' + esc(s.name.charAt(0)) + '</span><span class="bu-sname"><b>' + esc(s.name) + '</b><small>' + $m(s.last) + (s.monthly > s.last * 1.5 ? " each time" : " a month") + ' · last ' + new Date(s.lastDate + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) + (s.up ? ' · ⬆️ was ' + $m(s.up) : '') + '</small></span><em>' + (on ? $m(s.monthly) + '/mo' : '+' + $m(s.monthly) + ' saved') + '</em><input type="checkbox" data-sub="' + esc(s.key) + '"' + (on ? " checked" : "") + '><span class="bu-switch"></span></label>'; }).join("") + '</div>' : '<p class="bu-ok">No subscriptions found. Nice and lean! (If one is missing, open “See all transactions” and set its type to Subscriptions.)</p>') + '</section>';
   }
   function addsUp() {
-    var s = savings(), a = avgMonth(), day = a.income / 21.7;
+    var s = savings(), a = avgOf(bm()), day = a.income / 21.7;
     var comp = [];
     if (s && a.cats["Housing"]) comp.push(["🏠", (s * 12 / a.cats["Housing"]).toFixed(1) + " months of rent a year"]);
     if (s && a.cats["Groceries"]) comp.push(["🛒", (s * 12 / a.cats["Groceries"]).toFixed(1) + " months of groceries a year"]);
@@ -329,13 +341,75 @@
   }
   function stores() {
     var by = {};
-    ST.tx.forEach(function (t) { var k = mkey(t.descr); var o = by[k] = by[k] || { key: k, n: 0, tot: 0, cats: {}, ex: t.descr }; o.n++; o.tot += t.amt; o.cats[t.cat] = (o.cats[t.cat] || 0) + 1; });
+    var mo = isTyp() ? null : ST.view; ST.tx.forEach(function (t) { if (mo && ym(t.d) !== mo) return; var k = mkey(t.descr); var o = by[k] = by[k] || { key: k, n: 0, tot: 0, cats: {}, ex: t.descr }; o.n++; o.tot += t.amt; o.cats[t.cat] = (o.cats[t.cat] || 0) + 1; });
     return Object.keys(by).map(function (k) { var o = by[k], cs = Object.keys(o.cats).sort(function (a, b) { return o.cats[b] - o.cats[a]; }); o.cat = cs[0]; o.mixed = cs.length > 1; o.set = !!((ST.D.rules || {})[k]); return o; });
+  }
+  /* alerts: things to look into */
+  function alerts() {
+    var dis = (ST.D && ST.D.dismissed) || {}, out = [], last = ST.tx.reduce(function (a, t) { return t.d > a ? t.d : a; }, "0");
+    var from = isTyp() ? new Date(Date.parse(last) - 90 * 864e5).toISOString().slice(0, 10) : ST.view + "-01", to = isTyp() ? "9999" : ST.view + "-31";
+    var inW = function (t) { return t.d >= from && t.d <= to; };
+    var outs = ST.tx.filter(function (t) { return t.amt < 0 && CATS[t.cat] && CATS[t.cat][1] !== "skip" && CATS[t.cat][1] !== "save"; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+    var seen = {};
+    outs.forEach(function (t) { var k = mkey(t.descr) + "|" + t.amt.toFixed(2), p = seen[k];
+      if (p && p.acct === t.acct && (Date.parse(t.d) - Date.parse(p.d)) / 864e5 <= 3 && -t.amt >= 5 && inW(t)) out.push({ id: "dup:" + t.id, ico: "👯", kind: "Possible duplicate", store: mkey(t.descr), title: nice(mkey(t.descr)) + " charged " + $m(-t.amt) + " twice", detail: "On " + fmtD(p.d) + " and " + fmtD(t.d) + ". If you only bought it once, call the store or dispute it in the Bank of America app.", amt: -t.amt });
+      seen[k] = t; });
+    var first = {}, cnt = {}; ST.tx.forEach(function (t) { if (t.cat !== "Subscriptions" || t.amt >= 0) return; var k = mkey(t.descr); if (!first[k] || t.d < first[k].d) first[k] = t; cnt[k] = (cnt[k] || 0) + 1; });
+    var newCut = new Date(Date.parse(last) - 40 * 864e5).toISOString().slice(0, 10), dataStart = ST.tx.reduce(function (a, t) { return t.d < a ? t.d : a; }, "9999");
+    Object.keys(first).forEach(function (k) { var t = first[k]; if (t.d >= newCut && t.d > dataStart && inW(t) && (Date.parse(t.d) - Date.parse(dataStart)) / 864e5 > 35) out.push({ id: "new:" + k, ico: "🆕", kind: "New subscription", store: k, title: nice(k) + " started charging you", detail: "First charge " + $m(-t.amt) + " on " + fmtD(t.d) + ". Did you mean to sign up?", amt: -t.amt }); });
+    outs.filter(function (t) { return t.cat === "Fees" && inW(t); }).forEach(function (t) { out.push({ id: "fee:" + t.id, ico: "🚩", kind: "Bank fee", store: mkey(t.descr), title: $m(-t.amt) + " fee: " + nice(mkey(t.descr)), detail: fmtD(t.d) + ". Ask the bank to refund it, and turn on low-balance alerts.", amt: -t.amt }); });
+    var by = {}; outs.forEach(function (t) { var k = mkey(t.descr); (by[k] = by[k] || []).push(-t.amt); });
+    outs.forEach(function (t) { var L = (by[mkey(t.descr)] || []).slice().sort(function (a, b) { return a - b; }); if (L.length < 3 || !inW(t)) return; var med = L[Math.floor(L.length / 2)];
+      if (-t.amt >= 30 && -t.amt > med * 2.5) out.push({ id: "big:" + t.id, ico: "💥", kind: "Bigger than usual", store: mkey(t.descr), title: $m(-t.amt) + " at " + nice(mkey(t.descr)), detail: "You usually spend about " + $m(med) + " there. " + fmtD(t.d) + ".", amt: -t.amt }); });
+    return out.filter(function (a) { return !dis[a.id]; }).sort(function (a, b) { var o = { "Possible duplicate": 0, "New subscription": 1, "Bigger than usual": 2, "Bank fee": 3 }; return o[a.kind] - o[b.kind]; });
+  }
+  function fmtD(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function alertsView() {
+    var A = alerts(); if (!A.length) return '<div class="bu-allgood">✅ Nothing weird found ' + (isTyp() ? 'in the last 90 days' : 'in ' + mName(ST.view)) + '. No duplicates, new subscriptions, fees or odd charges.</div>';
+    var open = ST.alertsOpen !== false, show = open ? A : [];
+    return '<section class="bu-card bu-alerts"><button type="button" class="bu-ahead" data-act="alerts"><span class="bu-bell">🔔<b>' + A.length + '</b></span><span><b>' + A.length + ' thing' + (A.length > 1 ? "s" : "") + ' to look into</b><small>' + Array.from(new Set(A.map(function (a) { return a.kind; }))).join(" · ") + '</small></span><i>' + (open ? "▲" : "▼") + '</i></button>' +
+      (open ? '<div class="bu-alist">' + show.map(function (a) { return '<div class="bu-alert"><i>' + a.ico + '</i><div><small>' + esc(a.kind) + '</small><b>' + esc(a.title) + '</b><p>' + esc(a.detail) + '</p></div><div class="bu-abtns"><button type="button" class="bu-btn ghost" data-act="aview" data-store="' + esc(a.store) + '">🔎 See it</button><button type="button" class="bu-btn" data-act="adismiss" data-id="' + esc(a.id) + '">✓ Looks fine</button></div></div>'; }).join("") + '</div>' : '') + '</section>';
+  }
+  /* quick sort: one purchase at a time */
+  function needQueue() {
+    var R = (ST.D && ST.D.rules) || {}, ok = (ST.D && ST.D.ok) || {}, seen = {}, mo = isTyp() ? null : ST.view;
+    return ST.tx.filter(function (t) { if (mo && ym(t.d) !== mo) return false; var k = mkey(t.descr); if (R[k] || ok[t.id]) return false; return true; })
+      .sort(function (a, b) { var ua = a.cat === "Other" ? 0 : 1, ub = b.cat === "Other" ? 0 : 1; return (ua - ub) || (a.d < b.d ? 1 : -1); })
+      .filter(function (t) { if (ST.qsAll === false) return true; var k = mkey(t.descr); if (seen[k]) return false; seen[k] = 1; return true; });
+  }
+  function guesses(t) {
+    var cnt = {}; ST.tx.forEach(function (x) { if ((x.amt > 0) === (t.amt > 0)) cnt[x.cat] = (cnt[x.cat] || 0) + 1; });
+    var base = t.amt > 0 ? ["Income", "Refund", "Transfer", "Savings", "Investing", "Other"] : ["Shopping", "Dining out", "Groceries", "Subscriptions", "Transfer", "Other"];
+    var L = [t.cat].concat(Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }), base).filter(function (c, i, arr) { return CATS[c] && arr.indexOf(c) === i; });
+    return L.slice(0, 6);
+  }
+  function quickSort() {
+    var Q = needQueue(), t = Q[0];
+    if (!t) return '<div class="bu-qdone"><div>🎉</div><h3>Everything’s sorted!</h3><p>' + (isTyp() ? 'Every store has a type you picked.' : 'Everything in ' + mName(ST.view) + ' is sorted.') + ' New uploads will use your choices automatically.</p></div>';
+    var k = mkey(t.descr), same = ST.tx.filter(function (x) { return mkey(x.descr) === k; }).length, G = guesses(t);
+    return '<div class="bu-qs"><div class="bu-qtop"><b>' + Q.length + '</b> ' + (ST.qsAll === false ? 'purchases' : 'stores') + ' left to check' + '<div class="bu-prog"><i style="width:' + Math.max(4, 100 - Q.length / Math.max(Q.length, ST.qsStart || Q.length) * 100) + '%"></i></div></div>' +
+      '<div class="bu-qcard" data-qid="' + esc(t.id) + '"><div class="bu-qmeta"><span>' + fmtD(t.d) + '</span><span>' + esc(t.acct || "") + '</span><b class="' + (t.amt > 0 ? "bu-g" : "") + '">' + $m(t.amt) + '</b></div><h3>' + esc(nice(k)) + '</h3><p class="bu-qdesc">' + esc(t.descr) + '</p>' +
+      '<p class="bu-qguess">Our guess: <b>' + CATS[t.cat][0] + ' ' + esc(t.cat) + '</b>. Is that right?</p>' +
+      '<div class="bu-qbtns">' + G.map(function (c, i) { return '<button type="button" data-act="qpick" data-cat="' + esc(c) + '" class="' + (c === t.cat ? "guess" : "") + '" style="--c:' + CATS[c][2] + '"><kbd>' + (i + 1) + '</kbd><span>' + CATS[c][0] + '</span>' + esc(c) + (c === t.cat ? '<small>✓ looks right</small>' : '') + '</button>'; }).join("") + '</div>' +
+      '<div class="bu-qsearch"><input class="bu-in" data-qsearch placeholder="🔎 Something else? Type it: gym, rent, uber…  (press / to jump here)" autocomplete="off"><div class="bu-qres"></div></div>' +
+      '<div class="bu-row between"><label class="bu-chk"><input type="checkbox" data-qsall' + (ST.qsAll === false ? "" : " checked") + '> Do the same for all ' + same + ' from ' + esc(nice(k)) + '</label><button type="button" class="bu-btn ghost" data-act="qskip">Skip →</button></div></div>' +
+      '<p class="bu-note center">Tip: press <kbd>1</kbd>–<kbd>6</kbd> to pick, <kbd>/</kbd> to search, <kbd>→</kbd> to skip.</p></div>';
+  }
+  function qPick(cat) {
+    var t = needQueue()[0]; if (!t) return;
+    var card = host.querySelector(".bu-qcard"); if (card) card.classList.add("out");
+    setTimeout(function () {
+      if (ST.qsAll === false) { ST.D.ok = ST.D.ok || {}; ST.D.ok[t.id] = 1; setCat(t.id, cat, false); saveD(); }
+      else setStoreCat(mkey(t.descr), cat);
+    }, 180);
   }
   function tpBtn(kind, id, cat) { var c = CATS[cat] ? cat : "Other"; return '<button type="button" class="bu-tp" data-tp="' + kind + '|' + esc(id) + '" data-cur="' + esc(c) + '" style="--c:' + CATS[c][2] + '"><span>' + CATS[c][0] + ' ' + esc(c) + '</span><i>▾</i></button>'; }
   function txPanel() {
-    var q = ST.q.toLowerCase(), byStore = ST.txMode !== "all";
-    var head = '<section class="bu-card"><div class="bu-row between"><div><h2>Sort your spending 🧾</h2><p class="bu-note">' + (byStore ? 'Pick a type for a store once and every purchase from it is fixed, now and in future uploads. Tip: click a type, then just start typing (“gym”, “food”, “uber”…) and press Enter.' : 'Changing one here fixes just that purchase. Use “By store” to fix them all at once.') + '</p></div><div class="bu-seg2"><button type="button" data-act="txmode" data-v="store" class="' + (byStore ? "on" : "") + '">🏪 By store</button><button type="button" data-act="txmode" data-v="all" class="' + (byStore ? "" : "on") + '">🧾 Every purchase</button></div></div>' +
+    var mode = ST.txMode || "quick", q = ST.q.toLowerCase(), byStore = mode === "store";
+    var seg = '<div class="bu-seg2"><button type="button" data-act="txmode" data-v="quick" class="' + (mode === "quick" ? "on" : "") + '">⚡ Quick sort</button><button type="button" data-act="txmode" data-v="store" class="' + (byStore ? "on" : "") + '">🏪 By store</button><button type="button" data-act="txmode" data-v="all" class="' + (mode === "all" ? "on" : "") + '">🧾 Every purchase</button></div>';
+    if (mode === "quick") { if (!ST.qsStart) ST.qsStart = needQueue().length; return '<section class="bu-card"><div class="bu-row between"><div><h2>Sort your spending 🧾</h2><p class="bu-note">One at a time. Tap the right type and the next one pops up.</p></div>' + seg + '</div>' + quickSort() + '</section>'; }
+    var mo = isTyp() ? null : ST.view;
+    var head = '<section class="bu-card"><div class="bu-row between"><div><h2>Sort your spending 🧾</h2><p class="bu-note">' + (byStore ? 'Pick a type for a store once and every purchase from it is fixed, now and in future uploads. Tip: click a type, then just start typing (“gym”, “food”, “uber”…) and press Enter.' : 'Changing one here fixes just that purchase. Use “By store” to fix them all at once.') + '</p></div>' + seg + '</div>' +
       '<input class="bu-in" data-q placeholder="🔎 Search: Amazon, Uber, rent…" value="' + esc(ST.q) + '" style="width:100%;margin:6px 0 10px">';
     if (byStore) {
       var L = stores().filter(function (o) { return !q || (nice(o.key) + " " + o.ex + " " + o.cat).toLowerCase().indexOf(q) > -1; })
@@ -343,7 +417,7 @@
       return head + '<p class="bu-note">' + L.length + ' stores · ones we couldn’t sort (📦 Other) are at the top.</p><div class="bu-stores">' + L.slice(0, 300).map(function (o) {
         return '<div class="bu-store' + (o.cat === "Other" ? " unsure" : "") + '"><div class="bu-sinfo"><b>' + esc(nice(o.key)) + (o.set ? ' <span class="bu-lock" title="You picked this">✓</span>' : '') + '</b><small>' + o.n + ' purchase' + (o.n > 1 ? "s" : "") + ' · ' + $m(Math.abs(o.tot), 0) + (o.mixed ? ' · mixed types' : '') + '</small><small class="bu-ex">' + esc(o.ex) + '</small></div>' + tpBtn("store", o.key, o.cat) + '</div>'; }).join("") + '</div></section>';
     }
-    var T = ST.tx.filter(function (t) { return !q || (t.descr + " " + t.cat).toLowerCase().indexOf(q) > -1; });
+    var T = ST.tx.filter(function (t) { return (!mo || ym(t.d) === mo) && (!q || (t.descr + " " + t.cat).toLowerCase().indexOf(q) > -1); });
     return head + '<p class="bu-note">' + T.length + ' purchases.</p><div class="bu-tw"><table class="bu-t"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th class="r">Amount</th></tr></thead><tbody>' +
       T.slice(0, 400).map(function (t) { return '<tr><td>' + t.d.slice(5) + '</td><td class="bu-desc">' + esc(t.descr) + '</td><td>' + tpBtn("tx", t.id, t.cat) + '</td><td class="r ' + (t.amt > 0 ? "bu-g" : "") + '">' + $m(t.amt) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
   }
@@ -553,7 +627,13 @@
     if (a === "whatif") { var w = document.getElementById("navwhatif"); if (w) w.click(); return; }
     if (a === "demo-on") { ST.real = { tx: ST.tx, D: ST.D }; ST.demo = true; ST.D = defaults(); ST.tx = demoData(); ST.lastSave = 0; ST.showAdd = false; toast("🧪 Sample data loaded. Start swiping!"); return paint(); }
     if (a === "demo-off") { ST.demo = false; if (ST.real) { ST.tx = ST.real.tx; ST.D = ST.real.D; } ST.lastSave = 0; if (!ST.tx.length) ST.showAdd = true; return paint(); }
-    if (a === "txmode") { ST.txMode = el.dataset.v; return paint(); }
+    if (a === "txmode") { ST.txMode = el.dataset.v; ST.qsStart = 0; return paint(); }
+    if (a === "view") { ST.view = el.dataset.v; ST.qsStart = 0; ST.lastSave = null; return paint(); }
+    if (a === "alerts") { ST.alertsOpen = ST.alertsOpen === false; return paint(); }
+    if (a === "adismiss") { ST.D.dismissed = ST.D.dismissed || {}; ST.D.dismissed[el.dataset.id] = 1; saveD(); toast("👍 Marked as fine"); return paint(); }
+    if (a === "aview") { ST.showTx = true; ST.txMode = "all"; ST.q = nice(el.dataset.store).split(" ")[0]; paint(); var tb = host.querySelector(".bu-t"); if (tb) tb.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (a === "qpick") return qPick(el.dataset.cat);
+    if (a === "qskip") { var t0 = needQueue()[0]; if (t0) { ST.D.ok = ST.D.ok || {}; if (ST.qsAll === false) ST.D.ok[t0.id] = 1; else ST.tx.forEach(function (x) { if (mkey(x.descr) === mkey(t0.descr)) ST.D.ok[x.id] = 1; }); saveD(); } return paint(); }
     if (a === "always") { var k = ST.ask; ST.ask = null; if (k) setCat(k.id, k.cat, true); return; }
     if (a === "askno") { ST.ask = null; return paint(); }
     if (a === "import") return doImport();
@@ -566,10 +646,25 @@
   document.addEventListener("change", function (e) {
     if (!host || !host.contains(e.target)) return; var t = e.target;
     if (t.hasAttribute("data-file")) return handleFiles(t.files);
+    if (t.hasAttribute("data-qsall")) { ST.qsAll = t.checked; ST.qsStart = 0; return paint(); }
     if (t.dataset.sub) { ST.D.decisions = ST.D.decisions || {}; if (t.checked) delete ST.D.decisions[t.dataset.sub]; else { ST.D.decisions[t.dataset.sub] = "cut"; toast("🔕 Cancelled! That's money back every month"); } saveD(); return paint(); }
     if (t.dataset.tcat) { var cat = t.value.replace(/^\S+\s/, ""); ST.ask = { id: t.dataset.tcat, cat: cat }; return setCat(t.dataset.tcat, cat, false); }
     if (t.dataset.pflip != null) { ST.pend.files[+t.dataset.pflip].flip = t.checked; reprep(+t.dataset.pflip); return paint(); }
     if (t.dataset.pacct != null) { var f = ST.pend.files[+t.dataset.pacct]; f.acct = t.value.trim().slice(0, 30) || "Checking"; reprep(+t.dataset.pacct); return paint(); }
+  });
+  document.addEventListener("input", function (e) {
+    if (!host || !e.target.hasAttribute || !e.target.hasAttribute("data-qsearch")) return;
+    var L = tpMatch(e.target.value).slice(0, 6), box = host.querySelector(".bu-qres");
+    box.innerHTML = e.target.value.trim() ? (L.length ? L.map(function (c, i) { return '<button type="button" data-act="qpick" data-cat="' + esc(c) + '" class="' + (i === 0 ? "hi" : "") + '">' + CATS[c][0] + ' ' + esc(c) + (i === 0 ? ' <small>↵ Enter</small>' : '') + '</button>'; }).join("") : '<p class="bu-note">No match. Try another word.</p>') : "";
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!host || host.hidden || !host.querySelector(".bu-qcard")) return;
+    var t = e.target;
+    if (t.hasAttribute && t.hasAttribute("data-qsearch")) { if (e.key === "Enter") { e.preventDefault(); var L = tpMatch(t.value); if (t.value.trim() && L[0]) qPick(L[0]); } else if (e.key === "Escape") { t.value = ""; host.querySelector(".bu-qres").innerHTML = ""; t.blur(); } return; }
+    if (/INPUT|SELECT|TEXTAREA/.test(t.tagName || "") || TP) return;
+    if (e.key === "/") { e.preventDefault(); var i = host.querySelector("[data-qsearch]"); if (i) i.focus(); return; }
+    if (/^[1-6]$/.test(e.key)) { var bt = host.querySelectorAll('.bu-qbtns [data-act="qpick"]')[+e.key - 1]; if (bt) { e.preventDefault(); bt.classList.add("press"); qPick(bt.dataset.cat); } return; }
+    var qc = host.querySelector(".bu-qcard").getBoundingClientRect(); if (e.key === "ArrowRight" && qc.top < window.innerHeight && qc.bottom > 0) { e.preventDefault(); var sk = host.querySelector('[data-act="qskip"]'); if (sk) sk.click(); }
   });
   var qT = null;
   document.addEventListener("input", function (e) { if (!host || !host.contains(e.target)) return; if (e.target.hasAttribute("data-q")) { ST.q = e.target.value; clearTimeout(qT); qT = setTimeout(function () { var pos = e.target.selectionStart; paint(); var i = host.querySelector("[data-q]"); if (i) { i.focus({ preventScroll: true }); try { i.setSelectionRange(pos, pos); } catch (x) {} } }, 250); } });
@@ -581,7 +676,7 @@
   document.addEventListener("pointerdown", function (e) { var c = e.target.closest && e.target.closest("[data-swipe]"); if (!c || !host || !host.contains(c)) return; drag = { c: c, x: e.clientX, dx: 0 }; c.setPointerCapture && c.setPointerCapture(e.pointerId); c.classList.add("drag"); });
   document.addEventListener("pointermove", function (e) { if (!drag) return; drag.dx = e.clientX - drag.x; var c = drag.c; c.style.transform = "translateX(" + drag.dx + "px) rotate(" + drag.dx / 18 + "deg)"; c.style.setProperty("--cut", Math.max(0, Math.min(1, -drag.dx / 120))); c.style.setProperty("--keep", Math.max(0, Math.min(1, drag.dx / 120))); });
   document.addEventListener("pointerup", function () { if (!drag) return; var d = drag; drag = null; d.c.classList.remove("drag"); if (d.dx < -110) decide(d.c.dataset.swipe, "cut", "fly-l"); else if (d.dx > 110) decide(d.c.dataset.swipe, "keep", "fly-r"); else { d.c.style.transform = ""; d.c.style.setProperty("--cut", 0); d.c.style.setProperty("--keep", 0); } });
-  document.addEventListener("keydown", function (e) { if (!host || host.hidden || !host.querySelector(".bu") || /INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ""))) return; var c = host.querySelector("[data-swipe]"); if (!c) return; var r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; if (e.key === "ArrowLeft") { e.preventDefault(); decide(c.dataset.swipe, "cut", "fly-l"); } else if (e.key === "ArrowRight") { e.preventDefault(); decide(c.dataset.swipe, "keep", "fly-r"); } });
+  document.addEventListener("keydown", function (e) { if (!host || host.hidden || !host.querySelector(".bu") || /INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ""))) return; var c = host.querySelector("[data-swipe]"); if (!c) return; var r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; var qq = host.querySelector(".bu-qcard"); if (qq) { var qr = qq.getBoundingClientRect(); if (qr.top < window.innerHeight && qr.bottom > 0) return; } if (e.key === "ArrowLeft") { e.preventDefault(); decide(c.dataset.swipe, "cut", "fly-l"); } else if (e.key === "ArrowRight") { e.preventDefault(); decide(c.dataset.swipe, "keep", "fly-r"); } });
 
   /* ---------- styles ---------- */
   function css() {
@@ -655,6 +750,18 @@
       '.bu-stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}.bu-store{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line)}.bu-store.unsure{border-color:#f59e0b88;background:#f59e0b0f}.bu-sinfo{min-width:0}.bu-sinfo b{display:block;font-size:1rem}.bu-sinfo small{display:block;color:var(--mute)}.bu-ex{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.75rem;opacity:.8}.bu-lock{color:#059669;font-size:.85rem}' +
       '.bu-tp{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,var(--panel));color:var(--ink);font:700 .88rem ' + F + ';cursor:pointer;white-space:nowrap}.bu-tp:hover{transform:translateY(-1px)}.bu-tp i{font-style:normal;color:var(--mute);font-size:.75rem}' +
       '.bu-tpop{position:absolute;z-index:9999;width:290px;padding:10px;border-radius:16px;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ddd);box-shadow:0 20px 50px #0004;font-family:' + F + ';animation:buIn .15s}.bu-tpop .bu-in{width:100%;box-sizing:border-box;margin-bottom:8px}.bu-tlist{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}.bu-tlist button{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;text-align:left;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink,#111);font:700 .9rem ' + F + ';cursor:pointer}.bu-tlist button:hover,.bu-tlist button.hi{background:#10b98122}.bu-tlist button.cur{outline:2px solid #10b98166}.bu-tlist em{font-style:normal;font-weight:600;font-size:.72rem;color:var(--mute,#777)}.bu-tpop small{display:block;margin-top:6px;color:var(--mute,#777);font-size:.72rem}' +
+      '.bu-mbarwrap{display:flex;align-items:center;gap:12px;margin:0 0 14px}.bu-mbarwrap>span{font-weight:800;white-space:nowrap}.bu-mpills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.bu-mpills button{flex:none;padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:800 .88rem ' + F + ';cursor:pointer}.bu-mpills button.on{background:#059669;border-color:#059669;color:#fff}' +
+      '.bu-allgood{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:#10b98114;border:1px solid #10b98144;font-weight:700}' +
+      '.bu-alerts{border:2px solid #ef444466;background:linear-gradient(135deg,#ef44440d,var(--panel))}.bu-ahead{display:flex;width:100%;align-items:center;gap:14px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;padding:0;font-family:' + F + '}.bu-ahead b{font-size:1.15rem}.bu-ahead small{display:block;color:var(--mute);font-weight:600}.bu-ahead i{margin-left:auto;font-style:normal;color:var(--mute)}' +
+      '.bu-bell{position:relative;font-size:1.8rem;animation:buRing 1.6s ease 2}.bu-bell b{position:absolute;top:-6px;right:-10px;min-width:22px;height:22px;border-radius:11px;background:#ef4444;color:#fff;font-size:.75rem!important;display:grid;place-items:center;padding:0 5px}@keyframes buRing{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}50%{transform:rotate(0)}}' +
+      '.bu-alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px;margin-top:14px}.bu-alert{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);animation:buIn .3s both}.bu-alert>i{font-style:normal;font-size:1.8rem}.bu-alert small{display:block;font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#dc2626}.bu-alert p{margin:4px 0 0;color:var(--mute);font-size:.88rem;line-height:1.4}.bu-abtns{display:flex;flex-direction:column;gap:6px}.bu-abtns .bu-btn{padding:8px 12px;font-size:.85rem;white-space:nowrap}' +
+      '.bu-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:4px;border-radius:11px;background:#ef4444;color:#fff;font-size:.75rem}' +
+      '.bu-qs{max-width:760px;margin:10px auto 0}.bu-qtop{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;color:var(--mute);margin-bottom:12px}.bu-qtop b{color:var(--ink);font-size:1.2rem}.bu-qtop .bu-prog{margin:0}' +
+      '.bu-qcard{padding:22px;border-radius:24px;border:2px solid var(--line);background:var(--panel);box-shadow:0 14px 34px #0001;animation:buPop .25s;transition:transform .18s,opacity .18s}.bu-qcard.out{transform:translateX(-60px);opacity:0}.bu-qmeta{display:flex;gap:12px;align-items:center;color:var(--mute);font-weight:700}.bu-qmeta b{margin-left:auto;font-size:1.6rem;color:var(--ink)}.bu-qcard h3{margin:6px 0 2px;font:800 1.8rem ' + F + '}.bu-qdesc{margin:0;color:var(--mute);font-size:.85rem;word-break:break-word}.bu-qguess{margin:14px 0 10px;font-weight:600}' +
+      '.bu-qbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bu-qbtns button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px;border-radius:18px;border:2px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 9%,var(--panel));color:var(--ink);font:800 .98rem ' + F + ';cursor:pointer;transition:transform .12s}.bu-qbtns button:hover{transform:translateY(-3px)}.bu-qbtns button span{font-size:1.8rem}.bu-qbtns button.guess{border-width:3px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}.bu-qbtns small{font-size:.75rem;color:#059669}.bu-qbtns kbd,.bu-note kbd{position:absolute;top:8px;left:10px;font:800 .72rem ' + F + ';padding:1px 6px;border-radius:6px;background:var(--line);color:var(--mute)}.bu-note kbd{position:static}.bu-qbtns button.press{transform:scale(.94)}' +
+      '.bu-qsearch{margin:12px 0}.bu-qsearch .bu-in{width:100%}.bu-qres{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bu-qres button{padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 .9rem ' + F + ';cursor:pointer}.bu-qres button.hi{background:#059669;border-color:#059669;color:#fff}.bu-qres small{opacity:.8}' +
+      '.bu-qdone{text-align:center;padding:30px}.bu-qdone div{font-size:3.6rem;animation:buPop .5s}.bu-qdone h3{font:800 1.5rem ' + F + ';margin:6px 0}' +
+      '@media(max-width:760px){.bu-qbtns{grid-template-columns:1fr 1fr}.bu-alist{grid-template-columns:1fr}.bu-alert{grid-template-columns:34px 1fr}.bu-abtns{grid-column:1/3;flex-direction:row}}' +
       '.bu-conf{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}.bu-conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:buFall 2.2s ease-in forwards}@keyframes buFall{to{top:105%;transform:rotate(720deg) translateX(40px)}}' +
       '@media(max-width:760px){.bu-type{grid-template-columns:26px 1fr 60px;}.bu-type .bu-tbar{grid-column:1/4;order:5}.bu-type small{display:none}.bu-types{grid-template-columns:1fr}.bu-jar{width:140px;height:130px}}' +
       '@media(max-width:760px){.bu-hero{padding:22px 18px}.bu-card{padding:18px 14px}.bu-grid2{grid-template-columns:1fr}.bu-split{grid-template-columns:1fr;justify-items:center}.bu-scanhead{grid-template-columns:1fr}.bu-goals{grid-template-columns:1fr}.bu-503{grid-template-columns:60px 1fr 44px}.bu-503 small{display:none}}' +
