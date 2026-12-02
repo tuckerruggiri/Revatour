@@ -274,7 +274,7 @@
   }
   function paint() {
     if (!host || !ST.loaded) return;
-    var b = host.querySelector(".bu-body"), has = ST.tx.length > 0;
+    tpClose(); var b = host.querySelector(".bu-body"), has = ST.tx.length > 0;
     b.innerHTML = (ST.demo ? '<div class="bu-demo">🧪 You’re playing with <b>sample data</b>. Nothing is saved. <button type="button" class="bu-link" data-act="demo-off">Use my own data</button></div>' : '') +
       hero(has) + (has ? glance() + game() + subsView() + addsUp() : '') +
       '<div class="bu-more"><button type="button" class="bu-pill' + (ST.showAdd || !has ? " on" : "") + '" data-act="toggle-add">📥 Add or update transactions</button>' + (has ? '<button type="button" class="bu-pill' + (ST.showTx ? " on" : "") + '" data-act="toggle-tx">🧾 See all transactions</button><button type="button" class="bu-pill" data-act="whatif">🔮 What If…</button>' : '') + '</div>' +
@@ -327,12 +327,75 @@
     return '<section class="bu-card bu-adds"><h2>What it adds up to 🚀</h2>' + (s ? '<div class="bu-ups">' + t("Every month", s) + t("Every year", s * 12) + t("5 years, invested", fv(s, 5, 7), "you put in " + $m(s * 60, 0)) + t("10 years, invested", fv(s, 10, 7), "you put in " + $m(s * 120, 0)) + t("30 years, invested", fv(s, 30, 7), "you put in " + $m(s * 360, 0)) + '</div>' + (comp.length ? '<div class="bu-comps">' + comp.map(function (c) { return '<span><i>' + c[0] + '</i>' + c[1] + '</span>'; }).join("") + '</div>' : '') + '<p class="bu-note">“Invested” assumes 7% a year. Real markets go up and down; this is for planning, not financial advice.</p>'
       : '<p class="bu-lead">Cut or switch off something above and watch this fill up. 👆</p>') + '</section>';
   }
-  function txPanel() {
-    var q = ST.q.toLowerCase(), L = ST.tx.filter(function (t) { return !q || (t.descr + " " + t.cat).toLowerCase().indexOf(q) > -1; });
-    var ask = ST.ask ? (function () { var tx = ST.tx.filter(function (x) { return x.id === ST.ask.id; })[0]; return tx ? '<div class="bu-ask">Always put <b>' + esc(nice(mkey(tx.descr))) + '</b> in <b>' + esc(ST.ask.cat) + '</b>? <button class="bu-btn" type="button" data-act="always">Yes, always</button><button class="bu-btn ghost" type="button" data-act="askno">Just this one</button></div>' : ""; })() : "";
-    return '<section class="bu-card"><h2>All transactions 🧾</h2><input class="bu-in" data-q placeholder="🔎 Search: Amazon, Uber, rent…" value="' + esc(ST.q) + '" style="width:100%;margin-bottom:10px">' + ask + '<p class="bu-note">' + L.length + ' transactions. Wrong type? Change it and it updates everywhere.</p><div class="bu-tw"><table class="bu-t"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th class="r">Amount</th></tr></thead><tbody>' +
-      L.slice(0, 400).map(function (t) { return '<tr><td>' + t.d.slice(5) + '</td><td class="bu-desc">' + esc(t.descr) + '</td><td><select data-tcat="' + esc(t.id) + '">' + CAT_LIST.map(function (c) { return '<option' + (c === t.cat ? " selected" : "") + '>' + CATS[c][0] + ' ' + esc(c) + '</option>'; }).join("") + '</select></td><td class="r ' + (t.amt > 0 ? "bu-g" : "") + '">' + $m(t.amt) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
+  function stores() {
+    var by = {};
+    ST.tx.forEach(function (t) { var k = mkey(t.descr); var o = by[k] = by[k] || { key: k, n: 0, tot: 0, cats: {}, ex: t.descr }; o.n++; o.tot += t.amt; o.cats[t.cat] = (o.cats[t.cat] || 0) + 1; });
+    return Object.keys(by).map(function (k) { var o = by[k], cs = Object.keys(o.cats).sort(function (a, b) { return o.cats[b] - o.cats[a]; }); o.cat = cs[0]; o.mixed = cs.length > 1; o.set = !!((ST.D.rules || {})[k]); return o; });
   }
+  function tpBtn(kind, id, cat) { var c = CATS[cat] ? cat : "Other"; return '<button type="button" class="bu-tp" data-tp="' + kind + '|' + esc(id) + '" data-cur="' + esc(c) + '" style="--c:' + CATS[c][2] + '"><span>' + CATS[c][0] + ' ' + esc(c) + '</span><i>▾</i></button>'; }
+  function txPanel() {
+    var q = ST.q.toLowerCase(), byStore = ST.txMode !== "all";
+    var head = '<section class="bu-card"><div class="bu-row between"><div><h2>Sort your spending 🧾</h2><p class="bu-note">' + (byStore ? 'Pick a type for a store once and every purchase from it is fixed, now and in future uploads. Tip: click a type, then just start typing (“gym”, “food”, “uber”…) and press Enter.' : 'Changing one here fixes just that purchase. Use “By store” to fix them all at once.') + '</p></div><div class="bu-seg2"><button type="button" data-act="txmode" data-v="store" class="' + (byStore ? "on" : "") + '">🏪 By store</button><button type="button" data-act="txmode" data-v="all" class="' + (byStore ? "" : "on") + '">🧾 Every purchase</button></div></div>' +
+      '<input class="bu-in" data-q placeholder="🔎 Search: Amazon, Uber, rent…" value="' + esc(ST.q) + '" style="width:100%;margin:6px 0 10px">';
+    if (byStore) {
+      var L = stores().filter(function (o) { return !q || (nice(o.key) + " " + o.ex + " " + o.cat).toLowerCase().indexOf(q) > -1; })
+        .sort(function (a, b) { var ua = a.cat === "Other" ? 0 : 1, ub = b.cat === "Other" ? 0 : 1; return (ua - ub) || (b.n - a.n); });
+      return head + '<p class="bu-note">' + L.length + ' stores · ones we couldn’t sort (📦 Other) are at the top.</p><div class="bu-stores">' + L.slice(0, 300).map(function (o) {
+        return '<div class="bu-store' + (o.cat === "Other" ? " unsure" : "") + '"><div class="bu-sinfo"><b>' + esc(nice(o.key)) + (o.set ? ' <span class="bu-lock" title="You picked this">✓</span>' : '') + '</b><small>' + o.n + ' purchase' + (o.n > 1 ? "s" : "") + ' · ' + $m(Math.abs(o.tot), 0) + (o.mixed ? ' · mixed types' : '') + '</small><small class="bu-ex">' + esc(o.ex) + '</small></div>' + tpBtn("store", o.key, o.cat) + '</div>'; }).join("") + '</div></section>';
+    }
+    var T = ST.tx.filter(function (t) { return !q || (t.descr + " " + t.cat).toLowerCase().indexOf(q) > -1; });
+    return head + '<p class="bu-note">' + T.length + ' purchases.</p><div class="bu-tw"><table class="bu-t"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th class="r">Amount</th></tr></thead><tbody>' +
+      T.slice(0, 400).map(function (t) { return '<tr><td>' + t.d.slice(5) + '</td><td class="bu-desc">' + esc(t.descr) + '</td><td>' + tpBtn("tx", t.id, t.cat) + '</td><td class="r ' + (t.amt > 0 ? "bu-g" : "") + '">' + $m(t.amt) + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
+  }
+  /* type picker: click, type to jump, Enter to pick */
+  var SYN = { "Income": "pay paycheck salary deposit wages", "Refund": "return credit back", "Housing": "rent mortgage home apartment hoa landlord", "Utilities": "electric water power energy gas heat bill sewer trash", "Phone & internet": "cell mobile wifi cable internet phone tv",
+    "Groceries": "food grocery supermarket market costco", "Gas & auto": "car fuel gasoline repair oil auto vehicle", "Insurance": "car home life renters", "Health & fitness": "gym doctor medical pharmacy dentist workout fitness", "Education & loans": "school student loan tuition class",
+    "Taxes": "irs tax", "Dining out": "restaurant food eat lunch dinner bar drinks", "Food delivery": "doordash ubereats takeout grubhub food", "Coffee": "cafe starbucks dunkin", "Shopping": "amazon store clothes target stuff walmart",
+    "Subscriptions": "streaming netflix membership app monthly", "Entertainment": "movies fun concert tickets games events", "Travel": "flight hotel airbnb trip vacation airline", "Rides & transit": "uber lyft taxi train subway bus parking toll",
+    "Betting & gaming": "bets casino sportsbook gambling lottery draftkings fanduel", "Personal care": "hair salon barber nails beauty", "Giving": "gift donation charity church", "Cash & ATM": "cash atm withdrawal",
+    "Fees": "fee charge overdraft interest penalty", "Other": "misc unknown", "Investing": "stocks brokerage roth ira fidelity invest", "Savings": "save savings", "Transfer": "zelle venmo move transfer paypal", "Card payment": "credit card payment bill" };
+  function tpMatch(q) {
+    q = q.trim().toLowerCase(); if (!q) return CAT_LIST.slice();
+    return CAT_LIST.map(function (c) { var n = c.toLowerCase(), s = (SYN[c] || "").split(" "), sc = 0;
+      if (n.indexOf(q) === 0) sc = 100; else if (n.split(/[\s&]+/).some(function (w) { return w.indexOf(q) === 0; })) sc = 80; else if (n.indexOf(q) > -1) sc = 60; else if (s.indexOf(q) > -1) sc = 50; else if (s.some(function (w) { return w.indexOf(q) === 0; })) sc = 40; else if (s.some(function (w) { return w.indexOf(q) > -1; })) sc = 20;
+      return [c, sc]; }).filter(function (x) { return x[1]; }).sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return x[0]; });
+  }
+  var TP = null;
+  function tpClose() { if (TP && TP.el) TP.el.remove(); TP = null; }
+  function tpOpen(btn) {
+    tpClose();
+    var r = btn.getBoundingClientRect(), el = document.createElement("div"); el.className = "bu-tpop";
+    el.innerHTML = '<input class="bu-in" placeholder="Type to find… (gym, food, uber)" autocomplete="off"><div class="bu-tlist"></div><small>↑ ↓ to move · Enter to pick · Esc to close</small>';
+    document.body.appendChild(el);
+    var top = r.bottom + window.scrollY + 6, left = Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - 300);
+    el.style.top = top + "px"; el.style.left = Math.max(8, left) + "px";
+    TP = { el: el, btn: btn, idx: 0, list: [] };
+    var inp = el.querySelector("input"); inp.focus();
+    tpList("");
+    inp.addEventListener("input", function () { TP.idx = 0; tpList(inp.value); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); TP.idx = Math.min(TP.list.length - 1, TP.idx + 1); tpList(inp.value, true); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); TP.idx = Math.max(0, TP.idx - 1); tpList(inp.value, true); }
+      else if (e.key === "Enter") { e.preventDefault(); if (TP.list[TP.idx]) tpPick(TP.list[TP.idx]); }
+      else if (e.key === "Escape" || e.key === "Tab") { tpClose(); }
+    });
+  }
+  function tpList(q, keep) {
+    var cur = TP.btn.dataset.cur; TP.list = tpMatch(q); if (!keep && !q) TP.idx = Math.max(0, TP.list.indexOf(cur));
+    var box = TP.el.querySelector(".bu-tlist");
+    box.innerHTML = TP.list.length ? TP.list.map(function (c, i) { return '<button type="button" data-tpick="' + esc(c) + '" class="' + (i === TP.idx ? "hi " : "") + (c === cur ? "cur" : "") + '"><span>' + CATS[c][0] + '</span>' + esc(c) + '<em>' + (CATS[c][1] === "need" ? "must-have" : CATS[c][1] === "want" ? "extra" : CATS[c][1] === "save" ? "saving" : CATS[c][1] === "skip" ? "not spending" : "money in") + '</em></button>'; }).join("") : '<p class="bu-note">No match. Try another word.</p>';
+    var hi = box.querySelector(".hi"); if (hi) hi.scrollIntoView({ block: "nearest" });
+  }
+  function tpPick(cat) {
+    var p = TP.btn.dataset.tp.split("|"), kind = p[0], id = p.slice(1).join("|"); tpClose();
+    if (kind === "store") setStoreCat(id, cat); else setCat(id, cat, false);
+  }
+  document.addEventListener("click", function (e) {
+    var pk = e.target.closest && e.target.closest("[data-tpick]"); if (pk && TP) { tpPick(pk.dataset.tpick); return; }
+    if (TP && !e.target.closest(".bu-tpop")) { var same = e.target.closest("[data-tp]") === TP.btn; tpClose(); if (same) return; }
+    var b = e.target.closest && e.target.closest("[data-tp]"); if (b && host && host.contains(b)) tpOpen(b);
+  });
+  window.addEventListener("resize", tpClose);
   function addPanel() {
     var pend = ST.pend;
     return '<div class="bu-grid2"><section class="bu-card"><h2>📄 Upload your bank file</h2><p class="bu-note">Bank of America checking, savings or credit card (most other banks work too). Duplicates are skipped.</p>' +
@@ -437,6 +500,13 @@
     if (!ST.demo) Promise.all(targets.slice(0, 200).map(function (x) { return API().txUpdate(x.id, { cat: cat }); })).catch(function (e) { toast(tableMsg(e)); });
     if (always) toast("Got it: " + nice(mkey(t.descr)) + " → " + cat + " (" + targets.length + ")"); paint();
   }
+  function setStoreCat(k, cat) {
+    ST.D.rules = ST.D.rules || {}; ST.D.rules[k] = cat; saveD();
+    var targets = ST.tx.filter(function (x) { return mkey(x.descr) === k; });
+    targets.forEach(function (x) { x.cat = cat; });
+    if (!ST.demo && targets.length) API().txUpsert(targets.map(function (x) { return { id: x.id, d: x.d, descr: x.descr, amt: x.amt, cat: x.cat, acct: x.acct || null, src: x.src || null, note: x.note || null }; })).catch(function (e) { toast(tableMsg(e)); });
+    toast(CATS[cat][0] + " " + nice(k) + " → " + cat + (targets.length > 1 ? " (all " + targets.length + ")" : "")); paint();
+  }
   function autoBudgets(S) {
     var avg = S.avg, dec = ST.D.decisions || {}, B = {};
     Object.keys(avg.cats).forEach(function (c) { if (!/need|want/.test(CATS[c] ? CATS[c][1] : "")) return; B[c] = avg.cats[c]; });
@@ -483,6 +553,7 @@
     if (a === "whatif") { var w = document.getElementById("navwhatif"); if (w) w.click(); return; }
     if (a === "demo-on") { ST.real = { tx: ST.tx, D: ST.D }; ST.demo = true; ST.D = defaults(); ST.tx = demoData(); ST.lastSave = 0; ST.showAdd = false; toast("🧪 Sample data loaded. Start swiping!"); return paint(); }
     if (a === "demo-off") { ST.demo = false; if (ST.real) { ST.tx = ST.real.tx; ST.D = ST.real.D; } ST.lastSave = 0; if (!ST.tx.length) ST.showAdd = true; return paint(); }
+    if (a === "txmode") { ST.txMode = el.dataset.v; return paint(); }
     if (a === "always") { var k = ST.ask; ST.ask = null; if (k) setCat(k.id, k.cat, true); return; }
     if (a === "askno") { ST.ask = null; return paint(); }
     if (a === "import") return doImport();
@@ -580,6 +651,10 @@
       '.bu-adds h2{margin-bottom:12px}.bu-ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.bu-up{padding:16px;border-radius:18px;background:linear-gradient(160deg,#10b98122,transparent);border:1px solid #10b98144;animation:buIn .4s both}.bu-up small{display:block;font-weight:800;color:var(--mute);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}.bu-up b{display:block;font-size:1.8rem;color:#059669}.bu-up em{font-style:normal;font-size:.8rem;color:var(--mute)}' +
       '.bu-comps{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.bu-comps span{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:99px;background:#facc1526;font-weight:700}.bu-comps i{font-style:normal;font-size:1.2rem}' +
       '.bu-more{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}.bu-pill{padding:12px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:800 .95rem ' + F + ';cursor:pointer}.bu-pill.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}.bu-link.danger{color:#dc2626}' +
+      '.bu-seg2{display:flex;gap:4px;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.bu-seg2 button{padding:9px 16px;border:0;border-radius:99px;background:transparent;color:var(--ink);font:800 .9rem ' + F + ';cursor:pointer}.bu-seg2 button.on{background:var(--panel);box-shadow:0 2px 8px #0002}' +
+      '.bu-stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}.bu-store{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line)}.bu-store.unsure{border-color:#f59e0b88;background:#f59e0b0f}.bu-sinfo{min-width:0}.bu-sinfo b{display:block;font-size:1rem}.bu-sinfo small{display:block;color:var(--mute)}.bu-ex{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.75rem;opacity:.8}.bu-lock{color:#059669;font-size:.85rem}' +
+      '.bu-tp{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,var(--panel));color:var(--ink);font:700 .88rem ' + F + ';cursor:pointer;white-space:nowrap}.bu-tp:hover{transform:translateY(-1px)}.bu-tp i{font-style:normal;color:var(--mute);font-size:.75rem}' +
+      '.bu-tpop{position:absolute;z-index:9999;width:290px;padding:10px;border-radius:16px;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ddd);box-shadow:0 20px 50px #0004;font-family:' + F + ';animation:buIn .15s}.bu-tpop .bu-in{width:100%;box-sizing:border-box;margin-bottom:8px}.bu-tlist{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}.bu-tlist button{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;text-align:left;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink,#111);font:700 .9rem ' + F + ';cursor:pointer}.bu-tlist button:hover,.bu-tlist button.hi{background:#10b98122}.bu-tlist button.cur{outline:2px solid #10b98166}.bu-tlist em{font-style:normal;font-weight:600;font-size:.72rem;color:var(--mute,#777)}.bu-tpop small{display:block;margin-top:6px;color:var(--mute,#777);font-size:.72rem}' +
       '.bu-conf{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}.bu-conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:buFall 2.2s ease-in forwards}@keyframes buFall{to{top:105%;transform:rotate(720deg) translateX(40px)}}' +
       '@media(max-width:760px){.bu-type{grid-template-columns:26px 1fr 60px;}.bu-type .bu-tbar{grid-column:1/4;order:5}.bu-type small{display:none}.bu-types{grid-template-columns:1fr}.bu-jar{width:140px;height:130px}}' +
       '@media(max-width:760px){.bu-hero{padding:22px 18px}.bu-card{padding:18px 14px}.bu-grid2{grid-template-columns:1fr}.bu-split{grid-template-columns:1fr;justify-items:center}.bu-scanhead{grid-template-columns:1fr}.bu-goals{grid-template-columns:1fr}.bu-503{grid-template-columns:60px 1fr 44px}.bu-503 small{display:none}}' +
