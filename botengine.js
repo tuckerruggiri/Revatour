@@ -23,6 +23,9 @@
     vwapGapR: 1, vwapGapAtr: 3,                   // skip when the entry is closer to VWAP than the bigger of: this many R (trigger range) or this many average 2-min candles
     noLongExt: true, extAtr: 4, lhNeed: 2, lhLook: 40, lhBars: 10, // no long when price is > extAtr average candles above VWAP AND lhNeed lower highs in a row formed in the last lhLook candles
     noShortExt: false,                            // mirror for shorts (extended below VWAP + higher lows), off unless switched on
+    reShortPivot: true,                           // after a short, no new short until price trades above a pivot (swing) high that formed after that short
+    reLongPivot: false,                           // mirror for longs: no new long until price trades below a pivot low (off unless switched on)
+    noLongExtHard: true, extHard: 6,              // no longs at all when price is this many average candles above VWAP (no matter what)
     shortNeedEma: false,                          // (off by Tucker's call) short trigger candle must touch the 9 EMA or be above it
     longNeedEma: false,                           // mirror for longs (low ≤ 9 EMA), off unless switched on
     offset: 0.02, chase: 0.05,
@@ -133,6 +136,7 @@
     else if ((long || !noV) && (c.vwapGapR > 0 || c.vwapGapAtr > 0) && Math.abs(entry - k.vwap) < Math.max((c.vwapGapR || 0) * t.rng, (c.vwapGapAtr || 0) * atr)) {
       var need = Math.max((c.vwapGapR || 0) * t.rng, (c.vwapGapAtr || 0) * atr);
       t.ok = false; t.why = "Too close to VWAP ($" + Math.abs(entry - k.vwap).toFixed(2) + " away, needs $" + need.toFixed(2) + " = " + ((c.vwapGapAtr || 0) * atr >= (c.vwapGapR || 0) * t.rng ? c.vwapGapAtr + " average candles" : c.vwapGapR + "R") + ")"; }
+    else if (long && c.noLongExtHard && ext >= c.extHard) { t.ok = false; t.why = "Too extended above VWAP (" + ext.toFixed(1) + " average candles, limit " + c.extHard + "): no longs"; }
     else if (long && c.noLongExt && ext >= c.extAtr && (stalling(this.K, i, c.lhBars, true) || stepping(this.K, i, c.lhNeed, c.lhLook, true))) { t.ok = false; t.why = "Extended above VWAP (" + ext.toFixed(1) + " candles) with lower highs forming: no longs"; }
     else if (!long && c.noShortExt && ext >= c.extAtr && (stalling(this.K, i, c.lhBars, false) || stepping(this.K, i, c.lhNeed, c.lhLook, false))) { t.ok = false; t.why = "Extended below VWAP (" + ext.toFixed(1) + " candles) with higher lows forming: no shorts"; }
     else if (!noV && !long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Short below VWAP"; }
@@ -166,6 +170,17 @@
     for (var j = i - n + 1; j <= i; j++) a = Math.max(a, hi ? K[j].h : -K[j].l);
     for (j = i - 2 * n + 1; j <= i - n; j++) b = Math.max(b, hi ? K[j].h : -K[j].l);
     return a < b - 1e-9;
+  }
+  // After a trade on `side` entered on candle e: still locked on candle i unless price has since broken a pivot formed after e
+  // (short: a high above a swing high; long: a low below a swing low). A swing high = a high above the candle before and not below the candle after.
+  function stillLocked(K, e, i, side) {
+    var hi = side === "S", piv = null;
+    for (var j = e + 1; j <= i; j++) {
+      if (piv != null && (hi ? K[j].h > piv + 1e-9 : K[j].l < piv - 1e-9)) return false;
+      var p = j - 1;
+      if (p > e && p > 0) { var a = K[p - 1], b = K[p], cc = K[j]; if (hi ? (b.h > a.h && b.h >= cc.h) : (b.l < a.l && b.l <= cc.l)) piv = hi ? b.h : b.l; }
+    }
+    return true;
   }
   function shares(c, t) { var n = Math.floor(c.risk / t.R); if (c.maxDollars > 0) n = Math.min(n, Math.floor(c.maxDollars / t.entry)); return n; }
   // shares for T1 / T2 / trail: 70% / 15% / 15% by default (T1 rounds to the nearest share, the rest is split with any odd share going to the trail)
@@ -238,13 +253,16 @@
   /* The detector watches EVERY candle, even while a trade is open, so a turn that forms during (or on the exit candle of) a trade
      is not lost. A trigger can only be taken once the previous trade on this stock has closed. */
   function runDay(K, c) {
-    var det = new Detector(K, c), trades = [], busy = 0;
+    var det = new Detector(K, c), trades = [], busy = 0, last = { S: null, L: null };
+    function skip(i, why) { var ev = det.events[det.events.length - 1]; if (ev && ev.i === i) { ev.kind = "skip"; ev.why = why; } }
     for (var i = 1; i < K.length; i++) {
       var t = det.step(i);
       if (!t || !t.ok) continue;
-      if (i < busy) { var ev = det.events[det.events.length - 1]; if (ev && ev.i === i) { ev.kind = "skip"; ev.why = "Still in the last trade on this stock"; } continue; }
+      if (i < busy) { skip(i, "Still in the last trade on this stock"); continue; }
+      if (t.side === "S" && c.reShortPivot && last.S != null && stillLocked(K, last.S, i, "S")) { skip(i, "Already shorted: price must break above a pivot high before another short"); continue; }
+      if (t.side === "L" && c.reLongPivot && last.L != null && stillLocked(K, last.L, i, "L")) { skip(i, "Already long: price must break below a pivot low before another long"); continue; }
       var tr = simulate(K, t, c);
-      if (tr) { trades.push(tr); det.events.push({ i: tr.ei, side: tr.side, kind: "entry" }); busy = tr.xi; }
+      if (tr) { trades.push(tr); det.events.push({ i: tr.ei, side: tr.side, kind: "entry" }); busy = tr.xi; last[tr.side] = tr.ei; }
     }
     return { trades: trades, events: det.events };
   }
@@ -309,5 +327,5 @@
     return { p50: out[Math.floor(out.length * 0.5)] || 0, p95: out[Math.floor(out.length * 0.95)] || 0, max: out[out.length - 1] || 0 };
   }
 
-  root.BotEngine = { stalling: stalling, stepping: stepping, avgRange: avgRange, DEF: DEF, allowed: allowed, levels: levels, cfgOf: cfgOf, prep: prep, byDay: byDay, etParts: etParts, shape: shape, NAMES: NAMES, Detector: Detector, simulate: simulate, runDay: runDay, backtest: backtest, stats: stats, monteCarlo: monteCarlo, shares: shares, split: split, r2: r2 };
+  root.BotEngine = { stillLocked: stillLocked, stalling: stalling, stepping: stepping, avgRange: avgRange, DEF: DEF, allowed: allowed, levels: levels, cfgOf: cfgOf, prep: prep, byDay: byDay, etParts: etParts, shape: shape, NAMES: NAMES, Detector: Detector, simulate: simulate, runDay: runDay, backtest: backtest, stats: stats, monteCarlo: monteCarlo, shares: shares, split: split, r2: r2 };
 })(typeof window !== "undefined" ? window : globalThis);
