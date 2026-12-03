@@ -7,7 +7,7 @@
    LONG:  the mirror: a run of lower lows → first candle that makes a new high → a red candle → a trigger with a HIGHER LOW →
           buy when the next candle breaks the trigger high by 2 cents. Stop 2 cents below the trigger.
    R for targets = the trigger candle's range, measured from the trigger's low (short) / high (long). Only entry & stop get the 2¢.
-   Management: price 0.5R past the trigger → stop to the middle of the trigger candle · T1 0.7R (70%) then stop to breakeven · T2 1.8R (15%) · last 15% trails the previous candle's close. */
+   Management: stop stays put until T1 (the old 0.5R stop move is off) · T1 0.7R (70%) then stop to breakeven · T2 1.8R (15%) · last 15% trails the previous candle's close. */
 (function (root) {
   "use strict";
   var DEF = {
@@ -17,11 +17,11 @@
     runMin: 0, win: 5, pbTrig: true, openHigh: true, openNoVwap: true,
     shp: { hammer: true, inv: true, doji: true, inside: true },              // (old, kept so saved settings still load)
     shpL: { hammer: true, inv: false, doji: true, inside: true },            // longs: hammer, doji or inside bar, never an inverted hammer
-    shpS: { hammer: true, inv: true, doji: true, inside: true },             // shorts
+    shpS: { hammer: false, inv: true, doji: true, inside: true },            // shorts: inverted hammer, doji or inside bar, never a normal hammer
     dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.10,
     roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
     offset: 0.02, chase: 0.05,
-    halfAt: 0.5, t1: 0.7, t2: 1.8, trail: true, p1: 0.70, p2: 0.15,      // 70% off at T1, 15% at T2, last 15% trails
+    halfAt: 0.5, useHalf: false, t1: 0.7, t2: 1.8, trail: true, p1: 0.70, p2: 0.15,      // 70% off at T1, 15% at T2, last 15% trails
     maxOpen: 3, minShares: 3, maxDollars: 8000,
     slip: 0.02, stopSlip: 0.02, fees: true, tie: "path"
   };
@@ -60,6 +60,7 @@
     if (A.hammer && isHam) return "hammer";
     if (A.inv && isInv) return "inv";
     if (side === "L" && isInv) return null;                           // never go long on (or above) an inverted hammer
+    if (side === "S" && isHam) return null;                           // never short under a normal hammer
     if (A.doji && big && body <= c.dojiBody * rg) return "doji";
     if (A.inside && isInside) return "inside";
     return null;
@@ -184,7 +185,7 @@
           if (done) return; var L = x[1], crossed = goingUp ? (a < L - 1e-9 || a === L) && z >= L - 1e-9 : (a > L + 1e-9 || a === L) && z <= L + 1e-9;
           if (!crossed) return;
           if (x[0] === "stop") { out(rem(), stop - d * c.stopSlip, trailOn ? "Trail stop" : beDone ? "Breakeven stop" : half ? "Half stop (−0.5R)" : "Stop", j); left = [0, 0, 0]; done = true; }
-          else if (x[0] === "half" && !half) { half = true; stop = long ? Math.max(stop, LV.halfStop) : Math.min(stop, LV.halfStop); }
+          else if (x[0] === "half" && !half && c.useHalf) { half = true; stop = long ? Math.max(stop, LV.halfStop) : Math.min(stop, LV.halfStop); }
           else if (x[0] === "t1" && !t1Done) { t1Done = true; out(left[0], t1, "T1 " + c.t1 + "R", j); left[0] = 0; beDone = true; stop = long ? Math.max(stop, t.entry) : Math.min(stop, t.entry); }
           else if (x[0] === "t2" && t1Done && !t2Done) { t2Done = true; out(left[1], t2, "T2 " + c.t2 + "R", j); left[1] = 0; if (c.trail) trailOn = true; else { out(left[2], t2, "T2 " + c.t2 + "R", j); left[2] = 0; } } // trail starts when price reaches T2, even if the T2 piece had 0 shares
         });
