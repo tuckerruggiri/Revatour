@@ -23,6 +23,8 @@
     vwapGapR: 1,                                  // skip longs and shorts when the entry is less than this many R from VWAP (R = trigger range)
     noLongExt: true, extAtr: 4, lhNeed: 2, lhLook: 40, // no long when price is > extAtr average candles above VWAP AND lhNeed lower highs in a row formed in the last lhLook candles
     noShortExt: false,                            // mirror for shorts (extended below VWAP + higher lows), off unless switched on
+    shortNeedEma: true,                           // short trigger candle must touch the 9 EMA (high ≥ 9 EMA) or be above it, never entirely below
+    longNeedEma: false,                           // mirror for longs (low ≤ 9 EMA), off unless switched on
     offset: 0.02, chase: 0.05,
     halfAt: 0.5, useHalf: false, t1: 0.7, t2: 1.8, trail: true, p1: 0.70, p2: 0.15,      // 70% off at T1, 15% at T2, last 15% trails
     maxOpen: 3, minShares: 3, maxDollars: 8000,
@@ -126,6 +128,8 @@
     var room = long ? (k.vwap - entry) : (entry - k.vwap), noV = st.open && c.openNoVwap;
     var gapR = t.rng > 0 ? Math.abs(entry - k.vwap) / t.rng : 99, atr = avgRange(this.K, i), ext = atr > 0 ? (long ? (k.c - k.vwap) : (k.vwap - k.c)) / atr : 0;
     if (k.min < c.start || k.min >= c.lastEntry) { t.ok = false; t.why = "Outside trading hours"; }
+    else if (!long && c.shortNeedEma && k.ema != null && k.h < k.ema - 1e-9) { t.ok = false; t.why = "Whole candle below the 9 EMA (high " + k.h.toFixed(2) + " < 9 EMA " + k.ema.toFixed(2) + "): never short under it"; }
+    else if (long && c.longNeedEma && k.ema != null && k.l > k.ema + 1e-9) { t.ok = false; t.why = "Whole candle above the 9 EMA: no long"; }
     else if (!noV && c.vwapGapR > 0 && gapR < c.vwapGapR) { t.ok = false; t.why = "Too close to VWAP (" + gapR.toFixed(1) + "R away, needs " + c.vwapGapR + "R)"; }
     else if (long && c.noLongExt && ext >= c.extAtr && stepping(this.K, i, c.lhNeed, c.lhLook, true)) { t.ok = false; t.why = "Extended above VWAP (" + ext.toFixed(1) + " candles) with lower highs forming: no longs"; }
     else if (!long && c.noShortExt && ext >= c.extAtr && stepping(this.K, i, c.lhNeed, c.lhLook, false)) { t.ok = false; t.why = "Extended below VWAP (" + ext.toFixed(1) + " candles) with higher lows forming: no shorts"; }
