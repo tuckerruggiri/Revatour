@@ -14,7 +14,9 @@
     gapMin: 2.5, avgVolMin: 300000, priceMin: 10, priceMax: 0,
     doL: true, doS: true,
     runMin: 0, win: 5, pbTrig: true, openHigh: true, openNoVwap: true,
-    shp: { hammer: true, inv: true, doji: true, inside: true },
+    shp: { hammer: true, inv: true, doji: true, inside: true },              // (old, kept so saved settings still load)
+    shpL: { hammer: true, inv: false, doji: false, inside: false },          // longs: only a normal hammer can be the trigger
+    shpS: { hammer: true, inv: true, doji: true, inside: true },             // shorts
     dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04,
     roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
     offset: 0.02, chase: 0.05,
@@ -22,7 +24,7 @@
     maxOpen: 3, minShares: 3, maxDollars: 8000,
     slip: 0.02, stopSlip: 0.02, fees: true, tie: "path"
   };
-  function cfgOf(c) { var o = JSON.parse(JSON.stringify(DEF)); c = c || {}; Object.keys(c).forEach(function (k) { if (k === "shp") Object.assign(o.shp, c.shp || {}); else if (c[k] !== undefined) o[k] = c[k]; }); return o; }
+  function cfgOf(c) { var o = JSON.parse(JSON.stringify(DEF)); c = c || {}; Object.keys(c).forEach(function (k) { if (k === "shp" || k === "shpL" || k === "shpS") Object.assign(o[k], c[k] || {}); else if (c[k] !== undefined) o[k] = c[k]; }); return o; }
 
   var fmtET = null;
   function etParts(t) {
@@ -45,14 +47,15 @@
   }
   function byDay(P) { var m = {}; P.forEach(function (k) { (m[k.day] = m[k.day] || []).push(k); }); return m; }
 
-  function shape(K, i, c) {
-    var k = K[i], p = K[i - 1], rg = k.h - k.l; if (!(rg >= c.minRange - 1e-9)) return null;
+  function allowed(c, side) { var L = c.shpL || c.shp, S = c.shpS || c.shp; if (side === "L") return L; if (side === "S") return S; return { hammer: L.hammer || S.hammer, inv: L.inv || S.inv, doji: L.doji || S.doji, inside: L.inside || S.inside }; }
+  function shape(K, i, c, side) {
+    var k = K[i], p = K[i - 1], rg = k.h - k.l, A = allowed(c, side); if (!(rg >= c.minRange - 1e-9)) return null;
     var body = Math.abs(k.c - k.o), up = k.h - Math.max(k.o, k.c), dn = Math.min(k.o, k.c) - k.l;
     var bodyOk = body <= (c.hamBody == null ? 1 : c.hamBody) * rg + 1e-9;
-    if (c.shp.hammer && bodyOk && dn >= c.wickMin * rg - 1e-9 && up <= c.wickOther * rg + 1e-9) return "hammer";
-    if (c.shp.inv && bodyOk && up >= c.wickMin * rg - 1e-9 && dn <= c.wickOther * rg + 1e-9) return "inv";
-    if (c.shp.doji && body <= c.dojiBody * rg) return "doji";
-    if (c.shp.inside && p && k.h <= p.h && k.l >= p.l && !(k.h === p.h && k.l === p.l)) return "inside";
+    if (A.hammer && bodyOk && dn >= c.wickMin * rg - 1e-9 && up <= c.wickOther * rg + 1e-9) return "hammer";
+    if (A.inv && bodyOk && up >= c.wickMin * rg - 1e-9 && dn <= c.wickOther * rg + 1e-9) return "inv";
+    if (A.doji && body <= c.dojiBody * rg) return "doji";
+    if (A.inside && p && k.h <= p.h && k.l >= p.l && !(k.h === p.h && k.l === p.l)) return "inside";
     return null;
   }
   var NAMES = { hammer: "Hammer", inv: "Inverted hammer", doji: "Doji", inside: "Inside bar" };
@@ -71,7 +74,7 @@
         var g = k.c > k.o;
         if (S.green == null && g) { S.green = i; }
         if (S.green != null && i > S.turn && (i > S.green || c.pbTrig)) {
-          var sh = shape(K, i, c);
+          var sh = shape(K, i, c, "S");
           if (sh && k.h < S.top) trig = this.mk("S", i, sh, S);
         }
       }
@@ -83,7 +86,7 @@
         var rd = k.c < k.o;
         if (L.red == null && rd) { L.red = i; }
         if (L.red != null && i > L.turn && (i > L.red || c.pbTrig)) {
-          var sl = shape(K, i, c);
+          var sl = shape(K, i, c, "L");
           if (sl && k.l > L.bot) { var tl = this.mk("L", i, sl, L); if (tl && (!trig || tl.score > trig.score)) trig = tl; }
         }
       }
@@ -254,5 +257,5 @@
     return { p50: out[Math.floor(out.length * 0.5)] || 0, p95: out[Math.floor(out.length * 0.95)] || 0, max: out[out.length - 1] || 0 };
   }
 
-  root.BotEngine = { DEF: DEF, cfgOf: cfgOf, prep: prep, byDay: byDay, etParts: etParts, shape: shape, NAMES: NAMES, Detector: Detector, simulate: simulate, runDay: runDay, backtest: backtest, stats: stats, monteCarlo: monteCarlo, shares: shares, split: split, r2: r2 };
+  root.BotEngine = { DEF: DEF, allowed: allowed, cfgOf: cfgOf, prep: prep, byDay: byDay, etParts: etParts, shape: shape, NAMES: NAMES, Detector: Detector, simulate: simulate, runDay: runDay, backtest: backtest, stats: stats, monteCarlo: monteCarlo, shares: shares, split: split, r2: r2 };
 })(typeof window !== "undefined" ? window : globalThis);

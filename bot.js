@@ -19,6 +19,7 @@
     if (!(raw.v >= 2)) { raw.wickMin = Math.min(raw.wickMin || 0.45, 0.45); raw.hamBody = 0.5; raw.v = 2; saveJ(CK, raw); } // v2: inverted-hammer triggers with big bodies (Dec 3 example)
     if (!(raw.v >= 3)) { raw.openHigh = true; raw.openNoVwap = true; raw.v = 3; saveJ(CK, raw); } // v3: 9:30 opening version, no stop-width cap by default
     if (!(raw.v >= 4)) { raw.runMin = 0; raw.roomS = 0; raw.roomL = 0; raw.shortAboveVwap = false; raw.longBelowVwap = false; raw.v = 4; saveJ(CK, raw); } // v4: Tucker dropped the VWAP rules and the run requirement
+    if (!(raw.v >= 5)) { raw.shpL = { hammer: true, inv: false, doji: false, inside: false }; raw.shpS = Object.assign({ hammer: true, inv: true, doji: true, inside: true }, raw.shp || {}); raw.v = 5; saveJ(CK, raw); } // v5: longs only trigger on a normal hammer
     delete raw.maxRiskPct; // the stop-too-wide rule is removed for good
     return E.cfgOf(raw);
   }
@@ -185,7 +186,7 @@
       '<div class="rb-card"><h2>How your bot thinks, every 2 minutes</h2><p class="rb-sub">Exactly like you would, just faster, and it never gets tired or emotional.</p><div class="rb-flow">' +
       [["🔭", "<b>9:30 scan</b>Finds stocks gapping ±2.5% or more with 300k+ average volume, priced above $10."],
         ["👀", "<b>Watch</b>Tracks every 2-minute candle on up to 12 gappers, with VWAP and the 9 EMA."],
-        ["🧩", "<b>Spot the setup</b>Run → turn candle → pullback candle → hammer, inverted hammer, doji or inside-bar trigger."],
+        ["🧩", "<b>Spot the setup</b>Turn candle → pullback candle → trigger. Longs: a normal hammer only. Shorts: inverted hammer, hammer, doji or inside bar."],
         ["🎯", "<b>Enter</b>Next candle breaks the trigger by 2¢ → buys or shorts. Stop is 2¢ past the trigger. Size = $6.67 risk."],
         ["🧠", "<b>Manage</b>+0.5R → stop to −0.5R. T1 0.7R (⅓) → stop to breakeven. T2 1.8R (⅓). Last ⅓ trails the previous close."],
         ["🛑", "<b>Protect</b>Down $150 on the day → cancels everything, closes everything, stops. No new trades after 3:45, flat by 3:55."]].map(function (x) { return '<div><span class="e">' + x[0] + '</span>' + x[1] + '</div>'; }).join("") + '</div></div>' +
@@ -234,11 +235,11 @@
   function pStrat(el) {
     var c = cfg;
     el.innerHTML =
-      '<div class="rb-grid rb-g2"><div class="rb-card"><h2>🟢 SL-1-RV 2\' (L): long</h2><p class="rb-sub">Sellers push it down (no set run needed) → first candle that breaks the prior high <b>without going below the prior candle\'s low</b> → a red candle (the turn candle counts if it closed red) → a trigger candle that holds a <b>higher low</b> → buy when the next candle breaks the trigger high.</p>' + seqSvg("L") + '</div>' +
+      '<div class="rb-grid rb-g2"><div class="rb-card"><h2>🟢 SL-1-RV 2\' (L): long</h2><p class="rb-sub">Sellers push it down (no set run needed) → first candle that breaks the prior high <b>without going below the prior candle\'s low</b> → a red candle (the turn candle counts if it closed red) → a <b>normal hammer</b> trigger that holds a <b>higher low</b> (never an inverted hammer) → buy when the next candle breaks the hammer\'s high.</p>' + seqSvg("L") + '</div>' +
       '<div class="rb-card"><h2>🔴 SL-1-RV 2\' (S): short</h2><p class="rb-sub">Buyers push it up (no set run needed) → first candle that makes a new low <b>without going above the prior candle\'s high</b> → a green candle (the turn candle counts if it closed green) → a trigger candle with a <b>lower high</b> → short when the next candle breaks the trigger low.</p>' + seqSvg("S") + openSvg() + '</div></div>' +
-      '<div class="rb-card"><h2>🕯️ Candle Shape Lab</h2><p class="rb-sub">You said you\'re not sure what the shapes are in numbers. Drag the sliders and watch which candles count. Each colored border is a match. These numbers are what the bot uses.</p>' +
-      '<div class="rb-shapes">' + [["hammer", "Hammer", [10, 10.15, 9.2, 10.1], "Long lower wick, short top wick, body can be up to ½ the candle"], ["inv", "Inverted hammer", [10.05, 10.95, 9.98, 10.12], "Long upper wick, short bottom wick, body can be up to ½ the candle"], ["doji", "Doji", [10, 10.5, 9.5, 10.03], "Open ≈ close"], ["inside", "Inside bar", [10.3, 10.6, 10.05, 10.2], "Inside the prior candle\'s range"]].map(function (x) {
-        return '<div class="rb-shape" style="border-color:' + { hammer: "#16a34a", inv: "#2563eb", doji: "#d97706", inside: "#7c3aed" }[x[0]] + '">' + candleSvg(x[2][0], x[2][1], x[2][2], x[2][3]) + '<b>' + x[1] + '</b><small>' + x[3] + '</small><div style="margin-top:8px">' + tog("shp." + x[0], "Use it", c.shp[x[0]]) + '</div></div>'; }).join("") + '</div>' +
+      '<div class="rb-card"><h2>🕯️ Candle Shape Lab</h2><p class="rb-sub">Each shape has a 🟢 Longs and a 🔴 Shorts switch. Longs: only a normal hammer. You said you\'re not sure what the shapes are in numbers. Drag the sliders and watch which candles count. Each colored border is a match. These numbers are what the bot uses.</p>' +
+      '<div class="rb-shapes">' + [["hammer", "Hammer", [10, 10.15, 9.2, 10.1], "Long lower wick, short top wick. The only long trigger"], ["inv", "Inverted hammer", [10.05, 10.95, 9.98, 10.12], "Long upper wick, short bottom wick. Shorts only, never a long"], ["doji", "Doji", [10, 10.5, 9.5, 10.03], "Open ≈ close"], ["inside", "Inside bar", [10.3, 10.6, 10.05, 10.2], "Inside the prior candle\'s range"]].map(function (x) {
+        return '<div class="rb-shape" style="border-color:' + { hammer: "#16a34a", inv: "#2563eb", doji: "#d97706", inside: "#7c3aed" }[x[0]] + '">' + candleSvg(x[2][0], x[2][1], x[2][2], x[2][3]) + '<b>' + x[1] + '</b><small>' + x[3] + '</small><div style="margin-top:8px">' + tog("shpL." + x[0], "🟢 Longs", c.shpL[x[0]]) + tog("shpS." + x[0], "🔴 Shorts", c.shpS[x[0]]) + '</div></div>'; }).join("") + '</div>' +
       '<div class="rb-set" style="margin-top:14px">' +
       '<label class="rb-f"><span>Long wick must be at least: <b id="v_wickMin">' + pct(c.wickMin) + '</b> of the candle</span><input type="range" min="0.3" max="0.8" step="0.05" data-r="wickMin" value="' + c.wickMin + '"></label>' +
       '<label class="rb-f"><span>Other wick can be at most: <b id="v_wickOther">' + pct(c.wickOther) + '</b></span><input type="range" min="0.1" max="0.45" step="0.05" data-r="wickOther" value="' + c.wickOther + '"></label>' +
@@ -261,7 +262,7 @@
       $$("[data-k]").forEach(function (inp) {
         inp.onchange = function () {
           var k = inp.getAttribute("data-k");
-          if (k.indexOf("shp.") === 0) cfg.shp[k.slice(4)] = inp.checked; else if (inp.type === "checkbox") cfg[k] = inp.checked; else { var v = parseFloat(inp.value); if (isFinite(v)) cfg[k] = v; }
+          if (/^shp[LS]\./.test(k)) cfg[k.slice(0, 4)][k.slice(5)] = inp.checked; else if (inp.type === "checkbox") cfg[k] = inp.checked; else { var v = parseFloat(inp.value); if (isFinite(v)) cfg[k] = v; }
           saveCfg(); flash(); lab();
         };
       });
@@ -318,13 +319,13 @@
     var w = m.want, c = cfg;
     if (w === "inv" || w === "hammer") {
       var lw = w === "inv" ? P.up : P.dn, ow = w === "inv" ? P.dn : P.up, why = [];
-      if (!c.shp[w]) why.push("this shape is switched off");
+      if (!E.allowed(c)[w]) why.push("this shape is switched off for both longs and shorts");
       if (lw < c.wickMin) why.push("its long wick is " + pct(lw) + " (needs " + pct(c.wickMin) + "+)");
       if (ow > c.wickOther) why.push("the other wick is " + pct(ow) + " (max " + pct(c.wickOther) + ")");
       if (P.body > c.hamBody) why.push("the body is " + pct(P.body) + " (max " + pct(c.hamBody) + ")");
       return why.length ? "Because " + why.join(", ") + "." : "Another shape matched first.";
     }
-    if (w === "doji") return !c.shp.doji ? "Doji is switched off." : "Its body is " + pct(P.body) + " (doji max " + pct(c.dojiBody) + ").";
+    if (w === "doji") return !E.allowed(c).doji ? "Doji is switched off." : "Its body is " + pct(P.body) + " (doji max " + pct(c.dojiBody) + ").";
     return "Your settings call it a trigger. Tighten the sliders, or use 🎯 Fit.";
   }
   function mkStatus() {
@@ -524,7 +525,7 @@
     var s = SENS[ix], o = $("#snOut"); o.innerHTML = '<p class="rb-sub">Running…</p>';
     setTimeout(function () {
       var rows = s[2].map(function (v) {
-        var c2 = Object.assign({}, cfg, { shp: Object.assign({}, cfg.shp) }), lab = v;
+        var c2 = Object.assign({}, cfg, { shpL: Object.assign({}, cfg.shpL), shpS: Object.assign({}, cfg.shpS) }), lab = v;
         if (s[0] === "doL") { c2.doL = v.indexOf("L") > -1; c2.doS = v.indexOf("S") > -1; lab = v === "LS" ? "Both" : v === "L" ? "Longs only" : "Shorts only"; }
         else { c2[s[0]] = v; if (s[0] === "lastEntry") lab = hm(v); else if (s[0] === "wickMin" || s[0] === "dojiBody" || s[0] === "hamBody") lab = pct(v); else if (s[0] === "slip") lab = (v * 100) + "¢"; }
         var st = E.stats(E.backtest(BT.data, c2).trades, c2); return { lab: lab, st: st, cur: s[0] === "doL" ? (cfg.doL && cfg.doS ? v === "LS" : cfg.doL ? v === "L" : v === "S") : cfg[s[0]] === v };
