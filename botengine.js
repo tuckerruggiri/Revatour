@@ -150,7 +150,7 @@
   function simulate(K, t, c) {
     var e = t.i + 1, k = K[e]; if (!k || k.day !== K[t.i].day || k.min >= c.flat) return null;
     var long = t.side === "L", d = long ? 1 : -1, n = shares(c, t); if (n < c.minShares) return null;
-    var q = split(n, c), left = q.slice(), R = t.R, stop = t.stop, filled = false, fill = null, half = false, beDone = false, trailOn = false, pendTrail = null;
+    var q = split(n, c), left = q.slice(), R = t.R, stop = t.stop, filled = false, fill = null, half = false, beDone = false, trailOn = false, pendTrail = null, t1Done = false, t2Done = false;
     var LV = levels(t, c), t1 = LV.t1, t2 = LV.t2, halfLvl = LV.halfAt;
     var exits = [], fees = 0, mfe = 0, mae = 0, j, done = false;
     function out(qty, px, why, at) { if (qty <= 0) return; exits.push({ q: qty, px: r2(px), why: why, i: at }); fees += fee(long ? "sell" : "buy", qty, px, c); }
@@ -185,8 +185,8 @@
           if (!crossed) return;
           if (x[0] === "stop") { out(rem(), stop - d * c.stopSlip, trailOn ? "Trail stop" : beDone ? "Breakeven stop" : half ? "Half stop (−0.5R)" : "Stop", j); left = [0, 0, 0]; done = true; }
           else if (x[0] === "half" && !half) { half = true; stop = long ? Math.max(stop, LV.halfStop) : Math.min(stop, LV.halfStop); }
-          else if (x[0] === "t1" && left[0]) { out(left[0], t1, "T1 " + c.t1 + "R", j); left[0] = 0; beDone = true; stop = long ? Math.max(stop, t.entry) : Math.min(stop, t.entry); }
-          else if (x[0] === "t2" && left[1]) { out(left[1], t2, "T2 " + c.t2 + "R", j); left[1] = 0; if (c.trail) trailOn = true; else { out(left[2], t2, "T2 " + c.t2 + "R", j); left[2] = 0; } }
+          else if (x[0] === "t1" && !t1Done) { t1Done = true; out(left[0], t1, "T1 " + c.t1 + "R", j); left[0] = 0; beDone = true; stop = long ? Math.max(stop, t.entry) : Math.min(stop, t.entry); }
+          else if (x[0] === "t2" && t1Done && !t2Done) { t2Done = true; out(left[1], t2, "T2 " + c.t2 + "R", j); left[1] = 0; if (c.trail) trailOn = true; else { out(left[2], t2, "T2 " + c.t2 + "R", j); left[2] = 0; } } // trail starts when price reaches T2, even if the T2 piece had 0 shares
         });
         if (!rem()) done = true;
         // a stop moved during this leg (half / breakeven) can be hit later in the same leg

@@ -740,7 +740,7 @@
     var lim = E.r2(t.entry + d * chase), gid = nowMs().toString(36) + Math.floor(Math.random() * 1296).toString(36), side = long ? "buy" : "sell";
     var LV = E.levels(t, cfg), tps = [LV.t1, LV.t2, LV.far];
     var orders = [0, 1, 2].filter(function (i) { return q[i] > 0; }).map(function (i) { return { symbol: s, qty: q[i], side: side, limit_price: lim, tp: tps[i], sl: t.stop, tif: "gtc", cid: "rvb-" + gid + "-" + "abc"[i] }; });
-    var G = RUN.groups[gid] = { gid: gid, sym: s, side: t.side, entry: t.entry, stop: t.stop, curStop: t.stop, R: R, halfAt: LV.halfAt, halfStop: LV.halfStop, t1: tps[0], t2: tps[1], q: q, qty: n, cids: orders.map(function (o) { return o.cid; }), at: nowMs(), filled: false, half: false, be: false, trail: false, lastBar: 0 };
+    var G = RUN.groups[gid] = { gid: gid, sym: s, side: t.side, entry: t.entry, stop: t.stop, curStop: t.stop, R: R, halfAt: LV.halfAt, halfStop: LV.halfStop, t1: tps[0], t2: tps[1], q: q, qty: n, cids: [0, 1, 2].map(function (i) { return q[i] > 0 ? "rvb-" + gid + "-" + "abc"[i] : null; }), at: nowMs(), filled: false, half: false, be: false, trail: false, lastBar: 0 };
     persist();
     log("🚀 " + s + ": " + (long ? "BUY " : "SHORT ") + n + " sh, limit " + lim.toFixed(2) + " · stop " + t.stop.toFixed(2) + " · T1 " + tps[0].toFixed(2) + " · T2 " + tps[1].toFixed(2), "ok");
     return So().bot("order", { orders: orders }).then(function (r) {
@@ -751,7 +751,7 @@
   }
   function legsOf(o) { var tp = null, sl = null; (o && o.legs || []).forEach(function (l) { if (l.role === "take_profit" || (l.type === "limit" && !tp)) tp = l; if (l.role === "stop_loss" || /stop/.test(l.type)) sl = l; }); return { tp: tp, sl: sl }; }
   function manage(G, K, last, r) {
-    var parents = G.cids.map(function (c) { return RUN.byCid[c]; }), d = G.side === "L" ? 1 : -1, jobs = [];
+    var parents = G.cids.map(function (c) { return c ? RUN.byCid[c] : null; }), d = G.side === "L" ? 1 : -1, jobs = [];
     if (!parents.some(Boolean)) { if (nowMs() - G.at > 120000) { G.done = true; persist(); } return Promise.resolve(); }
     var filled = parents.filter(function (o) { return o && o.filled > 0; });
     var openEntry = parents.filter(function (o) { return o && /new|accepted|pending|partially/.test(o.status) && o.filled < o.qty; });
@@ -769,8 +769,9 @@
       which.forEach(function (i) { var sl = L[i] && L[i].sl; if (!sl || !/new|accepted|held|pending/.test(sl.status)) return; if (d * (to - sl.stop) <= 0) return; if (px != null && d * (px - to) <= 0.01) return; jobs.push(So().bot("replace", { id: sl.id, stop_price: to }).then(function (x) { if (x && x.error) log(G.sym + ": stop move failed: " + x.error, "w"); })); });
       G.curStop = d > 0 ? Math.max(G.curStop, to) : Math.min(G.curStop, to); log("🔧 " + G.sym + ": " + why + " → stop " + to.toFixed(2));
     }
-    var tp1 = L[0] && L[0].tp && L[0].tp.status === "filled", tp2 = L[1] && L[1].tp && L[1].tp.status === "filled";
+    var tp1 = L[0] && L[0].tp && L[0].tp.status === "filled", tp2 = (L[1] && L[1].tp && L[1].tp.status === "filled") || (G.q && !G.q[1] && G.best != null && d * (G.best - G.t2) >= 0); // no T2 shares: reaching T2 still starts the trail
     if (!G.half && G.best != null && d * (G.best - G.halfAt) >= 0) { G.half = true; moveStops(G.halfStop, [0, 1, 2], "+" + cfg.halfAt + "R past the trigger, stop to the middle of the trigger candle"); }
+    if (!tp1 && G.q && !G.q[0] && G.best != null && d * (G.best - G.t1) >= 0) tp1 = true;
     if (tp1 && !G.be) { G.be = true; log("🎯 " + G.sym + ": T1 hit", "ok"); moveStops(G.entry, [1, 2], "T1 hit, breakeven"); }
     if (tp2 && !G.trail) { G.trail = true; log("🎯 " + G.sym + ": T2 hit, trailing the last part", "ok"); }
     if (G.trail && cfg.trail && K.length && K[K.length - 1].t > G.lastBar) { var lb = K[K.length - 1]; G.lastBar = lb.t; moveStops(lb.c - d * 0.01, [2], "trail to last candle close"); }
