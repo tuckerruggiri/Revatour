@@ -13,19 +13,19 @@
   var DEF = {
     risk: 6.67, maxLoss: 150, start: 570, lastEntry: 945, flat: 955,       // minutes after midnight New York time (9:30, 3:45, 3:55)
     gapMin: 2.5, avgVolMin: 300000, priceMin: 10, priceMax: 0,
-    doL: true, doS: true,
-    runMin: 0, win: 5, pbTrig: true, openHigh: true, openNoVwap: true,
+    doL: true, doS: false,                       // longs only
+    runMin: 0, win: 0, pbTrig: true, openHigh: false, openNoVwap: false,   // win 0 = no candle limit for the trigger
     shp: { hammer: true, inv: true, doji: true, inside: true },              // (old, kept so saved settings still load)
     shpL: { hammer: true, inv: false, doji: true, inside: true },            // longs: hammer, doji or inside bar, never an inverted hammer
     shpS: { hammer: false, inv: true, doji: true, inside: true },            // shorts: inverted hammer, doji or inside bar, never a normal hammer
     dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.10,
     roomS: 0, roomL: 0, shortAboveVwap: true, longBelowVwap: true,   // shorts only above VWAP, longs only below VWAP
-    vwapGapR: 1, vwapGapAtr: 3,                   // skip when the entry is closer to VWAP than the bigger of: this many R (trigger range) or this many average 2-min candles
-    noLongExt: true, extAtr: 4, lhNeed: 2, lhLook: 40, lhBars: 10, // no long when price is > extAtr average candles above VWAP AND lhNeed lower highs in a row formed in the last lhLook candles
+    vwapGapR: 0, vwapGapAtr: 2.5,                   // skip when the entry is closer to VWAP than the bigger of: this many R (trigger range) or this many average 2-min candles
+    noLongExt: false, extAtr: 4, lhNeed: 2, lhLook: 40, lhBars: 10, // no long when price is > extAtr average candles above VWAP AND lhNeed lower highs in a row formed in the last lhLook candles
     noShortExt: false,                            // mirror for shorts (extended below VWAP + higher lows), off unless switched on
     reShortPivot: true,                           // after a short, no new short until price trades above a pivot (swing) high that formed after that short
-    reLongPivot: false,                           // mirror for longs: no new long until price trades below a pivot low (off unless switched on)
-    noLongExtHard: true, extHard: 6,              // no longs at all when price is this many average candles above VWAP (no matter what)
+    reLongPivot: true,                           // mirror for longs: no new long until price trades below a pivot low (off unless switched on)
+    noLongExtHard: false, extHard: 6,              // no longs at all when price is this many average candles above VWAP (no matter what)
     shortNeedEma: false,                          // (off by Tucker's call) short trigger candle must touch the 9 EMA or be above it
     longNeedEma: false,                           // mirror for longs (low ≤ 9 EMA), off unless switched on
     offset: 0.02, chase: 0.05,
@@ -86,7 +86,7 @@
     if (!p) return null;
     // --- short setup in progress
     if (S && i > S.turn) {
-      if (k.h > S.top || i - S.turn > c.win) { this.S = S = null; }
+      if (k.h > S.top || (c.win > 0 && i - S.turn > c.win)) { this.S = S = null; }
       else {
         var g = k.c > k.o;
         if (S.green == null && g) { S.green = i; }
@@ -98,7 +98,7 @@
     }
     // --- long setup in progress
     if (L && i > L.turn) {
-      if (k.l < L.bot || i - L.turn > c.win) { this.L = L = null; }
+      if (k.l < L.bot || (c.win > 0 && i - L.turn > c.win)) { this.L = L = null; }
       else {
         var rd = k.c < k.o;
         if (L.red == null && rd) { L.red = i; }
@@ -117,7 +117,7 @@
     }
     if (c.doL && !this.L && hh && k.l >= p.l && (this.ll >= c.runMin || opening)) {
       var bot = p.l; for (j = i - 1; j >= Math.max(0, i - this.ll - 1); j--) bot = Math.min(bot, K[j].l);
-      this.L = { turn: i, bot: bot, red: k.c < k.o ? i : null, open: opening }; this.events.push({ i: i, side: "L", kind: "turn" });
+      this.L = { turn: i, bot: bot, red: null, open: opening }; this.events.push({ i: i, side: "L", kind: "turn" }); // the red candle must come AFTER the turn (the turn candle never counts)
     }
     this.hh = hh ? this.hh + 1 : 0; this.ll = ll ? this.ll + 1 : 0;
     if (trig) this.events.push({ i: i, side: trig.side, kind: trig.ok ? "trigger" : "skip", why: trig.why, shape: trig.shape });
