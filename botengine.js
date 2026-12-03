@@ -1,6 +1,7 @@
 /* Trading Bot engine (shared by the backtester, the Pattern Finder and the live Control Room).
    Strategy: SL-1-RV 2' (L) and SL-1-RV 2' (S) on the 2-minute chart.
-   SHORT: a run of candles that keep making higher highs → the first candle that makes a new low (the "turn") →
+   SHORT: a run of candles that keep making higher highs (or the 9:30 candle itself) → the first candle that makes a new low
+          WITHOUT going above the prior candle's high (the "turn"; if it closes green it is also the green candle) →
           look for a green candle → a trigger candle (hammer / inverted hammer / doji / inside bar) with a LOWER HIGH than the top →
           short when the next candle breaks the trigger low by 2 cents. Stop 2 cents above the trigger.
    LONG:  the mirror: a run of lower lows → first candle that makes a new high → a red candle → a trigger with a HIGHER LOW →
@@ -12,10 +13,10 @@
     risk: 6.67, maxLoss: 150, start: 570, lastEntry: 945, flat: 955,       // minutes after midnight New York time (9:30, 3:45, 3:55)
     gapMin: 2.5, avgVolMin: 300000, priceMin: 10, priceMax: 0,
     doL: true, doS: true,
-    runMin: 2, win: 5, pbTrig: true,
+    runMin: 0, win: 5, pbTrig: true, openHigh: true, openNoVwap: true,
     shp: { hammer: true, inv: true, doji: true, inside: true },
-    dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04, maxRiskPct: 2.5,
-    roomS: 2, roomL: 0, shortAboveVwap: true, longBelowVwap: false,
+    dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04, maxRiskPct: 0,
+    roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
     offset: 0.02, chase: 0.05,
     halfAt: 0.5, t1: 0.7, t2: 1.8, trail: true,
     maxOpen: 3, minShares: 3, maxDollars: 8000,
@@ -69,7 +70,7 @@
       else {
         var g = k.c > k.o;
         if (S.green == null && g) { S.green = i; }
-        if (S.green != null && (i > S.green || c.pbTrig)) {
+        if (S.green != null && i > S.turn && (i > S.green || c.pbTrig)) {
           var sh = shape(K, i, c);
           if (sh && k.h < S.top) trig = this.mk("S", i, sh, S);
         }
@@ -81,7 +82,7 @@
       else {
         var rd = k.c < k.o;
         if (L.red == null && rd) { L.red = i; }
-        if (L.red != null && (i > L.red || c.pbTrig)) {
+        if (L.red != null && i > L.turn && (i > L.red || c.pbTrig)) {
           var sl = shape(K, i, c);
           if (sl && k.l > L.bot) { var tl = this.mk("L", i, sl, L); if (tl && (!trig || tl.score > trig.score)) trig = tl; }
         }
@@ -89,13 +90,14 @@
     }
     // --- new turns
     var hh = k.h > p.h, ll = k.l < p.l, j;
-    if (c.doS && !this.S && ll && this.hh >= c.runMin) {
-      var top = k.h; for (j = i - 1; j >= Math.max(0, i - this.hh - 1); j--) top = Math.max(top, K[j].h);
-      this.S = { turn: i, top: top, green: null }; this.events.push({ i: i, side: "S", kind: "turn" });
+    var opening = c.openHigh && i === 1 && K[0].min === 570;          // the 9:30 candle itself is the high (or low) candle
+    if (c.doS && !this.S && ll && k.h <= p.h && (this.hh >= c.runMin || opening)) {
+      var top = p.h; for (j = i - 1; j >= Math.max(0, i - this.hh - 1); j--) top = Math.max(top, K[j].h);
+      this.S = { turn: i, top: top, green: k.c > k.o ? i : null, open: opening }; this.events.push({ i: i, side: "S", kind: "turn" });
     }
-    if (c.doL && !this.L && hh && this.ll >= c.runMin) {
-      var bot = k.l; for (j = i - 1; j >= Math.max(0, i - this.ll - 1); j--) bot = Math.min(bot, K[j].l);
-      this.L = { turn: i, bot: bot, red: null }; this.events.push({ i: i, side: "L", kind: "turn" });
+    if (c.doL && !this.L && hh && k.l >= p.l && (this.ll >= c.runMin || opening)) {
+      var bot = p.l; for (j = i - 1; j >= Math.max(0, i - this.ll - 1); j--) bot = Math.min(bot, K[j].l);
+      this.L = { turn: i, bot: bot, red: k.c < k.o ? i : null, open: opening }; this.events.push({ i: i, side: "L", kind: "turn" });
     }
     this.hh = hh ? this.hh + 1 : 0; this.ll = ll ? this.ll + 1 : 0;
     if (trig) this.events.push({ i: i, side: trig.side, kind: trig.ok ? "trigger" : "skip", why: trig.why, shape: trig.shape });
@@ -104,13 +106,13 @@
   Detector.prototype.mk = function (side, i, sh, st) {
     var c = this.c, k = this.K[i], long = side === "L";
     var entry = r2(long ? k.h + c.offset : k.l - c.offset), stop = r2(long ? k.l - c.offset : k.h + c.offset), R = Math.abs(entry - stop);
-    var t = { side: side, i: i, shape: sh, entry: entry, stop: stop, R: r2(R), turn: st.turn, ok: true, why: "", score: 1 };
-    var room = long ? (k.vwap - entry) : (entry - k.vwap);
+    var t = { side: side, i: i, shape: sh, entry: entry, stop: stop, R: r2(R), turn: st.turn, open: !!st.open, ok: true, why: "", score: 1 };
+    var room = long ? (k.vwap - entry) : (entry - k.vwap), noV = st.open && c.openNoVwap;
     if (k.min < c.start || k.min >= c.lastEntry) { t.ok = false; t.why = "Outside trading hours"; }
-    else if (!long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Short below VWAP"; }
-    else if (long && c.longBelowVwap && entry >= k.vwap) { t.ok = false; t.why = "Long above VWAP"; }
-    else if (!long && c.roomS > 0 && room < c.roomS * R) { t.ok = false; t.why = "Less than " + c.roomS + "R of room down to VWAP"; }
-    else if (long && c.roomL > 0 && room < c.roomL * R) { t.ok = false; t.why = "Less than " + c.roomL + "R of room up to VWAP"; }
+    else if (!noV && !long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Short below VWAP"; }
+    else if (!noV && long && c.longBelowVwap && entry >= k.vwap) { t.ok = false; t.why = "Long above VWAP"; }
+    else if (!noV && !long && c.roomS > 0 && room < c.roomS * R) { t.ok = false; t.why = "Less than " + c.roomS + "R of room down to VWAP"; }
+    else if (!noV && long && c.roomL > 0 && room < c.roomL * R) { t.ok = false; t.why = "Less than " + c.roomL + "R of room up to VWAP"; }
     else if (c.maxRiskPct > 0 && R / entry * 100 > c.maxRiskPct) { t.ok = false; t.why = "Stop is too wide (" + (R / entry * 100).toFixed(1) + "% of price)"; }
     else if (Math.floor(c.risk / R) < c.minShares) { t.ok = false; t.why = "Too few shares for $" + c.risk + " risk"; }
     return t;
