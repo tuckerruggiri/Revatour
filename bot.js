@@ -31,6 +31,7 @@
     if (!(raw.v >= 15)) { raw.reShortPivot = true; raw.noLongExtHard = true; raw.extHard = 6; raw.v = 15; saveJ(CK, raw); } // v15: no re-short until a pivot high breaks; no longs when very extended
     if (!(raw.v >= 16)) { raw.shortAboveVwap = true; raw.longBelowVwap = true; raw.useHalf = true; raw.v = 16; saveJ(CK, raw); } // v16: shorts only above VWAP, longs only below; 0.5R stop move back
     if (!(raw.v >= 17)) { Object.assign(raw, { doS: false, doL: true, win: 0, openHigh: false, openNoVwap: false, longBelowVwap: true, vwapGapR: 0, vwapGapAtr: 2.5, reLongPivot: true, longNeedEma: false, noLongExt: false, noLongExtHard: false, roomL: 0, minRange: 0.10, useHalf: true, runMin: 0 }); raw.shpL = { hammer: true, inv: false, doji: true, inside: true }; raw.v = 17; saveJ(CK, raw); } // v17: longs only, simple rules
+    if (!(raw.v >= 18)) { Object.assign(raw, { doS: true, onePerStock: true, shortAboveVwap: true, reShortPivot: true, openHigh: true, openNoVwap: true, shortNeedEma: false, noShortExt: false }); raw.shpS = { hammer: false, inv: true, doji: true, inside: true }; raw.v = 18; saveJ(CK, raw); } // v18: shorts back, first setup per stock only
     delete raw.maxRiskPct; // the stop-too-wide rule is removed for good
     return E.cfgOf(raw);
   }
@@ -209,7 +210,7 @@
     if (!host) return;
     var sN = stageNow(), road = [["1. Rules", "Strategy as numbers"], ["2. Pattern check", "Bot sees what you see"], ["3. Backtest", "Profitable after costs?"], ["4. Paper trade", "2–4 weeks, fake money"], ["5. Go live small", "¼ size, then grow"]];
     host.innerHTML = '<div class="rb">' +
-      '<div class="rb-hero"><div class="rb-bot">🤖</div><div style="flex:1;min-width:260px"><h1>Trading Bot</h1><p>Your <b>SL-1-RV 2\' (L)</b> long setup, scalped all day on the 2-minute chart through <b>Alpaca</b>. Same rules in the backtest and the live bot, so what you test is what trades.</p></div>' +
+      '<div class="rb-hero"><div class="rb-bot">🤖</div><div style="flex:1;min-width:260px"><h1>Trading Bot</h1><p>Your <b>SL-1-RV 2\'</b> long + short setup, first setup of the day on each gapper, on the 2-minute chart through <b>Alpaca</b>. Same rules in the backtest and the live bot, so what you test is what trades.</p></div>' +
       '<div class="rb-pills" id="rbPills"></div>' +
       '<div class="rb-road">' + road.map(function (r, i) { return '<div class="' + (i + 1 < sN ? "on" : i + 1 === sN ? "now" : "") + '">' + (i + 1 < sN ? "✅ " : "") + r[0] + '<small>' + r[1] + '</small></div>'; }).join("") + '</div></div>' +
       '<div class="rb-tabs">' + TABS.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (ui.tab === t[0] ? "on" : "") + '">' + t[1] + '</button>'; }).join("") + '</div>' +
@@ -236,8 +237,8 @@
       '<div class="rb-card"><h2>How your bot thinks, every 2 minutes</h2><p class="rb-sub">Exactly like you would, just faster, and it never gets tired or emotional.</p><div class="rb-flow">' +
       [["🔭", "<b>9:30 scan</b>Finds stocks gapping ±2.5% or more with 300k+ average volume, priced above $10."],
         ["👀", "<b>Watch</b>Tracks every 2-minute candle on up to 12 gappers, with VWAP and the 9 EMA."],
-        ["🧩", "<b>Spot the setup</b>Turn → red candle → hammer, doji or inside-bar trigger with a higher low. Longs only, below VWAP."],
-        ["🎯", "<b>Enter</b>Next candle breaks the trigger high by 2¢ → buys. Stop is 2¢ past the trigger. Size = $6.67 risk. Targets use the trigger candle\'s range, measured from its low (short) or high (long), with no 2¢ added."],
+        ["🧩", "<b>Spot the setup</b>Long: turn → red → hammer/doji/inside bar, below VWAP. Short: turn → green → inverted hammer/doji/inside bar, above VWAP. First setup per stock only."],
+        ["🎯", "<b>Enter</b>Next candle breaks the trigger by 2¢ → buys or shorts. Stop is 2¢ past the trigger. Size = $6.67 risk. Targets use the trigger candle\'s range, measured from its low (short) or high (long), with no 2¢ added."],
         ["🧠", "<b>Manage</b>0.5R past the trigger → stop to the middle of the trigger candle. T1 0.7R (70%) → stop to breakeven. T2 1.8R (15%). Last 15% trails the previous close."],
         ["🛑", "<b>Protect</b>Down $150 on the day → cancels everything, closes everything, stops. No new trades after 3:45, flat by 3:55."]].map(function (x) { return '<div><span class="e">' + x[0] + '</span>' + x[1] + '</div>'; }).join("") + '</div></div>' +
       '<div class="rb-grid rb-g2"><div class="rb-card"><h2>💸 Cheapest good setup</h2><p class="rb-sub">Start at $0. Only pay once the bot proves itself.</p><table class="rb-table"><tr><th>What</th><th>Pick</th><th>Cost</th></tr>' +
@@ -286,7 +287,7 @@
   function pStrat(el) {
     var c = cfg;
     el.innerHTML =
-      '<div class="rb-grid rb-g2"><div class="rb-card"><h2>📜 The rules (longs only)</h2><ol class="rb-rules">' +
+      '<div class="rb-grid rb-g2"><div class="rb-card"><h2>📜 The rules</h2><h3 style="margin-top:4px">🟢 Longs: SL-1-RV 2\' (L)</h3><ol class="rb-rules">' +
         '<li><b>Stocks:</b> gap ' + c.gapMin + '%+ up or down, ' + Math.round(c.avgVolMin / 1000) + 'k+ average volume, above $' + c.priceMin + '.</li>' +
         '<li><b>Time:</b> ' + hm(c.start) + ' to ' + hm(c.lastEntry) + ', everything closed by ' + hm(c.flat) + ', stop for the day at −$' + c.maxLoss + '.</li>' +
         '<li><b>Turn:</b> a candle breaks the prior candle\'s <b>high</b> without going below its <b>low</b>.</li>' +
@@ -297,11 +298,19 @@
         '<li><b>T1 ' + c.t1 + 'R:</b> sell ' + Math.round(c.p1 * 100) + '%, stop to breakeven.</li>' +
         '<li><b>T2 ' + c.t2 + 'R:</b> sell ' + Math.round(c.p2 * 100) + '%. The last ' + Math.round((1 - c.p1 - c.p2) * 100) + '% trails the previous candle\'s close.</li>' +
         '<li><b>VWAP:</b> only long when price is <b>below VWAP</b>, with at least ' + c.vwapGapAtr + ' average candles of room up to VWAP.</li>' +
-        '<li><b>One at a time:</b> after a long, no new long on that stock until price trades back below that long\'s trigger candle.</li></ol><p class="rb-sub" style="margin:8px 0 0">Targets use the trigger candle\'s range as 1R, measured from its high. Only the entry and stop get the 2¢.</p></div>' +
-      '<div class="rb-card"><h2>🟢 SL-1-RV 2\' (L)</h2><p class="rb-sub">Turn → red candle → hammer, doji or inside-bar trigger with a higher low → buy the break of its high.</p>' + seqSvg("L") + '</div></div>' +
-      '<div class="rb-card"><h2>🕯️ Candle Shape Lab</h2><p class="rb-sub">Long triggers: hammer, doji or inside bar. An inverted hammer is never a trigger. Every trigger must be at least $0.10 from high to low. You said you\'re not sure what the shapes are in numbers. Drag the sliders and watch which candles count. Each colored border is a match. These numbers are what the bot uses.</p>' +
-      '<div class="rb-shapes">' + [["hammer", "Hammer", [10, 10.15, 9.2, 10.1], "Long lower wick, short top wick"], ["inv", "Inverted hammer", [10.05, 10.95, 9.98, 10.12], "Long upper wick. Never a long trigger, even if it\'s also an inside bar or doji"], ["doji", "Doji", [10, 10.5, 9.5, 10.03], "Open ≈ close"], ["inside", "Inside bar", [10.3, 10.6, 10.05, 10.2], "Inside the prior candle\'s high and low"]].map(function (x) {
-        return '<div class="rb-shape" style="border-color:' + { hammer: "#16a34a", inv: "#2563eb", doji: "#d97706", inside: "#7c3aed" }[x[0]] + '">' + candleSvg(x[2][0], x[2][1], x[2][2], x[2][3]) + '<b>' + x[1] + '</b><small>' + x[3] + '</small><div style="margin-top:8px">' + (x[0] === "inv" ? '<span class="rb-tag">Never a trigger</span>' : tog("shpL." + x[0], "Use it", c.shpL[x[0]])) + '</div></div>'; }).join("") + '</div>' +
+        '<li><b>One at a time:</b> after a long, no new long on that stock until price trades back below that long\'s trigger candle.</li></ol>' +
+        '<h3>🔴 Shorts: SL-1-RV 2\' (S), the mirror</h3><ol class="rb-rules">' +
+        '<li><b>Turn:</b> a candle breaks the prior candle\'s <b>low</b> without going above its <b>high</b>.</li>' +
+        '<li><b>Green candle:</b> a green candle (the turn candle counts if it closed green).</li>' +
+        '<li><b>Trigger:</b> an inverted hammer, doji or inside bar (never a normal hammer), $' + c.minRange.toFixed(2) + '+ tall, with a <b>lower high</b> than the high before the turn. Never the turn candle.</li>' +
+        '<li><b>Entry:</b> short when the next candle breaks the trigger low by ' + Math.round(c.offset * 100) + '¢. Stop ' + Math.round(c.offset * 100) + '¢ above the trigger high. Same exits as longs.</li>' +
+        '<li><b>VWAP:</b> only short when price is <b>above VWAP</b>, with ' + c.vwapGapAtr + ' average candles of room down to it (the 9:30 opening short is exempt).</li>' +
+        '<li><b>No re-shorting</b> until price trades back above the last short\'s trigger candle.</li></ol>' +
+        '<h3>☝️ Every stock</h3><ol class="rb-rules"><li><b>First setup only:</b> one trade per stock per day, long or short.</li></ol><p class="rb-sub" style="margin:8px 0 0">Targets use the trigger candle\'s range as 1R, measured from its high. Only the entry and stop get the 2¢.</p></div>' +
+      '<div class="rb-card"><h2>🟢 SL-1-RV 2\' (L)</h2><p class="rb-sub">Turn → red candle → hammer, doji or inside-bar trigger with a higher low → buy the break of its high.</p>' + seqSvg("L") + '<h2 style="margin-top:18px">🔴 SL-1-RV 2\' (S)</h2><p class="rb-sub">Turn → green candle → inverted hammer, doji or inside-bar trigger with a lower high → short the break of its low.</p>' + seqSvg("S") + openSvg() + '</div></div>' +
+      '<div class="rb-card"><h2>🕯️ Candle Shape Lab</h2><p class="rb-sub">Long triggers: hammer, doji or inside bar (never an inverted hammer). Short triggers: inverted hammer, doji or inside bar (never a normal hammer). Every trigger must be at least $0.10 from high to low. You said you\'re not sure what the shapes are in numbers. Drag the sliders and watch which candles count. Each colored border is a match. These numbers are what the bot uses.</p>' +
+      '<div class="rb-shapes">' + [["hammer", "Hammer", [10, 10.15, 9.2, 10.1], "Long lower wick. Longs only, never a short"], ["inv", "Inverted hammer", [10.05, 10.95, 9.98, 10.12], "Long upper wick. Shorts only, never a long"], ["doji", "Doji", [10, 10.5, 9.5, 10.03], "Open ≈ close"], ["inside", "Inside bar", [10.3, 10.6, 10.05, 10.2], "Inside the prior candle\'s high and low"]].map(function (x) {
+        return '<div class="rb-shape" style="border-color:' + { hammer: "#16a34a", inv: "#2563eb", doji: "#d97706", inside: "#7c3aed" }[x[0]] + '">' + candleSvg(x[2][0], x[2][1], x[2][2], x[2][3]) + '<b>' + x[1] + '</b><small>' + x[3] + '</small><div style="margin-top:8px">' + (x[0] === "inv" ? '<span class="rb-tag">Never long</span>' : tog("shpL." + x[0], "🟢 Longs", c.shpL[x[0]])) + (x[0] === "hammer" ? '<span class="rb-tag">Never short</span>' : tog("shpS." + x[0], "🔴 Shorts", c.shpS[x[0]])) + '</div></div>'; }).join("") + '</div>' +
       '<div class="rb-set" style="margin-top:14px">' +
       '<label class="rb-f"><span>Long wick must be at least: <b id="v_wickMin">' + pct(c.wickMin) + '</b> of the candle</span><input type="range" min="0.3" max="0.8" step="0.05" data-r="wickMin" value="' + c.wickMin + '"></label>' +
       '<label class="rb-f"><span>Other wick can be at most: <b id="v_wickOther">' + pct(c.wickOther) + '</b></span><input type="range" min="0.1" max="0.45" step="0.05" data-r="wickOther" value="' + c.wickOther + '"></label>' +
@@ -312,9 +321,10 @@
       '<h3 style="margin-top:22px">🛠️ Build your own candles</h3><p class="rb-sub">Click <b>+ Add a blank candle</b>, then drag the dots: <b>H</b> = high, <b>L</b> = low, <b>O</b> = open, <b>C</b> = close. Pick what it <b>should</b> be, and you get ✅ when the bot agrees with you or ❌ when it doesn\'t. Add as many as you want. Then click <b>🎯 Fit my settings</b> and the bot finds slider numbers that match your candles.</p>' +
       '<div class="rb-row"><button class="rb-btn b" id="mkAdd">+ Add a blank candle</button><button class="rb-btn ghost" id="mkFit">🎯 Fit my settings to my candles</button><span class="rb-sub" id="mkScore" style="margin:0"></span></div><div id="mkFitOut"></div><div class="rb-mk" id="mkList"></div></div>' +
       '<div class="rb-card"><h2>⚙️ Adjust the numbers</h2><p class="rb-sub">Saved to your account automatically. 🔒 = your risk rules.</p>' +
+      '<h3>🧭 Which trades</h3><div class="rb-set">' + tog("doL", "Take longs (L)", c.doL) + tog("doS", "Take shorts (S)", c.doS) + tog("onePerStock", "First setup only: one trade per stock per day", c.onePerStock) + '</div>' +
       '<h3>🔭 Stocks</h3><div class="rb-set">' + num("gapMin", "Gap up or down at least (%)", c.gapMin, 0.1) + num("avgVolMin", "Average daily volume at least", c.avgVolMin, 10000) + num("priceMin", "Price at least ($)", c.priceMin, 1) + '</div>' +
       '<h3>⏰ Time</h3><div class="rb-set">' + tim("start", "Start looking at", c.start) + tim("lastEntry", "No new trades after", c.lastEntry) + tim("flat", "Close everything at", c.flat) + '</div>' +
-      '<h3>📏 VWAP</h3><div class="rb-set">' + tog("longBelowVwap", "Only long when price is below VWAP", c.longBelowVwap) + num("vwapGapAtr", "Room needed up to VWAP (average candles)", c.vwapGapAtr, 0.5, "Your rule: 2.5") + tog("reLongPivot", "After a long, no new long until price trades back below that long\'s trigger candle", c.reLongPivot) + '</div>' +
+      '<h3>📏 VWAP</h3><div class="rb-set">' + tog("longBelowVwap", "Only long when price is below VWAP", c.longBelowVwap) + num("vwapGapAtr", "Room needed up to VWAP (average candles)", c.vwapGapAtr, 0.5, "Your rule: 2.5") + tog("reLongPivot", "After a long, no new long until price trades back below that long\'s trigger candle", c.reLongPivot) + tog("shortAboveVwap", "Only short when price is above VWAP", c.shortAboveVwap) + tog("reShortPivot", "After a short, no new short until price trades back above that short\'s trigger candle", c.reShortPivot) + tog("openNoVwap", "The 9:30 opening short skips the VWAP rules", c.openNoVwap) + '</div>' +
       '<h3>🎯 Entry & exits</h3><div class="rb-set">' + num("offset", "Entry & stop past the trigger ($)", c.offset, 0.01) + num("chase", "Live bot: max chase past entry ($)", c.chase, 0.01, "If price rips past this, the bot skips the trade") + tog("useHalf", "At 0.5R, move the stop to the middle of the trigger candle", c.useHalf) + num("t1", "T1 target (R)", c.t1, 0.1, "R = trigger candle range, measured from its high") + pctIn("p1", "% of shares off at T1", c.p1) + num("t2", "T2 target (R)", c.t2, 0.1) + pctIn("p2", "% of shares off at T2", c.p2, "The rest (" + Math.round((1 - c.p1 - c.p2) * 100) + "%) trails") + tog("trail", "The last part trails the previous candle\'s close", c.trail) + '</div>' +
       '<h3>🔒 Risk</h3><div class="rb-set">' + num("risk", "1R risk per trade ($)", c.risk, 0.01, "1% of account ÷ 3") + num("maxLoss", "Stop for the day if down ($)", c.maxLoss, 1) + num("maxOpen", "Max trades open at once (all stocks)", c.maxOpen, 1) + num("minShares", "Skip if fewer shares than", c.minShares, 1) + num("maxDollars", "Max $ in one position", c.maxDollars, 100) + '</div>' +
       '<h3>💸 Costs (backtest)</h3><div class="rb-set">' + num("slip", "Entry slippage ($/share)", c.slip, 0.005) + num("stopSlip", "Stop-out slippage ($/share)", c.stopSlip, 0.005) + tog("fees", "Include SEC + FINRA fees", c.fees) + '</div>' +
@@ -745,6 +755,7 @@
     if (RUN.halted) return;
     var open = Object.keys(RUN.groups).filter(function (g) { return !RUN.groups[g].done; }).length;
     if (open >= cfg.maxOpen) { log(s + ": trigger skipped, already " + open + " trades open"); return; }
+    if (cfg.onePerStock && Object.keys(RUN.groups).some(function (g) { var G = RUN.groups[g]; return G.sym === s && (G.filled || !G.done); })) { log(s + ": trigger skipped, first setup only (already traded " + s + " today)"); return; }
     var lastSide = Object.keys(RUN.groups).map(function (g) { return RUN.groups[g]; }).filter(function (G) { return G.sym === s && G.side === trig.side && G.filled; }).sort(function (a, b) { return b.at - a.at; })[0];
     if (lastSide && ((trig.side === "S" && cfg.reShortPivot) || (trig.side === "L" && cfg.reLongPivot))) {
       var e = -1; for (var x = 0; x < K.length; x++) if (K[x].t <= lastSide.at) e = x;

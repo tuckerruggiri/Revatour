@@ -13,8 +13,9 @@
   var DEF = {
     risk: 6.67, maxLoss: 150, start: 570, lastEntry: 945, flat: 955,       // minutes after midnight New York time (9:30, 3:45, 3:55)
     gapMin: 2.5, avgVolMin: 300000, priceMin: 10, priceMax: 0,
-    doL: true, doS: false,                       // longs only
-    runMin: 0, win: 0, pbTrig: true, openHigh: false, openNoVwap: false,   // win 0 = no candle limit for the trigger
+    doL: true, doS: true,
+    onePerStock: true,                            // only the first setup of the day on each stock (one trade per stock per day, long or short)
+    runMin: 0, win: 0, pbTrig: true, openHigh: true, openNoVwap: true,   // win 0 = no candle limit for the trigger
     shp: { hammer: true, inv: true, doji: true, inside: true },              // (old, kept so saved settings still load)
     shpL: { hammer: true, inv: false, doji: true, inside: true },            // longs: hammer, doji or inside bar, never an inverted hammer
     shpS: { hammer: false, inv: true, doji: true, inside: true },            // shorts: inverted hammer, doji or inside bar, never a normal hammer
@@ -257,6 +258,7 @@
       var t = det.step(i);
       if (!t || !t.ok) continue;
       if (i < busy) { skip(i, "Still in the last trade on this stock"); continue; }
+      if (c.onePerStock && trades.length) { skip(i, "First setup only: already traded this stock today"); continue; }
       if (t.side === "S" && c.reShortPivot && last.S && stillLocked(K, last.S.e, i, "S", last.S.tr)) { skip(i, "Already shorted: price must trade back above the last short's trigger candle first"); continue; }
       if (t.side === "L" && c.reLongPivot && last.L && stillLocked(K, last.L.e, i, "L", last.L.tr)) { skip(i, "Already long: price must trade back below the last long's trigger candle first"); continue; }
       var tr = simulate(K, t, c);
