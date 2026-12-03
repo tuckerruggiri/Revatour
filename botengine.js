@@ -15,7 +15,7 @@
     gapMin: 2.5, avgVolMin: 300000, priceMin: 10, priceMax: 0,
     doL: true, doS: true,
     onePerStock: true,                            // only the first setup of the day on each stock (one trade per stock per day, long or short)
-    runMin: 0, win: 0, pbTrig: true, openHigh: true, openNoVwap: false,  // VWAP rules apply to every trade, 9:30 included   // win 0 = no candle limit for the trigger
+    runMin: 0, win: 5, pbWin: 2, pbTrig: true, openHigh: true, openNoVwap: false,  // VWAP rules apply to every trade, 9:30 included   // win 0 = no candle limit for the trigger
     shp: { hammer: true, inv: true, doji: true, inside: true },              // (old, kept so saved settings still load)
     shpL: { hammer: true, inv: false, doji: true, inside: true },            // longs: hammer, doji or inside bar, never an inverted hammer
     shpS: { hammer: false, inv: true, doji: true, inside: true },            // shorts: inverted hammer, doji or inside bar, never a normal hammer
@@ -87,10 +87,10 @@
     if (!p) return null;
     // --- short setup in progress
     if (S && i > S.turn) {
-      if (k.h > S.top || k.c > S.thigh + 1e-9 || (c.win > 0 && i - S.turn > c.win)) { this.S = S = null; }   // a close above the turn candle's high = the turn failed
+      if (k.h > S.top || (c.win > 0 && i - S.turn > c.win) || (S.green == null && i - S.turn > c.pbWin)) { this.S = S = null; }   // dead: above the top, no trigger within 5 candles, or no green within 2
       else {
         var g = k.c > k.o;
-        if (S.green == null && g) { S.green = i; }
+        if (S.green == null && g && i - S.turn <= c.pbWin) { S.green = i; }
         if (S.green != null && i > S.turn && (i > S.green || c.pbTrig)) {
           var sh = shape(K, i, c, "S");
           if (sh && k.h < S.top) trig = this.mk("S", i, sh, S);
@@ -99,10 +99,10 @@
     }
     // --- long setup in progress
     if (L && i > L.turn) {
-      if (k.l < L.bot || k.c < L.tlow - 1e-9 || (c.win > 0 && i - L.turn > c.win)) { this.L = L = null; }   // a close below the turn candle's low = the turn failed: wait for a new one
+      if (k.l < L.bot || (c.win > 0 && i - L.turn > c.win) || (L.red == null && i - L.turn > c.pbWin)) { this.L = L = null; }   // dead: below the low, no trigger within 5 candles, or no red within 2
       else {
         var rd = k.c < k.o;
-        if (L.red == null && rd) { L.red = i; }
+        if (L.red == null && rd && i - L.turn <= c.pbWin) { L.red = i; }
         if (L.red != null && i > L.turn && (i > L.red || c.pbTrig)) {
           var sl = shape(K, i, c, "L");
           if (sl && k.l > L.bot) { var tl = this.mk("L", i, sl, L); if (tl && (!trig || tl.score > trig.score)) trig = tl; }
