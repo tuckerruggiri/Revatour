@@ -20,7 +20,7 @@
     shpS: { hammer: false, inv: true, doji: true, inside: true },            // shorts: inverted hammer, doji or inside bar, never a normal hammer
     dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.10,
     roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
-    vwapGapR: 1,                                  // skip longs and shorts when the entry is less than this many R from VWAP (R = trigger range)
+    vwapGapR: 1, vwapGapAtr: 3,                   // skip when the entry is closer to VWAP than the bigger of: this many R (trigger range) or this many average 2-min candles
     noLongExt: true, extAtr: 4, lhNeed: 2, lhLook: 40, lhBars: 10, // no long when price is > extAtr average candles above VWAP AND lhNeed lower highs in a row formed in the last lhLook candles
     noShortExt: false,                            // mirror for shorts (extended below VWAP + higher lows), off unless switched on
     shortNeedEma: false,                          // (off by Tucker's call) short trigger candle must touch the 9 EMA or be above it
@@ -130,7 +130,9 @@
     if (k.min < c.start || k.min >= c.lastEntry) { t.ok = false; t.why = "Outside trading hours"; }
     else if (!long && c.shortNeedEma && k.ema != null && k.h < k.ema - 1e-9) { t.ok = false; t.why = "Whole candle below the 9 EMA (high " + k.h.toFixed(2) + " < 9 EMA " + k.ema.toFixed(2) + "): never short under it"; }
     else if (long && c.longNeedEma && k.ema != null && k.l > k.ema + 1e-9) { t.ok = false; t.why = "Whole candle above the 9 EMA: no long"; }
-    else if (!noV && c.vwapGapR > 0 && gapR < c.vwapGapR) { t.ok = false; t.why = "Too close to VWAP (" + gapR.toFixed(1) + "R away, needs " + c.vwapGapR + "R)"; }
+    else if ((long || !noV) && (c.vwapGapR > 0 || c.vwapGapAtr > 0) && Math.abs(entry - k.vwap) < Math.max((c.vwapGapR || 0) * t.rng, (c.vwapGapAtr || 0) * atr)) {
+      var need = Math.max((c.vwapGapR || 0) * t.rng, (c.vwapGapAtr || 0) * atr);
+      t.ok = false; t.why = "Too close to VWAP ($" + Math.abs(entry - k.vwap).toFixed(2) + " away, needs $" + need.toFixed(2) + " = " + ((c.vwapGapAtr || 0) * atr >= (c.vwapGapR || 0) * t.rng ? c.vwapGapAtr + " average candles" : c.vwapGapR + "R") + ")"; }
     else if (long && c.noLongExt && ext >= c.extAtr && (stalling(this.K, i, c.lhBars, true) || stepping(this.K, i, c.lhNeed, c.lhLook, true))) { t.ok = false; t.why = "Extended above VWAP (" + ext.toFixed(1) + " candles) with lower highs forming: no longs"; }
     else if (!long && c.noShortExt && ext >= c.extAtr && (stalling(this.K, i, c.lhBars, false) || stepping(this.K, i, c.lhNeed, c.lhLook, false))) { t.ok = false; t.why = "Extended below VWAP (" + ext.toFixed(1) + " candles) with higher lows forming: no shorts"; }
     else if (!noV && !long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Short below VWAP"; }
