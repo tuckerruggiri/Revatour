@@ -225,8 +225,8 @@
       [["🔭", "<b>9:30 scan</b>Finds stocks gapping ±2.5% or more with 300k+ average volume, priced above $10."],
         ["👀", "<b>Watch</b>Tracks every 2-minute candle on up to 12 gappers, with VWAP and the 9 EMA."],
         ["🧩", "<b>Spot the setup</b>Turn candle → pullback candle → trigger. Longs: a normal hammer only. Shorts: inverted hammer, hammer, doji or inside bar."],
-        ["🎯", "<b>Enter</b>Next candle breaks the trigger by 2¢ → buys or shorts. Stop is 2¢ past the trigger. Size = $6.67 risk."],
-        ["🧠", "<b>Manage</b>+0.5R → stop to −0.5R. T1 0.7R (⅓) → stop to breakeven. T2 1.8R (⅓). Last ⅓ trails the previous close."],
+        ["🎯", "<b>Enter</b>Next candle breaks the trigger by 2¢ → buys or shorts. Stop is 2¢ past the trigger. Size = $6.67 risk. Targets use the trigger candle\'s range, measured from its low (short) or high (long), with no 2¢ added."],
+        ["🧠", "<b>Manage</b>0.5R past the trigger → stop to the middle of the trigger candle. T1 0.7R (⅓) → stop to breakeven. T2 1.8R (⅓). Last ⅓ trails the previous close."],
         ["🛑", "<b>Protect</b>Down $150 on the day → cancels everything, closes everything, stops. No new trades after 3:45, flat by 3:55."]].map(function (x) { return '<div><span class="e">' + x[0] + '</span>' + x[1] + '</div>'; }).join("") + '</div></div>' +
       '<div class="rb-grid rb-g2"><div class="rb-card"><h2>💸 Cheapest good setup</h2><p class="rb-sub">Start at $0. Only pay once the bot proves itself.</p><table class="rb-table"><tr><th>What</th><th>Pick</th><th>Cost</th></tr>' +
       '<tr><td>Broker the bot trades through</td><td><b>Alpaca</b></td><td>$0 commissions, free paper account</td></tr><tr><td>Backtesting</td><td><b>This page</b></td><td>Free</td></tr><tr><td>Where the bot runs</td><td><b>This page, in your browser</b></td><td>Free</td></tr>' +
@@ -292,7 +292,7 @@
       '<h3>⏰ Hours</h3><div class="rb-set">' + tim("start", "Start looking at", c.start) + tim("lastEntry", "No new trades after", c.lastEntry) + tim("flat", "Close everything at", c.flat) + '</div>' +
       '<h3>🧩 Setup</h3><div class="rb-set">' + tog("doL", "Take longs (L)", c.doL) + tog("doS", "Take shorts (S)", c.doS) + num("runMin", "Run before the turn (candles in a row), 0 = none needed", c.runMin, 1, "Your rule: no run needed. Any new low (short) or new high (long) can be the turn") + num("win", "Trigger must form within (candles after the turn)", c.win, 1) + tog("pbTrig", "The pullback candle itself can be the trigger", c.pbTrig) + tog("openHigh", "Opening version: the 9:30 candle can be the high/low candle (no run needed)", c.openHigh) + '</div>' +
       '<h3>📏 VWAP filters <small class="rb-sub">(all off by your rule, only here if you ever want to test them)</small></h3><div class="rb-set">' + num("roomS", "Shorts need room down to VWAP (R), 0 = off", c.roomS, 0.5, "Your rule: off") + tog("shortAboveVwap", "Never short below VWAP", c.shortAboveVwap) + num("roomL", "Longs need room up to VWAP (R), 0 = off", c.roomL, 0.5, "Your rule: off") + tog("longBelowVwap", "Only long below VWAP", c.longBelowVwap) + tog("openNoVwap", "Skip the VWAP rules for the 9:30 opening version", c.openNoVwap) + '</div>' +
-      '<h3>🎯 Entry & exits</h3><div class="rb-set">' + num("offset", "Entry & stop past the trigger ($)", c.offset, 0.01) + num("chase", "Live bot: max chase past entry ($)", c.chase, 0.01, "If price rips past this, the bot skips the trade") + num("halfAt", "Move stop to −0.5R when up (R)", c.halfAt, 0.1) + num("t1", "T1 target (R), ⅓ of shares", c.t1, 0.1) + num("t2", "T2 target (R), ⅓ of shares", c.t2, 0.1) + tog("trail", "Last ⅓ trails the previous candle\'s close", c.trail) + '</div>' +
+      '<h3>🎯 Entry & exits</h3><div class="rb-set">' + num("offset", "Entry & stop past the trigger ($)", c.offset, 0.01) + num("chase", "Live bot: max chase past entry ($)", c.chase, 0.01, "If price rips past this, the bot skips the trade") + num("halfAt", "Stop to the middle of the trigger when price is this far past it (R)", c.halfAt, 0.1) + num("t1", "T1 target (R), ⅓ of shares", c.t1, 0.1, "R = trigger candle range, measured from its low (short) / high (long)") + num("t2", "T2 target (R), ⅓ of shares", c.t2, 0.1) + tog("trail", "Last ⅓ trails the previous candle\'s close", c.trail) + '</div>' +
       '<h3>🔒 Risk</h3><div class="rb-set">' + num("risk", "1R risk per trade ($)", c.risk, 0.01, "1% of account ÷ 3") + num("maxLoss", "Stop for the day if down ($)", c.maxLoss, 1, "Heads up: $" + c.maxLoss + " = " + (c.maxLoss / c.risk).toFixed(1) + "R. Your old rule was 5R ($" + (5 * c.risk).toFixed(0) + ")") + num("maxOpen", "Max trades open at once", c.maxOpen, 1) + num("minShares", "Skip if fewer shares than", c.minShares, 1) + num("maxDollars", "Max $ in one position", c.maxDollars, 100) + '</div>' +
       '<h3>💸 Costs (backtest)</h3><div class="rb-set">' + num("slip", "Entry slippage ($/share)", c.slip, 0.005) + num("stopSlip", "Stop-out slippage ($/share)", c.stopSlip, 0.005) + tog("fees", "Include SEC + FINRA fees", c.fees) + '<label class="rb-f"><span>When one candle touches several levels</span><select data-s="tie"><option value="path"' + (c.tie === "path" ? " selected" : "") + '>Read the candle (green: low then high, red: high then low)</option><option value="worst"' + (c.tie === "worst" ? " selected" : "") + '>Always assume the stop hit first (harshest)</option><option value="best"' + (c.tie === "best" ? " selected" : "") + '>Always assume the target hit first (too kind)</option></select></label></div>' +
       '<div class="rb-row" style="margin-top:16px"><button class="rb-btn ghost" id="rbReset">↺ Back to defaults</button><span class="rb-sub" style="margin:0" id="rbSaved"></span></div></div>';
@@ -727,12 +727,15 @@
   }
   function fire(s, t, px) {
     var n = E.shares(cfg, t); if (n < cfg.minShares) { log(s + ": skipped, only " + n + " shares"); return Promise.resolve(); }
-    var q = E.split(n), long = t.side === "L", d = long ? 1 : -1, R = t.R, chase = Math.min(cfg.chase, Math.max(0.01, E.r2(0.5 * cfg.t1 * R)));
+    var q = E.split(n), long = t.side === "L", d = long ? 1 : -1, R = t.R, LV0 = E.levels(t, cfg);
+    var room = E.r2(d * (LV0.t1 - t.entry) - 0.01);                       // Alpaca needs the limit price at least 1¢ short of T1
+    if (room < 0) { log(s + ": skipped, T1 (" + LV0.t1.toFixed(2) + ") is too close to the entry for a bracket order", "w"); return Promise.resolve(); }
+    var chase = Math.max(0, Math.min(cfg.chase, room));
     if (d * (px - t.entry) > chase) { log(s + ": skipped, price jumped " + Math.abs(px - t.entry).toFixed(2) + " past entry (max chase " + chase.toFixed(2) + ")", "w"); return Promise.resolve(); }
     var lim = E.r2(t.entry + d * chase), gid = nowMs().toString(36) + Math.floor(Math.random() * 1296).toString(36), side = long ? "buy" : "sell";
-    var tps = [E.r2(t.entry + d * cfg.t1 * R), E.r2(t.entry + d * cfg.t2 * R), E.r2(t.entry + d * Math.max(10, cfg.t2 * 4) * R)];
+    var LV = E.levels(t, cfg), tps = [LV.t1, LV.t2, LV.far];
     var orders = [0, 1, 2].filter(function (i) { return q[i] > 0; }).map(function (i) { return { symbol: s, qty: q[i], side: side, limit_price: lim, tp: tps[i], sl: t.stop, tif: "gtc", cid: "rvb-" + gid + "-" + "abc"[i] }; });
-    var G = RUN.groups[gid] = { gid: gid, sym: s, side: t.side, entry: t.entry, stop: t.stop, curStop: t.stop, R: R, t1: tps[0], t2: tps[1], q: q, qty: n, cids: orders.map(function (o) { return o.cid; }), at: nowMs(), filled: false, half: false, be: false, trail: false, lastBar: 0 };
+    var G = RUN.groups[gid] = { gid: gid, sym: s, side: t.side, entry: t.entry, stop: t.stop, curStop: t.stop, R: R, halfAt: LV.halfAt, halfStop: LV.halfStop, t1: tps[0], t2: tps[1], q: q, qty: n, cids: orders.map(function (o) { return o.cid; }), at: nowMs(), filled: false, half: false, be: false, trail: false, lastBar: 0 };
     persist();
     log("🚀 " + s + ": " + (long ? "BUY " : "SHORT ") + n + " sh, limit " + lim.toFixed(2) + " · stop " + t.stop.toFixed(2) + " · T1 " + tps[0].toFixed(2) + " · T2 " + tps[1].toFixed(2), "ok");
     return So().bot("order", { orders: orders }).then(function (r) {
@@ -762,7 +765,7 @@
       G.curStop = d > 0 ? Math.max(G.curStop, to) : Math.min(G.curStop, to); log("🔧 " + G.sym + ": " + why + " → stop " + to.toFixed(2));
     }
     var tp1 = L[0] && L[0].tp && L[0].tp.status === "filled", tp2 = L[1] && L[1].tp && L[1].tp.status === "filled";
-    if (!G.half && G.best != null && d * (G.best - (G.entry + d * cfg.halfAt * G.R)) >= 0) { G.half = true; moveStops(G.entry - d * cfg.halfAt * G.R, [0, 1, 2], "+" + cfg.halfAt + "R reached"); }
+    if (!G.half && G.best != null && d * (G.best - G.halfAt) >= 0) { G.half = true; moveStops(G.halfStop, [0, 1, 2], "+" + cfg.halfAt + "R past the trigger, stop to the middle of the trigger candle"); }
     if (tp1 && !G.be) { G.be = true; log("🎯 " + G.sym + ": T1 hit", "ok"); moveStops(G.entry, [1, 2], "T1 hit, breakeven"); }
     if (tp2 && !G.trail) { G.trail = true; log("🎯 " + G.sym + ": T2 hit, trailing the last third", "ok"); }
     if (G.trail && cfg.trail && K.length && K[K.length - 1].t > G.lastBar) { var lb = K[K.length - 1]; G.lastBar = lb.t; moveStops(lb.c - d * 0.01, [2], "trail to last candle close"); }

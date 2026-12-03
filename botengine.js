@@ -6,7 +6,8 @@
           short when the next candle breaks the trigger low by 2 cents. Stop 2 cents above the trigger.
    LONG:  the mirror: a run of lower lows → first candle that makes a new high → a red candle → a trigger with a HIGHER LOW →
           buy when the next candle breaks the trigger high by 2 cents. Stop 2 cents below the trigger.
-   Management: at +0.5R the stop moves to −0.5R · T1 0.7R (⅓) then stop to breakeven · T2 1.8R (⅓) · last ⅓ trails the previous candle's close. */
+   R for targets = the trigger candle's range, measured from the trigger's low (short) / high (long). Only entry & stop get the 2¢.
+   Management: price 0.5R past the trigger → stop to the middle of the trigger candle · T1 0.7R (⅓) then stop to breakeven · T2 1.8R (⅓) · last ⅓ trails the previous candle's close. */
 (function (root) {
   "use strict";
   var DEF = {
@@ -109,7 +110,9 @@
   Detector.prototype.mk = function (side, i, sh, st) {
     var c = this.c, k = this.K[i], long = side === "L";
     var entry = r2(long ? k.h + c.offset : k.l - c.offset), stop = r2(long ? k.l - c.offset : k.h + c.offset), R = Math.abs(entry - stop);
-    var t = { side: side, i: i, shape: sh, entry: entry, stop: stop, R: r2(R), turn: st.turn, open: !!st.open, ok: true, why: "", score: 1 };
+    var t = { side: side, i: i, shape: sh, entry: entry, stop: stop, R: r2(R), turn: st.turn, open: !!st.open, ok: true, why: "", score: 1,
+      base: long ? k.h : k.l, rng: r2(k.h - k.l) };                       // targets are measured from the trigger's high (long) / low (short) using the trigger candle's range
+    var lv = levels(t, c); t.t1 = lv.t1; t.t2 = lv.t2; t.halfAt = lv.halfAt; t.halfStop = lv.halfStop;
     var room = long ? (k.vwap - entry) : (entry - k.vwap), noV = st.open && c.openNoVwap;
     if (k.min < c.start || k.min >= c.lastEntry) { t.ok = false; t.why = "Outside trading hours"; }
     else if (!noV && !long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Short below VWAP"; }
@@ -120,6 +123,11 @@
     return t;
   };
 
+  // 1R for targets = the trigger candle's range (high − low). Only the entry and stop get the 2¢; targets never do.
+  function levels(t, c) {
+    var d = t.side === "L" ? 1 : -1, base = t.base != null ? t.base : t.entry, rg = t.rng != null ? t.rng : t.R;
+    return { t1: r2(base + d * c.t1 * rg), t2: r2(base + d * c.t2 * rg), halfAt: r2(base + d * c.halfAt * rg), halfStop: r2(base - d * c.halfAt * rg), far: r2(base + d * Math.max(10, c.t2 * 4) * rg) };
+  }
   function shares(c, t) { var n = Math.floor(c.risk / t.R); if (c.maxDollars > 0) n = Math.min(n, Math.floor(c.maxDollars / t.entry)); return n; }
   function split(n) { var a = Math.floor(n / 3), b = Math.floor(n / 3); return [a, b, n - a - b]; }
   function fee(side, qty, px, c) { return c.fees && side === "sell" ? qty * px * 0.0000206 + qty * 0.000195 : 0; } // SEC fee + FINRA TAF on sells
@@ -131,7 +139,7 @@
     var e = t.i + 1, k = K[e]; if (!k || k.day !== K[t.i].day || k.min >= c.flat) return null;
     var long = t.side === "L", d = long ? 1 : -1, n = shares(c, t); if (n < c.minShares) return null;
     var q = split(n), left = q.slice(), R = t.R, stop = t.stop, filled = false, fill = null, half = false, beDone = false, trailOn = false, pendTrail = null;
-    var t1 = r2(t.entry + d * c.t1 * R), t2 = r2(t.entry + d * c.t2 * R), halfLvl = t.entry + d * c.halfAt * R;
+    var LV = levels(t, c), t1 = LV.t1, t2 = LV.t2, halfLvl = LV.halfAt;
     var exits = [], fees = 0, mfe = 0, mae = 0, j, done = false;
     function out(qty, px, why, at) { if (qty <= 0) return; exits.push({ q: qty, px: r2(px), why: why, i: at }); fees += fee(long ? "sell" : "buy", qty, px, c); }
     function rem() { return left[0] + left[1] + left[2]; }
@@ -164,7 +172,7 @@
           if (done) return; var L = x[1], crossed = goingUp ? (a < L - 1e-9 || a === L) && z >= L - 1e-9 : (a > L + 1e-9 || a === L) && z <= L + 1e-9;
           if (!crossed) return;
           if (x[0] === "stop") { out(rem(), stop - d * c.stopSlip, trailOn ? "Trail stop" : beDone ? "Breakeven stop" : half ? "Half stop (−0.5R)" : "Stop", j); left = [0, 0, 0]; done = true; }
-          else if (x[0] === "half" && !half) { half = true; stop = long ? Math.max(stop, r2(t.entry - c.halfAt * R)) : Math.min(stop, r2(t.entry + c.halfAt * R)); }
+          else if (x[0] === "half" && !half) { half = true; stop = long ? Math.max(stop, LV.halfStop) : Math.min(stop, LV.halfStop); }
           else if (x[0] === "t1" && left[0]) { out(left[0], t1, "T1 " + c.t1 + "R", j); left[0] = 0; beDone = true; stop = long ? Math.max(stop, t.entry) : Math.min(stop, t.entry); }
           else if (x[0] === "t2" && left[1]) { out(left[1], t2, "T2 " + c.t2 + "R", j); left[1] = 0; if (c.trail) trailOn = true; else { out(left[2], t2, "T2 " + c.t2 + "R", j); left[2] = 0; } }
         });
@@ -257,5 +265,5 @@
     return { p50: out[Math.floor(out.length * 0.5)] || 0, p95: out[Math.floor(out.length * 0.95)] || 0, max: out[out.length - 1] || 0 };
   }
 
-  root.BotEngine = { DEF: DEF, allowed: allowed, cfgOf: cfgOf, prep: prep, byDay: byDay, etParts: etParts, shape: shape, NAMES: NAMES, Detector: Detector, simulate: simulate, runDay: runDay, backtest: backtest, stats: stats, monteCarlo: monteCarlo, shares: shares, split: split, r2: r2 };
+  root.BotEngine = { DEF: DEF, allowed: allowed, levels: levels, cfgOf: cfgOf, prep: prep, byDay: byDay, etParts: etParts, shape: shape, NAMES: NAMES, Detector: Detector, simulate: simulate, runDay: runDay, backtest: backtest, stats: stats, monteCarlo: monteCarlo, shares: shares, split: split, r2: r2 };
 })(typeof window !== "undefined" ? window : globalThis);
