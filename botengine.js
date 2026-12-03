@@ -133,7 +133,10 @@
     var d0 = long ? 1 : -1, t1Gap = r2(d0 * (lv.t1 - entry));
     var room = long ? (k.vwap - entry) : (entry - k.vwap), noV = st.open && c.openNoVwap;
     var gapR = t.rng > 0 ? Math.abs(entry - k.vwap) / t.rng : 99, atr = avgRange(this.K, i), ext = atr > 0 ? (long ? (k.c - k.vwap) : (k.vwap - k.c)) / atr : 0;
+    // FIRM (no setting can turn these off): shorts only when price is above VWAP, longs only when price is below VWAP
     if (k.min < c.start || k.min >= c.lastEntry) { t.ok = false; t.why = "Outside trading hours"; }
+    else if (!long && (k.c <= k.vwap || entry <= k.vwap)) { t.ok = false; t.why = "Price is below VWAP: shorts only when VWAP is below price"; }
+    else if (long && (k.c >= k.vwap || entry >= k.vwap)) { t.ok = false; t.why = "Price is above VWAP: longs only when VWAP is above price"; }
     else if (!long && c.shortNeedEma && k.ema != null && k.h < k.ema - 1e-9) { t.ok = false; t.why = "Whole candle below the 9 EMA (high " + k.h.toFixed(2) + " < 9 EMA " + k.ema.toFixed(2) + "): never short under it"; }
     else if (long && c.longNeedEma && k.ema != null && k.l > k.ema + 1e-9) { t.ok = false; t.why = "Whole candle above the 9 EMA: no long"; }
     else if ((long || !noV) && (c.vwapGapR > 0 || c.vwapGapAtr > 0) && Math.abs(entry - k.vwap) < Math.max((c.vwapGapR || 0) * t.rng, (c.vwapGapAtr || 0) * atr)) {
@@ -142,8 +145,6 @@
     else if (long && c.noLongExtHard && ext >= c.extHard) { t.ok = false; t.why = "Too extended above VWAP (" + ext.toFixed(1) + " average candles, limit " + c.extHard + "): no longs"; }
     else if (long && c.noLongExt && ext >= c.extAtr && (stalling(this.K, i, c.lhBars, true) || stepping(this.K, i, c.lhNeed, c.lhLook, true))) { t.ok = false; t.why = "Extended above VWAP (" + ext.toFixed(1) + " candles) with lower highs forming: no longs"; }
     else if (!long && c.noShortExt && ext >= c.extAtr && (stalling(this.K, i, c.lhBars, false) || stepping(this.K, i, c.lhNeed, c.lhLook, false))) { t.ok = false; t.why = "Extended below VWAP (" + ext.toFixed(1) + " candles) with higher lows forming: no shorts"; }
-    else if (!noV && !long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Price is below VWAP: shorts only when VWAP is below price"; }
-    else if (!noV && long && c.longBelowVwap && entry >= k.vwap) { t.ok = false; t.why = "Price is above VWAP: longs only when VWAP is above price"; }
     else if (!noV && !long && c.roomS > 0 && room < c.roomS * R) { t.ok = false; t.why = "Less than " + c.roomS + "R of room down to VWAP"; }
     else if (!noV && long && c.roomL > 0 && room < c.roomL * R) { t.ok = false; t.why = "Less than " + c.roomL + "R of room up to VWAP"; }
     else if (t1Gap < 0.01) { t.ok = false; t.why = "Trigger candle too small ($" + t.rng.toFixed(2) + "): T1 would be at or behind the entry"; }

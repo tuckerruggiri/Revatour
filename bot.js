@@ -14,8 +14,10 @@
 
   function loadJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : Object.assign({}, d, v); } catch (e) { return d; } }
   function saveJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function loadCfg() {
-    var raw = loadJ(CK, {});
+  function loadCfg() { return E.cfgOf(migrate(loadJ(CK, {}))); }
+  // every saved copy (this browser or your account) goes through the same rule updates
+  function migrate(raw) {
+    raw = raw || {};
     if (!(raw.v >= 2)) { raw.wickMin = Math.min(raw.wickMin || 0.45, 0.45); raw.hamBody = 0.5; raw.v = 2; saveJ(CK, raw); } // v2: inverted-hammer triggers with big bodies (Dec 3 example)
     if (!(raw.v >= 3)) { raw.openHigh = true; raw.openNoVwap = true; raw.v = 3; saveJ(CK, raw); } // v3: 9:30 opening version, no stop-width cap by default
     if (!(raw.v >= 4)) { raw.runMin = 0; raw.roomS = 0; raw.roomL = 0; raw.shortAboveVwap = false; raw.longBelowVwap = false; raw.v = 4; saveJ(CK, raw); } // v4: Tucker dropped the VWAP rules and the run requirement
@@ -33,10 +35,11 @@
     if (!(raw.v >= 17)) { Object.assign(raw, { doS: false, doL: true, win: 0, openHigh: false, openNoVwap: false, longBelowVwap: true, vwapGapR: 0, vwapGapAtr: 2.5, reLongPivot: true, longNeedEma: false, noLongExt: false, noLongExtHard: false, roomL: 0, minRange: 0.10, useHalf: true, runMin: 0 }); raw.shpL = { hammer: true, inv: false, doji: true, inside: true }; raw.v = 17; saveJ(CK, raw); } // v17: longs only, simple rules
     if (!(raw.v >= 18)) { Object.assign(raw, { doS: true, onePerStock: true, shortAboveVwap: true, reShortPivot: true, openHigh: true, openNoVwap: true, shortNeedEma: false, noShortExt: false }); raw.shpS = { hammer: false, inv: true, doji: true, inside: true }; raw.v = 18; saveJ(CK, raw); } // v18: shorts back, first setup per stock only
     if (!(raw.v >= 19)) { raw.openNoVwap = false; raw.v = 19; saveJ(CK, raw); } // v19: no VWAP exception at 9:30
+    if (!(raw.v >= 20)) { raw.shortAboveVwap = true; raw.longBelowVwap = true; raw.openNoVwap = false; raw.v = 20; } // v20: side-of-VWAP is a firm rule
     delete raw.maxRiskPct; // the stop-too-wide rule is removed for good
-    return E.cfgOf(raw);
+    return raw;
   }
-  function saveCfg() { saveJ(CK, cfg); if (window.StockPrefs && window.StockPrefs.ready && window.StockPrefs.ready()) window.StockPrefs.set("botcfg", { cfg: cfg, ts: Date.now() }); }
+  function saveCfg() { cfg.ts = Date.now(); saveJ(CK, cfg); if (window.StockPrefs && window.StockPrefs.ready && window.StockPrefs.ready()) window.StockPrefs.set("botcfg", { cfg: cfg, ts: Date.now() }); }
   function saveUi() { saveJ(UK, ui); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function $(s) { return host && host.querySelector(s); }
@@ -202,7 +205,11 @@
     if (!document.getElementById("rb-css")) { var st = document.createElement("style"); st.id = "rb-css"; st.textContent = CSS; document.head.appendChild(st); }
     if (window.StockPrefs && window.StockPrefs.ready && window.StockPrefs.ready() && !mount.pulled) {
       window.StockPrefs.get("botcandles").then(function (r) { if (r && Array.isArray(r.my) && r.my.length && r.ts > (ui.myTs || 0)) { ui.my = r.my; ui.myTs = r.ts; saveJ(UK, ui); if (ui.tab === "strat") mkList(); } });
-      mount.pulled = 1; window.StockPrefs.get("botcfg").then(function (r) { if (r && r.cfg && r.ts > (loadJ(CK, {}).ts || 0)) { cfg = E.cfgOf(r.cfg); saveJ(CK, cfg); if (ui.tab === "strat") paint(); } });
+      mount.pulled = 1; window.StockPrefs.get("botcfg").then(function (r) {
+        var local = loadJ(CK, {}), cloudV = r && r.cfg ? (r.cfg.v || 0) : -1;
+        if (r && r.cfg && (r.ts || 0) > (local.ts || 0)) { cfg = E.cfgOf(migrate(JSON.parse(JSON.stringify(r.cfg)))); cfg.ts = r.ts; saveJ(CK, cfg); if (ui.tab === "strat") paint(); }
+        if (cloudV < (cfg.v || 0)) saveCfg();   // push the updated rules back to your account
+      });
     }
     paint();
     if (!RUN.conn) status();
@@ -325,7 +332,7 @@
       '<h3>🧭 Which trades</h3><div class="rb-set">' + tog("doL", "Take longs (L)", c.doL) + tog("doS", "Take shorts (S)", c.doS) + tog("onePerStock", "First setup only: one trade per stock per day", c.onePerStock) + '</div>' +
       '<h3>🔭 Stocks</h3><div class="rb-set">' + num("gapMin", "Gap up or down at least (%)", c.gapMin, 0.1) + num("avgVolMin", "Average daily volume at least", c.avgVolMin, 10000) + num("priceMin", "Price at least ($)", c.priceMin, 1) + '</div>' +
       '<h3>⏰ Time</h3><div class="rb-set">' + tim("start", "Start looking at", c.start) + tim("lastEntry", "No new trades after", c.lastEntry) + tim("flat", "Close everything at", c.flat) + '</div>' +
-      '<h3>📏 VWAP</h3><div class="rb-set">' + tog("longBelowVwap", "Only long when price is below VWAP", c.longBelowVwap) + num("vwapGapAtr", "Room needed up to VWAP (average candles)", c.vwapGapAtr, 0.5, "Your rule: 2.5") + tog("reLongPivot", "After a long, no new long until price trades back below that long\'s trigger candle", c.reLongPivot) + tog("shortAboveVwap", "Only short when price is above VWAP", c.shortAboveVwap) + tog("reShortPivot", "After a short, no new short until price trades back above that short\'s trigger candle", c.reShortPivot) + '</div>' +
+      '<h3>📏 VWAP</h3><div class="rb-set">' + '<div class="rb-tog" style="cursor:default">🔒 Longs only below VWAP, shorts only above VWAP (firm rule)</div>' + num("vwapGapAtr", "Room needed up to VWAP (average candles)", c.vwapGapAtr, 0.5, "Your rule: 2.5") + tog("reLongPivot", "After a long, no new long until price trades back below that long\'s trigger candle", c.reLongPivot) + tog("reShortPivot", "After a short, no new short until price trades back above that short\'s trigger candle", c.reShortPivot) + '</div>' +
       '<h3>🎯 Entry & exits</h3><div class="rb-set">' + num("offset", "Entry & stop past the trigger ($)", c.offset, 0.01) + num("chase", "Live bot: max chase past entry ($)", c.chase, 0.01, "If price rips past this, the bot skips the trade") + tog("useHalf", "At 0.5R, move the stop to the middle of the trigger candle", c.useHalf) + num("t1", "T1 target (R)", c.t1, 0.1, "R = trigger candle range, measured from its high") + pctIn("p1", "% of shares off at T1", c.p1) + num("t2", "T2 target (R)", c.t2, 0.1) + pctIn("p2", "% of shares off at T2", c.p2, "The rest (" + Math.round((1 - c.p1 - c.p2) * 100) + "%) trails") + tog("trail", "The last part trails the previous candle\'s close", c.trail) + '</div>' +
       '<h3>🔒 Risk</h3><div class="rb-set">' + num("risk", "1R risk per trade ($)", c.risk, 0.01, "1% of account ÷ 3") + num("maxLoss", "Stop for the day if down ($)", c.maxLoss, 1) + num("maxOpen", "Max trades open at once (all stocks)", c.maxOpen, 1) + num("minShares", "Skip if fewer shares than", c.minShares, 1) + num("maxDollars", "Max $ in one position", c.maxDollars, 100) + '</div>' +
       '<h3>💸 Costs (backtest)</h3><div class="rb-set">' + num("slip", "Entry slippage ($/share)", c.slip, 0.005) + num("stopSlip", "Stop-out slippage ($/share)", c.stopSlip, 0.005) + tog("fees", "Include SEC + FINRA fees", c.fees) + '</div>' +
