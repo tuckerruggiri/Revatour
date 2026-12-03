@@ -7,12 +7,18 @@
   var CK = "ss-bot-cfg", UK = "ss-bot-ui", RK = "ss-bot-run";
   var UNIVERSE = "TSLA NVDA AMD AAPL META AMZN MSFT GOOGL NFLX AVGO PLTR COIN MSTR HOOD SMCI ARM MU INTC UBER SHOP SNOW CRWD PANW NET DDOG MDB ZS ROKU XYZ PYPL BA DIS NKE SBUX LULU DKNG RBLX AFRM UPST SOFI RIVN MRNA CVNA APP RDDT IONQ RKLB OKLO ASTS HIMS CELH ENPH FSLR ORCL CRM ADBE NOW QCOM TXN MRVL ON WDC STX DELL HPE ANET VRT CEG VST GEV LLY NVO UNH CVS WMT TGT COST HD LOW XOM OXY BABA PDD JD";
   var host = null, cfg = loadCfg(), ui = loadJ(UK, { tab: "start", done: {}, uni: UNIVERSE, src: "yahoo", months: 3, pf: { sym: "TSLA", day: "" } });
+  var EXAMPLE = { id: "ex1", name: "⭐ Your trigger (Dec 3 screenshot)", o: 49.5, h: 100, l: 0, c: 2.2, want: "inv" };
+  if (!Array.isArray(ui.my)) ui.my = [JSON.parse(JSON.stringify(EXAMPLE))];
   var BT = { data: {}, src: "", res: null, busy: false, sel: null }, PF = { sym: "", data: null, day: "" };
   var RUN = { on: false, worker: null, busy: false, conn: null, scan: [], lastScan: 0, watch: {}, groups: {}, log: [], halted: "", flatDone: "", last: null, wake: null, day: "", ordersById: {} };
 
   function loadJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : Object.assign({}, d, v); } catch (e) { return d; } }
   function saveJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function loadCfg() { return E.cfgOf(loadJ(CK, {})); }
+  function loadCfg() {
+    var raw = loadJ(CK, {});
+    if (!(raw.v >= 2)) { raw.wickMin = Math.min(raw.wickMin || 0.45, 0.45); raw.hamBody = 0.5; raw.v = 2; saveJ(CK, raw); } // v2: inverted-hammer triggers with big bodies (Dec 3 example)
+    return E.cfgOf(raw);
+  }
   function saveCfg() { saveJ(CK, cfg); if (window.StockPrefs && window.StockPrefs.ready && window.StockPrefs.ready()) window.StockPrefs.set("botcfg", { cfg: cfg, ts: Date.now() }); }
   function saveUi() { saveJ(UK, ui); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -62,6 +68,7 @@
     '.rb-modal{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}.rb-modal>div{width:min(1300px,100%);max-height:92vh;overflow:auto;background:var(--panel);border-radius:20px;padding:18px 20px;border:1px solid var(--line)}' +
     '.rb-toasts{position:fixed;right:18px;bottom:18px;z-index:10000;display:grid;gap:8px}.rb-toast{background:#111827;color:#fff;padding:11px 16px;border-radius:12px;font:700 .86rem sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}.rb-toast.out{opacity:0;transform:translateY(8px)}' +
     '.rb-conf{position:fixed;inset:0;pointer-events:none;z-index:10001;overflow:hidden}.rb-conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:rbfall 2.3s linear forwards}@keyframes rbfall{to{transform:translateY(105vh) rotate(720deg)}}' +
+    '.rb-mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}.rb-mkc{padding:12px;border-radius:16px;border:2px solid var(--line);background:var(--bg);text-align:center}.rb-mkc.good{border-color:var(--g)}.rb-mkc.bad{border-color:var(--r)}.rb-mkc .mk-name{text-align:center;font-weight:800;margin-bottom:6px!important}.rb-mkc .mk-svg{display:flex;justify-content:center}.rb-mkc small{display:block;color:var(--mute);margin:6px 0}.rb-mkc .rb-f{text-align:left}.mk-bars{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:6px}.mk-verdict{padding:7px 9px;border-radius:10px;background:var(--panel);font-size:.84rem;margin:4px 0 8px}.mk-verdict.ok{background:color-mix(in srgb,var(--g) 14%,var(--panel))}.mk-verdict.no{background:color-mix(in srgb,var(--r) 12%,var(--panel))}.mk-verdict span{color:var(--mute);font-size:.78rem}' +
     '.rb-bars{display:flex;align-items:flex-end;gap:2px;height:120px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rb-bars i{flex:1;min-width:2px;border-radius:2px 2px 0 0}';
 
   /* ================= chart ================= */
@@ -138,6 +145,7 @@
     host = el;
     if (!document.getElementById("rb-css")) { var st = document.createElement("style"); st.id = "rb-css"; st.textContent = CSS; document.head.appendChild(st); }
     if (window.StockPrefs && window.StockPrefs.ready && window.StockPrefs.ready() && !mount.pulled) {
+      window.StockPrefs.get("botcandles").then(function (r) { if (r && Array.isArray(r.my) && r.my.length && r.ts > (ui.myTs || 0)) { ui.my = r.my; ui.myTs = r.ts; saveJ(UK, ui); if (ui.tab === "strat") mkList(); } });
       mount.pulled = 1; window.StockPrefs.get("botcfg").then(function (r) { if (r && r.cfg && r.ts > (loadJ(CK, {}).ts || 0)) { cfg = E.cfgOf(r.cfg); saveJ(CK, cfg); if (ui.tab === "strat") paint(); } });
     }
     paint();
@@ -214,14 +222,17 @@
       '<div class="rb-grid rb-g2"><div class="rb-card"><h2>🟢 SL-1-RV 2\' (L): long</h2><p class="rb-sub">Sellers run it down (lower lows) → first candle that breaks the prior high → a red pullback → a trigger candle that holds a <b>higher low</b> → buy when the next candle breaks the trigger high.</p>' + seqSvg("L") + '</div>' +
       '<div class="rb-card"><h2>🔴 SL-1-RV 2\' (S): short</h2><p class="rb-sub">Buyers run it up (higher highs) → first candle that makes a new low → a green candle → a trigger candle with a <b>lower high</b> → short when the next candle breaks the trigger low.</p>' + seqSvg("S") + '</div></div>' +
       '<div class="rb-card"><h2>🕯️ Candle Shape Lab</h2><p class="rb-sub">You said you\'re not sure what the shapes are in numbers. Drag the sliders and watch which candles count. Each colored border is a match. These numbers are what the bot uses.</p>' +
-      '<div class="rb-shapes">' + [["hammer", "Hammer", [10, 10.15, 9.2, 10.1], "Long lower wick, tiny top wick"], ["inv", "Inverted hammer", [10.05, 10.95, 9.98, 10.12], "Long upper wick, tiny bottom wick"], ["doji", "Doji", [10, 10.5, 9.5, 10.03], "Open ≈ close"], ["inside", "Inside bar", [10.3, 10.6, 10.05, 10.2], "Inside the prior candle\'s range"]].map(function (x) {
+      '<div class="rb-shapes">' + [["hammer", "Hammer", [10, 10.15, 9.2, 10.1], "Long lower wick, short top wick, body can be up to ½ the candle"], ["inv", "Inverted hammer", [10.05, 10.95, 9.98, 10.12], "Long upper wick, short bottom wick, body can be up to ½ the candle"], ["doji", "Doji", [10, 10.5, 9.5, 10.03], "Open ≈ close"], ["inside", "Inside bar", [10.3, 10.6, 10.05, 10.2], "Inside the prior candle\'s range"]].map(function (x) {
         return '<div class="rb-shape" style="border-color:' + { hammer: "#16a34a", inv: "#2563eb", doji: "#d97706", inside: "#7c3aed" }[x[0]] + '">' + candleSvg(x[2][0], x[2][1], x[2][2], x[2][3]) + '<b>' + x[1] + '</b><small>' + x[3] + '</small><div style="margin-top:8px">' + tog("shp." + x[0], "Use it", c.shp[x[0]]) + '</div></div>'; }).join("") + '</div>' +
       '<div class="rb-set" style="margin-top:14px">' +
-      '<label class="rb-f"><span>Long wick must be at least: <b id="v_wickMin">' + pct(c.wickMin) + '</b> of the candle</span><input type="range" min="0.4" max="0.8" step="0.05" data-r="wickMin" value="' + c.wickMin + '"></label>' +
+      '<label class="rb-f"><span>Long wick must be at least: <b id="v_wickMin">' + pct(c.wickMin) + '</b> of the candle</span><input type="range" min="0.3" max="0.8" step="0.05" data-r="wickMin" value="' + c.wickMin + '"></label>' +
       '<label class="rb-f"><span>Other wick can be at most: <b id="v_wickOther">' + pct(c.wickOther) + '</b></span><input type="range" min="0.1" max="0.45" step="0.05" data-r="wickOther" value="' + c.wickOther + '"></label>' +
+      '<label class="rb-f"><span>Hammer / inverted hammer body at most: <b id="v_hamBody">' + pct(c.hamBody) + '</b> of the candle</span><input type="range" min="0.15" max="0.8" step="0.05" data-r="hamBody" value="' + c.hamBody + '"></label>' +
       '<label class="rb-f"><span>Doji body at most: <b id="v_dojiBody">' + pct(c.dojiBody) + '</b> of the candle</span><input type="range" min="0.05" max="0.35" step="0.05" data-r="dojiBody" value="' + c.dojiBody + '"></label>' +
       '<label class="rb-f"><span>Smallest trigger candle: <b id="v_minRange">$' + c.minRange.toFixed(2) + '</b></span><input type="range" min="0.02" max="0.25" step="0.01" data-r="minRange" value="' + c.minRange + '"></label></div>' +
-      '<h3>Live test: 36 random candles</h3><div class="rb-legend"><span><i style="background:#16a34a"></i>Hammer</span><span><i style="background:#2563eb"></i>Inverted hammer</span><span><i style="background:#d97706"></i>Doji</span><span><i style="background:#7c3aed"></i>Inside bar</span><span><i style="background:var(--line)"></i>Not a trigger</span></div><div class="rb-lab" id="rbLab"></div><div class="rb-row" style="margin-top:10px"><button class="rb-btn ghost sm" id="rbShuffle">🎲 New candles</button></div></div>' +
+      '<h3>Live test: 36 random candles</h3><div class="rb-legend"><span><i style="background:#16a34a"></i>Hammer</span><span><i style="background:#2563eb"></i>Inverted hammer</span><span><i style="background:#d97706"></i>Doji</span><span><i style="background:#7c3aed"></i>Inside bar</span><span><i style="background:var(--line)"></i>Not a trigger</span></div><div class="rb-lab" id="rbLab"></div><div class="rb-row" style="margin-top:10px"><button class="rb-btn ghost sm" id="rbShuffle">🎲 New candles</button></div>' +
+      '<h3 style="margin-top:22px">🛠️ Build your own candles</h3><p class="rb-sub">Click <b>+ Add a blank candle</b>, then drag the dots: <b>H</b> = high, <b>L</b> = low, <b>O</b> = open, <b>C</b> = close. Pick what it <b>should</b> be, and you get ✅ when the bot agrees with you or ❌ when it doesn\'t. Add as many as you want. Then click <b>🎯 Fit my settings</b> and the bot finds slider numbers that match your candles.</p>' +
+      '<div class="rb-row"><button class="rb-btn b" id="mkAdd">+ Add a blank candle</button><button class="rb-btn ghost" id="mkFit">🎯 Fit my settings to my candles</button><span class="rb-sub" id="mkScore" style="margin:0"></span></div><div id="mkFitOut"></div><div class="rb-mk" id="mkList"></div></div>' +
       '<div class="rb-card"><h2>⚙️ All the bot\'s rules</h2><p class="rb-sub">Everything is saved to your account automatically. The defaults are your rules from before. 🔒 = your risk rules.</p>' +
       '<h3>🔭 Gapper scan</h3><div class="rb-set">' + num("gapMin", "Gap up or down at least (%)", c.gapMin, 0.1) + num("avgVolMin", "Average daily volume at least", c.avgVolMin, 10000) + num("priceMin", "Price at least ($)", c.priceMin, 1, "You only trade gappers above $10") + num("priceMax", "Price at most ($), 0 = no limit", c.priceMax, 1) + '</div>' +
       '<h3>⏰ Hours</h3><div class="rb-set">' + tim("start", "Start looking at", c.start) + tim("lastEntry", "No new trades after", c.lastEntry) + tim("flat", "Close everything at", c.flat) + '</div>' +
@@ -247,16 +258,109 @@
       });
       $("#rbReset").onclick = function () { if (!confirm("Put every rule back to the defaults?")) return; cfg = E.cfgOf({}); saveCfg(); paint(); toast("Rules reset"); };
       $("#rbShuffle").onclick = function () { labSeed = Math.floor(Math.random() * 1e9); lab(); };
+      $("#mkAdd").onclick = function () { ui.my.push({ id: "m" + Date.now().toString(36), name: "My candle " + (ui.my.length + 1), o: 45, h: 70, l: 30, c: 55, want: "" }); saveMy(); mkList(); var l = $("#mkList"); if (l && l.lastElementChild) l.lastElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+      $("#mkFit").onclick = mkFit;
     }
     function flash() { var s = $("#rbSaved"); if (s) { s.textContent = "✅ Saved"; clearTimeout(flash.t); flash.t = setTimeout(function () { s.textContent = ""; }, 1500); } }
-    bind(); lab();
+    bind(); lab(); mkList();
   }
   var labSeed = 12345;
   function lab() {
     var el = $("#rbLab"); if (!el) return; var s = labSeed >>> 0, r = function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
     var K = [], p = 50; for (var i = 0; i < 37; i++) { var o = p, rg = 0.05 + r() * 0.5, lw = r(), uw = r() * (1 - lw), body = 1 - lw - uw, up = r() > .5; var lo = o - (up ? lw : lw + body) * rg; var hi = lo + rg; var c = up ? o + body * rg : o - body * rg; if (r() < .2) { var pk = K[K.length - 1]; if (pk) { hi = pk.h - r() * (pk.h - pk.l) * .3; lo = pk.l + r() * (pk.h - pk.l) * .3; o = lo + (hi - lo) * r(); c = lo + (hi - lo) * r(); } } K.push({ o: o, h: Math.max(hi, o, c), l: Math.min(lo, o, c), c: c }); p = c + (r() - .5) * .2; }
     var html = ""; for (var j = 1; j < K.length; j++) { var k = K[j], sh = E.shape(K, j, cfg); html += '<div class="' + (sh || "") + '">' + candleSvg(k.o, k.h, k.l, k.c, 40, 58) + (sh ? E.NAMES[sh].replace("Inverted ", "Inv. ") : "—") + '</div>'; }
-    el.innerHTML = html;
+    el.innerHTML = html; mkStatus();
+  }
+
+  /* ---------- candle builder ---------- */
+  var MKW = { hammer: "Hammer", inv: "Inverted hammer", doji: "Doji", none: "Not a trigger" };
+  function saveMy() { saveUi(); if (window.StockPrefs && window.StockPrefs.ready && window.StockPrefs.ready()) window.StockPrefs.set("botcandles", { my: ui.my, ts: Date.now() }); }
+  function mkShape(m, c) { return E.shape([null, { o: m.o, h: m.h, l: m.l, c: m.c }], 1, c || cfg); }
+  function mkParts(m) { var rg = (m.h - m.l) || 1; return { up: (m.h - Math.max(m.o, m.c)) / rg, body: Math.abs(m.c - m.o) / rg, dn: (Math.min(m.o, m.c) - m.l) / rg }; }
+  var MY0 = 14, MYS = 2.1; // svg: value 0..100 → y
+  function mkY(v) { return MY0 + (100 - v) * MYS; }
+  function mkSvg(m) {
+    var col = m.c >= m.o ? "#16a34a" : "#dc2626", t = mkY(Math.max(m.o, m.c)), b = mkY(Math.min(m.o, m.c));
+    function hd(k, x, v, lab) { return '<g data-h="' + k + '" style="cursor:ns-resize"><circle cx="' + x + '" cy="' + mkY(v) + '" r="11" fill="var(--panel)" stroke="' + col + '" stroke-width="3"/><text x="' + x + '" y="' + (mkY(v) + 4) + '" text-anchor="middle" font-size="11" font-weight="900" fill="currentColor">' + lab + '</text></g>'; }
+    return '<svg viewBox="0 0 150 238" style="width:100%;max-width:170px;height:auto;touch-action:none;user-select:none">' +
+      '<line x1="75" x2="75" y1="' + mkY(m.h) + '" y2="' + mkY(m.l) + '" stroke="' + col + '" stroke-width="4"/>' +
+      '<rect x="57" y="' + t + '" width="36" height="' + Math.max(3, b - t) + '" rx="3" fill="' + col + '"/>' +
+      hd("h", 75, m.h, "H") + hd("l", 75, m.l, "L") + hd("o", 36, m.o, "O") + hd("c", 114, m.c, "C") + '</svg>';
+  }
+  function mkCard(m, i) {
+    return '<div class="rb-mkc" data-i="' + i + '"><input type="text" class="mk-name" value="' + esc(m.name || "") + '"><div class="mk-svg">' + mkSvg(m) + '</div><div class="mk-info"></div>' +
+      '<label class="rb-f"><span>It should be a…</span><select class="mk-want"><option value="">(not sure)</option>' + Object.keys(MKW).map(function (k) { return '<option value="' + k + '"' + (m.want === k ? " selected" : "") + '>' + MKW[k] + '</option>'; }).join("") + '</select></label>' +
+      '<div class="rb-row" style="gap:6px;margin-top:8px"><button class="rb-btn ghost sm mk-flip">🔄 Flip color</button><button class="rb-btn ghost sm mk-dup">⧉ Copy</button><button class="rb-btn ghost sm mk-del">🗑</button></div></div>';
+  }
+  function mkInfo(card, m) {
+    var P = mkParts(m), sh = mkShape(m), got = sh || "none", ok = m.want ? got === m.want : null;
+    card.querySelector(".mk-info").innerHTML = '<div class="mk-bars"><i style="flex:' + Math.max(P.up, .001) + ';background:#2563eb55"></i><i style="flex:' + Math.max(P.body, .001) + ';background:' + (m.c >= m.o ? "#16a34a" : "#dc2626") + '"></i><i style="flex:' + Math.max(P.dn, .001) + ';background:#16a34a55"></i></div>' +
+      '<small>Top wick <b>' + pct(P.up) + '</b> · Body <b>' + pct(P.body) + '</b> · Bottom wick <b>' + pct(P.dn) + '</b></small>' +
+      '<div class="mk-verdict ' + (ok === true ? "ok" : ok === false ? "no" : "") + '">' + (ok === true ? "✅ " : ok === false ? "❌ " : "🤖 ") + 'Bot says: <b>' + (sh ? E.NAMES[sh] : "Not a trigger") + '</b>' + (ok === false ? '<br><span>' + mkWhy(m, P) + '</span>' : '') + '</div>';
+    card.classList.toggle("bad", ok === false); card.classList.toggle("good", ok === true);
+  }
+  function mkWhy(m, P) { // plain-English reason the bot disagrees
+    var w = m.want, c = cfg;
+    if (w === "inv" || w === "hammer") {
+      var lw = w === "inv" ? P.up : P.dn, ow = w === "inv" ? P.dn : P.up, why = [];
+      if (!c.shp[w]) why.push("this shape is switched off");
+      if (lw < c.wickMin) why.push("its long wick is " + pct(lw) + " (needs " + pct(c.wickMin) + "+)");
+      if (ow > c.wickOther) why.push("the other wick is " + pct(ow) + " (max " + pct(c.wickOther) + ")");
+      if (P.body > c.hamBody) why.push("the body is " + pct(P.body) + " (max " + pct(c.hamBody) + ")");
+      return why.length ? "Because " + why.join(", ") + "." : "Another shape matched first.";
+    }
+    if (w === "doji") return !c.shp.doji ? "Doji is switched off." : "Its body is " + pct(P.body) + " (doji max " + pct(c.dojiBody) + ").";
+    return "Your settings call it a trigger. Tighten the sliders, or use 🎯 Fit.";
+  }
+  function mkStatus() {
+    var list = $("#mkList"); if (!list) return; var n = 0, ok = 0;
+    $$(".rb-mkc").forEach(function (card) { var m = ui.my[+card.getAttribute("data-i")]; if (!m) return; mkInfo(card, m); if (m.want) { n++; if ((mkShape(m) || "none") === m.want) ok++; } });
+    var sc = $("#mkScore"); if (sc) sc.textContent = n ? "Your settings agree with " + ok + " of " + n + " of your labeled candles" + (ok === n ? " 🎉" : "") : "";
+  }
+  function mkList() {
+    var list = $("#mkList"); if (!list) return;
+    list.innerHTML = ui.my.map(mkCard).join("") || '<p class="rb-sub">No candles yet. Click + Add a blank candle.</p>';
+    $$(".rb-mkc").forEach(function (card) {
+      var i = +card.getAttribute("data-i"), m = ui.my[i];
+      card.querySelector(".mk-name").onchange = function () { m.name = this.value.slice(0, 60); saveMy(); };
+      card.querySelector(".mk-want").onchange = function () { m.want = this.value; saveMy(); mkStatus(); };
+      card.querySelector(".mk-flip").onclick = function () { var t = m.o; m.o = m.c; m.c = t; saveMy(); redraw(); };
+      card.querySelector(".mk-dup").onclick = function () { var x = JSON.parse(JSON.stringify(m)); x.id = "m" + Date.now().toString(36); x.name = (m.name || "Candle") + " copy"; ui.my.splice(i + 1, 0, x); saveMy(); mkList(); };
+      card.querySelector(".mk-del").onclick = function () { if (!confirm("Delete this candle?")) return; ui.my.splice(i, 1); saveMy(); mkList(); };
+      function redraw() { card.querySelector(".mk-svg").innerHTML = mkSvg(m); hook(); mkInfo(card, m); mkStatus(); }
+      function hook() {
+        var svg = card.querySelector("svg");
+        svg.querySelectorAll("[data-h]").forEach(function (g) {
+          g.onpointerdown = function (ev) {
+            ev.preventDefault(); var k = g.getAttribute("data-h"), box = svg.getBoundingClientRect(), sc = 238 / box.height;
+            function mv(e) {
+              var y = (e.clientY - box.top) * sc, v = Math.max(0, Math.min(100, Math.round((100 - (y - MY0) / MYS) * 2) / 2));
+              if (k === "h") m.h = Math.max(v, m.o, m.c); else if (k === "l") m.l = Math.min(v, m.o, m.c);
+              else { m[k] = v; m.h = Math.max(m.h, v); m.l = Math.min(m.l, v); }
+              card.querySelector(".mk-svg").innerHTML = mkSvg(m); svg = card.querySelector("svg"); mkInfo(card, m);
+            }
+            function up() { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); saveMy(); hook(); mkStatus(); }
+            window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
+          };
+        });
+      }
+      hook(); mkInfo(card, m);
+    });
+    mkStatus();
+  }
+  function mkFit() {
+    var L = ui.my.filter(function (m) { return m.want; }), out = $("#mkFitOut");
+    if (!L.length) { out.innerHTML = '<div class="rb-warn" style="margin-top:10px">First pick "It should be a…" on at least one candle.</div>'; return; }
+    var best = null, rng = function (a, b, s) { var r = []; for (var x = a; x <= b + 1e-9; x += s) r.push(Math.round(x * 100) / 100); return r; };
+    rng(0.3, 0.8, 0.05).forEach(function (wm) { rng(0.05, 0.5, 0.05).forEach(function (wo) { rng(0.15, 0.8, 0.05).forEach(function (hb) { rng(0.05, 0.4, 0.05).forEach(function (db) {
+      var c2 = Object.assign({}, cfg, { wickMin: wm, wickOther: wo, hamBody: hb, dojiBody: db }), sc = 0;
+      L.forEach(function (m) { if ((mkShape(m, c2) || "none") === m.want) sc++; });
+      var dist = Math.abs(wm - cfg.wickMin) + Math.abs(wo - cfg.wickOther) + Math.abs(hb - cfg.hamBody) + Math.abs(db - cfg.dojiBody);
+      if (!best || sc > best.sc || (sc === best.sc && dist < best.dist)) best = { sc: sc, dist: dist, wm: wm, wo: wo, hb: hb, db: db };
+    }); }); }); });
+    var same = best.dist < 1e-6;
+    out.innerHTML = '<div class="' + (best.sc === L.length ? "rb-ok" : "rb-warn") + '" style="margin-top:10px">🎯 Best fit matches <b>' + best.sc + ' of ' + L.length + '</b> of your candles' + (same ? " with your current settings. Nothing to change." : ': long wick ≥ <b>' + pct(best.wm) + '</b>, other wick ≤ <b>' + pct(best.wo) + '</b>, hammer body ≤ <b>' + pct(best.hb) + '</b>, doji body ≤ <b>' + pct(best.db) + '</b>. <button class="rb-btn g sm" id="mkApply" style="margin-left:8px">Use these numbers</button>') + (best.sc < L.length ? '<br>Some of your candles disagree with each other (or need an inside bar, which needs the candle before it), so no single setting fits all of them.' : '') + '</div>';
+    var ap = $("#mkApply"); if (ap) ap.onclick = function () { cfg.wickMin = best.wm; cfg.wickOther = best.wo; cfg.hamBody = best.hb; cfg.dojiBody = best.db; saveCfg(); ui.done.shapes = 1; saveUi(); toast("✅ Candle settings updated"); paint(); };
   }
 
   /* ================= data ================= */
@@ -400,14 +504,14 @@
     $$(".rb-table tr.click").forEach(function (tr) { tr.onclick = function () { showTrade(T[+tr.getAttribute("data-i")]); }; });
     $("#snGo").onclick = function () { sens(+$("#snK").value); };
   }
-  var SENS = [["roomL", "Longs: room to VWAP (0, 1, 2, 3 R)", [0, 1, 2, 3]], ["roomS", "Shorts: room to VWAP (0, 1, 2, 3 R)", [0, 1, 2, 3]], ["wickMin", "Hammer wick size (45–70%)", [0.45, 0.55, 0.6, 0.7]], ["dojiBody", "Doji body size (10–30%)", [0.1, 0.15, 0.2, 0.3]], ["runMin", "Run length before the turn (1–4)", [1, 2, 3, 4]], ["win", "Candles allowed for the trigger (3–8)", [3, 4, 5, 8]], ["t1", "T1 target (0.5–1R)", [0.5, 0.7, 0.85, 1]], ["t2", "T2 target (1.2–2.5R)", [1.2, 1.8, 2.2, 2.5]], ["slip", "Entry slippage (0–3¢)", [0, 0.01, 0.02, 0.03]], ["lastEntry", "Last entry time (10:30 / 11:30 / 1:00 / 3:45)", [630, 690, 780, 945]], ["doL", "Longs only vs shorts only vs both", ["L", "S", "LS"]]];
+  var SENS = [["roomL", "Longs: room to VWAP (0, 1, 2, 3 R)", [0, 1, 2, 3]], ["roomS", "Shorts: room to VWAP (0, 1, 2, 3 R)", [0, 1, 2, 3]], ["wickMin", "Hammer / inverted hammer wick size (35–65%)", [0.35, 0.45, 0.55, 0.65]], ["hamBody", "Hammer / inverted hammer body size (30–70%)", [0.3, 0.4, 0.5, 0.7]], ["dojiBody", "Doji body size (10–30%)", [0.1, 0.15, 0.2, 0.3]], ["runMin", "Run length before the turn (1–4)", [1, 2, 3, 4]], ["win", "Candles allowed for the trigger (3–8)", [3, 4, 5, 8]], ["t1", "T1 target (0.5–1R)", [0.5, 0.7, 0.85, 1]], ["t2", "T2 target (1.2–2.5R)", [1.2, 1.8, 2.2, 2.5]], ["slip", "Entry slippage (0–3¢)", [0, 0.01, 0.02, 0.03]], ["lastEntry", "Last entry time (10:30 / 11:30 / 1:00 / 3:45)", [630, 690, 780, 945]], ["doL", "Longs only vs shorts only vs both", ["L", "S", "LS"]]];
   function sens(ix) {
     var s = SENS[ix], o = $("#snOut"); o.innerHTML = '<p class="rb-sub">Running…</p>';
     setTimeout(function () {
       var rows = s[2].map(function (v) {
         var c2 = Object.assign({}, cfg, { shp: Object.assign({}, cfg.shp) }), lab = v;
         if (s[0] === "doL") { c2.doL = v.indexOf("L") > -1; c2.doS = v.indexOf("S") > -1; lab = v === "LS" ? "Both" : v === "L" ? "Longs only" : "Shorts only"; }
-        else { c2[s[0]] = v; if (s[0] === "lastEntry") lab = hm(v); else if (s[0] === "wickMin" || s[0] === "dojiBody") lab = pct(v); else if (s[0] === "slip") lab = (v * 100) + "¢"; }
+        else { c2[s[0]] = v; if (s[0] === "lastEntry") lab = hm(v); else if (s[0] === "wickMin" || s[0] === "dojiBody" || s[0] === "hamBody") lab = pct(v); else if (s[0] === "slip") lab = (v * 100) + "¢"; }
         var st = E.stats(E.backtest(BT.data, c2).trades, c2); return { lab: lab, st: st, cur: s[0] === "doL" ? (cfg.doL && cfg.doS ? v === "LS" : cfg.doL ? v === "L" : v === "S") : cfg[s[0]] === v };
       });
       o.innerHTML = '<table class="rb-table" style="margin-top:10px"><tr><th>Value</th><th>Trades</th><th>Win %</th><th>Profit factor</th><th>Net</th><th>Worst drop</th></tr>' + rows.map(function (r) { return '<tr' + (r.cur ? ' style="background:color-mix(in srgb,var(--b) 10%,transparent)"' : "") + '><td><b>' + r.lab + '</b>' + (r.cur ? " ← yours" : "") + '</td><td>' + r.st.n + '</td><td>' + pct(r.st.win) + '</td><td>' + (isFinite(r.st.pf) ? r.st.pf.toFixed(2) : "∞") + '</td><td class="' + (r.st.net >= 0 ? "pos" : "neg") + '"><b>' + money(r.st.net) + '</b></td><td>' + money(-r.st.dd) + '</td></tr>'; }).join("") + '</table><p class="rb-sub" style="margin-top:8px">To use a value, change it on the 🧩 Strategy tab.</p>';

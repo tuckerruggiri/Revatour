@@ -14,7 +14,7 @@
     doL: true, doS: true,
     runMin: 2, win: 5, pbTrig: true,
     shp: { hammer: true, inv: true, doji: true, inside: true },
-    dojiBody: 0.2, wickMin: 0.55, wickOther: 0.3, minRange: 0.04, maxRiskPct: 2.5,
+    dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04, maxRiskPct: 2.5,
     roomS: 2, roomL: 0, shortAboveVwap: true, longBelowVwap: false,
     offset: 0.02, chase: 0.05,
     halfAt: 0.5, t1: 0.7, t2: 1.8, trail: true,
@@ -47,8 +47,9 @@
   function shape(K, i, c) {
     var k = K[i], p = K[i - 1], rg = k.h - k.l; if (!(rg >= c.minRange - 1e-9)) return null;
     var body = Math.abs(k.c - k.o), up = k.h - Math.max(k.o, k.c), dn = Math.min(k.o, k.c) - k.l;
-    if (c.shp.hammer && dn >= c.wickMin * rg && up <= c.wickOther * rg) return "hammer";
-    if (c.shp.inv && up >= c.wickMin * rg && dn <= c.wickOther * rg) return "inv";
+    var bodyOk = body <= (c.hamBody == null ? 1 : c.hamBody) * rg + 1e-9;
+    if (c.shp.hammer && bodyOk && dn >= c.wickMin * rg - 1e-9 && up <= c.wickOther * rg + 1e-9) return "hammer";
+    if (c.shp.inv && bodyOk && up >= c.wickMin * rg - 1e-9 && dn <= c.wickOther * rg + 1e-9) return "inv";
     if (c.shp.doji && body <= c.dojiBody * rg) return "doji";
     if (c.shp.inside && p && k.h <= p.h && k.l >= p.l && !(k.h === p.h && k.l === p.l)) return "inside";
     return null;
