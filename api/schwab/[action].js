@@ -1,5 +1,5 @@
 // api/schwab/[action].js — connect a Schwab account (Trader API) and pull executed trades.
-// Also: /api/schwab/bank-* → lib/bank.js (Budget Review, Plaid)
+// Also: /api/schwab/bank-* → lib/bank.js (Budget Review, Plaid) and /api/schwab/bot-* → lib/bot.js (Trading Bot, Alpaca)
 // Routes: /api/schwab/start  /callback  /save  /status  /trades  /quotes  /fund  /chain  /history  /disconnect
 // Vercel env vars: SCHWAB_APP_KEY, SCHWAB_APP_SECRET, SUPABASE_URL, SUPABASE_ANON_KEY
 // Optional: SCHWAB_REDIRECT_URI (must match the callback URL registered with Schwab; default below)
@@ -112,6 +112,7 @@ async function trader(path, access) {
 
 module.exports = async (req, res) => {
   const action = String((req.query && req.query.action) || '');
+  if (action.startsWith('bot-')) return require('../../lib/bot.js')(req, res, action.slice(4)); // Trading Bot (Alpaca)
   if (action.startsWith('bank-')) return require('../../lib/bank.js')(req, res, action.slice(5)); // Budget Review bank link (Plaid); lives here to stay within the function limit
   const need = ['SCHWAB_APP_KEY', 'SCHWAB_APP_SECRET', 'SUPABASE_URL', 'SUPABASE_ANON_KEY'];
   const configured = need.every((n) => process.env[n]);
