@@ -7,7 +7,7 @@
    LONG:  the mirror: a run of lower lows → first candle that makes a new high → a red candle → a trigger with a HIGHER LOW →
           buy when the next candle breaks the trigger high by 2 cents. Stop 2 cents below the trigger.
    R for targets = the trigger candle's range, measured from the trigger's low (short) / high (long). Only entry & stop get the 2¢.
-   Management: stop stays put until T1 (the old 0.5R stop move is off) · T1 0.7R (70%) then stop to breakeven · T2 1.8R (15%) · last 15% trails the previous candle's close. */
+   Management: price 0.5R past the trigger → stop to the middle of the trigger candle · T1 0.7R (70%) then stop to breakeven · T2 1.8R (15%) · last 15% trails the previous candle's close. */
 (function (root) {
   "use strict";
   var DEF = {
@@ -19,7 +19,7 @@
     shpL: { hammer: true, inv: false, doji: true, inside: true },            // longs: hammer, doji or inside bar, never an inverted hammer
     shpS: { hammer: false, inv: true, doji: true, inside: true },            // shorts: inverted hammer, doji or inside bar, never a normal hammer
     dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.10,
-    roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
+    roomS: 0, roomL: 0, shortAboveVwap: true, longBelowVwap: true,   // shorts only above VWAP, longs only below VWAP
     vwapGapR: 1, vwapGapAtr: 3,                   // skip when the entry is closer to VWAP than the bigger of: this many R (trigger range) or this many average 2-min candles
     noLongExt: true, extAtr: 4, lhNeed: 2, lhLook: 40, lhBars: 10, // no long when price is > extAtr average candles above VWAP AND lhNeed lower highs in a row formed in the last lhLook candles
     noShortExt: false,                            // mirror for shorts (extended below VWAP + higher lows), off unless switched on
@@ -29,7 +29,7 @@
     shortNeedEma: false,                          // (off by Tucker's call) short trigger candle must touch the 9 EMA or be above it
     longNeedEma: false,                           // mirror for longs (low ≤ 9 EMA), off unless switched on
     offset: 0.02, chase: 0.05,
-    halfAt: 0.5, useHalf: false, t1: 0.7, t2: 1.8, trail: true, p1: 0.70, p2: 0.15,      // 70% off at T1, 15% at T2, last 15% trails
+    halfAt: 0.5, useHalf: true, t1: 0.7, t2: 1.8, trail: true, p1: 0.70, p2: 0.15,      // 70% off at T1, 15% at T2, last 15% trails
     maxOpen: 3, minShares: 3, maxDollars: 8000,
     slip: 0.02, stopSlip: 0.02, fees: true, tie: "path"
   };
@@ -141,8 +141,8 @@
     else if (long && c.noLongExtHard && ext >= c.extHard) { t.ok = false; t.why = "Too extended above VWAP (" + ext.toFixed(1) + " average candles, limit " + c.extHard + "): no longs"; }
     else if (long && c.noLongExt && ext >= c.extAtr && (stalling(this.K, i, c.lhBars, true) || stepping(this.K, i, c.lhNeed, c.lhLook, true))) { t.ok = false; t.why = "Extended above VWAP (" + ext.toFixed(1) + " candles) with lower highs forming: no longs"; }
     else if (!long && c.noShortExt && ext >= c.extAtr && (stalling(this.K, i, c.lhBars, false) || stepping(this.K, i, c.lhNeed, c.lhLook, false))) { t.ok = false; t.why = "Extended below VWAP (" + ext.toFixed(1) + " candles) with higher lows forming: no shorts"; }
-    else if (!noV && !long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Short below VWAP"; }
-    else if (!noV && long && c.longBelowVwap && entry >= k.vwap) { t.ok = false; t.why = "Long above VWAP"; }
+    else if (!noV && !long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Price is below VWAP: shorts only when VWAP is below price"; }
+    else if (!noV && long && c.longBelowVwap && entry >= k.vwap) { t.ok = false; t.why = "Price is above VWAP: longs only when VWAP is above price"; }
     else if (!noV && !long && c.roomS > 0 && room < c.roomS * R) { t.ok = false; t.why = "Less than " + c.roomS + "R of room down to VWAP"; }
     else if (!noV && long && c.roomL > 0 && room < c.roomL * R) { t.ok = false; t.why = "Less than " + c.roomL + "R of room up to VWAP"; }
     else if (t1Gap < 0.01) { t.ok = false; t.why = "Trigger candle too small ($" + t.rng.toFixed(2) + "): T1 would be at or behind the entry"; }
