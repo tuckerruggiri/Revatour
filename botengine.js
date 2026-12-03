@@ -16,9 +16,9 @@
     doL: true, doS: true,
     runMin: 0, win: 5, pbTrig: true, openHigh: true, openNoVwap: true,
     shp: { hammer: true, inv: true, doji: true, inside: true },              // (old, kept so saved settings still load)
-    shpL: { hammer: true, inv: false, doji: false, inside: true },           // longs: normal hammer or inside bar, never an inverted hammer
+    shpL: { hammer: true, inv: false, doji: true, inside: true },            // longs: hammer, doji or inside bar, never an inverted hammer
     shpS: { hammer: true, inv: true, doji: true, inside: true },             // shorts
-    dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04,
+    dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.10,
     roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
     offset: 0.02, chase: 0.05,
     halfAt: 0.5, t1: 0.7, t2: 1.8, trail: true,
@@ -52,10 +52,11 @@
   function shape(K, i, c, side) {
     var k = K[i], p = K[i - 1], rg = k.h - k.l, A = allowed(c, side);
     var body = Math.abs(k.c - k.o), up = k.h - Math.max(k.o, k.c), dn = Math.min(k.o, k.c) - k.l;
-    var big = rg > 0 && rg >= c.minRange - 1e-9, bodyOk = body <= (c.hamBody == null ? 1 : c.hamBody) * rg + 1e-9;
+    var big = rg > 0 && rg >= c.minRange - 1e-9,                          // every trigger must be at least minRange tall ($0.10)
+        bodyOk = body <= (c.hamBody == null ? 1 : c.hamBody) * rg + 1e-9;
     var isHam = big && bodyOk && dn >= c.wickMin * rg - 1e-9 && up <= c.wickOther * rg + 1e-9;
     var isInv = big && bodyOk && up >= c.wickMin * rg - 1e-9 && dn <= c.wickOther * rg + 1e-9;
-    var isInside = !!p && k.h <= p.h + 1e-9 && k.l >= p.l - 1e-9;      // inside bar: anywhere inside the prior candle's high and low, any size
+    var isInside = big && !!p && k.h <= p.h + 1e-9 && k.l >= p.l - 1e-9; // inside bar: inside the prior candle's high and low
     if (A.hammer && isHam) return "hammer";
     if (A.inv && isInv) return "inv";
     if (side === "L" && isInv) return null;                           // never go long on (or above) an inverted hammer
