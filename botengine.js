@@ -15,7 +15,7 @@
     gapMin: 2.5, avgVolMin: 300000, priceMin: 10, priceMax: 0,
     doL: true, doS: true,
     onePerStock: true,                            // only the first setup of the day on each stock (one trade per stock per day, long or short)
-    runMin: 0, win: 0, pbTrig: true, openHigh: true, openNoVwap: true,   // win 0 = no candle limit for the trigger
+    runMin: 0, win: 0, pbTrig: true, openHigh: true, openNoVwap: false,  // VWAP rules apply to every trade, 9:30 included   // win 0 = no candle limit for the trigger
     shp: { hammer: true, inv: true, doji: true, inside: true },              // (old, kept so saved settings still load)
     shpL: { hammer: true, inv: false, doji: true, inside: true },            // longs: hammer, doji or inside bar, never an inverted hammer
     shpS: { hammer: false, inv: true, doji: true, inside: true },            // shorts: inverted hammer, doji or inside bar, never a normal hammer
