@@ -20,6 +20,9 @@
     shpS: { hammer: false, inv: true, doji: true, inside: true },            // shorts: inverted hammer, doji or inside bar, never a normal hammer
     dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.10,
     roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
+    vwapGapR: 1,                                  // skip longs and shorts when the entry is less than this many R from VWAP (R = trigger range)
+    noLongExt: true, extAtr: 4, lhNeed: 2, lhLook: 40, // no long when price is > extAtr average candles above VWAP AND lhNeed lower highs in a row formed in the last lhLook candles
+    noShortExt: false,                            // mirror for shorts (extended below VWAP + higher lows), off unless switched on
     offset: 0.02, chase: 0.05,
     halfAt: 0.5, useHalf: false, t1: 0.7, t2: 1.8, trail: true, p1: 0.70, p2: 0.15,      // 70% off at T1, 15% at T2, last 15% trails
     maxOpen: 3, minShares: 3, maxDollars: 8000,
@@ -121,7 +124,11 @@
     var lv = levels(t, c); t.t1 = lv.t1; t.t2 = lv.t2; t.halfAt = lv.halfAt; t.halfStop = lv.halfStop;
     var d0 = long ? 1 : -1, t1Gap = r2(d0 * (lv.t1 - entry));
     var room = long ? (k.vwap - entry) : (entry - k.vwap), noV = st.open && c.openNoVwap;
+    var gapR = t.rng > 0 ? Math.abs(entry - k.vwap) / t.rng : 99, atr = avgRange(this.K, i), ext = atr > 0 ? (long ? (k.c - k.vwap) : (k.vwap - k.c)) / atr : 0;
     if (k.min < c.start || k.min >= c.lastEntry) { t.ok = false; t.why = "Outside trading hours"; }
+    else if (!noV && c.vwapGapR > 0 && gapR < c.vwapGapR) { t.ok = false; t.why = "Too close to VWAP (" + gapR.toFixed(1) + "R away, needs " + c.vwapGapR + "R)"; }
+    else if (long && c.noLongExt && ext >= c.extAtr && stepping(this.K, i, c.lhNeed, c.lhLook, true)) { t.ok = false; t.why = "Extended above VWAP (" + ext.toFixed(1) + " candles) with lower highs forming: no longs"; }
+    else if (!long && c.noShortExt && ext >= c.extAtr && stepping(this.K, i, c.lhNeed, c.lhLook, false)) { t.ok = false; t.why = "Extended below VWAP (" + ext.toFixed(1) + " candles) with higher lows forming: no shorts"; }
     else if (!noV && !long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Short below VWAP"; }
     else if (!noV && long && c.longBelowVwap && entry >= k.vwap) { t.ok = false; t.why = "Long above VWAP"; }
     else if (!noV && !long && c.roomS > 0 && room < c.roomS * R) { t.ok = false; t.why = "Less than " + c.roomS + "R of room down to VWAP"; }
@@ -136,6 +143,16 @@
     var d = t.side === "L" ? 1 : -1, base = t.base != null ? t.base : t.entry, rg = t.rng != null ? t.rng : t.R;
     return { t1: r2(base + d * c.t1 * rg), t2: r2(base + d * c.t2 * rg), halfAt: r2(base + d * c.halfAt * rg), halfStop: r2(base - d * c.halfAt * rg), far: r2(base + d * Math.max(10, c.t2 * 4) * rg) };
   }
+  function avgRange(K, i) { var s = 0, n = 0; for (var j = Math.max(0, i - 30); j <= i; j++) { s += K[j].h - K[j].l; n++; } return n ? s / n : 0; }
+  // swing highs (a high above the 2 candles on each side) confirmed by candle i; true when the last `need` of them each came in lower than the one before
+  function swings(K, i, look, hi) {
+    var out = []; for (var j = Math.max(2, i - look); j <= i - 2; j++) {
+      var v = hi ? K[j].h : K[j].l, a = hi ? K[j - 1].h : K[j - 1].l, b = hi ? K[j - 2].h : K[j - 2].l, x = hi ? K[j + 1].h : K[j + 1].l, y = hi ? K[j + 2].h : K[j + 2].l;
+      if (hi ? (v > a && v > b && v >= x && v >= y) : (v < a && v < b && v <= x && v <= y)) out.push({ j: j, v: v });
+    }
+    return out;
+  }
+  function stepping(K, i, need, look, hi) { var p = swings(K, i, look, hi); if (p.length < need + 1) return false; var t = p.slice(-(need + 1)); for (var k = 1; k < t.length; k++) if (hi ? !(t[k].v < t[k - 1].v) : !(t[k].v > t[k - 1].v)) return false; return true; }
   function shares(c, t) { var n = Math.floor(c.risk / t.R); if (c.maxDollars > 0) n = Math.min(n, Math.floor(c.maxDollars / t.entry)); return n; }
   // shares for T1 / T2 / trail: 70% / 15% / 15% by default (T1 rounds to the nearest share, the rest is split with any odd share going to the trail)
   function split(n, c) {
@@ -278,5 +295,5 @@
     return { p50: out[Math.floor(out.length * 0.5)] || 0, p95: out[Math.floor(out.length * 0.95)] || 0, max: out[out.length - 1] || 0 };
   }
 
-  root.BotEngine = { DEF: DEF, allowed: allowed, levels: levels, cfgOf: cfgOf, prep: prep, byDay: byDay, etParts: etParts, shape: shape, NAMES: NAMES, Detector: Detector, simulate: simulate, runDay: runDay, backtest: backtest, stats: stats, monteCarlo: monteCarlo, shares: shares, split: split, r2: r2 };
+  root.BotEngine = { stepping: stepping, avgRange: avgRange, DEF: DEF, allowed: allowed, levels: levels, cfgOf: cfgOf, prep: prep, byDay: byDay, etParts: etParts, shape: shape, NAMES: NAMES, Detector: Detector, simulate: simulate, runDay: runDay, backtest: backtest, stats: stats, monteCarlo: monteCarlo, shares: shares, split: split, r2: r2 };
 })(typeof window !== "undefined" ? window : globalThis);
