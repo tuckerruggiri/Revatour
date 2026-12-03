@@ -723,7 +723,7 @@
     }).catch(function (e) { log("Loop error: " + (e && e.message || e) + " (will retry)", "w"); }).then(function () { RUN.busy = false; refreshLive(); });
   }
   function evalSym(s, w, K, etS, r) {
-    var det = new E.Detector(K, cfg), trig = null; for (var i = Math.max(1, w.from || 1); i < K.length; i++) { var t = det.step(i); trig = i === K.length - 1 ? t : null; }
+    var det = new E.Detector(K, cfg), trig = null; for (var i = 1; i < K.length; i++) { var t = det.step(i); trig = i === K.length - 1 ? t : null; }
     w.state = det.S ? "Short setup: turn at " + hm(K[det.S.turn].min) + (det.S.green != null ? ", green seen, waiting for trigger" : ", waiting for a green candle") : det.L ? "Long setup: turn at " + hm(K[det.L.turn].min) + (det.L.red != null ? ", red seen, waiting for trigger" : ", waiting for a red candle") : "Watching for a run + turn";
     w.armed = null;
     if (!trig) return;
@@ -785,7 +785,6 @@
     if (allDone) {
       G.done = true; var pnl = 0; parents.forEach(function (o) { if (!o || !o.filled) return; var l = legsOf(o), x = [l.tp, l.sl].filter(function (y) { return y && y.status === "filled"; })[0]; if (x) pnl += d * o.filled * (x.avg - o.avg); });
       log((pnl >= 0 ? "💰 " : "🩹 ") + G.sym + ": trade closed " + money(pnl) + " (" + (pnl / (G.qty * G.R)).toFixed(2) + "R)", pnl >= 0 ? "ok" : "x"); if (pnl > 0) toast("💰 " + G.sym + " +" + money(pnl));
-      var w = RUN.watch[G.sym]; if (w) w.from = Math.max(1, (w.n || 1) - 1);
     }
     persist(); return Promise.all(jobs);
   }
