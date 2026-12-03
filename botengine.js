@@ -15,7 +15,7 @@
     doL: true, doS: true,
     runMin: 0, win: 5, pbTrig: true, openHigh: true, openNoVwap: true,
     shp: { hammer: true, inv: true, doji: true, inside: true },
-    dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04, maxRiskPct: 0,
+    dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04,
     roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
     offset: 0.02, chase: 0.05,
     halfAt: 0.5, t1: 0.7, t2: 1.8, trail: true,
@@ -113,7 +113,6 @@
     else if (!noV && long && c.longBelowVwap && entry >= k.vwap) { t.ok = false; t.why = "Long above VWAP"; }
     else if (!noV && !long && c.roomS > 0 && room < c.roomS * R) { t.ok = false; t.why = "Less than " + c.roomS + "R of room down to VWAP"; }
     else if (!noV && long && c.roomL > 0 && room < c.roomL * R) { t.ok = false; t.why = "Less than " + c.roomL + "R of room up to VWAP"; }
-    else if (c.maxRiskPct > 0 && R / entry * 100 > c.maxRiskPct) { t.ok = false; t.why = "Stop is too wide (" + (R / entry * 100).toFixed(1) + "% of price)"; }
     else if (Math.floor(c.risk / R) < c.minShares) { t.ok = false; t.why = "Too few shares for $" + c.risk + " risk"; }
     return t;
   };
