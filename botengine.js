@@ -13,10 +13,10 @@
     risk: 6.67, maxLoss: 150, start: 570, lastEntry: 945, flat: 955,       // minutes after midnight New York time (9:30, 3:45, 3:55)
     gapMin: 2.5, avgVolMin: 300000, priceMin: 10, priceMax: 0,
     doL: true, doS: true,
-    runMin: 2, win: 5, pbTrig: true, openHigh: true, openNoVwap: true,
+    runMin: 0, win: 5, pbTrig: true, openHigh: true, openNoVwap: true,
     shp: { hammer: true, inv: true, doji: true, inside: true },
     dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04, maxRiskPct: 0,
-    roomS: 2, roomL: 0, shortAboveVwap: true, longBelowVwap: false,
+    roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
     offset: 0.02, chase: 0.05,
     halfAt: 0.5, t1: 0.7, t2: 1.8, trail: true,
     maxOpen: 3, minShares: 3, maxDollars: 8000,
