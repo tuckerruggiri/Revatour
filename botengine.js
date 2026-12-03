@@ -235,16 +235,16 @@
   }
 
   /* Run one symbol-day: returns { trades, events } (trades are not yet filtered for max open / daily loss). */
+  /* The detector watches EVERY candle, even while a trade is open, so a turn that forms during (or on the exit candle of) a trade
+     is not lost. A trigger can only be taken once the previous trade on this stock has closed. */
   function runDay(K, c) {
-    var det = new Detector(K, c), trades = [], i = 1, armed = null;
-    while (i < K.length) {
-      if (armed) {
-        var tr = simulate(K, armed, c); armed = null;
-        if (tr) { trades.push(tr); det.events.push({ i: tr.ei, side: tr.side, kind: "entry" }); i = tr.xi + 1; det.reset(); continue; }
-      }
+    var det = new Detector(K, c), trades = [], busy = 0;
+    for (var i = 1; i < K.length; i++) {
       var t = det.step(i);
-      if (t && t.ok) armed = t;
-      i++;
+      if (!t || !t.ok) continue;
+      if (i < busy) { var ev = det.events[det.events.length - 1]; if (ev && ev.i === i) { ev.kind = "skip"; ev.why = "Still in the last trade on this stock"; } continue; }
+      var tr = simulate(K, t, c);
+      if (tr) { trades.push(tr); det.events.push({ i: tr.ei, side: tr.side, kind: "entry" }); busy = tr.xi; }
     }
     return { trades: trades, events: det.events };
   }
