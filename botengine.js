@@ -79,6 +79,8 @@
   /* Detector: walk closed candles one at a time. step(i) returns a trigger found on candle i (or null). */
   function Detector(K, c) { this.K = K; this.c = c; this.events = []; this.reset(); }
   Detector.prototype.reset = function () { this.hh = 0; this.ll = 0; this.S = null; this.L = null; };
+  // a trade was taken from this side's setup: that setup is used up, so the next new low (short) / new high (long) starts a fresh one
+  Detector.prototype.consume = function (side) { if (side === "S") this.S = null; else this.L = null; };
   Detector.prototype.step = function (i) {
     var K = this.K, c = this.c, k = K[i], p = K[i - 1], trig = null, S = this.S, L = this.L;
     if (!p) return null;
@@ -171,15 +173,11 @@
     for (j = i - 2 * n + 1; j <= i - n; j++) b = Math.max(b, hi ? K[j].h : -K[j].l);
     return a < b - 1e-9;
   }
-  // After a trade on `side` entered on candle e: still locked on candle i unless price has since broken a pivot formed after e
-  // (short: a high above a swing high; long: a low below a swing low). A swing high = a high above the candle before and not below the candle after.
-  function stillLocked(K, e, i, side) {
-    var hi = side === "S", piv = null;
-    for (var j = e + 1; j <= i; j++) {
-      if (piv != null && (hi ? K[j].h > piv + 1e-9 : K[j].l < piv - 1e-9)) return false;
-      var p = j - 1;
-      if (p > e && p > 0) { var a = K[p - 1], b = K[p], cc = K[j]; if (hi ? (b.h > a.h && b.h >= cc.h) : (b.l < a.l && b.l <= cc.l)) piv = hi ? b.h : b.l; }
-    }
+  // After a trade on `side` taken from trigger candle tr and entered on candle e: still locked on candle i until price trades back
+  // ABOVE that trigger candle's high (short) / BELOW its low (long). That's the reset.
+  function stillLocked(K, e, i, side, tr) {
+    var trig = K[tr == null ? e - 1 : tr]; if (!trig) return false;
+    for (var j = e; j <= i; j++) { if (side === "S" ? K[j].h > trig.h + 1e-9 : K[j].l < trig.l - 1e-9) return false; }
     return true;
   }
   function shares(c, t) { var n = Math.floor(c.risk / t.R); if (c.maxDollars > 0) n = Math.min(n, Math.floor(c.maxDollars / t.entry)); return n; }
@@ -259,10 +257,10 @@
       var t = det.step(i);
       if (!t || !t.ok) continue;
       if (i < busy) { skip(i, "Still in the last trade on this stock"); continue; }
-      if (t.side === "S" && c.reShortPivot && last.S != null && stillLocked(K, last.S, i, "S")) { skip(i, "Already shorted: price must break above a pivot high before another short"); continue; }
-      if (t.side === "L" && c.reLongPivot && last.L != null && stillLocked(K, last.L, i, "L")) { skip(i, "Already long: price must break below a pivot low before another long"); continue; }
+      if (t.side === "S" && c.reShortPivot && last.S && stillLocked(K, last.S.e, i, "S", last.S.tr)) { skip(i, "Already shorted: price must trade back above the last short's trigger candle first"); continue; }
+      if (t.side === "L" && c.reLongPivot && last.L && stillLocked(K, last.L.e, i, "L", last.L.tr)) { skip(i, "Already long: price must trade back below the last long's trigger candle first"); continue; }
       var tr = simulate(K, t, c);
-      if (tr) { trades.push(tr); det.events.push({ i: tr.ei, side: tr.side, kind: "entry" }); busy = tr.xi; last[tr.side] = tr.ei; }
+      if (tr) { trades.push(tr); det.events.push({ i: tr.ei, side: tr.side, kind: "entry" }); busy = tr.xi; last[tr.side] = { e: tr.ei, tr: tr.trig }; det.consume(tr.side); }
     }
     return { trades: trades, events: det.events };
   }
