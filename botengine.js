@@ -1,0 +1,256 @@
+/* Trading Bot engine (shared by the backtester, the Pattern Finder and the live Control Room).
+   Strategy: SL-1-RV 2' (L) and SL-1-RV 2' (S) on the 2-minute chart.
+   SHORT: a run of candles that keep making higher highs → the first candle that makes a new low (the "turn") →
+          look for a green candle → a trigger candle (hammer / inverted hammer / doji / inside bar) with a LOWER HIGH than the top →
+          short when the next candle breaks the trigger low by 2 cents. Stop 2 cents above the trigger.
+   LONG:  the mirror: a run of lower lows → first candle that makes a new high → a red candle → a trigger with a HIGHER LOW →
+          buy when the next candle breaks the trigger high by 2 cents. Stop 2 cents below the trigger.
+   Management: at +0.5R the stop moves to −0.5R · T1 0.7R (⅓) then stop to breakeven · T2 1.8R (⅓) · last ⅓ trails the previous candle's close. */
+(function (root) {
+  "use strict";
+  var DEF = {
+    risk: 6.67, maxLoss: 150, start: 570, lastEntry: 945, flat: 955,       // minutes after midnight New York time (9:30, 3:45, 3:55)
+    gapMin: 2.5, avgVolMin: 300000, priceMin: 10, priceMax: 0,
+    doL: true, doS: true,
+    runMin: 2, win: 5, pbTrig: true,
+    shp: { hammer: true, inv: true, doji: true, inside: true },
+    dojiBody: 0.2, wickMin: 0.55, wickOther: 0.3, minRange: 0.04, maxRiskPct: 2.5,
+    roomS: 2, roomL: 0, shortAboveVwap: true, longBelowVwap: false,
+    offset: 0.02, chase: 0.05,
+    halfAt: 0.5, t1: 0.7, t2: 1.8, trail: true,
+    maxOpen: 3, minShares: 3, maxDollars: 8000,
+    slip: 0.02, stopSlip: 0.02, fees: true, tie: "path"
+  };
+  function cfgOf(c) { var o = JSON.parse(JSON.stringify(DEF)); c = c || {}; Object.keys(c).forEach(function (k) { if (k === "shp") Object.assign(o.shp, c.shp || {}); else if (c[k] !== undefined) o[k] = c[k]; }); return o; }
+
+  var fmtET = null;
+  function etParts(t) {
+    if (!fmtET) fmtET = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+    var p = {}; fmtET.formatToParts(new Date(t)).forEach(function (x) { p[x.type] = x.value; });
+    var h = +p.hour % 24; return { day: p.year + "-" + p.month + "-" + p.day, min: h * 60 + (+p.minute) };
+  }
+  // keep regular-session bars and add New York day + minute + running VWAP + 9 EMA
+  function prep(K) {
+    var out = [], pv = 0, vv = 0, day = "", ema = null, a = 2 / 10;
+    (K || []).forEach(function (k) {
+      if (!k || !(k.h >= k.l) || !(k.o > 0)) return;
+      var e = etParts(k.t); if (e.min < 570 || e.min >= 960) return;
+      if (e.day !== day) { day = e.day; pv = 0; vv = 0; ema = null; }
+      var v = Math.max(0, k.v || 0), px = k.vw > 0 ? k.vw : (k.h + k.l + k.c) / 3;
+      pv += px * v; vv += v; ema = ema == null ? k.c : ema + a * (k.c - ema);
+      out.push({ t: k.t, o: k.o, h: k.h, l: k.l, c: k.c, v: v, day: e.day, min: e.min, vwap: vv > 0 ? pv / vv : (k.h + k.l + k.c) / 3, ema: ema });
+    });
+    return out;
+  }
+  function byDay(P) { var m = {}; P.forEach(function (k) { (m[k.day] = m[k.day] || []).push(k); }); return m; }
+
+  function shape(K, i, c) {
+    var k = K[i], p = K[i - 1], rg = k.h - k.l; if (!(rg >= c.minRange - 1e-9)) return null;
+    var body = Math.abs(k.c - k.o), up = k.h - Math.max(k.o, k.c), dn = Math.min(k.o, k.c) - k.l;
+    if (c.shp.hammer && dn >= c.wickMin * rg && up <= c.wickOther * rg) return "hammer";
+    if (c.shp.inv && up >= c.wickMin * rg && dn <= c.wickOther * rg) return "inv";
+    if (c.shp.doji && body <= c.dojiBody * rg) return "doji";
+    if (c.shp.inside && p && k.h <= p.h && k.l >= p.l && !(k.h === p.h && k.l === p.l)) return "inside";
+    return null;
+  }
+  var NAMES = { hammer: "Hammer", inv: "Inverted hammer", doji: "Doji", inside: "Inside bar" };
+  function r2(x) { return Math.round(x * 100) / 100; }
+
+  /* Detector: walk closed candles one at a time. step(i) returns a trigger found on candle i (or null). */
+  function Detector(K, c) { this.K = K; this.c = c; this.events = []; this.reset(); }
+  Detector.prototype.reset = function () { this.hh = 0; this.ll = 0; this.S = null; this.L = null; };
+  Detector.prototype.step = function (i) {
+    var K = this.K, c = this.c, k = K[i], p = K[i - 1], trig = null, S = this.S, L = this.L;
+    if (!p) return null;
+    // --- short setup in progress
+    if (S && i > S.turn) {
+      if (k.h > S.top || i - S.turn > c.win) { this.S = S = null; }
+      else {
+        var g = k.c > k.o;
+        if (S.green == null && g) { S.green = i; }
+        if (S.green != null && (i > S.green || c.pbTrig)) {
+          var sh = shape(K, i, c);
+          if (sh && k.h < S.top) trig = this.mk("S", i, sh, S);
+        }
+      }
+    }
+    // --- long setup in progress
+    if (L && i > L.turn) {
+      if (k.l < L.bot || i - L.turn > c.win) { this.L = L = null; }
+      else {
+        var rd = k.c < k.o;
+        if (L.red == null && rd) { L.red = i; }
+        if (L.red != null && (i > L.red || c.pbTrig)) {
+          var sl = shape(K, i, c);
+          if (sl && k.l > L.bot) { var tl = this.mk("L", i, sl, L); if (tl && (!trig || tl.score > trig.score)) trig = tl; }
+        }
+      }
+    }
+    // --- new turns
+    var hh = k.h > p.h, ll = k.l < p.l, j;
+    if (c.doS && !this.S && ll && this.hh >= c.runMin) {
+      var top = k.h; for (j = i - 1; j >= Math.max(0, i - this.hh - 1); j--) top = Math.max(top, K[j].h);
+      this.S = { turn: i, top: top, green: null }; this.events.push({ i: i, side: "S", kind: "turn" });
+    }
+    if (c.doL && !this.L && hh && this.ll >= c.runMin) {
+      var bot = k.l; for (j = i - 1; j >= Math.max(0, i - this.ll - 1); j--) bot = Math.min(bot, K[j].l);
+      this.L = { turn: i, bot: bot, red: null }; this.events.push({ i: i, side: "L", kind: "turn" });
+    }
+    this.hh = hh ? this.hh + 1 : 0; this.ll = ll ? this.ll + 1 : 0;
+    if (trig) this.events.push({ i: i, side: trig.side, kind: trig.ok ? "trigger" : "skip", why: trig.why, shape: trig.shape });
+    return trig;
+  };
+  Detector.prototype.mk = function (side, i, sh, st) {
+    var c = this.c, k = this.K[i], long = side === "L";
+    var entry = r2(long ? k.h + c.offset : k.l - c.offset), stop = r2(long ? k.l - c.offset : k.h + c.offset), R = Math.abs(entry - stop);
+    var t = { side: side, i: i, shape: sh, entry: entry, stop: stop, R: r2(R), turn: st.turn, ok: true, why: "", score: 1 };
+    var room = long ? (k.vwap - entry) : (entry - k.vwap);
+    if (k.min < c.start || k.min >= c.lastEntry) { t.ok = false; t.why = "Outside trading hours"; }
+    else if (!long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Short below VWAP"; }
+    else if (long && c.longBelowVwap && entry >= k.vwap) { t.ok = false; t.why = "Long above VWAP"; }
+    else if (!long && c.roomS > 0 && room < c.roomS * R) { t.ok = false; t.why = "Less than " + c.roomS + "R of room down to VWAP"; }
+    else if (long && c.roomL > 0 && room < c.roomL * R) { t.ok = false; t.why = "Less than " + c.roomL + "R of room up to VWAP"; }
+    else if (c.maxRiskPct > 0 && R / entry * 100 > c.maxRiskPct) { t.ok = false; t.why = "Stop is too wide (" + (R / entry * 100).toFixed(1) + "% of price)"; }
+    else if (Math.floor(c.risk / R) < c.minShares) { t.ok = false; t.why = "Too few shares for $" + c.risk + " risk"; }
+    return t;
+  };
+
+  function shares(c, t) { var n = Math.floor(c.risk / t.R); if (c.maxDollars > 0) n = Math.min(n, Math.floor(c.maxDollars / t.entry)); return n; }
+  function split(n) { var a = Math.floor(n / 3), b = Math.floor(n / 3); return [a, b, n - a - b]; }
+  function fee(side, qty, px, c) { return c.fees && side === "sell" ? qty * px * 0.0000206 + qty * 0.000195 : 0; } // SEC fee + FINRA TAF on sells
+
+  /* Simulate one armed trigger from candle t.i+1. Returns null if the entry never triggers.
+     Inside each candle the price path is assumed to be open → low → high → close for green candles and open → high → low → close for red ones
+     ("path", the standard way). "worst" always assumes the stop came first, "best" the target. */
+  function simulate(K, t, c) {
+    var e = t.i + 1, k = K[e]; if (!k || k.day !== K[t.i].day || k.min >= c.flat) return null;
+    var long = t.side === "L", d = long ? 1 : -1, n = shares(c, t); if (n < c.minShares) return null;
+    var q = split(n), left = q.slice(), R = t.R, stop = t.stop, filled = false, fill = null, half = false, beDone = false, trailOn = false, pendTrail = null;
+    var t1 = r2(t.entry + d * c.t1 * R), t2 = r2(t.entry + d * c.t2 * R), halfLvl = t.entry + d * c.halfAt * R;
+    var exits = [], fees = 0, mfe = 0, mae = 0, j, done = false;
+    function out(qty, px, why, at) { if (qty <= 0) return; exits.push({ q: qty, px: r2(px), why: why, i: at }); fees += fee(long ? "sell" : "buy", qty, px, c); }
+    function rem() { return left[0] + left[1] + left[2]; }
+    function path(b, first) {
+      var green = b.c >= b.o, mode = c.tie || "path";
+      if (mode === "worst") return first ? (long ? [b.o, b.h, b.l, b.c] : [b.o, b.l, b.h, b.c]) : (long ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c]);
+      if (mode === "best") return first ? (long ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c]) : (long ? [b.o, b.h, b.l, b.c] : [b.o, b.l, b.h, b.c]);
+      return green ? [b.o, b.l, b.h, b.c] : [b.o, b.h, b.l, b.c];
+    }
+    for (j = e; j < K.length && K[j].day === k.day && !done; j++) {
+      var b = K[j];
+      if (j > e && !filled) break;                       // entry only valid on the candle right after the trigger
+      if (filled && b.min >= c.flat) { out(rem(), b.o - d * c.stopSlip, "3:55 flat", j); left = [0, 0, 0]; break; }
+      if (pendTrail != null) { stop = long ? Math.max(stop, pendTrail) : Math.min(stop, pendTrail); pendTrail = null; }
+      var P = path(b, j === e);
+      for (var s = 0; s < P.length - 1 && !done; s++) {
+        var a = P[s], z = P[s + 1];
+        if (s === 0 && filled && (long ? a <= stop : a >= stop)) { out(rem(), a - d * c.stopSlip, trailOn ? "Trail stop" : beDone ? "Breakeven stop" : half ? "Half stop (−0.5R)" : "Stop", j); left = [0, 0, 0]; done = true; break; }
+        if (!filled) {
+          if (s === 0 && (long ? a >= t.entry : a <= t.entry)) { fill = a; filled = true; }
+          else if (long ? (a < t.entry && z >= t.entry) : (a > t.entry && z <= t.entry)) { fill = t.entry; filled = true; }
+          else continue;
+          fill = r2(fill + d * c.slip); fees += fee(long ? "buy" : "sell", n, fill, c); a = fill - d * c.slip;
+        }
+        // walk this leg of the candle and hit levels in the order price reaches them
+        var goingUp = z > a, lv = [];
+        if (long) { if (goingUp) { lv.push(["half", halfLvl], ["t1", t1 + 0.01], ["t2", t2 + 0.01]); } else lv.push(["stop", stop]); }
+        else { if (!goingUp) { lv.push(["half", halfLvl], ["t1", t1 - 0.01], ["t2", t2 - 0.01]); } else lv.push(["stop", stop]); }
+        lv.forEach(function (x) {
+          if (done) return; var L = x[1], crossed = goingUp ? (a < L - 1e-9 || a === L) && z >= L - 1e-9 : (a > L + 1e-9 || a === L) && z <= L + 1e-9;
+          if (!crossed) return;
+          if (x[0] === "stop") { out(rem(), stop - d * c.stopSlip, trailOn ? "Trail stop" : beDone ? "Breakeven stop" : half ? "Half stop (−0.5R)" : "Stop", j); left = [0, 0, 0]; done = true; }
+          else if (x[0] === "half" && !half) { half = true; stop = long ? Math.max(stop, r2(t.entry - c.halfAt * R)) : Math.min(stop, r2(t.entry + c.halfAt * R)); }
+          else if (x[0] === "t1" && left[0]) { out(left[0], t1, "T1 " + c.t1 + "R", j); left[0] = 0; beDone = true; stop = long ? Math.max(stop, t.entry) : Math.min(stop, t.entry); }
+          else if (x[0] === "t2" && left[1]) { out(left[1], t2, "T2 " + c.t2 + "R", j); left[1] = 0; if (c.trail) trailOn = true; else { out(left[2], t2, "T2 " + c.t2 + "R", j); left[2] = 0; } }
+        });
+        if (!rem()) done = true;
+        // a stop moved during this leg (half / breakeven) can be hit later in the same leg
+        if (!done && (long ? Math.min(a, z) <= stop && z < a : Math.max(a, z) >= stop && z > a)) { out(rem(), stop - d * c.stopSlip, trailOn ? "Trail stop" : beDone ? "Breakeven stop" : "Half stop (−0.5R)", j); left = [0, 0, 0]; done = true; }
+      }
+      if (filled) { mfe = Math.max(mfe, d * ((long ? b.h : b.l) - fill) / R); mae = Math.min(mae, d * ((long ? b.l : b.h) - fill) / R); }
+      if (!done && trailOn && left[2]) pendTrail = r2(b.c - d * 0.01);
+    }
+    if (!filled) return null;
+    if (rem()) { var lb = K[Math.min(j, K.length) - 1]; out(rem(), lb.c, "Close", Math.min(j, K.length) - 1); }
+    var gross = exits.reduce(function (s, x) { return s + d * x.q * (x.px - fill); }, 0), risk$ = n * R, last = exits.length ? exits[exits.length - 1].i : e;
+    return { side: t.side, shape: t.shape, sym: null, day: k.day, trig: t.i, turn: t.turn, ei: e, xi: last, t: k.t, min: k.min, entry: t.entry, fill: fill, stop: t.stop, R: R, n: n,
+      t1: t1, t2: t2, exits: exits, gross: gross, fees: fees, pnl: gross - fees, rr: (gross - fees) / risk$, risk$: risk$, mfe: mfe, mae: mae, vwap: K[t.i].vwap };
+  }
+
+  /* Run one symbol-day: returns { trades, events } (trades are not yet filtered for max open / daily loss). */
+  function runDay(K, c) {
+    var det = new Detector(K, c), trades = [], i = 1, armed = null;
+    while (i < K.length) {
+      if (armed) {
+        var tr = simulate(K, armed, c); armed = null;
+        if (tr) { trades.push(tr); det.events.push({ i: tr.ei, side: tr.side, kind: "entry" }); i = tr.xi + 1; det.reset(); continue; }
+      }
+      var t = det.step(i);
+      if (t && t.ok) armed = t;
+      i++;
+    }
+    return { trades: trades, events: det.events };
+  }
+
+  /* Whole backtest. data = { SYM: { bars:[...2-min], daily:[{t,o,h,l,c,v}] } } */
+  function backtest(data, c) {
+    c = cfgOf(c); var all = [], days = {}, gaps = [];
+    Object.keys(data).forEach(function (sym) {
+      var d = data[sym]; if (!d || !d.bars || !d.bars.length) return;
+      var P = d.P || (d.P = prep(d.bars)), D = d.Dm || (d.Dm = byDay(P)), dl = (d.daily || []).map(function (b) { return { day: etParts(b.t + 5 * 3600e3).day, c: b.c, o: b.o, v: b.v }; });
+      Object.keys(D).forEach(function (day) {
+        var K = D[day]; if (K.length < 20) return;
+        var di = -1; for (var x = 0; x < dl.length; x++) if (dl[x].day < day) di = x;
+        if (di < 0) return;
+        var prevC = dl[di].c, op = K[0].o, gap = (op - prevC) / prevC * 100, prior = dl.slice(Math.max(0, di - 19), di + 1);
+        var avgV = prior.reduce(function (s, b) { return s + b.v; }, 0) / (prior.length || 1);
+        if (Math.abs(gap) < c.gapMin || avgV < c.avgVolMin || op < c.priceMin || (c.priceMax > 0 && op > c.priceMax)) return;
+        gaps.push({ sym: sym, day: day, gap: gap, avgV: avgV });
+        var r = runDay(K, c);
+        r.trades.forEach(function (tr) { tr.sym = sym; tr.gap = gap; all.push(tr); });
+      });
+    });
+    // portfolio rules: max open positions and the daily loss limit
+    all.sort(function (a, b) { return a.t - b.t; });
+    var taken = [], skipped = { maxOpen: 0, lossCap: 0 };
+    all.forEach(function (tr) {
+      var D = days[tr.day] || (days[tr.day] = { pnl: 0, open: [], stopped: false, n: 0 });
+      var now = tr.t;
+      D.open = D.open.filter(function (o) { if (o.endT <= now) { D.pnl += o.pnl; if (D.pnl <= -c.maxLoss) D.stopped = true; return false; } return true; });
+      if (D.stopped) { skipped.lossCap++; return; }
+      if (D.open.length >= c.maxOpen) { skipped.maxOpen++; return; }
+      var endT = tr.t + (tr.xi - tr.ei + 1) * 120000;
+      D.open.push({ endT: endT, pnl: tr.pnl }); D.n++; taken.push(tr);
+    });
+    return { trades: taken, gaps: gaps, skipped: skipped, cfg: c };
+  }
+
+  function stats(trades, c) {
+    var n = trades.length, w = trades.filter(function (t) { return t.pnl > 0; }), l = trades.filter(function (t) { return t.pnl <= 0; });
+    var sum = function (a, f) { return a.reduce(function (s, x) { return s + f(x); }, 0); };
+    var net = sum(trades, function (t) { return t.pnl; }), gross = sum(trades, function (t) { return t.gross; }), fees = sum(trades, function (t) { return t.fees; });
+    var gw = sum(w, function (t) { return t.pnl; }), gl = -sum(l, function (t) { return t.pnl; });
+    var eq = 0, peak = 0, dd = 0, curve = [0];
+    trades.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (t) { eq += t.pnl; curve.push(eq); peak = Math.max(peak, eq); dd = Math.max(dd, peak - eq); });
+    var byDay = {}; trades.forEach(function (t) { byDay[t.day] = (byDay[t.day] || 0) + t.pnl; });
+    var dv = Object.keys(byDay).sort().map(function (d) { return { day: d, pnl: byDay[d] }; });
+    var streak = 0, worst = 0; trades.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (t) { streak = t.pnl <= 0 ? streak + 1 : 0; worst = Math.max(worst, streak); });
+    return { n: n, wins: w.length, win: n ? w.length / n : 0, net: net, gross: gross, fees: fees, pf: gl > 0 ? gw / gl : (gw > 0 ? Infinity : 0),
+      avgW: w.length ? gw / w.length : 0, avgL: l.length ? -gl / l.length : 0, avgR: n ? sum(trades, function (t) { return t.rr; }) / n : 0,
+      dd: dd, curve: curve, days: dv, greenDays: dv.filter(function (d) { return d.pnl > 0; }).length, worstStreak: worst,
+      capDays: dv.filter(function (d) { return d.pnl <= -(c ? c.maxLoss : 150) * 0.95; }).length };
+  }
+  // shuffle the trade order 1,000 times to see how deep a losing stretch could realistically get
+  function monteCarlo(trades, runs) {
+    var p = trades.map(function (t) { return t.pnl; }), out = [], seed = 7;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    for (var r = 0; r < (runs || 1000); r++) {
+      var a = p.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+      var eq = 0, pk = 0, dd = 0; a.forEach(function (v) { eq += v; pk = Math.max(pk, eq); dd = Math.max(dd, pk - eq); }); out.push(dd);
+    }
+    out.sort(function (a, b) { return a - b; });
+    return { p50: out[Math.floor(out.length * 0.5)] || 0, p95: out[Math.floor(out.length * 0.95)] || 0, max: out[out.length - 1] || 0 };
+  }
+
+  root.BotEngine = { DEF: DEF, cfgOf: cfgOf, prep: prep, byDay: byDay, etParts: etParts, shape: shape, NAMES: NAMES, Detector: Detector, simulate: simulate, runDay: runDay, backtest: backtest, stats: stats, monteCarlo: monteCarlo, shares: shares, split: split, r2: r2 };
+})(typeof window !== "undefined" ? window : globalThis);
