@@ -21,6 +21,7 @@
     if (!(raw.v >= 4)) { raw.runMin = 0; raw.roomS = 0; raw.roomL = 0; raw.shortAboveVwap = false; raw.longBelowVwap = false; raw.v = 4; saveJ(CK, raw); } // v4: Tucker dropped the VWAP rules and the run requirement
     if (!(raw.v >= 5)) { raw.shpL = { hammer: true, inv: false, doji: false, inside: false }; raw.shpS = Object.assign({ hammer: true, inv: true, doji: true, inside: true }, raw.shp || {}); raw.v = 5; saveJ(CK, raw); } // v5: longs only trigger on a normal hammer
     if (!(raw.v >= 6)) { raw.shpL = Object.assign({}, raw.shpL || {}, { inside: true }); raw.v = 6; saveJ(CK, raw); } // v6: inside bars trigger longs again
+    if (!(raw.v >= 8)) { raw.p1 = 0.70; raw.p2 = 0.15; raw.v = 8; saveJ(CK, raw); } // v8: 70% at T1, 15% at T2, 15% trails
     delete raw.maxRiskPct; // the stop-too-wide rule is removed for good
     return E.cfgOf(raw);
   }
@@ -227,7 +228,7 @@
         ["👀", "<b>Watch</b>Tracks every 2-minute candle on up to 12 gappers, with VWAP and the 9 EMA."],
         ["🧩", "<b>Spot the setup</b>Turn candle → pullback candle → trigger. Longs: a normal hammer or inside bar. Shorts: inverted hammer, hammer, doji or inside bar."],
         ["🎯", "<b>Enter</b>Next candle breaks the trigger by 2¢ → buys or shorts. Stop is 2¢ past the trigger. Size = $6.67 risk. Targets use the trigger candle\'s range, measured from its low (short) or high (long), with no 2¢ added."],
-        ["🧠", "<b>Manage</b>0.5R past the trigger → stop to the middle of the trigger candle. T1 0.7R (⅓) → stop to breakeven. T2 1.8R (⅓). Last ⅓ trails the previous close."],
+        ["🧠", "<b>Manage</b>0.5R past the trigger → stop to the middle of the trigger candle. T1 0.7R (70%) → stop to breakeven. T2 1.8R (15%). Last 15% trails the previous close."],
         ["🛑", "<b>Protect</b>Down $150 on the day → cancels everything, closes everything, stops. No new trades after 3:45, flat by 3:55."]].map(function (x) { return '<div><span class="e">' + x[0] + '</span>' + x[1] + '</div>'; }).join("") + '</div></div>' +
       '<div class="rb-grid rb-g2"><div class="rb-card"><h2>💸 Cheapest good setup</h2><p class="rb-sub">Start at $0. Only pay once the bot proves itself.</p><table class="rb-table"><tr><th>What</th><th>Pick</th><th>Cost</th></tr>' +
       '<tr><td>Broker the bot trades through</td><td><b>Alpaca</b></td><td>$0 commissions, free paper account</td></tr><tr><td>Backtesting</td><td><b>This page</b></td><td>Free</td></tr><tr><td>Where the bot runs</td><td><b>This page, in your browser</b></td><td>Free</td></tr>' +
@@ -269,6 +270,7 @@
     return s + '</svg><p class="rb-sub" style="margin:4px 0 0">No run is needed: the 9:30 candle is the high. VWAP is not part of the rules.</p>';
   }
   function num(id, label, v, step, help) { return '<label class="rb-f"><span>' + label + '</span><input type="number" step="' + (step || "any") + '" data-k="' + id + '" value="' + v + '">' + (help ? '<em>' + help + '</em>' : '') + '</label>'; }
+  function pctIn(id, label, v, help) { return '<label class="rb-f"><span>' + label + '</span><input type="number" min="0" max="100" step="5" data-p="' + id + '" value="' + Math.round(v * 100) + '">' + (help ? '<em>' + help + '</em>' : '') + '</label>'; }
   function tog(id, label, v) { return '<label class="rb-tog"><input type="checkbox" data-k="' + id + '"' + (v ? " checked" : "") + '> ' + label + '</label>'; }
   function tim(id, label, v) { return '<label class="rb-f"><span>' + label + '</span><input type="text" data-t="' + id + '" value="' + fromMin(v) + '"><em>24-hour New York time, e.g. 15:45</em></label>'; }
   function pStrat(el) {
@@ -293,7 +295,7 @@
       '<h3>⏰ Hours</h3><div class="rb-set">' + tim("start", "Start looking at", c.start) + tim("lastEntry", "No new trades after", c.lastEntry) + tim("flat", "Close everything at", c.flat) + '</div>' +
       '<h3>🧩 Setup</h3><div class="rb-set">' + tog("doL", "Take longs (L)", c.doL) + tog("doS", "Take shorts (S)", c.doS) + num("runMin", "Run before the turn (candles in a row), 0 = none needed", c.runMin, 1, "Your rule: no run needed. Any new low (short) or new high (long) can be the turn") + num("win", "Trigger must form within (candles after the turn)", c.win, 1) + tog("pbTrig", "The pullback candle itself can be the trigger", c.pbTrig) + tog("openHigh", "Opening version: the 9:30 candle can be the high/low candle (no run needed)", c.openHigh) + '</div>' +
       '<h3>📏 VWAP filters <small class="rb-sub">(all off by your rule, only here if you ever want to test them)</small></h3><div class="rb-set">' + num("roomS", "Shorts need room down to VWAP (R), 0 = off", c.roomS, 0.5, "Your rule: off") + tog("shortAboveVwap", "Never short below VWAP", c.shortAboveVwap) + num("roomL", "Longs need room up to VWAP (R), 0 = off", c.roomL, 0.5, "Your rule: off") + tog("longBelowVwap", "Only long below VWAP", c.longBelowVwap) + tog("openNoVwap", "Skip the VWAP rules for the 9:30 opening version", c.openNoVwap) + '</div>' +
-      '<h3>🎯 Entry & exits</h3><div class="rb-set">' + num("offset", "Entry & stop past the trigger ($)", c.offset, 0.01) + num("chase", "Live bot: max chase past entry ($)", c.chase, 0.01, "If price rips past this, the bot skips the trade") + num("halfAt", "Stop to the middle of the trigger when price is this far past it (R)", c.halfAt, 0.1) + num("t1", "T1 target (R), ⅓ of shares", c.t1, 0.1, "R = trigger candle range, measured from its low (short) / high (long)") + num("t2", "T2 target (R), ⅓ of shares", c.t2, 0.1) + tog("trail", "Last ⅓ trails the previous candle\'s close", c.trail) + '</div>' +
+      '<h3>🎯 Entry & exits</h3><div class="rb-set">' + num("offset", "Entry & stop past the trigger ($)", c.offset, 0.01) + num("chase", "Live bot: max chase past entry ($)", c.chase, 0.01, "If price rips past this, the bot skips the trade") + num("halfAt", "Stop to the middle of the trigger when price is this far past it (R)", c.halfAt, 0.1) + num("t1", "T1 target (R)", c.t1, 0.1, "R = trigger candle range, measured from its low (short) / high (long)") + pctIn("p1", "% of shares off at T1", c.p1) + num("t2", "T2 target (R)", c.t2, 0.1) + pctIn("p2", "% of shares off at T2", c.p2, "The rest (" + Math.round((1 - c.p1 - c.p2) * 100) + "%) trails") + tog("trail", "The last part trails the previous candle\'s close", c.trail) + '</div>' +
       '<h3>🔒 Risk</h3><div class="rb-set">' + num("risk", "1R risk per trade ($)", c.risk, 0.01, "1% of account ÷ 3") + num("maxLoss", "Stop for the day if down ($)", c.maxLoss, 1, "Heads up: $" + c.maxLoss + " = " + (c.maxLoss / c.risk).toFixed(1) + "R. Your old rule was 5R ($" + (5 * c.risk).toFixed(0) + ")") + num("maxOpen", "Max trades open at once", c.maxOpen, 1) + num("minShares", "Skip if fewer shares than", c.minShares, 1) + num("maxDollars", "Max $ in one position", c.maxDollars, 100) + '</div>' +
       '<h3>💸 Costs (backtest)</h3><div class="rb-set">' + num("slip", "Entry slippage ($/share)", c.slip, 0.005) + num("stopSlip", "Stop-out slippage ($/share)", c.stopSlip, 0.005) + tog("fees", "Include SEC + FINRA fees", c.fees) + '<label class="rb-f"><span>When one candle touches several levels</span><select data-s="tie"><option value="path"' + (c.tie === "path" ? " selected" : "") + '>Read the candle (green: low then high, red: high then low)</option><option value="worst"' + (c.tie === "worst" ? " selected" : "") + '>Always assume the stop hit first (harshest)</option><option value="best"' + (c.tie === "best" ? " selected" : "") + '>Always assume the target hit first (too kind)</option></select></label></div>' +
       '<div class="rb-row" style="margin-top:16px"><button class="rb-btn ghost" id="rbReset">↺ Back to defaults</button><span class="rb-sub" style="margin:0" id="rbSaved"></span></div></div>';
@@ -306,6 +308,7 @@
         };
       });
       $$("[data-t]").forEach(function (inp) { inp.onchange = function () { var m = toMin(inp.value); if (m != null && m >= 570 && m <= 960) { cfg[inp.getAttribute("data-t")] = m; saveCfg(); flash(); } else { toast("Use 24-hour time like 15:45"); inp.value = fromMin(cfg[inp.getAttribute("data-t")]); } }; });
+      $$("[data-p]").forEach(function (inp) { inp.onchange = function () { var k = inp.getAttribute("data-p"), v = parseFloat(inp.value) / 100, o = k === "p1" ? cfg.p2 : cfg.p1; if (!(v >= 0) || v + o > 1) { toast("T1 % + T2 % can\'t be more than 100%"); inp.value = Math.round(cfg[k] * 100); return; } cfg[k] = v; saveCfg(); paint(); toast("✅ Saved: " + Math.round(cfg.p1 * 100) + "% / " + Math.round(cfg.p2 * 100) + "% / " + Math.round((1 - cfg.p1 - cfg.p2) * 100) + "% trail"); }; });
       $$("[data-s]").forEach(function (inp) { inp.onchange = function () { cfg[inp.getAttribute("data-s")] = inp.value; saveCfg(); flash(); }; });
       $$("[data-r]").forEach(function (inp) {
         inp.oninput = function () { var k = inp.getAttribute("data-r"), v = parseFloat(inp.value); cfg[k] = v; var o = $("#v_" + k); if (o) o.textContent = k === "minRange" ? "$" + v.toFixed(2) : pct(v); lab(); };
@@ -728,7 +731,7 @@
   }
   function fire(s, t, px) {
     var n = E.shares(cfg, t); if (n < cfg.minShares) { log(s + ": skipped, only " + n + " shares"); return Promise.resolve(); }
-    var q = E.split(n), long = t.side === "L", d = long ? 1 : -1, R = t.R, LV0 = E.levels(t, cfg);
+    var q = E.split(n, cfg), long = t.side === "L", d = long ? 1 : -1, R = t.R, LV0 = E.levels(t, cfg);
     var room = E.r2(d * (LV0.t1 - t.entry) - 0.01);                       // Alpaca needs the limit price at least 1¢ short of T1
     if (room < 0) { log(s + ": skipped, T1 (" + LV0.t1.toFixed(2) + ") is too close to the entry for a bracket order", "w"); return Promise.resolve(); }
     var chase = Math.max(0, Math.min(cfg.chase, room));
@@ -768,7 +771,7 @@
     var tp1 = L[0] && L[0].tp && L[0].tp.status === "filled", tp2 = L[1] && L[1].tp && L[1].tp.status === "filled";
     if (!G.half && G.best != null && d * (G.best - G.halfAt) >= 0) { G.half = true; moveStops(G.halfStop, [0, 1, 2], "+" + cfg.halfAt + "R past the trigger, stop to the middle of the trigger candle"); }
     if (tp1 && !G.be) { G.be = true; log("🎯 " + G.sym + ": T1 hit", "ok"); moveStops(G.entry, [1, 2], "T1 hit, breakeven"); }
-    if (tp2 && !G.trail) { G.trail = true; log("🎯 " + G.sym + ": T2 hit, trailing the last third", "ok"); }
+    if (tp2 && !G.trail) { G.trail = true; log("🎯 " + G.sym + ": T2 hit, trailing the last part", "ok"); }
     if (G.trail && cfg.trail && K.length && K[K.length - 1].t > G.lastBar) { var lb = K[K.length - 1]; G.lastBar = lb.t; moveStops(lb.c - d * 0.01, [2], "trail to last candle close"); }
     var allDone = parents.every(function (o) { if (!o) return true; if (/canceled|expired|rejected/.test(o.status) && !o.filled) return true; var l = legsOf(o); return o.status === "filled" && [l.tp, l.sl].some(function (x) { return x && x.status === "filled"; }); });
     if (allDone) {

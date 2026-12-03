@@ -7,7 +7,7 @@
    LONG:  the mirror: a run of lower lows → first candle that makes a new high → a red candle → a trigger with a HIGHER LOW →
           buy when the next candle breaks the trigger high by 2 cents. Stop 2 cents below the trigger.
    R for targets = the trigger candle's range, measured from the trigger's low (short) / high (long). Only entry & stop get the 2¢.
-   Management: price 0.5R past the trigger → stop to the middle of the trigger candle · T1 0.7R (⅓) then stop to breakeven · T2 1.8R (⅓) · last ⅓ trails the previous candle's close. */
+   Management: price 0.5R past the trigger → stop to the middle of the trigger candle · T1 0.7R (70%) then stop to breakeven · T2 1.8R (15%) · last 15% trails the previous candle's close. */
 (function (root) {
   "use strict";
   var DEF = {
@@ -21,7 +21,7 @@
     dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04,
     roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
     offset: 0.02, chase: 0.05,
-    halfAt: 0.5, t1: 0.7, t2: 1.8, trail: true,
+    halfAt: 0.5, t1: 0.7, t2: 1.8, trail: true, p1: 0.70, p2: 0.15,      // 70% off at T1, 15% at T2, last 15% trails
     maxOpen: 3, minShares: 3, maxDollars: 8000,
     slip: 0.02, stopSlip: 0.02, fees: true, tie: "path"
   };
@@ -135,7 +135,12 @@
     return { t1: r2(base + d * c.t1 * rg), t2: r2(base + d * c.t2 * rg), halfAt: r2(base + d * c.halfAt * rg), halfStop: r2(base - d * c.halfAt * rg), far: r2(base + d * Math.max(10, c.t2 * 4) * rg) };
   }
   function shares(c, t) { var n = Math.floor(c.risk / t.R); if (c.maxDollars > 0) n = Math.min(n, Math.floor(c.maxDollars / t.entry)); return n; }
-  function split(n) { var a = Math.floor(n / 3), b = Math.floor(n / 3); return [a, b, n - a - b]; }
+  // shares for T1 / T2 / trail: 70% / 15% / 15% by default (T1 rounds to the nearest share, the rest is split with any odd share going to the trail)
+  function split(n, c) {
+    var p1 = c && c.p1 != null ? c.p1 : 0.7, p2 = c && c.p2 != null ? c.p2 : 0.15, p3 = Math.max(0, 1 - p1 - p2);
+    var a = Math.min(n, Math.round(n * p1)), rest = n - a, b = p2 + p3 > 0 ? Math.floor(rest * p2 / (p2 + p3) + 1e-9) : 0;
+    return [a, b, rest - b];
+  }
   function fee(side, qty, px, c) { return c.fees && side === "sell" ? qty * px * 0.0000206 + qty * 0.000195 : 0; } // SEC fee + FINRA TAF on sells
 
   /* Simulate one armed trigger from candle t.i+1. Returns null if the entry never triggers.
@@ -144,7 +149,7 @@
   function simulate(K, t, c) {
     var e = t.i + 1, k = K[e]; if (!k || k.day !== K[t.i].day || k.min >= c.flat) return null;
     var long = t.side === "L", d = long ? 1 : -1, n = shares(c, t); if (n < c.minShares) return null;
-    var q = split(n), left = q.slice(), R = t.R, stop = t.stop, filled = false, fill = null, half = false, beDone = false, trailOn = false, pendTrail = null;
+    var q = split(n, c), left = q.slice(), R = t.R, stop = t.stop, filled = false, fill = null, half = false, beDone = false, trailOn = false, pendTrail = null;
     var LV = levels(t, c), t1 = LV.t1, t2 = LV.t2, halfLvl = LV.halfAt;
     var exits = [], fees = 0, mfe = 0, mae = 0, j, done = false;
     function out(qty, px, why, at) { if (qty <= 0) return; exits.push({ q: qty, px: r2(px), why: why, i: at }); fees += fee(long ? "sell" : "buy", qty, px, c); }
