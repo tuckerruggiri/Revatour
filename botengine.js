@@ -16,7 +16,7 @@
     doL: true, doS: true,
     runMin: 0, win: 5, pbTrig: true, openHigh: true, openNoVwap: true,
     shp: { hammer: true, inv: true, doji: true, inside: true },              // (old, kept so saved settings still load)
-    shpL: { hammer: true, inv: false, doji: false, inside: false },          // longs: only a normal hammer can be the trigger
+    shpL: { hammer: true, inv: false, doji: false, inside: true },           // longs: normal hammer or inside bar, never an inverted hammer
     shpS: { hammer: true, inv: true, doji: true, inside: true },             // shorts
     dojiBody: 0.2, wickMin: 0.45, wickOther: 0.3, hamBody: 0.5, minRange: 0.04,
     roomS: 0, roomL: 0, shortAboveVwap: false, longBelowVwap: false,
@@ -50,13 +50,17 @@
 
   function allowed(c, side) { var L = c.shpL || c.shp, S = c.shpS || c.shp; if (side === "L") return L; if (side === "S") return S; return { hammer: L.hammer || S.hammer, inv: L.inv || S.inv, doji: L.doji || S.doji, inside: L.inside || S.inside }; }
   function shape(K, i, c, side) {
-    var k = K[i], p = K[i - 1], rg = k.h - k.l, A = allowed(c, side); if (!(rg >= c.minRange - 1e-9)) return null;
+    var k = K[i], p = K[i - 1], rg = k.h - k.l, A = allowed(c, side);
     var body = Math.abs(k.c - k.o), up = k.h - Math.max(k.o, k.c), dn = Math.min(k.o, k.c) - k.l;
-    var bodyOk = body <= (c.hamBody == null ? 1 : c.hamBody) * rg + 1e-9;
-    if (A.hammer && bodyOk && dn >= c.wickMin * rg - 1e-9 && up <= c.wickOther * rg + 1e-9) return "hammer";
-    if (A.inv && bodyOk && up >= c.wickMin * rg - 1e-9 && dn <= c.wickOther * rg + 1e-9) return "inv";
-    if (A.doji && body <= c.dojiBody * rg) return "doji";
-    if (A.inside && p && k.h <= p.h && k.l >= p.l && !(k.h === p.h && k.l === p.l)) return "inside";
+    var big = rg > 0 && rg >= c.minRange - 1e-9, bodyOk = body <= (c.hamBody == null ? 1 : c.hamBody) * rg + 1e-9;
+    var isHam = big && bodyOk && dn >= c.wickMin * rg - 1e-9 && up <= c.wickOther * rg + 1e-9;
+    var isInv = big && bodyOk && up >= c.wickMin * rg - 1e-9 && dn <= c.wickOther * rg + 1e-9;
+    var isInside = !!p && k.h <= p.h + 1e-9 && k.l >= p.l - 1e-9;      // inside bar: anywhere inside the prior candle's high and low, any size
+    if (A.hammer && isHam) return "hammer";
+    if (A.inv && isInv) return "inv";
+    if (side === "L" && isInv) return null;                           // never go long on (or above) an inverted hammer
+    if (A.doji && big && body <= c.dojiBody * rg) return "doji";
+    if (A.inside && isInside) return "inside";
     return null;
   }
   var NAMES = { hammer: "Hammer", inv: "Inverted hammer", doji: "Doji", inside: "Inside bar" };
@@ -113,12 +117,14 @@
     var t = { side: side, i: i, shape: sh, entry: entry, stop: stop, R: r2(R), turn: st.turn, open: !!st.open, ok: true, why: "", score: 1,
       base: long ? k.h : k.l, rng: r2(k.h - k.l) };                       // targets are measured from the trigger's high (long) / low (short) using the trigger candle's range
     var lv = levels(t, c); t.t1 = lv.t1; t.t2 = lv.t2; t.halfAt = lv.halfAt; t.halfStop = lv.halfStop;
+    var d0 = long ? 1 : -1, t1Gap = r2(d0 * (lv.t1 - entry));
     var room = long ? (k.vwap - entry) : (entry - k.vwap), noV = st.open && c.openNoVwap;
     if (k.min < c.start || k.min >= c.lastEntry) { t.ok = false; t.why = "Outside trading hours"; }
     else if (!noV && !long && c.shortAboveVwap && entry <= k.vwap) { t.ok = false; t.why = "Short below VWAP"; }
     else if (!noV && long && c.longBelowVwap && entry >= k.vwap) { t.ok = false; t.why = "Long above VWAP"; }
     else if (!noV && !long && c.roomS > 0 && room < c.roomS * R) { t.ok = false; t.why = "Less than " + c.roomS + "R of room down to VWAP"; }
     else if (!noV && long && c.roomL > 0 && room < c.roomL * R) { t.ok = false; t.why = "Less than " + c.roomL + "R of room up to VWAP"; }
+    else if (t1Gap < 0.01) { t.ok = false; t.why = "Trigger candle too small ($" + t.rng.toFixed(2) + "): T1 would be at or behind the entry"; }
     else if (Math.floor(c.risk / R) < c.minShares) { t.ok = false; t.why = "Too few shares for $" + c.risk + " risk"; }
     return t;
   };
