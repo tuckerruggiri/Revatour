@@ -19,6 +19,7 @@
     if (!(raw.v >= 2)) { raw.wickMin = Math.min(raw.wickMin || 0.45, 0.45); raw.hamBody = 0.5; raw.v = 2; saveJ(CK, raw); } // v2: inverted-hammer triggers with big bodies (Dec 3 example)
     if (!(raw.v >= 3)) { raw.openHigh = true; raw.openNoVwap = true; raw.v = 3; saveJ(CK, raw); } // v3: 9:30 opening version, no stop-width cap by default
     if (!(raw.v >= 4)) { raw.runMin = 0; raw.roomS = 0; raw.roomL = 0; raw.shortAboveVwap = false; raw.longBelowVwap = false; raw.v = 4; saveJ(CK, raw); } // v4: Tucker dropped the VWAP rules and the run requirement
+    if (!(raw.v >= 5)) { raw.shpL = { hammer: true, inv: false, doji: false, inside: false }; raw.shpS = Object.assign({ hammer: true, inv: true, doji: true, inside: true }, raw.shp || {}); raw.v = 5; saveJ(CK, raw); } // v5: longs only trigger on a normal hammer
     delete raw.maxRiskPct; // the stop-too-wide rule is removed for good
     return E.cfgOf(raw);
   }
@@ -71,16 +72,17 @@
     '.rb-modal{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}.rb-modal>div{width:min(1300px,100%);max-height:92vh;overflow:auto;background:var(--panel);border-radius:20px;padding:18px 20px;border:1px solid var(--line)}' +
     '.rb-toasts{position:fixed;right:18px;bottom:18px;z-index:10000;display:grid;gap:8px}.rb-toast{background:#111827;color:#fff;padding:11px 16px;border-radius:12px;font:700 .86rem sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}.rb-toast.out{opacity:0;transform:translateY(8px)}' +
     '.rb-conf{position:fixed;inset:0;pointer-events:none;z-index:10001;overflow:hidden}.rb-conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:rbfall 2.3s linear forwards}@keyframes rbfall{to{transform:translateY(105vh) rotate(720deg)}}' +
+    '.rb-zbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 8px}.rb-zbar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:6px 11px;font:800 .8rem sans-serif;cursor:pointer}.rb-zbar button:hover{border-color:var(--b)}.rb-zbar .rb-zl{font:700 .8rem sans-serif;margin-left:6px}.rb-zbar em{font-style:normal;color:var(--mute);font-size:.76rem;margin-left:auto}.rb-cv{cursor:grab}.rb-jump{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}.rb-jump button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:5px 11px;font:700 .78rem sans-serif;cursor:pointer}.rb-jump button.L{border-color:#16a34a}.rb-jump button.S{border-color:#dc2626}.rb-jump button.sk{color:var(--mute)}.rb-jump button:hover{background:var(--panel)}' +
     '.rb-mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}.rb-mkc{padding:12px;border-radius:16px;border:2px solid var(--line);background:var(--bg);text-align:center}.rb-mkc.good{border-color:var(--g)}.rb-mkc.bad{border-color:var(--r)}.rb-mkc .mk-name{text-align:center;font-weight:800;margin-bottom:6px!important}.rb-mkc .mk-svg{display:flex;justify-content:center}.rb-mkc small{display:block;color:var(--mute);margin:6px 0}.rb-mkc .rb-f{text-align:left}.mk-bars{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:6px}.mk-verdict{padding:7px 9px;border-radius:10px;background:var(--panel);font-size:.84rem;margin:4px 0 8px}.mk-verdict.ok{background:color-mix(in srgb,var(--g) 14%,var(--panel))}.mk-verdict.no{background:color-mix(in srgb,var(--r) 12%,var(--panel))}.mk-verdict span{color:var(--mute);font-size:.78rem}' +
     '.rb-bars{display:flex;align-items:flex-end;gap:2px;height:120px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rb-bars i{flex:1;min-width:2px;border-radius:2px 2px 0 0}';
 
   /* ================= chart ================= */
   var tip = null;
-  function drawChart(cv, K, o) {
+  function render(cv, K, o) {
     o = o || {}; var dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 900, H = o.h || 380;
     cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px"; var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     if (!K || !K.length) { g.fillStyle = css("--mute", "#888"); g.font = "600 14px sans-serif"; g.fillText(o.empty || "No candles", 20, 30); return; }
-    var padL = 8, padR = 62, padT = 14, padB = 26, ch = H - padT - padB, n = K.length, cw = (W - padL - padR) / n;
+    var padL = 8, padR = 62, padT = 14, padB = 26, ch = H - padT - padB, n = K.length, cw = (W - padL - padR) / n; cv._geo = { padL: padL, padR: padR, cw: cw, W: W };
     var hi = -Infinity, lo = Infinity; K.forEach(function (k) { hi = Math.max(hi, k.h, o.vwap === false ? -Infinity : k.vwap || -Infinity); lo = Math.min(lo, k.l, o.vwap === false ? Infinity : k.vwap || Infinity); });
     (o.lines || []).forEach(function (l) { hi = Math.max(hi, l.y); lo = Math.min(lo, l.y); });
     var pad = (hi - lo) * 0.06 || 0.1; hi += pad; lo -= pad;
@@ -121,7 +123,44 @@
       tip.style.display = "block"; tip.style.left = Math.min(window.innerWidth - 300, ev.clientX + 14) + "px"; tip.style.top = (ev.clientY + 14) + "px";
     };
     cv.onmouseleave = function () { if (tip) tip.style.display = "none"; };
-    if (o.onclick) cv.onclick = function (ev) { var r = cv.getBoundingClientRect(); o.onclick(Math.floor((ev.clientX - r.left - padL) / cw)); };
+    cv.onclick = null; if (o.onclick) cv.onclick = function (ev) { if (cv._justDragged && Date.now() - cv._justDragged < 300) return; var r = cv.getBoundingClientRect(); o.onclick(Math.floor((ev.clientX - r.left - padL) / cw)); };
+  }
+  /* Zoom: scroll on the chart to zoom, drag to slide, double-click to see the whole day. */
+  function drawChart(cv, K, o) {
+    cv._K = K || []; cv._o = o || {};
+    if (!cv._v || cv._v.n !== cv._K.length || cv._v.key !== o.key) cv._v = { a: 0, b: cv._K.length, n: cv._K.length, key: o.key };
+    bindZoom(cv); paintView(cv);
+  }
+  function paintView(cv) {
+    var K = cv._K, o = cv._o, v = cv._v, a = v.a, b = v.b;
+    var inR = function (i) { return i >= a && i < b; }, sh = function (i) { return i - a; };
+    var o2 = Object.assign({}, o, {
+      marks: (o.marks || []).filter(function (m) { return inR(m.i); }).map(function (m) { return Object.assign({}, m, { i: sh(m.i) }); }),
+      lines: (o.lines || []).filter(function (l) { return (l.to == null || l.to >= a) && (l.from == null || l.from < b); }).map(function (l) { return Object.assign({}, l, { from: l.from == null ? null : Math.max(0, sh(l.from)), to: l.to == null ? null : Math.min(b - a - 1, sh(l.to)) }); }),
+      bands: (o.bands || []).filter(function (x) { return x.to >= a && x.from < b; }).map(function (x) { return Object.assign({}, x, { from: Math.max(0, sh(x.from)), to: Math.min(b - a - 1, sh(x.to)) }); }),
+      info: {}, onclick: o.onclick ? function (i) { o.onclick(i + a); } : null
+    });
+    Object.keys(o.info || {}).forEach(function (k) { if (inR(+k)) o2.info[sh(+k)] = o.info[k]; });
+    render(cv, K.slice(a, b), o2);
+    var lab = cv._zl; if (lab) lab.textContent = (b - a >= K.length ? "Whole day" : "Showing " + (b - a) + " of " + K.length + " candles") + (K[a] && K[a].min != null ? " · " + hm(K[a].min) + " – " + hm(K[b - 1].min) : "");
+  }
+  function zoomTo(cv, a, b) { var n = cv._K.length, span = Math.max(8, Math.min(n, b - a)); a = Math.max(0, Math.min(n - span, Math.round(a))); cv._v.a = a; cv._v.b = a + span; paintView(cv); }
+  function zoomBy(cv, f, at) { var v = cv._v, span = v.b - v.a, ns = Math.round(span * f), c = at == null ? v.a + span / 2 : at, fr = (c - v.a) / span; zoomTo(cv, c - fr * ns, c - fr * ns + ns); }
+  function zoomAround(cv, from, to, pad) { pad = pad == null ? 8 : pad; zoomTo(cv, from - pad, to + pad + 1); cv.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  function bindZoom(cv) {
+    if (cv._zb) return; cv._zb = 1;
+    var bar = document.createElement("div"); bar.className = "rb-zbar";
+    bar.innerHTML = '<button type="button" data-z="in" title="Zoom in">🔍 +</button><button type="button" data-z="out" title="Zoom out">🔍 −</button><button type="button" data-z="left" title="Move left">◀</button><button type="button" data-z="right" title="Move right">▶</button><button type="button" data-z="fit">↺ Whole day</button><span class="rb-zl"></span><em>Scroll on the chart to zoom · drag to slide · double-click for the whole day</em>';
+    cv.parentNode.insertBefore(bar, cv); cv._zl = bar.querySelector(".rb-zl");
+    bar.onclick = function (e) { var z = e.target.getAttribute && e.target.getAttribute("data-z"); if (!z) return; var v = cv._v, span = v.b - v.a;
+      if (z === "in") zoomBy(cv, 0.6); else if (z === "out") zoomBy(cv, 1.6); else if (z === "fit") zoomTo(cv, 0, cv._K.length); else zoomTo(cv, v.a + (z === "left" ? -1 : 1) * Math.max(2, Math.round(span / 3)), v.b + (z === "left" ? -1 : 1) * Math.max(2, Math.round(span / 3))); };
+    function idxAt(ev) { var g = cv._geo || { padL: 8, cw: 1 }, r = cv.getBoundingClientRect(); return cv._v.a + (ev.clientX - r.left - g.padL) / g.cw; }
+    cv.addEventListener("wheel", function (ev) { if (!cv._K.length) return; ev.preventDefault(); zoomBy(cv, ev.deltaY > 0 ? 1.25 : 0.8, idxAt(ev)); }, { passive: false });
+    cv.addEventListener("dblclick", function () { zoomTo(cv, 0, cv._K.length); });
+    var drag = null;
+    cv.addEventListener("pointerdown", function (ev) { if (ev.button !== 0) return; drag = { x: ev.clientX, a: cv._v.a, b: cv._v.b, moved: false }; });
+    window.addEventListener("pointermove", function (ev) { if (!drag) return; var g = cv._geo || { cw: 1 }, d = Math.round((ev.clientX - drag.x) / g.cw); if (Math.abs(ev.clientX - drag.x) > 4) { drag.moved = true; cv.style.cursor = "grabbing"; } if (d) zoomTo(cv, drag.a - d, drag.b - d); });
+    window.addEventListener("pointerup", function () { if (drag && drag.moved) cv._justDragged = Date.now(); drag = null; cv.style.cursor = ""; });
   }
   function lineChart(cv, ys, o) {
     o = o || {}; var dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 600, H = o.h || 220; cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
@@ -185,7 +224,7 @@
       '<div class="rb-card"><h2>How your bot thinks, every 2 minutes</h2><p class="rb-sub">Exactly like you would, just faster, and it never gets tired or emotional.</p><div class="rb-flow">' +
       [["🔭", "<b>9:30 scan</b>Finds stocks gapping ±2.5% or more with 300k+ average volume, priced above $10."],
         ["👀", "<b>Watch</b>Tracks every 2-minute candle on up to 12 gappers, with VWAP and the 9 EMA."],
-        ["🧩", "<b>Spot the setup</b>Run → turn candle → pullback candle → hammer, inverted hammer, doji or inside-bar trigger."],
+        ["🧩", "<b>Spot the setup</b>Turn candle → pullback candle → trigger. Longs: a normal hammer only. Shorts: inverted hammer, hammer, doji or inside bar."],
         ["🎯", "<b>Enter</b>Next candle breaks the trigger by 2¢ → buys or shorts. Stop is 2¢ past the trigger. Size = $6.67 risk."],
         ["🧠", "<b>Manage</b>+0.5R → stop to −0.5R. T1 0.7R (⅓) → stop to breakeven. T2 1.8R (⅓). Last ⅓ trails the previous close."],
         ["🛑", "<b>Protect</b>Down $150 on the day → cancels everything, closes everything, stops. No new trades after 3:45, flat by 3:55."]].map(function (x) { return '<div><span class="e">' + x[0] + '</span>' + x[1] + '</div>'; }).join("") + '</div></div>' +
@@ -234,11 +273,11 @@
   function pStrat(el) {
     var c = cfg;
     el.innerHTML =
-      '<div class="rb-grid rb-g2"><div class="rb-card"><h2>🟢 SL-1-RV 2\' (L): long</h2><p class="rb-sub">Sellers push it down (no set run needed) → first candle that breaks the prior high <b>without going below the prior candle\'s low</b> → a red candle (the turn candle counts if it closed red) → a trigger candle that holds a <b>higher low</b> → buy when the next candle breaks the trigger high.</p>' + seqSvg("L") + '</div>' +
+      '<div class="rb-grid rb-g2"><div class="rb-card"><h2>🟢 SL-1-RV 2\' (L): long</h2><p class="rb-sub">Sellers push it down (no set run needed) → first candle that breaks the prior high <b>without going below the prior candle\'s low</b> → a red candle (the turn candle counts if it closed red) → a <b>normal hammer</b> trigger that holds a <b>higher low</b> (never an inverted hammer) → buy when the next candle breaks the hammer\'s high.</p>' + seqSvg("L") + '</div>' +
       '<div class="rb-card"><h2>🔴 SL-1-RV 2\' (S): short</h2><p class="rb-sub">Buyers push it up (no set run needed) → first candle that makes a new low <b>without going above the prior candle\'s high</b> → a green candle (the turn candle counts if it closed green) → a trigger candle with a <b>lower high</b> → short when the next candle breaks the trigger low.</p>' + seqSvg("S") + openSvg() + '</div></div>' +
-      '<div class="rb-card"><h2>🕯️ Candle Shape Lab</h2><p class="rb-sub">You said you\'re not sure what the shapes are in numbers. Drag the sliders and watch which candles count. Each colored border is a match. These numbers are what the bot uses.</p>' +
-      '<div class="rb-shapes">' + [["hammer", "Hammer", [10, 10.15, 9.2, 10.1], "Long lower wick, short top wick, body can be up to ½ the candle"], ["inv", "Inverted hammer", [10.05, 10.95, 9.98, 10.12], "Long upper wick, short bottom wick, body can be up to ½ the candle"], ["doji", "Doji", [10, 10.5, 9.5, 10.03], "Open ≈ close"], ["inside", "Inside bar", [10.3, 10.6, 10.05, 10.2], "Inside the prior candle\'s range"]].map(function (x) {
-        return '<div class="rb-shape" style="border-color:' + { hammer: "#16a34a", inv: "#2563eb", doji: "#d97706", inside: "#7c3aed" }[x[0]] + '">' + candleSvg(x[2][0], x[2][1], x[2][2], x[2][3]) + '<b>' + x[1] + '</b><small>' + x[3] + '</small><div style="margin-top:8px">' + tog("shp." + x[0], "Use it", c.shp[x[0]]) + '</div></div>'; }).join("") + '</div>' +
+      '<div class="rb-card"><h2>🕯️ Candle Shape Lab</h2><p class="rb-sub">Each shape has a 🟢 Longs and a 🔴 Shorts switch. Longs: only a normal hammer. You said you\'re not sure what the shapes are in numbers. Drag the sliders and watch which candles count. Each colored border is a match. These numbers are what the bot uses.</p>' +
+      '<div class="rb-shapes">' + [["hammer", "Hammer", [10, 10.15, 9.2, 10.1], "Long lower wick, short top wick. The only long trigger"], ["inv", "Inverted hammer", [10.05, 10.95, 9.98, 10.12], "Long upper wick, short bottom wick. Shorts only, never a long"], ["doji", "Doji", [10, 10.5, 9.5, 10.03], "Open ≈ close"], ["inside", "Inside bar", [10.3, 10.6, 10.05, 10.2], "Inside the prior candle\'s range"]].map(function (x) {
+        return '<div class="rb-shape" style="border-color:' + { hammer: "#16a34a", inv: "#2563eb", doji: "#d97706", inside: "#7c3aed" }[x[0]] + '">' + candleSvg(x[2][0], x[2][1], x[2][2], x[2][3]) + '<b>' + x[1] + '</b><small>' + x[3] + '</small><div style="margin-top:8px">' + tog("shpL." + x[0], "🟢 Longs", c.shpL[x[0]]) + tog("shpS." + x[0], "🔴 Shorts", c.shpS[x[0]]) + '</div></div>'; }).join("") + '</div>' +
       '<div class="rb-set" style="margin-top:14px">' +
       '<label class="rb-f"><span>Long wick must be at least: <b id="v_wickMin">' + pct(c.wickMin) + '</b> of the candle</span><input type="range" min="0.3" max="0.8" step="0.05" data-r="wickMin" value="' + c.wickMin + '"></label>' +
       '<label class="rb-f"><span>Other wick can be at most: <b id="v_wickOther">' + pct(c.wickOther) + '</b></span><input type="range" min="0.1" max="0.45" step="0.05" data-r="wickOther" value="' + c.wickOther + '"></label>' +
@@ -261,7 +300,7 @@
       $$("[data-k]").forEach(function (inp) {
         inp.onchange = function () {
           var k = inp.getAttribute("data-k");
-          if (k.indexOf("shp.") === 0) cfg.shp[k.slice(4)] = inp.checked; else if (inp.type === "checkbox") cfg[k] = inp.checked; else { var v = parseFloat(inp.value); if (isFinite(v)) cfg[k] = v; }
+          if (/^shp[LS]\./.test(k)) cfg[k.slice(0, 4)][k.slice(5)] = inp.checked; else if (inp.type === "checkbox") cfg[k] = inp.checked; else { var v = parseFloat(inp.value); if (isFinite(v)) cfg[k] = v; }
           saveCfg(); flash(); lab();
         };
       });
@@ -318,13 +357,13 @@
     var w = m.want, c = cfg;
     if (w === "inv" || w === "hammer") {
       var lw = w === "inv" ? P.up : P.dn, ow = w === "inv" ? P.dn : P.up, why = [];
-      if (!c.shp[w]) why.push("this shape is switched off");
+      if (!E.allowed(c)[w]) why.push("this shape is switched off for both longs and shorts");
       if (lw < c.wickMin) why.push("its long wick is " + pct(lw) + " (needs " + pct(c.wickMin) + "+)");
       if (ow > c.wickOther) why.push("the other wick is " + pct(ow) + " (max " + pct(c.wickOther) + ")");
       if (P.body > c.hamBody) why.push("the body is " + pct(P.body) + " (max " + pct(c.hamBody) + ")");
       return why.length ? "Because " + why.join(", ") + "." : "Another shape matched first.";
     }
-    if (w === "doji") return !c.shp.doji ? "Doji is switched off." : "Its body is " + pct(P.body) + " (doji max " + pct(c.dojiBody) + ").";
+    if (w === "doji") return !E.allowed(c).doji ? "Doji is switched off." : "Its body is " + pct(P.body) + " (doji max " + pct(c.dojiBody) + ").";
     return "Your settings call it a trigger. Tighten the sliders, or use 🎯 Fit.";
   }
   function mkStatus() {
@@ -418,10 +457,20 @@
       t.exits.forEach(function (x) { marks.push({ i: x.i, dot: true, side: t.side === "L" ? "S" : "L", c: "#2563eb", text: "" }); info[x.i] = (info[x.i] ? info[x.i] + "\n" : "") + x.why + " " + x.q + " sh @ " + x.px.toFixed(2); });
     });
     var bands = r.trades.map(function (t) { return { from: t.ei, to: t.xi, c: (t.pnl >= 0 ? "#16a34a" : "#dc2626") + "14" }; });
-    drawChart(cv, K, { h: 440, marks: marks, lines: lines, info: info, bands: bands, empty: "Pick a day" });
+    drawChart(cv, K, { h: 520, key: PF.sym + PF.day, marks: marks, lines: lines, info: info, bands: bands, empty: "Pick a day" });
     var net = r.trades.reduce(function (s, t) { return s + t.pnl; }, 0), skips = r.events.filter(function (e) { return e.kind === "skip"; });
     $("#pfList").innerHTML = '<div class="rb-grid rb-g4"><div class="rb-kpi"><small>Trades</small><b>' + r.trades.length + '</b></div><div class="rb-kpi"><small>Result</small><b class="' + (net >= 0 ? "pos" : "neg") + '">' + money(net) + '</b></div><div class="rb-kpi"><small>Triggers skipped</small><b>' + skips.length + '</b><em>' + esc(Object.entries(skips.reduce(function (m, s) { m[s.why] = (m[s.why] || 0) + 1; return m; }, {})).map(function (x) { return x[1] + "× " + x[0]; }).join(" · ").slice(0, 160)) + '</em></div><div class="rb-kpi"><small>Turns spotted</small><b>' + r.events.filter(function (e) { return e.kind === "turn"; }).length + '</b></div></div>' +
-      (r.trades.length ? tradeTable(r.trades.map(function (t) { t.sym = PF.sym; return t; }), false) : '<p class="rb-sub" style="margin-top:12px">No trades this day with your current rules. Not every day sets up, and that is normal.</p>');
+      jumpChips(r) + (r.trades.length ? tradeTable(r.trades.map(function (t) { t.sym = PF.sym; return t; }), true) : '<p class="rb-sub" style="margin-top:12px">No trades this day with your current rules. Not every day sets up, and that is normal.</p>');
+    PF.trades = r.trades;
+    $$("#pfList [data-jump]").forEach(function (b) { b.onclick = function () { var x = b.getAttribute("data-jump").split(","); zoomAround(cv, +x[0], +x[1]); }; });
+    $$("#pfList .rb-table tr.click").forEach(function (tr) { tr.onclick = function () { var t = PF.trades[+tr.getAttribute("data-i")]; zoomAround(cv, Math.min(t.turn, t.trig), t.xi); }; });
+  }
+  function jumpChips(r) {
+    var items = [];
+    r.events.forEach(function (ev) {
+      if (ev.kind === "trigger" || ev.kind === "skip") { var K = (PF.D || {})[PF.day] || [], k = K[ev.i]; items.push('<button class="' + (ev.kind === "skip" ? "sk" : ev.side) + '" data-jump="' + Math.max(0, ev.i - 6) + ',' + (ev.i + 6) + '" title="' + esc(ev.why || "") + '">' + (ev.kind === "skip" ? "⚪ " : ev.side === "L" ? "🟢 " : "🔴 ") + (k ? hm(k.min) : "") + " " + (ev.side === "L" ? "long" : "short") + " " + E.NAMES[ev.shape].toLowerCase() + (ev.kind === "skip" ? " (skipped)" : "") + '</button>'); }
+    });
+    return items.length ? '<h3>🎯 Jump to a setup <small class="rb-sub">(click to zoom in on it)</small></h3><div class="rb-jump">' + items.join("") + '</div>' : '';
   }
   function tradeTable(T, click) {
     return '<div class="rb-scroll" style="margin-top:12px"><table class="rb-table"><tr><th>Time</th><th>Stock</th><th>Side</th><th>Trigger</th><th>Entry</th><th>Stop</th><th>Shares</th><th>Exits</th><th>P&L</th><th>R</th></tr>' +
@@ -524,7 +573,7 @@
     var s = SENS[ix], o = $("#snOut"); o.innerHTML = '<p class="rb-sub">Running…</p>';
     setTimeout(function () {
       var rows = s[2].map(function (v) {
-        var c2 = Object.assign({}, cfg, { shp: Object.assign({}, cfg.shp) }), lab = v;
+        var c2 = Object.assign({}, cfg, { shpL: Object.assign({}, cfg.shpL), shpS: Object.assign({}, cfg.shpS) }), lab = v;
         if (s[0] === "doL") { c2.doL = v.indexOf("L") > -1; c2.doS = v.indexOf("S") > -1; lab = v === "LS" ? "Both" : v === "L" ? "Longs only" : "Shorts only"; }
         else { c2[s[0]] = v; if (s[0] === "lastEntry") lab = hm(v); else if (s[0] === "wickMin" || s[0] === "dojiBody" || s[0] === "hamBody") lab = pct(v); else if (s[0] === "slip") lab = (v * 100) + "¢"; }
         var st = E.stats(E.backtest(BT.data, c2).trades, c2); return { lab: lab, st: st, cur: s[0] === "doL" ? (cfg.doL && cfg.doS ? v === "LS" : cfg.doL ? v === "L" : v === "S") : cfg[s[0]] === v };
@@ -538,7 +587,7 @@
     document.body.appendChild(m); m.onclick = function (e) { if (e.target === m || e.target.hasAttribute("data-x")) m.remove(); };
     var marks = [{ i: t.turn, dot: true, below: t.side === "S", c: t.side === "L" ? "#16a34a" : "#dc2626", text: "turn" }, { i: t.trig, arrow: true, side: t.side, c: "#d97706", text: "trigger", big: true }, { i: t.ei, dot: true, side: t.side === "L" ? "S" : "L", c: "#2563eb", text: "in" }];
     t.exits.forEach(function (x) { marks.push({ i: x.i, dot: true, side: t.side, below: t.side === "S", c: "#2563eb", text: x.why.split(" ")[0] }); });
-    drawChart(m.querySelector("canvas"), K, { h: 460, marks: marks, lines: [{ y: t.entry, from: t.trig, to: t.xi, c: "#2563eb", label: "entry" }, { y: t.stop, from: t.trig, to: t.xi, c: "#dc2626", label: "stop" }, { y: t.t1, from: t.ei, to: t.xi, c: "#16a34a", label: "T1 0.7R" }, { y: t.t2, from: t.ei, to: t.xi, c: "#16a34a", label: "T2 1.8R", dash: [2, 3] }], bands: [{ from: t.ei, to: t.xi, c: (t.pnl >= 0 ? "#16a34a" : "#dc2626") + "18" }] });
+    var mcv = m.querySelector("canvas"); drawChart(mcv, K, { h: 460, key: t.sym + t.day + t.ei, marks: marks, lines: [{ y: t.entry, from: t.trig, to: t.xi, c: "#2563eb", label: "entry" }, { y: t.stop, from: t.trig, to: t.xi, c: "#dc2626", label: "stop" }, { y: t.t1, from: t.ei, to: t.xi, c: "#16a34a", label: "T1 0.7R" }, { y: t.t2, from: t.ei, to: t.xi, c: "#16a34a", label: "T2 1.8R", dash: [2, 3] }], bands: [{ from: t.ei, to: t.xi, c: (t.pnl >= 0 ? "#16a34a" : "#dc2626") + "18" }] }); zoomTo(mcv, Math.min(t.turn, t.trig) - 10, t.xi + 12);
   }
 
   /* ================= CONTROL ROOM (live / paper bot) ================= */
