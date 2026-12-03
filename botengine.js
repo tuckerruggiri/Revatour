@@ -87,7 +87,7 @@
     if (!p) return null;
     // --- short setup in progress
     if (S && i > S.turn) {
-      if (k.h > S.top || (c.win > 0 && i - S.turn > c.win)) { this.S = S = null; }
+      if (k.h > S.top || k.c > S.thigh + 1e-9 || (c.win > 0 && i - S.turn > c.win)) { this.S = S = null; }   // a close above the turn candle's high = the turn failed
       else {
         var g = k.c > k.o;
         if (S.green == null && g) { S.green = i; }
@@ -99,7 +99,7 @@
     }
     // --- long setup in progress
     if (L && i > L.turn) {
-      if (k.l < L.bot || (c.win > 0 && i - L.turn > c.win)) { this.L = L = null; }
+      if (k.l < L.bot || k.c < L.tlow - 1e-9 || (c.win > 0 && i - L.turn > c.win)) { this.L = L = null; }   // a close below the turn candle's low = the turn failed: wait for a new one
       else {
         var rd = k.c < k.o;
         if (L.red == null && rd) { L.red = i; }
@@ -114,11 +114,11 @@
     var opening = c.openHigh && i === 1 && K[0].min === 570;          // the 9:30 candle itself is the high (or low) candle
     if (c.doS && !this.S && ll && k.h <= p.h && (this.hh >= c.runMin || opening)) {
       var top = p.h; for (j = i - 1; j >= Math.max(0, i - this.hh - 1); j--) top = Math.max(top, K[j].h);
-      this.S = { turn: i, top: top, green: k.c > k.o ? i : null, open: opening }; this.events.push({ i: i, side: "S", kind: "turn" });
+      this.S = { turn: i, top: top, thigh: k.h, green: k.c > k.o ? i : null, open: opening }; this.events.push({ i: i, side: "S", kind: "turn" });
     }
     if (c.doL && !this.L && hh && k.l >= p.l && (this.ll >= c.runMin || opening)) {
       var bot = p.l; for (j = i - 1; j >= Math.max(0, i - this.ll - 1); j--) bot = Math.min(bot, K[j].l);
-      this.L = { turn: i, bot: bot, red: null, open: opening }; this.events.push({ i: i, side: "L", kind: "turn" }); // the red candle must come AFTER the turn (the turn candle never counts)
+      this.L = { turn: i, bot: bot, tlow: k.l, red: null, open: opening }; this.events.push({ i: i, side: "L", kind: "turn" }); // the red candle must come AFTER the turn (the turn candle never counts)
     }
     this.hh = hh ? this.hh + 1 : 0; this.ll = ll ? this.ll + 1 : 0;
     if (trig) this.events.push({ i: i, side: trig.side, kind: trig.ok ? "trigger" : "skip", why: trig.why, shape: trig.shape });
