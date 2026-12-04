@@ -103,7 +103,8 @@
       signal: opts.signal
     });
     if (!res.ok) {
-      var e = new Error('generate failed'); e.code = res.status === 429 ? 'rate_limited' : 'failed'; throw e;
+      var why = ''; try { why = (await res.json()).error || ''; } catch (x) {}
+      var e = new Error('generate failed'); e.code = res.status === 429 ? 'rate_limited' : 'failed'; e.status = res.status; e.why = why; throw e;
     }
     var reader = res.body.getReader(), dec = new TextDecoder(), text = '';
     for (;;) {
