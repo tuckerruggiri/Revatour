@@ -103,8 +103,8 @@
       signal: opts.signal
     });
     if (!res.ok) {
-      var why = ''; try { why = (await res.json()).error || ''; } catch (x) {}
-      var e = new Error('generate failed'); e.code = res.status === 429 ? 'rate_limited' : 'failed'; e.status = res.status; e.why = why; throw e;
+      var why = '', det = ''; try { var j = await res.json(); why = j.error || ''; det = j.detail ? ' (AI company said ' + (j.provider || '') + ': ' + j.detail + ')' : ''; } catch (x) {}
+      var e = new Error('generate failed'); e.code = res.status === 429 ? 'rate_limited' : 'failed'; e.status = res.status; e.why = why; e.det = det; throw e;
     }
     var reader = res.body.getReader(), dec = new TextDecoder(), text = '';
     for (;;) {

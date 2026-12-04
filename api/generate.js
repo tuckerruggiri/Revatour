@@ -50,8 +50,10 @@ module.exports = async (req, res) => {
       }),
     });
     if (!up.ok) {
-      console.error('anthropic error', up.status, await up.text());
-      return res.status(up.status === 429 ? 429 : 502).json({ error: 'AI request failed' });
+      const raw = await up.text();
+      console.error('anthropic error', up.status, raw);
+      let msg = ''; try { msg = (JSON.parse(raw).error || {}).message || ''; } catch (e) {}
+      return res.status(up.status === 429 ? 429 : 502).json({ error: 'AI request failed', provider: up.status, detail: String(msg).slice(0, 200) });
     }
 
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');

@@ -31,7 +31,7 @@
         "auth check failed": "the login check failed on the server (Supabase settings in Vercel)."
       }[w];
       if (e && e.code === "rate_limited") help = "too many AI requests right now. Wait a minute and try again.";
-      throw new Error((help || ("the AI didn't answer (" + (w || (e && e.message) || "unknown") + ")")) + (st ? " [code " + st + "]" : ""));
+      throw new Error((help || ("the AI didn't answer (" + (w || (e && e.message) || "unknown") + ")")) + ((e && e.det) || "") + (st ? " [code " + st + "]" : ""));
     });
   }
   function md(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^### (.*)$/gm, "<h4>$1</h4>").replace(/^## (.*)$/gm, "<h3>$1</h3>").replace(/^\s*[-•] (.*)$/gm, "<li>$1</li>").replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>"); }
