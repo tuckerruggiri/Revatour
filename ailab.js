@@ -21,7 +21,17 @@
     return window.claude.use("sample").then(function (sample) {
       return sample(prompt, { cache: false, modelTier: "default", onText: function (x) { onText && onText(x.text); } });
     }).catch(function (e) {
-      throw new Error(e && e.code === "rate_limited" ? "too many AI requests right now. Wait a minute and try again." : "the AI didn't answer. Make sure you're logged in, then try again.");
+      var w = (e && e.why) || "", st = e && e.status;
+      var help = {
+        "log in first": "you're not logged in on this page. Log out, log back in, then try again.",
+        "invalid login": "your login expired. Log out, log back in, then try again.",
+        "not on the allowed list": "your email isn't on the site's ALLOWED_EMAILS list in Vercel.",
+        "AI key not set": "the site has no AI key yet. ANTHROPIC_API_KEY needs to be added in Vercel.",
+        "AI request failed": "the AI company rejected the request (usually the API key is wrong, out of credit, or the model name is wrong).",
+        "auth check failed": "the login check failed on the server (Supabase settings in Vercel)."
+      }[w];
+      if (e && e.code === "rate_limited") help = "too many AI requests right now. Wait a minute and try again.";
+      throw new Error((help || ("the AI didn't answer (" + (w || (e && e.message) || "unknown") + ")")) + (st ? " [code " + st + "]" : ""));
     });
   }
   function md(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^### (.*)$/gm, "<h4>$1</h4>").replace(/^## (.*)$/gm, "<h3>$1</h3>").replace(/^\s*[-•] (.*)$/gm, "<li>$1</li>").replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>"); }
