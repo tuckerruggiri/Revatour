@@ -16,7 +16,14 @@
   function streak() { var d = new Date(), n = 0; for (;;) { var k = d.toLocaleDateString("en-CA"); if (S.days.indexOf(k) > -1) { n++; d.setDate(d.getDate() - 1); } else if (n === 0 && k === today()) { d.setDate(d.getDate() - 1); } else break; } return n; }
   var LEVELS = [[0, "🐣 Curious"], [150, "🔧 Tinkerer"], [400, "🤖 Bot Builder"], [800, "🧠 Agent Engineer"], [1400, "🚀 AI Founder"], [2200, "🏆 AI Operator"]];
   function level() { var l = LEVELS[0], nx = null; LEVELS.forEach(function (x, i) { if (S.xp >= x[0]) { l = x; nx = LEVELS[i + 1] || null; } }); return { name: l[1], next: nx, from: l[0] }; }
-  function ai(prompt, onText) { if (!window.stockspotSocial || !window.stockspotSocial.sample) return Promise.reject(new Error("Log in to use the AI.")); return window.stockspotSocial.sample(prompt, { onText: function (x) { onText && onText(x.text); } }); }
+  function ai(prompt, onText) {
+    if (!window.claude || !window.claude.use) return Promise.reject(new Error("the AI isn't ready yet. Click the browser's refresh button and try again."));
+    return window.claude.use("sample").then(function (sample) {
+      return sample(prompt, { cache: false, modelTier: "default", onText: function (x) { onText && onText(x.text); } });
+    }).catch(function (e) {
+      throw new Error(e && e.code === "rate_limited" ? "too many AI requests right now. Wait a minute and try again." : "the AI didn't answer. Make sure you're logged in, then try again.");
+    });
+  }
   function md(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^### (.*)$/gm, "<h4>$1</h4>").replace(/^## (.*)$/gm, "<h3>$1</h3>").replace(/^\s*[-•] (.*)$/gm, "<li>$1</li>").replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>"); }
 
   /* ================= 30-day path ================= */
