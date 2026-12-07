@@ -403,7 +403,7 @@
   }
 
   /* ================= STORYBOARD ================= */
-  var ICON = { lineup: "☀️", market: "🌎", mcard: "🎫", mlevels: "📏", mplan: "🎯", filing: "📄", chart: "📊", map: "🕸️", text: "🔤", broll: "🎥", host: "🎙️", stat: "💥", stamp: "🚩", price: "📈", timeline: "🗓️", board: "🕵️", candles: "🕯️", ta: "📐", insiders: "👤", options: "🎯", about: "🏢", flow: "💸", earnings: "📊", peers: "🏁", thennow: "⏳", poll: "🗳️", count: "🔢", scorecard: "🧾", is: "📄", bs: "⚖️", cf: "💵" };
+  var ICON = { myclip: "🎥", lineup: "☀️", market: "🌎", mcard: "🎫", mlevels: "📏", mplan: "🎯", filing: "📄", chart: "📊", map: "🕸️", text: "🔤", broll: "🎥", host: "🎙️", stat: "💥", stamp: "🚩", price: "📈", timeline: "🗓️", board: "🕵️", candles: "🕯️", ta: "📐", insiders: "👤", options: "🎯", about: "🏢", flow: "💸", earnings: "📊", peers: "🏁", thennow: "⏳", poll: "🗳️", count: "🔢", scorecard: "🧾", is: "📄", bs: "⚖️", cf: "💵" };
   function pBoard(el) {
     if (needCase(el)) return; var c = C(), B = c.board || [];
     el.innerHTML = '<div class="ff-card"><div class="ff-row" style="justify-content:space-between"><div><h2 style="margin:0">🎞️ Storyboard</h2><p class="ff-sub" style="margin:4px 0 0">Turns your script into scenes: narration, what\'s on screen, and ready-to-paste prompts for AI video tools.</p></div><div class="ff-row"><button class="ff-btn red" id="ffSb">🎬 Build storyboard from script</button><button class="ff-btn ghost" id="ffExp">⬇ Download production package</button></div></div>' + (!c.script ? '<div class="ff-warn" style="margin-top:10px">No script yet. Write one in 🎬 Script Studio first.</div>' : '') + '<div id="ffSbOut" style="margin-top:12px">' + sceneHtml(B) + '</div></div>' +
@@ -593,13 +593,13 @@
   function sid(s) { if (!s.id) s.id = "s" + Math.random().toString(36).slice(2, 9); return s.id; }
   function plan(c, opt, audioDur) {
     var B = (c.board || []).slice(Math.max(0, opt.from - 1), opt.to || undefined), intro = 3.5, outro = 6;
-    var wc = B.map(function (s) { return Math.max(3, (String(s.narration || "").match(/\S+/g) || []).length); }), tw = wc.reduce(function (a, b) { return a + b; }, 0) || 1;
-    var full = (c.board || []).map(function (s) { return Math.max(3, (String(s.narration || "").match(/\S+/g) || []).length); }), fw = full.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var wc = B.map(function (s) { return s.type === "myclip" ? 0 : Math.max(3, (String(s.narration || "").match(/\S+/g) || []).length); }), tw = wc.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var full = (c.board || []).map(function (s) { return s.type === "myclip" ? 0 : Math.max(3, (String(s.narration || "").match(/\S+/g) || []).length); }), fw = full.reduce(function (a, b) { return a + b; }, 0) || 1;
     var before = full.slice(0, Math.max(0, opt.from - 1)).reduce(function (a, b) { return a + b; }, 0);
     var aStart = audioDur ? audioDur * before / fw : 0, aLen = audioDur ? audioDur * tw / fw : 0;
     B.forEach(sid); var VM = V.vmap && V.vmap.cik === c.cik && B.every(function (s) { var tx = spokenText(s); return !tx || V.vmap.texts[s.id] === tx; }) ? V.vmap : null; if (VM) { aStart = 0; aLen = VM.total; }
-    var t = intro, vs = 0, sc = B.map(function (s, i) { var dt = DATA_T.test(s.type || ""), silent = VM ? !(VM.durs[s.id] > 0) : false, vd = VM ? (silent ? Math.max(2, +s.sec || 3) : VM.durs[s.id] + .3) : audioDur ? aLen * wc[i] / tw : Math.max(3, +s.sec || 6), hold = s.hold != null && s.hold !== "" ? +s.hold : (dt ? 3 : 0), d = Math.max(vd + hold, dt ? 9 : 0);
-      var o = { s: s, i: (opt.from - 1) + i, id: s.id, start: t, dur: d, vd: vd, vstart: VM ? (VM.starts[s.id] || 0) : vs, silent: silent }; t += d; vs += vd; return o; });
+    var t = intro, vs = 0, sc = B.map(function (s, i) { var isClip = s.type === "myclip", dt = DATA_T.test(s.type || ""), silent = isClip || (VM ? !(VM.durs[s.id] > 0) : false), vd = isClip ? (V.myClip ? V.myClip.dur : 3) : VM ? (silent ? Math.max(2, +s.sec || 3) : VM.durs[s.id] + .3) : audioDur ? aLen * wc[i] / tw : Math.max(3, +s.sec || 6), hold = isClip ? 0 : s.hold != null && s.hold !== "" ? +s.hold : (dt ? 3 : 0), d = isClip ? vd : Math.max(vd + hold, dt ? 9 : 0);
+      var o = { s: s, i: (opt.from - 1) + i, id: s.id, start: t, dur: d, vd: vd, vstart: VM ? (VM.starts[s.id] || 0) : vs, silent: silent, clip: isClip }; t += d; if (!isClip) vs += vd; return o; });
     return { intro: intro, outro: outro, scenes: sc, total: t + outro, aStart: aStart, aLen: aLen, exact: !!VM };
   }
   function looksLikeDirection(t) { t = String(t || ""); return /\b(flips?|slams?|appears?|zooms?|fades?|pans?|cuts? to|shows?|showing|reveals?|card|animat\w*|highlight\w*|on[- ]screen|camera|transition|b-roll|overlay|graphic|footage|close-up|stamp|drops? in|slides? in|counter)\b/i.test(t) || t.split(/\s+/).length > 9; }
@@ -649,6 +649,7 @@
     var cur = null; P.scenes.forEach(function (o) { if (T >= o.start && T < o.start + o.dur) cur = o; });
     if (T < P.intro) return intro(x, W, H, u, T, c, opt, v);
     if (!cur) return outro(x, W, H, u, T - (P.total - P.outro), c, opt, v);
+    if (cur.s.type === "myclip") { drawMyClip(x, W, H, u, T - cur.start, (T - cur.start) / cur.dur, c, cur.s, MOOD.neutral, v); x.fillStyle = "#e11d48"; roundRect(x, 34 * u, 34 * u, 210 * u, 48 * u, 10 * u); x.fill(); txt(x, "● FILING FILES", 52 * u, 45 * u, 24 * u, "#fff"); x.fillStyle = "rgba(255,255,255,.15)"; x.fillRect(0, H - 10 * u, W, 10 * u); x.fillStyle = "#e11d48"; x.fillRect(0, H - 10 * u, W * T / P.total, 10 * u); x.textAlign = "left"; return; }
     var s = Object.assign({}, cur.s, { onscreen: screenText(cur.s) }), tl = T - cur.start, p = tl / cur.dur, mood = moodOf(s, c), col = MOOD[mood], type = s.type || "text";
     x.save();
     var tr = cur.i % 3, k = ease(tl / .45); // transition in
@@ -1177,6 +1178,7 @@
   function mBoard(M) {
     var L = M.syms.map(function (s) { return M.res[s]; }).filter(function (r) { return r && !r.error && r.plan && r.inc !== false; }), day = niceDay(M.date), B = [];
     var mk = function (o) { o.seg = "m"; return o; };
+    if (M.clip) B.push(mk({ type: "myclip", narration: "", onscreen: "" }));
     B.push(mk({ type: "lineup", mood: "neutral", data: { list: L.map(function (r) { return { sym: r.sym, gap: r.gap, head: r.plan.headline }; }), open: toOpen(), day: day }, onscreen: "TODAY'S WATCHLIST", narration: "Good morning! It's " + day.split(",")[0] + ", and here's my watchlist before the bell: " + L.map(function (r) { return r.sym; }).join(", ") + ". Levels, catalysts, and the game plan for each. Let's go." }));
     if (M.mkt && M.mkt.length) B.push(mk({ type: "market", mood: M.mkt[0].gap >= 0 ? "good" : "bad", data: { list: M.mkt }, onscreen: "THE MARKET", narration: "First, the market. " + M.mkt.map(function (q) { return q.sym + " is " + (q.gap >= 0 ? "up " : "down ") + Math.abs(q.gap * 100).toFixed(1) + " percent"; }).join(", and ") + " in the premarket." }));
     L.forEach(function (r) { var d = { sym: r.sym, r: { sym: r.sym, name: r.name, last: r.last, gap: r.gap, pm: r.pm, vol: r.vol, todayVol: r.todayVol, above: r.above, below: r.below, bars: r.bars, plan: r.plan, trend: r.trend, rsi: r.rsi } };
@@ -1194,7 +1196,7 @@
       '<div class="ff-row" style="margin-top:12px"><input type="text" id="mAdd" placeholder="Type tickers, e.g. NVDA TSLA SMCI" style="max-width:420px"><button class="ff-btn" id="mAddB">+ Add</button><button class="ff-btn ghost" id="mWL">📥 Pick from my Trading day list</button><button class="ff-btn ghost sm" id="mClr">Clear all</button></div><div id="mWLbox" style="display:none;margin-top:10px"></div>' +
       '<div class="ff-chips" style="margin-top:12px">' + (M.syms.length ? M.syms.map(function (s2) { return '<button class="on" data-mrm="' + s2 + '" title="Remove">' + s2 + ' ✕</button>'; }).join("") : '<span class="ff-sub">No tickers yet.</span>') + '</div>' +
       '<div class="ff-row" style="margin-top:12px"><button class="ff-btn red" id="mGo">🔎 Research all (' + M.syms.length + ')</button><span class="ff-sub" id="mMsg" style="margin:0"></span></div></div>' +
-      '<div id="mList">' + M.syms.map(function (s2) { return mCardHtml(M.res[s2], s2); }).join("") + '</div>' +
+      clipCard(M) + '<div id="mList">' + M.syms.map(function (s2) { return mCardHtml(M.res[s2], s2); }).join("") + '</div>' +
       (Object.keys(M.res).some(function (k) { return M.res[k] && M.res[k].plan; }) ? '<div class="ff-card"><h2>🎬 Make the video</h2><div class="ff-row"><button class="ff-btn red" id="mBuild">🎬 Build today\'s video</button><span class="ff-sub" style="margin:0">Then in 🎥 Make Video: <b>🤖 Make AI voice</b> → <b>▶ Play</b> → <b>⬇ Export</b>.</span></div><h3>📱 Shorts (one per ticker)</h3><div class="ff-row">' + M.syms.filter(function (s2) { return M.res[s2] && M.res[s2].plan; }).map(function (s2) { return '<button class="ff-btn ghost sm" data-msh="' + s2 + '">📱 $' + s2 + ' Short</button>'; }).join("") + '</div><h3>📝 YouTube title & description</h3><textarea id="mDesc" style="min-height:200px">' + esc(mDesc(M)) + '</textarea><div class="ff-row" style="margin-top:6px"><button class="ff-btn ghost sm" id="mCpD">Copy</button></div></div>' : '');
     function addSyms(t) { String(t || "").toUpperCase().split(/[\s,;]+/).forEach(function (x) { x = x.replace(/^\$/, ""); if (/^[A-Z][A-Z.]{0,5}$/.test(x) && M.syms.indexOf(x) < 0 && M.syms.length < 12) M.syms.push(x); }); save(); paint(); }
     $("#mAddB").onclick = function () { addSyms($("#mAdd").value); }; $("#mAdd").onkeydown = function (e) { if (e.key === "Enter") addSyms(this.value); };
@@ -1230,6 +1232,7 @@
     $$("[data-msh]").forEach(function (b) { b.onclick = function () { var sy = b.getAttribute("data-msh"), k = "m-" + M.date, c2 = S.cases[k]; if (!c2) return toast("Click 🎬 Build today's video first.");
       var idx = c2.board.map(function (s2, i) { return s2.data && s2.data.sym === sy ? i : -1; }).filter(function (i) { return i > -1; }); if (!idx.length) return toast("That ticker isn't in the built video. Build again.");
       c2.vopt.vertical = true; c2.vopt.from = idx[0] + 1; c2.vopt.to = idx[idx.length - 1] + 1; c2.vopt.title = "$" + sy + " · Today's game plan"; S.cur = k; S.tab = "make"; V.auto = {}; save(); paint(); window.scrollTo(0, 0); toast("Short set up for $" + sy + ". Make AI voice (if needed), then Export."); }; });
+    bindClip(M);
     var cp = $("#mCpD"); if (cp) cp.onclick = function () { navigator.clipboard && navigator.clipboard.writeText($("#mDesc").value); toast("Copied"); };
   }
   function mDesc(M) { var L = M.syms.filter(function (s2) { return M.res[s2] && M.res[s2].plan; }), d = niceDay(M.date);
@@ -1279,16 +1282,29 @@
     if (!v && p > .35) { var kk2 = back((p - .35) / .2); x.save(); x.translate(W * .7, H * .66); x.scale(kk2, kk2); x.fillStyle = "rgba(253,224,71,.95)"; roundRect(x, -330 * u, -70 * u, 660 * u, 140 * u, 18 * u); x.fill(); txt(x, "⚡ CATALYST", -300 * u, -56 * u, 22 * u, "#0c0a09", "left", 900); x.font = "900 " + 30 * u + "px " + FONT; wrapText(x, String(P2.catalyst || "No fresh catalyst").toUpperCase(), 600 * u).slice(0, 2).forEach(function (l, i) { txt(x, l, -300 * u, -20 * u + i * 36 * u, 30 * u, "#0c0a09", "left", 900); }); x.restore(); }
   }
   function drawMLevels(x, W, H, u, tl, p, c, s, col, v) {
-    var r = (s.data || {}).r || {}, K = (r.bars || []).map(function (b) { return { t: b[0], o: b[1], h: b[2], l: b[3], c: b[4] }; }); if (!K.length) return;
-    var Lv = (r.above || []).map(function (q) { return [q, "#ef4444"]; }).concat((r.below || []).map(function (q) { return [q, "#22c55e"]; })), lo = Infinity, hi = -Infinity;
-    K.forEach(function (d) { lo = Math.min(lo, d.l); hi = Math.max(hi, d.h); }); Lv.forEach(function (q) { lo = Math.min(lo, q[0].v); hi = Math.max(hi, q[0].v); }); lo = Math.min(lo, r.last); hi = Math.max(hi, r.last); var pad = (hi - lo) * .06; lo -= pad; hi += pad;
-    var x0 = (v ? 50 : 110) * u, x1 = W * (v ? .55 : .52), y0 = H * .14, y1 = H * (v ? .66 : .72), X = function (i) { return x0 + (x1 - x0) * (i + .5) / (K.length + 3); }, Y = function (val) { return y1 - (y1 - y0) * (val - lo) / (hi - lo); }, cw = (x1 - x0) / (K.length + 3) * .62, sh = Math.floor(K.length * ease(p / .35));
-    txt(x, "$" + r.sym + " · KEY LEVELS", x0, y0 - 64 * u, 40 * u, "#fff", "left", 900, 6 * u);
-    for (var i = 0; i < sh; i++) { var d = K[i], upc = d.c >= d.o; x.strokeStyle = x.fillStyle = upc ? "#22c55e" : "#ef4444"; x.lineWidth = 2 * u; x.beginPath(); x.moveTo(X(i), Y(d.h)); x.lineTo(X(i), Y(d.l)); x.stroke(); var yt = Y(Math.max(d.o, d.c)); x.fillRect(X(i) - cw / 2, yt, cw, Math.max(2 * u, Y(Math.min(d.o, d.c)) - yt)); }
-    if (sh >= K.length) { var px = X(K.length + 1); x.fillStyle = "#fde047"; x.beginPath(); x.arc(px, Y(r.last), 12 * u, 0, 7); x.fill(); x.setLineDash([6 * u, 6 * u]); x.strokeStyle = "#fde047"; x.lineWidth = 2 * u; x.beginPath(); x.moveTo(X(K.length - 1), Y(K[K.length - 1].c)); x.lineTo(px, Y(r.last)); x.stroke(); x.setLineDash([]); txt(x, "NOW " + d$(r.last), px, Y(r.last) + 18 * u, 22 * u, "#fde047", "center", 900, 5 * u); }
-    Lv.sort(function (a, b) { return b[0].v - a[0].v; }).forEach(function (q, j) { var k = ease((p - .3 - j * .06) / .15); if (k <= 0) return; var yy = Y(q[0].v), xe = x0 + (W - (v ? 50 : 110) * u - x0) * k;
-      x.strokeStyle = q[1]; x.lineWidth = 3 * u; x.setLineDash(/Premarket/.test(q[0].label) ? [10 * u, 8 * u] : []); x.beginPath(); x.moveTo(x0, yy); x.lineTo(Math.min(xe, x1 + 20 * u), yy); x.stroke(); x.setLineDash([]);
-      if (k >= 1) { var lx = x1 + 40 * u, lw = W - (v ? 50 : 110) * u - lx; x.fillStyle = q[1]; roundRect(x, lx, yy - 24 * u, lw, 48 * u, 10 * u); x.fill(); txt(x, d$(q[0].v), lx + 16 * u, yy - 18 * u, (v ? 26 : 32) * u, "#fff", "left", 900); x.font = "800 " + (v ? 16 : 22) * u + "px " + FONT; txt(x, (wrapText(x, q[0].label.toUpperCase(), lw - 170 * u)[0] || ""), lx + (v ? 120 : 160) * u, yy - 13 * u, (v ? 16 : 22) * u, "#fff", "left", 800); } });
+    var r = (s.data || {}).r || {}, K = (r.bars || []).map(function (b) { return { t: b[0], o: b[1], h: b[2], l: b[3], c: b[4] }; }).slice(v ? -20 : -30); if (!K.length) return;
+    var last = r.last, near = function (q) { return Math.abs(q.v / last - 1) < .12; };
+    var Lv = (r.above || []).filter(near).slice(0, 3).map(function (q) { return { q: q, col: "#ef4444", up: true }; }).concat((r.below || []).filter(near).slice(0, 3).map(function (q) { return { q: q, col: "#22c55e", up: false }; }));
+    var lo = Infinity, hi = -Infinity; K.slice(-15).forEach(function (d) { lo = Math.min(lo, d.l); hi = Math.max(hi, d.h); }); Lv.forEach(function (o) { lo = Math.min(lo, o.q.v); hi = Math.max(hi, o.q.v); }); lo = Math.min(lo, last); hi = Math.max(hi, last); var pad = (hi - lo) * .08 || last * .01; lo -= pad; hi += pad;
+    var x0 = (v ? 40 : 90) * u, x1 = W * (v ? .5 : .5), y0 = H * .16, y1 = H * (v ? .66 : .7), n = K.length + 3, X = function (i) { return x0 + (x1 - x0) * (i + .5) / n; }, Y = function (val) { return y1 - (y1 - y0) * (val - lo) / (hi - lo); }, cw = (x1 - x0) / n * .62, sh = Math.floor(K.length * ease(p / .3));
+    txt(x, "$" + r.sym + " · KEY LEVELS", x0, y0 - 76 * u, 42 * u, "#fff", "left", 900, 6 * u);
+    x.save(); x.beginPath(); x.rect(x0 - 10 * u, y0 - 10 * u, x1 - x0 + 20 * u, y1 - y0 + 20 * u); x.clip();
+    for (var i = 0; i < sh; i++) { var d = K[i]; if (d.h < lo || d.l > hi) continue; var upc = d.c >= d.o; x.strokeStyle = x.fillStyle = upc ? "#22c55e" : "#ef4444"; x.lineWidth = 2.5 * u; x.beginPath(); x.moveTo(X(i), Y(d.h)); x.lineTo(X(i), Y(d.l)); x.stroke(); var yt = Y(Math.max(d.o, d.c)); x.fillRect(X(i) - cw / 2, yt, cw, Math.max(2 * u, Y(Math.min(d.o, d.c)) - yt)); }
+    x.restore();
+    // levels: lines on the chart + labels in a tidy column, each with a connector so nothing overlaps
+    var lp = ease((p - .3) / .25), gap = (v ? 64 : 70) * u, lx = x1 + (v ? 60 : 110) * u, lw = W - (v ? 40 : 90) * u - lx;
+    Lv.forEach(function (o) { o.y = Y(o.q.v); o.ly = o.y; }); Lv.sort(function (a, b) { return a.y - b.y; });
+    for (var j = 1; j < Lv.length; j++) if (Lv[j].ly < Lv[j - 1].ly + gap) Lv[j].ly = Lv[j - 1].ly + gap;
+    var over = Lv.length ? Lv[Lv.length - 1].ly - (y1 + 40 * u) : 0; if (over > 0) Lv.forEach(function (o) { o.ly -= over; });
+    for (j = Lv.length - 2; j >= 0; j--) if (Lv[j].ly > Lv[j + 1].ly - gap) Lv[j].ly = Lv[j + 1].ly - gap;
+    Lv.forEach(function (o, k) { var kk = ease((p - .3 - k * .05) / .15); if (kk <= 0) return; var yy = o.y;
+      x.globalAlpha = kk; x.strokeStyle = o.col; x.lineWidth = 3 * u; x.setLineDash(/Premarket/.test(o.q.label) ? [12 * u, 8 * u] : []); x.beginPath(); x.moveTo(x0, yy); x.lineTo(x0 + (x1 - x0) * kk, yy); x.stroke(); x.setLineDash([]);
+      if (kk >= 1) { x.strokeStyle = o.col; x.lineWidth = 2 * u; x.beginPath(); x.moveTo(x1, yy); x.lineTo(lx - 14 * u, o.ly); x.stroke(); x.fillStyle = o.col; x.beginPath(); x.arc(lx - 14 * u, o.ly, 5 * u, 0, 7); x.fill();
+        x.fillStyle = "rgba(0,0,0,.7)"; roundRect(x, lx, o.ly - 26 * u, lw, 52 * u, 12 * u); x.fill(); x.fillStyle = o.col; roundRect(x, lx, o.ly - 26 * u, (v ? 140 : 170) * u, 52 * u, 12 * u); x.fill();
+        txt(x, d$(o.q.v), lx + (v ? 70 : 85) * u, o.ly - 19 * u, (v ? 28 : 34) * u, "#fff", "center", 900);
+        x.font = "800 " + (v ? 20 : 24) * u + "px " + FONT; txt(x, (wrapText(x, o.q.label.replace(/\s*\(.*\)$/, "").toUpperCase(), lw - (v ? 160 : 195) * u)[0] || ""), lx + (v ? 154 : 188) * u, o.ly - 13 * u, (v ? 20 : 24) * u, "#fff", "left", 800); }
+      x.globalAlpha = 1; });
+    if (sh >= K.length) { var px = X(K.length + 1), py = Y(last); x.setLineDash([6 * u, 6 * u]); x.strokeStyle = "#fde047"; x.lineWidth = 2.5 * u; x.beginPath(); x.moveTo(X(K.length - 1), Y(K[K.length - 1].c)); x.lineTo(px, py); x.stroke(); x.setLineDash([]); x.fillStyle = "#fde047"; x.beginPath(); x.arc(px, py, 13 * u, 0, 7); x.fill(); x.fillStyle = "#0c0a09"; roundRect(x, px - 80 * u, py + 20 * u, 160 * u, 40 * u, 10 * u); x.fill(); txt(x, "NOW " + d$(last), px, py + 26 * u, 24 * u, "#fde047", "center", 900); }
   }
   function drawMPlan(x, W, H, u, tl, p, c, s, col, v) {
     var r = (s.data || {}).r || {}, P2 = r.plan || {}; txt(x, "$" + r.sym + " · THE GAME PLAN", W / 2, H * .06, (v ? 50 : 56) * u, "#fff", "center", 900, 8 * u);
@@ -1316,9 +1332,60 @@
         return new Promise(function (res) { a.onloadedmetadata = function () { res(total); }; setTimeout(function () { res(total); }, 1500); }); });
   }
 
+  /* ---- 🎬 your own intro clip (screen/camera recording or upload), saved in this browser ---- */
+  function idb() { return new Promise(function (res, rej) { var r = indexedDB.open("ff-media", 1); r.onupgradeneeded = function () { r.result.createObjectStore("clips"); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; }); }
+  function idbPut(k, v) { return idb().then(function (db) { return new Promise(function (res, rej) { var t = db.transaction("clips", "readwrite"); t.objectStore("clips").put(v, k); t.oncomplete = res; t.onerror = function () { rej(t.error); }; }); }); }
+  function idbGet(k) { return idb().then(function (db) { return new Promise(function (res) { var t = db.transaction("clips", "readonly"), g = t.objectStore("clips").get(k); g.onsuccess = function () { res(g.result || null); }; g.onerror = function () { res(null); }; }); }).catch(function () { return null; }); }
+  function idbDel(k) { return idb().then(function (db) { var t = db.transaction("clips", "readwrite"); t.objectStore("clips").delete(k); }).catch(function () {}); }
+  function clipFromBlob(blob, dur) { var el = document.createElement("video"); el.playsInline = true; el.preload = "auto"; el.src = URL.createObjectURL(blob); return new Promise(function (res) {
+      var done = function (d) { V.myClip = { el: el, dur: Math.max(1, d), blob: blob }; res(V.myClip); };
+      el.onloadedmetadata = function () { if (isFinite(el.duration) && el.duration > 0) return done(el.duration); if (dur) return done(dur); el.currentTime = 1e9; el.ontimeupdate = function () { el.ontimeupdate = null; var d = el.duration; el.currentTime = 0; done(isFinite(d) ? d : 30); }; };
+      el.onerror = function () { res(null); }; }); }
+  function loadClip(key) { if (V.myClip && V.myClip.key === key) return Promise.resolve(V.myClip); return idbGet(key).then(function (rec) { if (!rec) { V.myClip = null; return null; } return clipFromBlob(rec.blob, rec.dur).then(function (cl) { if (cl) cl.key = key; return cl; }); }); }
+  function clipCard(M) {
+    var has = !!M.clip;
+    return '<div class="ff-card"><div class="ff-row" style="justify-content:space-between"><h2 style="margin:0">🎬 Your intro clip (optional)</h2>' + (has ? '<span class="ff-tag">✅ ' + Math.round(M.clip.dur) + ' sec saved</span>' : '') + '</div><p class="ff-sub">Record yourself finding today\'s stocks (your scanner, your charts, your voice). The video <b>opens with your clip</b>, then flows into the levels, catalysts and game plan for each ticker. Tip: say each ticker clearly, keep it under 2 minutes.</p>' +
+      '<div class="ff-row"><button class="ff-btn red" id="mRecS">🔴 Record my screen + voice</button><button class="ff-btn" id="mRecC">📷 Record my camera + voice</button><label class="ff-btn ghost" style="cursor:pointer">📁 Upload a clip<input type="file" id="mClipF" accept="video/*" style="display:none"></label>' + (has ? '<button class="ff-btn ghost sm" id="mClipDel">🗑 Remove clip</button>' : '') + '</div>' +
+      '<div id="mRecBox" style="margin-top:10px"></div>' + (has ? '<video id="mClipV" controls style="width:100%;max-width:640px;border-radius:12px;margin-top:10px;background:#000"></video>' : '') + '</div>';
+  }
+  function bindClip(M) {
+    var key = "clip-" + M.date, box = $("#mRecBox");
+    function saved(blob, dur, name) { return idbPut(key, { blob: blob, dur: dur }).then(function () { return clipFromBlob(blob, dur); }).then(function (cl) { if (!cl) throw new Error("That video couldn't be read. Try MP4 or WebM."); cl.key = key; M.clip = { dur: cl.dur, name: name }; save();
+      var c2 = S.cases["m-" + M.date]; if (c2 && !(c2.board || []).some(function (q) { return q.type === "myclip"; })) { c2.board.unshift({ type: "myclip", narration: "", onscreen: "", seg: "m" }); retime(c2.board); c2.vopt.to = c2.board.length; save(); }
+      toast("Clip saved. It will open today's video."); paint(); }).catch(function (e) { box.innerHTML = '<div class="ff-warn">' + esc(e.message || "Could not save the clip.") + '</div>'; }); }
+    function record(kind) {
+      if (!navigator.mediaDevices) return toast("This browser can't record. Use Google Chrome or Microsoft Edge.");
+      var vidP = kind === "screen" ? navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true }) : navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 }, audio: false });
+      vidP.then(function (vs) { return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).catch(function () { return null; }).then(function (mic) {
+        var ac = new (window.AudioContext || window.webkitAudioContext)(), dest = ac.createMediaStreamDestination();
+        if (vs.getAudioTracks().length) ac.createMediaStreamSource(new MediaStream(vs.getAudioTracks())).connect(dest); if (mic) ac.createMediaStreamSource(mic).connect(dest);
+        var stream = new MediaStream(vs.getVideoTracks().concat(dest.stream.getAudioTracks())), types = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"], mt = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
+        var chunks = [], rec = new MediaRecorder(stream, { mimeType: mt, videoBitsPerSecond: 6000000 }), t0 = Date.now(), timer;
+        rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = function () { clearInterval(timer); vs.getTracks().forEach(function (t) { t.stop(); }); if (mic) mic.getTracks().forEach(function (t) { t.stop(); }); ac.close(); var dur = (Date.now() - t0) / 1000; box.innerHTML = '<span class="ff-spin"></span> Saving your clip…'; saved(new Blob(chunks, { type: mt.split(";")[0] }), dur, (kind === "screen" ? "Screen" : "Camera") + " recording"); };
+        vs.getVideoTracks()[0].onended = function () { if (rec.state === "recording") rec.stop(); };
+        rec.start(1000);
+        box.innerHTML = '<div class="ff-row" style="padding:12px;border-radius:12px;background:#450a0a;color:#fff"><b>🔴 Recording <span id="mRecT">0:00</span></b>' + (mic ? '' : ' <span style="color:#fca5a5">(no microphone found, recording without your voice)</span>') + '<button class="ff-btn red" id="mRecStop">⏹ Stop recording</button></div>';
+        timer = setInterval(function () { var t = Math.floor((Date.now() - t0) / 1000), el = $("#mRecT"); if (el) el.textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }, 500);
+        $("#mRecStop").onclick = function () { if (rec.state === "recording") rec.stop(); };
+      }); }).catch(function (e) { box.innerHTML = '<div class="ff-warn">Recording didn\'t start' + (e && e.name === "NotAllowedError" ? ": you clicked Cancel or blocked permission. Click the button again and choose <b>Allow</b> / <b>Share</b>." : ": " + esc(e && e.message || "")) + '</div>'; });
+    }
+    $("#mRecS").onclick = function () { box.innerHTML = '<div class="ff-help" style="margin:0"><b class="h">What happens next</b><ol><li>Chrome asks <b>what to share</b>. Pick <b>Entire screen</b> (or the window with your scanner). Tick <b>Share audio</b> if you see it.</li><li>Chrome asks to use your <b>microphone</b>: click <b>Allow</b>.</li><li>Talk through your stocks. Come back here and click <b>⏹ Stop recording</b>, or click <b>Stop sharing</b> on Chrome\'s bar at the bottom.</li></ol></div>'; setTimeout(function () { record("screen"); }, 50); };
+    $("#mRecC").onclick = function () { record("camera"); };
+    $("#mClipF").onchange = function () { var f = this.files[0]; if (!f) return; box.innerHTML = '<span class="ff-spin"></span> Saving your clip…'; saved(f, 0, f.name); };
+    var del = $("#mClipDel"); if (del) del.onclick = function () { idbDel(key); delete M.clip; V.myClip = null; var c2 = S.cases["m-" + M.date]; if (c2) { c2.board = (c2.board || []).filter(function (q) { return q.type !== "myclip"; }); retime(c2.board); c2.vopt.to = c2.board.length; } save(); paint(); };
+    var pv = $("#mClipV"); if (pv) loadClip(key).then(function (cl) { if (cl) pv.src = cl.el.src; });
+  }
+  function drawMyClip(x, W, H, u, tl, p, c, s, col, v) {
+    x.fillStyle = "#000"; x.fillRect(0, 0, W, H); var cl = V.myClip;
+    if (!cl || !cl.el || !(cl.el.videoWidth)) { kinetic(x, "YOUR CLIP PLAYS HERE", W, H, u, tl, col, function () { return false; }, null, 70 * u); return; }
+    var e = cl.el, sc = Math.min(W / e.videoWidth, H / e.videoHeight), w = e.videoWidth * sc, h = e.videoHeight * sc; x.drawImage(e, (W - w) / 2, (H - h) / 2, w, h);
+  }
+
   function pMake(el) {
     if (needCase(el)) return; var c = C(), B = c.board || []; c.vopt = c.vopt || { vertical: false, from: 1, to: B.length, title: "", pos: "" };
-    var o = c.vopt; if (cleanBoard(B)) save(); if (!o.to || o.to > B.length) o.to = B.length; if (o.music == null) o.music = true; if (!o.musicMood) o.musicMood = c.fmt === "built" ? "upbeat" : "tense"; if (o.photos == null) o.photos = true;
+    var o = c.vopt; if (cleanBoard(B)) save();
+    var clipKey = /^m-\d{4}-\d{2}-\d{2}$/.test(c.cik) ? "clip-" + c.cik.slice(2) : null; if (clipKey && B.some(function (q) { return q.type === "myclip"; }) && !(V.myClip && V.myClip.key === clipKey)) loadClip(clipKey).then(function (cl) { if (cl && S.tab === "make" && C() === c) paint(); }); if (!o.to || o.to > B.length) o.to = B.length; if (o.music == null) o.music = true; if (!o.musicMood) o.musicMood = c.fmt === "built" ? "upbeat" : "tense"; if (o.photos == null) o.photos = true;
     V.auto = V.autoCase === c.cik ? (V.auto || {}) : {}; V.autoCase = c.cik; if (V.priceCase !== c.cik) { V.price = null; V.priceCase = c.cik; }
     el.innerHTML = '<div class="ff-card"><h2>🎥 Make Video</h2><p class="ff-sub">Turns your storyboard into a cinematic video: real photos with slow zooms, filing pages flying in with highlights and red circles, giant numbers that slam in, RED FLAG stamps, the stock chart drawing itself, an evidence board with red strings, word-by-word captions, music and sound effects. You only add the voiceover.</p>' +
       (!B.length ? '<div class="ff-warn">No storyboard yet. Go to <b>🎞️ Storyboard</b> and click <b>🎬 Build storyboard from script</b> first.</div>' : '') +
@@ -1379,26 +1446,30 @@
     $$("[data-vm]").forEach(function (inp) { inp.onchange = function () { var f = inp.files[0]; if (!f) return; var sc2 = B[+inp.getAttribute("data-vm")], url = URL.createObjectURL(f), vid = /^video/.test(f.type), m = vid ? document.createElement("video") : new Image(); if (vid) { m.muted = true; m.loop = true; m.playsInline = true; } m.src = url; V.media[sid(sc2)] = { el: m, name: f.name, vid: vid }; toast("Added to scene " + (+inp.getAttribute("data-vm") + 1)); setTimeout(paint, 300); }; });
     /* ---- player: play/pause, scrub, ±5s, speed, scene jumps; export always renders from 0 at 1× ---- */
     var PL = V.pl = { T: 0, playing: false, speed: 1, rec: null };
-    function stopAll() { PL.playing = false; clearTimeout(V.timer); if (V.audio) V.audio.pause(); V.stopSound && V.stopSound(); V.stopSound = null; setBtn(); }
+    function stopAll() { PL.playing = false; clearTimeout(V.timer); if (V.audio) V.audio.pause(); if (V.myClip) V.myClip.el.pause(); V.stopSound && V.stopSound(); V.stopSound = null; setBtn(); }
     function setBtn() { var b = $("#vPlay"); if (b) b.innerHTML = PL.playing ? "⏸ Pause" : "▶ Play"; }
     function fmtT(t) { t = Math.max(0, t); return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); }
-    function show(T) { PL.T = Math.max(0, Math.min(P.total, T)); drawFrame(x, W, H, c, P, PL.T, o); var sc = $("#vScrub"); if (sc && !PL.dragging) sc.value = PL.T; var tl = $("#vTime"); if (tl) tl.textContent = fmtT(PL.T) + " / " + fmtT(P.total); $$("[data-jump]").forEach(function (j) { var q = P.scenes[+j.getAttribute("data-jump")]; j.classList.toggle("on", !!q && PL.T >= q.start && PL.T < q.start + q.dur); }); }
+    function show(T) { PL.T = Math.max(0, Math.min(P.total, T)); if (!PL.playing) syncClip(); drawFrame(x, W, H, c, P, PL.T, o); var sc = $("#vScrub"); if (sc && !PL.dragging) sc.value = PL.T; var tl = $("#vTime"); if (tl) tl.textContent = fmtT(PL.T) + " / " + fmtT(P.total); $$("[data-jump]").forEach(function (j) { var q = P.scenes[+j.getAttribute("data-jump")]; j.classList.toggle("on", !!q && PL.T >= q.start && PL.T < q.start + q.dur); }); }
     function voiceAt(T) { var o2 = null; P.scenes.forEach(function (q) { if (T >= q.start && T < q.start + q.dur) o2 = q; }); if (!o2) return null; var tl = T - o2.start; return { o: o2, tl: tl, inV: !o2.silent && tl < o2.vd, at: P.aStart + o2.vstart + Math.min(tl, o2.vd) }; }
     function syncAudio(force) { var a = V.audio; if (!a) return; var v = voiceAt(PL.T); if (PL.playing && v && v.inV) { a.playbackRate = PL.speed; if (force || Math.abs(a.currentTime - v.at) > .3) { try { a.currentTime = v.at; } catch (e) {} } if (a.paused) a.play(); } else if (!a.paused) a.pause(); }
-    function startMusic() { V.stopSound && V.stopSound(); V.stopSound = null; if (!o.music || PL.speed !== 1) return; var ac = audioGraph(); ac.resume(); var nodes = scheduleSound(ac, P, o, ac.currentTime + .05 - PL.T, PL.T); V.stopSound = function () { nodes.forEach(function (n) { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} }); try { nodes[0] && nodes[0].disconnect(); } catch (e) {} }; }
+    function startMusic() { V.stopSound && V.stopSound(); V.stopSound = null; if (!o.music || PL.speed !== 1) return; var ac = audioGraph(); ac.resume(); var nodes = scheduleSound(ac, P, o, ac.currentTime + .05 - PL.T, PL.T), outG = nodes[0], base = o.musicVol == null ? .5 : o.musicVol, tz = ac.currentTime + .05 - PL.T; P.scenes.forEach(function (z) { if (!z.clip) return; var a1 = tz + z.start, b1 = a1 + z.dur; if (b1 < ac.currentTime) return; outG.gain.setValueAtTime(.06, Math.max(ac.currentTime, a1)); outG.gain.setValueAtTime(base, Math.max(ac.currentTime, b1)); }); V.stopSound = function () { nodes.forEach(function (n) { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} }); try { nodes[0] && nodes[0].disconnect(); } catch (e) {} }; }
+    function hookClip() { var cl = V.myClip; if (cl && !cl.node) { try { var ac = audioGraph(); cl.node = ac.createMediaElementSource(cl.el); cl.node.connect(V.master); } catch (e) {} } }
+    function syncClip() { var cl = V.myClip; if (!cl) return; var q = null; P.scenes.forEach(function (z) { if (z.clip && PL.T >= z.start && PL.T < z.start + z.dur) q = z; });
+      if (q && PL.playing) { var tl = PL.T - q.start; if (Math.abs(cl.el.currentTime - tl) > .35) cl.el.currentTime = tl; cl.el.playbackRate = PL.speed; if (cl.el.paused) cl.el.play().catch(function () {}); }
+      else { if (!cl.el.paused) cl.el.pause(); if (q) { var t2 = PL.T - q.start; if (Math.abs(cl.el.currentTime - t2) > .2) cl.el.currentTime = t2; } } }
     function hookVoice() { var a = V.audio; if (a && !V.src) { try { var ac = audioGraph(); V.src = ac.createMediaElementSource(a); V.src.connect(V.master); } catch (e) {} } }
     function loop(last) {
       if (!PL.playing) return; var now = performance.now(), dt = (now - last) / 1000 * PL.speed;
       PL.T += dt; var a = V.audio, vv = a ? voiceAt(PL.T) : null;
       if (a && PL.speed === 1 && !a.paused && vv && vv.inV && vv.tl > .3 && vv.tl < vv.o.vd - .15) PL.T = vv.o.start + (a.currentTime - P.aStart - vv.o.vstart); // follow the voice exactly
-      if (a) syncAudio();
+      if (a) syncAudio(); syncClip();
       show(PL.T);
       if (PL.rec) $("#vMsg").innerHTML = "🔴 Recording… " + Math.floor(PL.T) + " / " + Math.round(P.total) + " sec. <b>Keep this tab open and on screen.</b>";
       if (PL.T >= P.total) { stopAll(); if (PL.rec) { var r = PL.rec; PL.rec = null; r.stop(); } return; }
       V.timer = setTimeout(function () { loop(now); }, 1000 / 30);
     }
     function play() { if (!B.length) return toast("Build the storyboard first."); if (PL.playing) return; upd(); audDur = V.audio ? V.audio.duration : 0; var keepT = PL.T; P = plan(c, o, audDur); if (keepT >= P.total - .1) keepT = 0; PL.T = keepT;
-      if (!V.assetsReady) { $("#vMsg").textContent = "Getting things ready…"; } prepAssets(c, P, o, function (t) { $("#vMsg").textContent = t; }).then(function () { V.assetsReady = true; msg(); hookVoice(); audioGraph().resume(); PL.playing = true; setBtn(); syncAudio(true); startMusic(); loop(performance.now()); }); }
+      if (!V.assetsReady) { $("#vMsg").textContent = "Getting things ready…"; } prepAssets(c, P, o, function (t) { $("#vMsg").textContent = t; }).then(function () { V.assetsReady = true; msg(); hookVoice(); hookClip(); audioGraph().resume(); PL.playing = true; setBtn(); syncAudio(true); startMusic(); loop(performance.now()); }); }
     function seek(T) { show(T); if (PL.playing) { syncAudio(true); startMusic(); } }
     $("#vPlay").onclick = function () { if (PL.rec) return; if (PL.playing) stopAll(); else play(); };
     $("#vBack").onclick = function () { if (!PL.rec) seek(PL.T - 5); }; $("#vFwd").onclick = function () { if (!PL.rec) seek(PL.T + 5); };
@@ -1412,7 +1483,7 @@
     $("#vExp").onclick = function () {
       if (!B.length) return toast("Build the storyboard first."); if (PL.rec) return; stopAll(); upd(); audDur = V.audio ? V.audio.duration : 0; P = plan(c, o, audDur); sc.max = P.total; PL.T = 0; PL.speed = 1; $("#vSpeed").value = "1";
       $("#vMsg").textContent = "Getting things ready…";
-      prepAssets(c, P, o, function (t) { $("#vMsg").textContent = t; }).then(function () { V.assetsReady = true; hookVoice(); var ac = audioGraph(); ac.resume();
+      prepAssets(c, P, o, function (t) { $("#vMsg").textContent = t; }).then(function () { V.assetsReady = true; hookVoice(); hookClip(); var ac = audioGraph(); ac.resume();
         var stream = can.captureStream(30); try { stream.addTrack(V.dest.stream.getAudioTracks()[0]); } catch (e) {}
         var types = ["video/mp4;codecs=avc1,mp4a", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"], mt = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
         if (!mt) return toast("This browser can't record video. Use Google Chrome or Microsoft Edge.");
