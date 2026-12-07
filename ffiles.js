@@ -94,6 +94,7 @@
     '.ff .ff-chips button.on,.ff .ff-tabs button.on{background:linear-gradient(90deg,#e11d48,#f97316)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 0 0 3px rgba(225,29,72,.35)}.ff .ff-chips button.on::before{content:"✓ "}.ff .ff-chips button:not(.on){opacity:.75}' +
     '.ff-help{border:2px dashed #f59e0b;background:color-mix(in srgb,#f59e0b 10%,var(--panel));border-radius:16px;padding:12px 16px;margin:0 0 14px}.ff-help b.h{display:block;margin-bottom:6px}.ff-help ol{margin:0;padding-left:22px;line-height:1.75}' +
     '.ff-saved{margin-top:8px;padding:10px 14px;border-radius:12px;background:#dcfce7;color:#14532d;font-weight:800}.ff-pulse{animation:ffp 1.2s ease 2}@keyframes ffp{50%{box-shadow:0 0 0 6px rgba(34,197,94,.6);background:#22c55e;color:#fff}}.ff-note{padding:10px 12px;border-left:4px solid #f59e0b;background:var(--bg);border-radius:0 12px 12px 0;margin:8px 0;font-size:.86rem;white-space:pre-wrap}' +
+    '.ff-player{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}' +
     '.ff-toasts{position:fixed;right:18px;bottom:18px;z-index:10000;display:grid;gap:8px}.ff-toast{background:#0c0a09;color:#fff;padding:11px 16px;border-radius:12px;font:800 .86rem sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}';
 
   /* ---------- shell ---------- */
@@ -401,10 +402,12 @@
   }
 
   /* ================= STORYBOARD ================= */
-  var ICON = { filing: "📄", chart: "📊", map: "🕸️", text: "🔤", broll: "🎥", host: "🎙️" };
+  var ICON = { filing: "📄", chart: "📊", map: "🕸️", text: "🔤", broll: "🎥", host: "🎙️", stat: "💥", stamp: "🚩", price: "📈", timeline: "🗓️", board: "🕵️", candles: "🕯️", ta: "📐", insiders: "👤", options: "🎯", about: "🏢", flow: "💸", earnings: "📊", peers: "🏁", thennow: "⏳", poll: "🗳️", count: "🔢", scorecard: "🧾" };
   function pBoard(el) {
     if (needCase(el)) return; var c = C(), B = c.board || [];
     el.innerHTML = '<div class="ff-card"><div class="ff-row" style="justify-content:space-between"><div><h2 style="margin:0">🎞️ Storyboard</h2><p class="ff-sub" style="margin:4px 0 0">Turns your script into scenes: narration, what\'s on screen, and ready-to-paste prompts for AI video tools.</p></div><div class="ff-row"><button class="ff-btn red" id="ffSb">🎬 Build storyboard from script</button><button class="ff-btn ghost" id="ffExp">⬇ Download production package</button></div></div>' + (!c.script ? '<div class="ff-warn" style="margin-top:10px">No script yet. Write one in 🎬 Script Studio first.</div>' : '') + '<div id="ffSbOut" style="margin-top:12px">' + sceneHtml(B) + '</div></div>' +
+      '<div class="ff-card"><h2>➕ Add segments (real data)</h2><p class="ff-sub">Tick what you want and click <b>Add to storyboard</b>. Revatour pulls the real numbers, writes the narration, and drops each segment in the right spot. Clicking again replaces the old version. <b>Then copy the voiceover text below</b> so your voice matches.</p><div class="ff-grid ff-g3">' + SEGS.map(function (g) { var on = (c.segSel || ["about", "candles", "ta", "countdown", "scorecard"]).indexOf(g[0]) > -1; return '<label class="ff-chk" style="cursor:pointer"><input type="checkbox" data-seg="' + g[0] + '"' + (on ? " checked" : "") + '><span><b>' + g[1] + '</b><br><span class="ff-sub">' + g[2] + '</span></span></label>'; }).join("") + '</div><div class="ff-row" style="margin-top:10px"><button class="ff-btn red" id="ffSeg">➕ Add to storyboard</button><span class="ff-sub" id="ffSegMsg" style="margin:0"></span></div></div>' +
+      '<div class="ff-card"><h2>🎙️ Voiceover text (matches the storyboard)</h2><p class="ff-sub">This is exactly what the narrator should read, in order, including the segments. Copy it into ElevenLabs or InVideo, or read it yourself.</p><div class="ff-row"><button class="ff-btn red" id="ffVO">📋 Copy voiceover text</button><span class="ff-sub" style="margin:0">' + ((narrationText(c).match(/\S+/g) || []).length) + ' words ≈ ' + Math.round((narrationText(c).match(/\S+/g) || []).length / 150 * 10) / 10 + ' min</span></div></div>' +
       '<div class="ff-grid ff-g2"><div class="ff-card"><h2>✂️ Shorts cutter</h2><p class="ff-sub">One long video → 5 Shorts that pull people to the full investigation.</p><button class="ff-btn" id="ffShorts">Cut 5 Shorts</button><div class="ff-out" id="ffShOut" style="' + (c.shorts ? "" : "display:none;") + 'margin-top:10px">' + md(c.shorts || "") + '</div></div>' +
       '<div class="ff-card"><h2>🖼️ Title & thumbnail lab</h2><p class="ff-sub">Titles and thumbnails decide whether anyone clicks. Get 10 of each, then test your top 3.</p><button class="ff-btn" id="ffTitles">Generate titles + thumbnails</button><div class="ff-out" id="ffTiOut" style="' + (c.titles ? "" : "display:none;") + 'margin-top:10px">' + md(c.titles || "") + '</div></div></div>';
     $("#ffSb").onclick = function () {
@@ -421,6 +424,14 @@
         }).catch(function (e) { box.innerHTML = '<div class="ff-warn">Couldn\'t reach the AI: ' + esc(e.message) + '</div>' + (all.length ? sceneHtml(retime(all)) : ""); if (all.length) { c.board = retime(all); save(); } });
       }
       step();
+    };
+    $("#ffVO").onclick = function () { var t = narrationText(c); if (!t) return toast("Build the storyboard first."); navigator.clipboard && navigator.clipboard.writeText(t); toast("Copied the voiceover text"); };
+    $$("[data-seg]").forEach(function (cb) { cb.onchange = function () { c.segSel = $$("[data-seg]").filter(function (q) { return q.checked; }).map(function (q) { return q.getAttribute("data-seg"); }); save(); }; });
+    $("#ffSeg").onclick = function () {
+      if (!(c.board || []).length) return toast("Build the storyboard from your script first.");
+      var keys = $$("[data-seg]").filter(function (q) { return q.checked; }).map(function (q) { return q.getAttribute("data-seg"); }); if (!keys.length) return toast("Tick at least one segment.");
+      var m = $("#ffSegMsg"), b = $("#ffSeg"); b.disabled = true; m.innerHTML = '<span class="ff-spin"></span> Working… (1–3 minutes)';
+      addSegments(c, keys, function (t) { m.innerHTML = '<span class="ff-spin"></span> ' + esc(t); }).then(function (sk) { b.disabled = false; toast("Segments added"); paint(); setTimeout(function () { var mm = $("#ffSegMsg"); if (mm) mm.innerHTML = "✅ Added." + (sk.length ? " Skipped: " + esc(sk.join("; ")) : "") + " Now click 📋 Copy voiceover text."; }, 50); }).catch(function (e) { b.disabled = false; m.textContent = "Something went wrong: " + e.message; });
     };
     function bindScenes() { $$("[data-cp]").forEach(function (b) { b.onclick = function () { var s = (c.board || [])[+b.getAttribute("data-cp")]; navigator.clipboard && navigator.clipboard.writeText(s.prompt || ""); toast("Prompt copied"); }; }); }
     bindScenes();
@@ -515,7 +526,7 @@
       "Read it. If the <b>🛡️ Legal wording check</b> box shows red words, click <b>🤖 Make it lawsuit-safe</b> and fix those sentences in the script box."], "script"],
     ["voice", "4. Make the voiceover (15 min)", "You need one audio file of the script being read. Pick ONE of these two:", [
       "<b>Option A: AI voice (easiest).</b> Go to <a href='https://elevenlabs.io/app/speech-synthesis/text-to-speech' target='_blank' rel='noopener'><b>ElevenLabs Text to Speech</b></a> and sign up with your Filing Files Gmail (the $5/month Starter plan allows YouTube use).",
-      "In Revatour's <b>🎬 Script Studio</b>, click <b>📋 Copy voice-only script</b>. That copies just the spoken words (no VISUAL lines, no [S1] tags).",
+      "Do step 5 (storyboard, plus any ➕ segments) <b>first</b>. Then in <b>🎞️ Storyboard</b>, click <b>📋 Copy voiceover text</b>. That copies exactly the words the video needs, in order, including the chart and company segments.",
       "Back in ElevenLabs: click in the big text box and paste (right-click → <b>Paste</b>). On the right, click the voice name and pick a deep, calm voice (search \"narrator\" or \"documentary\").",
       "Click <b>Generate speech</b>. When it finishes, click the <b>download arrow ⬇</b>. An <b>MP3</b> file lands in your <b>Downloads</b> folder.",
       "<b>Option B: your own voice.</b> On your HP, click the Windows Start button, type <b>Sound Recorder</b>, open it, click the red record button, read the voice-only script, click stop. It saves an audio file in Documents → Sound Recordings."], "script"],
@@ -636,8 +647,21 @@
     if (tr === 0) { var z = 1.25 - .25 * k; x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2); }
     else if (tr === 1) x.translate((1 - k) * W * .35, 0); else x.translate(0, (1 - k) * H * .25);
     var hit = (type === "stamp" || type === "stat") ? Math.max(0, 1 - Math.abs(tl - .45) / .25) : 0; if (hit) x.translate(Math.sin(T * 90) * 14 * hit * u, Math.cos(T * 77) * 10 * hit * u);
-    var hasPhoto = sceneBg(x, W, H, c, cur, T, P, col), isE = emphWords(s);
-    if (type === "filing") drawFiling(x, W, H, u, tl, p, c, s, col, v);
+    var DATA = /^(candles|insiders|ta|options|flow|earnings|peers|scorecard|thennow|about|poll|count)$/.test(type), hasPhoto = DATA ? (sceneBg(x, W, H, c, { i: -1, start: cur.start, dur: cur.dur }, T, P, col), false) : sceneBg(x, W, H, c, cur, T, P, col), isE = emphWords(s);
+    s._dur = cur.dur;
+    if (type === "candles") drawCandles(x, W, H, u, tl, p, c, s, col, v, false);
+    else if (type === "insiders") drawCandles(x, W, H, u, tl, p, c, s, col, v, true);
+    else if (type === "ta") drawTA(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "options") drawOptions(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "about") drawAbout(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "flow") drawFlow(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "earnings") drawEarnings(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "peers") drawPeers(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "count") drawCount(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "poll") drawPoll(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "scorecard") drawScorecard(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "thennow") drawThenNow(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "filing") drawFiling(x, W, H, u, tl, p, c, s, col, v);
     else if (type === "stat") drawStat(x, W, H, u, tl, s, col, v, isE);
     else if (type === "stamp") drawStamp(x, W, H, u, tl, s, col, v, mood, isE);
     else if (type === "chart" && c.sc) drawGauges(x, W, H, u, tl, c, s, v, isE);
@@ -744,18 +768,19 @@
   /* ---------- sound: music bed + effects, made in the browser (no copyright issues) ---------- */
   function audioGraph() { var ac = V.ac || (V.ac = new (window.AudioContext || window.webkitAudioContext)()); if (!V.dest) { V.dest = ac.createMediaStreamDestination(); V.master = ac.createGain(); V.master.connect(V.dest); V.master.connect(ac.destination); } return ac; }
   function noiseBuf(ac) { if (V.nb) return V.nb; var b = ac.createBuffer(1, ac.sampleRate * 1.5, ac.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return (V.nb = b); }
-  function scheduleSound(ac, P, o, t0) {
+  function scheduleSound(ac, P, o, t0, fromT) {
+    fromT = fromT || 0; var tS = t0 + fromT, nn = function (t) { return Math.max(ac.currentTime, t); };
     var nodes = [], out = ac.createGain(); out.gain.value = o.musicVol == null ? .5 : o.musicVol; out.connect(V.master); nodes.push(out);
     var good = o.musicMood === "upbeat", bpm = good ? 112 : 84, beat = 60 / bpm, end = t0 + P.total, root = good ? 55 * Math.pow(2, 7 / 12) : 55;
     // pad drone
-    [1, 1.5, good ? 1.26 : 1.19, 2].forEach(function (m, i) { var os = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); os.type = "sawtooth"; os.frequency.value = root * m * (i === 3 ? 1.003 : 1); f.type = "lowpass"; f.frequency.value = 500; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.035, t0 + 3); g.gain.setValueAtTime(.035, end - 3); g.gain.linearRampToValueAtTime(0, end); os.connect(f); f.connect(g); g.connect(out); os.start(t0); os.stop(end); nodes.push(os); });
+    [1, 1.5, good ? 1.26 : 1.19, 2].forEach(function (m, i) { var os = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); os.type = "sawtooth"; os.frequency.value = root * m * (i === 3 ? 1.003 : 1); f.type = "lowpass"; f.frequency.value = 500; g.gain.setValueAtTime(fromT > 3 ? .035 : 0, nn(t0)); g.gain.linearRampToValueAtTime(.035, nn(t0 + 3)); g.gain.setValueAtTime(.035, nn(end - 3)); g.gain.linearRampToValueAtTime(0, nn(end)); os.connect(f); f.connect(g); g.connect(out); os.start(Math.max(t0, tS)); os.stop(end); nodes.push(os); });
     // pulse + hat
-    for (var t = t0 + P.intro; t < end - P.outro; t += beat) { var k = ac.createOscillator(), kg = ac.createGain(); k.frequency.setValueAtTime(110, t); k.frequency.exponentialRampToValueAtTime(40, t + .18); kg.gain.setValueAtTime(.32, t); kg.gain.exponentialRampToValueAtTime(.001, t + .25); k.connect(kg); kg.connect(out); k.start(t); k.stop(t + .3);
+    for (var t = t0 + P.intro; t < end - P.outro; t += beat) { if (t < tS) continue; var k = ac.createOscillator(), kg = ac.createGain(); k.frequency.setValueAtTime(110, t); k.frequency.exponentialRampToValueAtTime(40, t + .18); kg.gain.setValueAtTime(.32, t); kg.gain.exponentialRampToValueAtTime(.001, t + .25); k.connect(kg); kg.connect(out); k.start(t); k.stop(t + .3);
       var h = ac.createBufferSource(), hf = ac.createBiquadFilter(), hg = ac.createGain(); h.buffer = noiseBuf(ac); hf.type = "highpass"; hf.frequency.value = 7000; hg.gain.setValueAtTime(.05, t + beat / 2); hg.gain.exponentialRampToValueAtTime(.001, t + beat / 2 + .05); h.connect(hf); hf.connect(hg); hg.connect(out); h.start(t + beat / 2, 0, .06); }
     // arp
-    var notes = good ? [0, 4, 7, 12, 7, 4] : [0, 3, 7, 10, 7, 3]; for (var j = 0, ta = t0 + P.intro; ta < end - P.outro; ta += beat / 2, j++) { if (j % 16 > 11) continue; var a = ac.createOscillator(), ag = ac.createGain(); a.type = "triangle"; a.frequency.value = root * 4 * Math.pow(2, notes[j % notes.length] / 12); ag.gain.setValueAtTime(.03, ta); ag.gain.exponentialRampToValueAtTime(.001, ta + .2); a.connect(ag); ag.connect(out); a.start(ta); a.stop(ta + .22); }
+    var notes = good ? [0, 4, 7, 12, 7, 4] : [0, 3, 7, 10, 7, 3]; for (var j = 0, ta = t0 + P.intro; ta < end - P.outro; ta += beat / 2, j++) { if (j % 16 > 11 || ta < tS) continue; var a = ac.createOscillator(), ag = ac.createGain(); a.type = "triangle"; a.frequency.value = root * 4 * Math.pow(2, notes[j % notes.length] / 12); ag.gain.setValueAtTime(.03, ta); ag.gain.exponentialRampToValueAtTime(.001, ta + .2); a.connect(ag); ag.connect(out); a.start(ta); a.stop(ta + .22); }
     // whoosh on each scene, boom on stamps/stats
-    P.scenes.forEach(function (sc) { var ts = t0 + sc.start; var w = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = ac.createGain(); w.buffer = noiseBuf(ac); wf.type = "bandpass"; wf.Q.value = 2; wf.frequency.setValueAtTime(300, ts - .2); wf.frequency.exponentialRampToValueAtTime(3000, ts + .15); wg.gain.setValueAtTime(0, ts - .2); wg.gain.linearRampToValueAtTime(.25, ts); wg.gain.exponentialRampToValueAtTime(.001, ts + .35); w.connect(wf); wf.connect(wg); wg.connect(out); w.start(ts - .2, 0, .6);
+    P.scenes.forEach(function (sc) { var ts = t0 + sc.start; if (ts < tS + .05) return; var w = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = ac.createGain(); w.buffer = noiseBuf(ac); wf.type = "bandpass"; wf.Q.value = 2; wf.frequency.setValueAtTime(300, nn(ts - .2)); wf.frequency.exponentialRampToValueAtTime(3000, nn(ts + .15)); wg.gain.setValueAtTime(0, nn(ts - .2)); wg.gain.linearRampToValueAtTime(.25, nn(ts)); wg.gain.exponentialRampToValueAtTime(.001, nn(ts + .35)); w.connect(wf); wf.connect(wg); wg.connect(out); w.start(nn(ts - .2), 0, .6);
       if (sc.s.type === "stamp" || sc.s.type === "stat") { var tb = ts + .45, b = ac.createOscillator(), bg = ac.createGain(); b.frequency.setValueAtTime(90, tb); b.frequency.exponentialRampToValueAtTime(30, tb + .6); bg.gain.setValueAtTime(.9, tb); bg.gain.exponentialRampToValueAtTime(.001, tb + .8); b.connect(bg); bg.connect(out); b.start(tb); b.stop(tb + .9); } });
     return nodes;
   }
@@ -763,6 +788,7 @@
   /* ---------- assets: photos (Pixabay or Pexels), price history, filing timeline ---------- */
   function prepAssets(c, P, o, say) {
     var jobs = [];
+    if (c.ticker && P.scenes.some(function (q) { return /^(candles|insiders|ta|price)$/.test(q.s.type); })) { say("Loading the stock chart…"); jobs.push(getCandles(c)); }
     if (c.ticker && !V.price && P.scenes.some(function (q) { return q.s.type === "price" || q.s.type === "chart"; }) && window.stockspotSocial && window.stockspotSocial.candles) {
       say("Loading the stock price…"); jobs.push(window.stockspotSocial.candles({ symbol: c.ticker, interval: "1d", start: Date.now() - 365 * 864e5, end: Date.now() }).then(function (r) { if (r && r.candles && r.candles.length > 5) V.price = r.candles.filter(function (d) { return d.c; }); }).catch(function () {}));
     }
@@ -779,6 +805,260 @@
     return Promise.all(jobs);
   }
 
+  /* ================= DATA SEGMENTS (charts, TA, insiders, options, company, fun) ================= */
+  var SEGS = [
+    ["about", "🏢 What the company does", "20–30 sec intro: products, who pays, where the money comes from"],
+    ["candles", "🕯️ Candlestick chart + levels", "Real candles, support/resistance, 50/200-day lines, 52-week high/low, gaps"],
+    ["ta", "📐 Technical analysis", "RSI, MACD, volume spikes and a trend verdict"],
+    ["insiders", "👤 Insider trades on the chart", "Every insider open-market buy/sell pinned on the price chart"],
+    ["options", "🎯 Options positioning", "Biggest call/put bets, put/call ratio, expected move, most-traded contracts (CBOE, delayed)"],
+    ["flow", "💸 Money-flow chart", "Where every $100 of revenue goes"],
+    ["earnings", "📊 Earnings beat/miss", "Last 8 quarters vs. Wall Street estimates"],
+    ["peers", "🏁 Peer comparison", "vs. 3 competitors: growth, margin, debt, valuation"],
+    ["thennow", "⏳ Then vs. now", "What they said before vs. what happened"],
+    ["poll", "🗳️ 'What would you do?' poll", "A/B question that drives comments"],
+    ["countdown", "🔢 Countdown: top 3", "#3… #2… #1 biggest findings"],
+    ["scorecard", "🧾 Verdict scorecard", "A–F report card at the end"]
+  ];
+  function sma(a, n) { var o = [], s = 0; for (var i = 0; i < a.length; i++) { s += a[i]; if (i >= n) s -= a[i - n]; o.push(i >= n - 1 ? s / n : null); } return o; }
+  function ema(a, n) { var k = 2 / (n + 1), o = [], e = null; a.forEach(function (v) { e = e == null ? v : v * k + e * (1 - k); o.push(e); }); return o; }
+  function rsi(a, n) { n = n || 14; var o = [], g = 0, l = 0; for (var i = 1; i < a.length; i++) { var d = a[i] - a[i - 1], up = Math.max(0, d), dn = Math.max(0, -d); if (i <= n) { g += up; l += dn; o[i] = i === n ? 100 - 100 / (1 + (g / n) / ((l / n) || 1e-9)) : null; if (i === n) { g /= n; l /= n; } } else { g = (g * (n - 1) + up) / n; l = (l * (n - 1) + dn) / n; o[i] = 100 - 100 / (1 + g / (l || 1e-9)); } } o[0] = null; return o; }
+  function analyze(K) {
+    var C = K.map(function (d) { return d.c; }), V2 = K.map(function (d) { return d.v || 0; }), n = K.length, last = C[n - 1], w = K.slice(-252);
+    var s50 = sma(C, 50), s200 = sma(C, 200), R = rsi(C, 14), e12 = ema(C, 12), e26 = ema(C, 26), mac = e12.map(function (v, i) { return v - e26[i]; }), sig = ema(mac, 9), hist = mac.map(function (v, i) { return v - sig[i]; });
+    var hi = Math.max.apply(null, w.map(function (d) { return d.h; })), lo = Math.min.apply(null, w.map(function (d) { return d.l; })), piv = [];
+    for (var i = Math.max(5, n - 252); i < n - 5; i++) { var hh = true, ll = true; for (var j = i - 5; j <= i + 5; j++) { if (K[j].h > K[i].h) hh = false; if (K[j].l < K[i].l) ll = false; } if (hh) piv.push(K[i].h); if (ll) piv.push(K[i].l); }
+    piv.sort(function (a, b) { return a - b; }); var cl = []; piv.forEach(function (p) { var g = cl[cl.length - 1]; if (g && (p - g.p) / g.p < .02) { g.p = (g.p * g.n + p) / (g.n + 1); g.n++; } else cl.push({ p: p, n: 1 }); });
+    var sup = cl.filter(function (x) { return x.p < last * .995; }).sort(function (a, b) { return (b.n - a.n) || (b.p - a.p); }).slice(0, 2).sort(function (a, b) { return b.p - a.p; }).map(function (x) { return x.p; });
+    var res = cl.filter(function (x) { return x.p > last * 1.005; }).sort(function (a, b) { return (b.n - a.n) || (a.p - b.p); }).slice(0, 2).sort(function (a, b) { return a.p - b.p; }).map(function (x) { return x.p; });
+    if (!sup.length) sup = [lo]; if (!res.length) res = [hi];
+    var gaps = []; for (i = Math.max(1, n - 252); i < n; i++) { var gp = (K[i].o - C[i - 1]) / C[i - 1]; if (Math.abs(gp) > .04) gaps.push({ i: i, t: K[i].t, pct: gp }); } gaps = gaps.sort(function (a, b) { return Math.abs(b.pct) - Math.abs(a.pct); }).slice(0, 3);
+    var va = sma(V2, 20), spikes = []; for (i = Math.max(20, n - 252); i < n; i++) if (va[i - 1] && V2[i] > va[i - 1] * 2.5) spikes.push({ i: i, t: K[i].t, x: V2[i] / va[i - 1] }); spikes = spikes.sort(function (a, b) { return b.x - a.x; }).slice(0, 3);
+    var cross = null; for (i = n - 1; i > n - 60 && i > 0; i--) { if ((mac[i] - sig[i]) * (mac[i - 1] - sig[i - 1]) < 0) { cross = { up: mac[i] > sig[i], ago: n - 1 - i }; break; } }
+    var p50 = s50[n - 1], p200 = s200[n - 1], trend = p50 && p200 ? (last > p50 && p50 > p200 ? "uptrend" : last < p50 && p50 < p200 ? "downtrend" : "choppy, mixed trend") : "not enough history";
+    return { last: last, hi: hi, lo: lo, sup: sup, res: res, s50: s50, s200: s200, rsi: R, rsiNow: R[n - 1], mac: mac, sig: sig, hist: hist, cross: cross, gaps: gaps, spikes: spikes, trend: trend, p50: p50, p200: p200 };
+  }
+  function d$(n) { return n == null || !isFinite(n) ? "—" : "$" + (n >= 100 ? n.toFixed(0) : n.toFixed(2)); }
+  function dshort(t) { return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function getCandles(c) {
+    if (V.cand && V.candCik === c.cik) return Promise.resolve(V.cand);
+    if (!c.ticker || !window.stockspotSocial || !window.stockspotSocial.candles) return Promise.resolve(null);
+    return window.stockspotSocial.candles({ symbol: c.ticker, interval: "1d", start: Date.now() - 730 * 864e5, end: Date.now() }).then(function (r) { var K = r && r.candles ? r.candles.filter(function (d) { return d.c && d.h && d.l; }) : null; if (K && K.length > 30) { V.cand = K; V.candCik = c.cik; V.price = K.slice(-252); V.priceCase = c.cik; return K; } return null; }).catch(function () { return null; });
+  }
+  function getInsiderTrades(c) {
+    if (MEM["ins" + c.cik]) return Promise.resolve(MEM["ins" + c.cik]);
+    return loadList(c).then(function (r) { if (r.error) return []; var f4 = r.filings.filter(function (f) { return f.form === "4"; }).slice(0, 30);
+      return pool(f4, 4, function (f) { return api("f4", { cik: c.cik, acc: f.acc, doc: f.doc }).then(function (x) { x.f = f; return x; }); }).then(function (all) { MEM["ins" + c.cik] = all.filter(function (x) { return !x.error; }); return MEM["ins" + c.cik]; }); });
+  }
+  function aiJSON(prompt) { return ai(prompt).then(function (r) { var t = String(r && r.text || "").replace(/```(?:json)?/g, ""), a = t.search(/[\[{]/), b = Math.max(t.lastIndexOf("}"), t.lastIndexOf("]")); try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; } }); }
+  function tenK(c, yearsBack) {
+    return loadList(c).then(function (r) { if (r.error) return null; var ks = r.filings.filter(function (f) { return /^(10-K|20-F)$/.test(f.form); }); var f = ks[Math.min(ks.length - 1, yearsBack || 0)]; if (!f) return null;
+      return api("doc", { cik: c.cik, acc: f.acc, doc: f.doc }).then(function (d) { return d.error ? null : { f: f, text: d.text, url: secUrl(c.cik, f) }; }); });
+  }
+  function section(t, a, b) { var i = t.search(a), s = i < 0 ? t : t.slice(i + 200), j = s.search(b); return (j > 0 ? s.slice(0, j) : s).slice(0, 24000); }
+  function grade(v, cuts) { return v == null || !isFinite(v) ? "?" : v >= cuts[0] ? "A" : v >= cuts[1] ? "B" : v >= cuts[2] ? "C" : v >= cuts[3] ? "D" : "F"; }
+
+  // builds scenes for one segment key; returns Promise<array of scenes>
+  function buildSeg(c, key, say) {
+    var T = c.ticker || c.name, mk = function (o) { o.seg = key; return o; };
+    if (key === "candles" || key === "ta" || key === "insiders") return getCandles(c).then(function (K) {
+      if (!K) return [mk({ type: "text", narration: "We couldn't load the price chart for this one.", onscreen: "Chart unavailable" })];
+      var A = analyze(K), off = (A.last / A.hi - 1) * 100;
+      if (key === "candles") return [mk({ type: "candles", mood: off < -20 ? "bad" : "neutral", data: { sup: A.sup, res: A.res, hi: A.hi, lo: A.lo, gaps: A.gaps.map(function (g) { return { t: g.t, pct: g.pct }; }) }, onscreen: "THE CHART",
+        narration: "Let's look at the chart. " + T + " trades at " + d$(A.last) + ", " + Math.abs(off).toFixed(0) + " percent " + (off < 0 ? "below" : "above") + " its 52-week high of " + d$(A.hi) + ". Buyers have stepped in near " + A.sup.map(d$).join(" and ") + ", while sellers keep showing up around " + A.res.map(d$).join(" and ") + ". The stock is " + (A.p200 ? (A.last > A.p200 ? "above" : "below") + " its 200-day average, the line traders watch to tell an uptrend from a downtrend." : "too new for a 200-day average.") })];
+      if (key === "ta") { var r = A.rsiNow, rs = r > 70 ? "overbought, meaning it ran up fast" : r < 30 ? "oversold, meaning it sold off hard" : "neutral";
+        return [mk({ type: "ta", mood: A.trend === "uptrend" ? "good" : A.trend === "downtrend" ? "bad" : "neutral", data: { rsi: r, cross: A.cross, trend: A.trend, spikes: A.spikes.map(function (s) { return { t: s.t, x: s.x }; }) }, onscreen: "THE TECHNICALS",
+          narration: "On the technicals: RSI is " + Math.round(r) + ", which is " + rs + ". " + (A.cross ? "MACD crossed " + (A.cross.up ? "up" : "down") + " " + (A.cross.ago ? A.cross.ago + " trading days ago" : "today") + ". " : "") + (A.spikes[0] ? "Volume spiked to " + A.spikes[0].x.toFixed(1) + " times normal on " + dshort(A.spikes[0].t) + ". " : "") + "Overall, this is a " + A.trend + "." })]; }
+      return getInsiderTrades(c).then(function (all) { var tr = []; all.forEach(function (x) { var who = x.owners.map(function (o) { return o.name; }).join(", "); x.tx.forEach(function (t) { if (!t.deriv && (t.code === "S" || t.code === "P") && t.price) tr.push({ t: +new Date(t.date), code: t.code, v: t.shares * t.price, who: who }); }); });
+        var sold = tr.filter(function (x) { return x.code === "S"; }).reduce(function (a, x) { return a + x.v; }, 0), bought = tr.filter(function (x) { return x.code === "P"; }).reduce(function (a, x) { return a + x.v; }, 0), big = tr.slice().sort(function (a, b) { return b.v - a.v; })[0];
+        return [mk({ type: "insiders", mood: sold > bought * 3 && sold > 1e6 ? "bad" : bought > sold ? "good" : "neutral", data: { tr: tr.slice(0, 60) }, onscreen: "WHAT INSIDERS DID",
+          narration: tr.length ? "Now watch what insiders did with their own money. In the filings we pulled, insiders sold " + fmt(sold).replace("$", "") + " dollars of stock and bought " + fmt(bought).replace("$", "") + " dollars on the open market" + (big ? ", with the biggest " + (big.code === "S" ? "sale" : "purchase") + " by " + big.who.split(",")[0] + " on " + dshort(big.t) : "") + "." : "Insiders made no open-market buys or sells in the recent filings." })]; });
+    });
+    if (key === "options") return api("opts", { sym: c.ticker || "" }).then(function (o) {
+      if (!o || o.error) return [mk({ type: "text", narration: "", onscreen: "", _skip: (o && o.error) || "no options" })];
+      var lean = o.pcOI > 1.2 ? "a bearish lean" : o.pcOI < .7 ? "a bullish lean" : "fairly balanced";
+      return [mk({ type: "options", mood: o.pcOI > 1.2 ? "bad" : o.pcOI < .7 ? "good" : "neutral", data: o, onscreen: "WHERE TRADERS ARE BETTING",
+        narration: "Here's where options traders are positioned for the " + new Date(o.exp + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }) + " expiration. The biggest call bets sit at " + d$(o.topCalls[0] && o.topCalls[0].k) + ", and the biggest put bets at " + d$(o.topPuts[0] && o.topPuts[0].k) + ". There are " + o.pcOI.toFixed(2) + " puts for every call, " + lean + ". Options are pricing a move of about " + (o.move / o.price * 100).toFixed(0) + " percent either way by then." })];
+    });
+    if (key === "flow") return loadFacts(c).then(function (F) { var y = F && F.years && F.years[F.years.length - 1]; if (!y || !y.rev) return []; var r = y.rev, cg = Math.max(0, y.cogs || 0), rd = Math.max(0, y.rd || 0), sg = Math.max(0, y.sga || 0), ni = y.ni || 0, other = Math.max(0, r - cg - rd - sg - Math.max(0, ni)), p = function (v) { return Math.round(v / r * 100); };
+      return [mk({ type: "flow", mood: ni < 0 ? "bad" : "good", data: { y: y.y, rev: r, cogs: cg, rd: rd, sga: sg, other: other, ni: ni }, onscreen: "FOLLOW THE MONEY",
+        narration: "Follow the money. Out of every hundred dollars " + T + " brought in last year, " + (cg ? "about " + p(cg) + " went to making what it sells, " : "") + (rd ? p(rd) + " to research, " : "") + (sg ? p(sg) + " to sales and overhead, " : "") + (ni >= 0 ? "and " + p(ni) + " dollars ended up as profit." : "and it still lost " + Math.abs(p(ni)) + " dollars on top of that.") })]; });
+    if (key === "earnings") return api("earn", { sym: c.ticker || "" }).then(function (E) { if (!E || E.error || !E.q || !E.q.length) return [mk({ type: "text", narration: "", onscreen: "", _skip: (E && E.error) || "no earnings" })];
+      var b = E.q.filter(function (x) { return x.rep >= x.est; }).length, m = E.q.length - b, lst = E.q[E.q.length - 1];
+      return [mk({ type: "earnings", mood: b >= m ? "good" : "bad", data: E, onscreen: "THE TRACK RECORD", narration: "Earnings track record: in the last " + E.q.length + " quarters, " + T + " beat Wall Street's estimates " + b + " times and missed " + m + " times. Most recently it " + (lst.rep >= lst.est ? "beat" : "missed") + " by " + Math.abs(lst.sp || 0).toFixed(0) + " percent." })]; });
+    if (key === "peers") return aiJSON("List the 3 closest US-listed public competitors of " + c.name + " (" + (c.ticker || "") + ") by business overlap. Return ONLY JSON: [\"TICK1\",\"TICK2\",\"TICK3\"].").then(function (L) {
+      L = (Array.isArray(L) ? L : []).filter(function (t) { return /^[A-Z.]{1,6}$/.test(t) && t !== c.ticker; }).slice(0, 3); var all = [{ ticker: c.ticker, cik: c.cik, name: c.name, me: true }];
+      return pool(L, 3, function (t) { return api("lookup", { q: t }).then(function (r) { var h = r.hits && r.hits.filter(function (x) { return x.ticker === t; })[0]; if (h) all.push({ ticker: h.ticker, cik: String(h.cik), name: h.name }); }); }).then(function () {
+        return pool(all, 3, function (p) { return api("facts", { cik: p.cik }).then(function (F) { var Y = F.years || [], y = Y[Y.length - 1], q = Y[Y.length - 2]; if (y) { p.g = y.rev && q && q.rev ? y.rev / q.rev - 1 : null; p.m = y.rev ? y.ni / y.rev : null; p.d = y.ta ? (y.ltd || 0) / y.ta : null; p.rev = y.rev; p.sh = y.sh; } }); }); }).then(function () {
+        all = all.filter(function (p) { return p.g != null || p.m != null; }); if (all.length < 2) return [];
+        var me = all[0], best = function (f, hi) { return all.slice().sort(function (a, b) { return hi ? (b[f] || -9) - (a[f] || -9) : (a[f] || 9) - (b[f] || 9); })[0]; };
+        return [mk({ type: "peers", mood: "neutral", data: { all: all }, onscreen: "VS. THE COMPETITION", narration: "How does " + T + " stack up against " + all.slice(1).map(function (p) { return p.ticker; }).join(", ") + "? On revenue growth, " + (best("g", 1) === me ? T + " leads the pack" : best("g", 1).ticker + " leads, and " + T + " grew " + pct(me.g)) + ". On profit margin, " + (best("m", 1) === me ? T + " comes out on top" : best("m", 1).ticker + " is the most profitable") + "." })]; }); });
+    if (key === "about") { say("Reading the annual report for 'what they do'…"); return Promise.all([tenK(c, 0), loadFacts(c)]).then(function (rs) { var k = rs[0], F = rs[1], txt = k ? section(k.text, /item\s*1\.?\s*business/i, /item\s*1a\.?\s*risk/i) : "";
+      return aiJSON("From this annual-report business section, explain what " + c.name + " does for a YouTube audience that has never heard of it. Return ONLY JSON: {\"oneLiner\":\"max 12 words\",\"items\":[{\"emoji\":\"one emoji\",\"name\":\"product/segment, max 4 words\",\"share\":\"share of revenue like 45% if stated, else empty\"}] (3-5 items),\"customers\":\"who pays them, max 12 words\",\"narration1\":\"25-40 spoken words: what they sell and to whom\",\"narration2\":\"20-35 spoken words: how they make money, using only facts in the text\"}\nTEXT:\n" + (txt || "(no 10-K text; use only widely known facts and keep it generic)") + "\nLatest annual revenue: " + fmt(F && F.years && F.years.length ? F.years[F.years.length - 1].rev : null))
+        .then(function (j) { if (!j) return []; return [mk({ type: "about", mood: "neutral", data: { one: j.oneLiner, items: j.items || [], cust: j.customers, part: 1 }, onscreen: "WHO IS " + T, narration: j.narration1 }), mk({ type: "about", mood: "neutral", data: { one: j.oneLiner, items: j.items || [], cust: j.customers, part: 2, rev: F && F.years && F.years.length ? F.years[F.years.length - 1].rev : null }, onscreen: "HOW THEY MAKE MONEY", narration: j.narration2 })]; }); }); }
+    if (key === "thennow") { say("Comparing an older annual report with today…"); return Promise.all([tenK(c, 2), loadFacts(c)]).then(function (rs) { var k = rs[0], F = rs[1]; if (!k) return [];
+      var txt = section(k.text, /management'?s discussion|outlook|strategy|we (?:expect|believe|intend|plan)/i, /quantitative and qualitative|item\s*8/i);
+      return aiJSON("From this older " + k.f.form + " (filed " + k.f.date + "), find ONE forward-looking promise or goal management stated, quoted EXACTLY (max 35 words). Compare it with these actual later yearly numbers: " + JSON.stringify((F && F.years || []).slice(-4)) + ". Return ONLY JSON: {\"quote\":\"exact words\",\"then\":\"" + k.f.date.slice(0, 4) + "\",\"now\":\"what actually happened, max 14 words, with a number\",\"verdict\":\"delivered|missed|mixed\",\"narration\":\"30-45 spoken words comparing them, fair and factual\"}\nTEXT:\n" + txt).then(function (j) {
+        var norm = function (x) { return String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }; if (!j || !j.quote || norm(k.text).indexOf(norm(j.quote)) < 0) return [];
+        return [mk({ type: "thennow", mood: j.verdict === "delivered" ? "good" : j.verdict === "missed" ? "bad" : "neutral", data: { quote: j.quote, then: j.then, now: j.now, verdict: j.verdict, src: k.f.form + " filed " + k.f.date }, onscreen: "THEN VS. NOW", narration: j.narration })]; }); }); }
+    if (key === "poll") return aiJSON("For a YouTube investigation of " + c.name + ", write one engaging viewer poll based on this evidence. Return ONLY JSON: {\"q\":\"question, max 12 words\",\"a\":\"option A, max 5 words\",\"b\":\"option B, max 5 words\",\"reveal\":\"one factual line from the evidence, max 18 words\",\"narration\":\"25-35 spoken words: ask the question, tell viewers to comment A or B, then give the reveal\"}\nEVIDENCE:\n" + (evList(c) || c.name).slice(0, 8000)).then(function (j) { return j ? [mk({ type: "poll", mood: "neutral", data: j, onscreen: j.q, narration: j.narration })] : []; });
+    if (key === "countdown") return aiJSON("Pick the 3 most important findings for a YouTube countdown about " + c.name + " from this evidence. Order from #3 (least) to #1 (biggest). Each must come from the evidence; include its [S#]. Return ONLY JSON: [{\"n\":3,\"title\":\"max 6 words\",\"src\":\"S#\",\"narration\":\"20-30 spoken words starting with 'Number three'\"},{\"n\":2,...},{\"n\":1,...}]\nEVIDENCE:\n" + (evList(c) || "none").slice(0, 12000)).then(function (L) {
+      if (!Array.isArray(L) || !L.length) return []; var out = [mk({ type: "stamp", big: c.fmt === "built" ? "TOP 3" : "TOP 3 RED FLAGS", mood: c.fmt === "built" ? "good" : "bad", onscreen: "Counting down the biggest findings", narration: "Let's count down the " + (c.fmt === "built" ? "three biggest reasons to pay attention." : "three biggest red flags.") })];
+      L.slice(0, 3).forEach(function (x) { out.push(mk({ type: "count", mood: c.fmt === "built" ? "good" : "bad", data: { n: x.n, title: x.title }, src: String(x.src || "").replace(/[\[\]]/g, ""), onscreen: x.title, narration: x.narration })); }); return out; });
+    if (key === "scorecard") return Promise.all([loadFacts(c), getInsiderTrades(c), loadList(c)]).then(function (rs) { var Y = rs[0] && rs[0].years || [], y = Y[Y.length - 1] || {}, q = Y[Y.length - 2] || {};
+      var g = y.rev && q.rev ? y.rev / q.rev - 1 : null, cash = y.cfo != null && y.rev ? y.cfo / y.rev : null, debt = y.ta ? (y.ltd || 0) / y.ta : null, sold = 0, bought = 0;
+      (rs[1] || []).forEach(function (x) { x.tx.forEach(function (t) { if (!t.deriv && t.price) { if (t.code === "S") sold += t.shares * t.price; if (t.code === "P") bought += t.shares * t.price; } }); });
+      var flags = rs[2] && rs[2].filings ? rs[2].filings.filter(function (f) { var x = formFlag(f); return x && x[0] === "🔥" && new Date(f.date) > new Date(Date.now() - 3 * 365 * 864e5); }).length : 0;
+      var G = [["Growth", grade(g, [.2, .08, 0, -.1]), g == null ? "" : "Revenue " + (g >= 0 ? "+" : "") + (g * 100).toFixed(0) + "%"], ["Cash", grade(cash, [.2, .1, .02, -.05]), cash == null ? "" : (cash * 100).toFixed(0) + "¢ cash per $1 sales"], ["Debt", grade(debt == null ? null : -debt, [-.1, -.25, -.4, -.6]), debt == null ? "" : (debt * 100).toFixed(0) + "% of assets"], ["Insiders", bought > sold ? "A" : sold < 1e6 ? "B" : sold < 1e7 ? "C" : sold < 5e7 ? "D" : "F", "Sold " + fmt(sold) + " · Bought " + fmt(bought)], ["Red flags", flags === 0 ? "A" : flags === 1 ? "C" : flags === 2 ? "D" : "F", flags + " serious filing flags in 3 yrs"]];
+      return [mk({ type: "scorecard", mood: "neutral", data: { G: G }, onscreen: "THE REPORT CARD", narration: "Final report card. " + G.map(function (x) { return x[0] + ": " + x[1] + "."; }).join(" ") + " Do your own research, and tell me your grade in the comments." })]; });
+    return Promise.resolve([]);
+  }
+  var SEGPOS = { about: .1, candles: .3, ta: .32, insiders: .34, options: .36, flow: .5, earnings: .52, peers: .54, thennow: .45, poll: .62, countdown: .82, scorecard: 1 };
+  function addSegments(c, keys, say) {
+    var B = (c.board || []).filter(function (s) { return !s.seg || keys.indexOf(s.seg) < 0; }), made = {}, skipped = [];
+    return pool(keys, 2, function (k) { say("Building " + k + "…"); return buildSeg(c, k, say).then(function (sc) { sc = (sc || []).filter(function (s) { if (s._skip) { skipped.push(k + ": " + s._skip); return false; } return s.narration; }); if (!sc.length && !skipped.some(function (x) { return x.indexOf(k + ":") === 0; })) skipped.push(k + ": not enough data"); made[k] = sc; }).catch(function (e) { skipped.push(k + ": " + e.message); }); })
+      .then(function () {
+        var base = B.filter(function (s) { return !s.seg; }).length || 1;
+        keys.slice().sort(function (a, b) { return SEGPOS[b] - SEGPOS[a]; }).forEach(function (k) { if (!made[k] || !made[k].length) return; var target = SEGPOS[k] >= 1 ? B.length : Math.min(B.length, Math.round(base * SEGPOS[k])), idx = 0, seen = 0;
+          for (idx = 0; idx < B.length && seen < target; idx++) if (!B[idx].seg) seen++;
+          if (SEGPOS[k] >= 1) { var last = B.length; for (var j = B.length - 1; j >= 0; j--) if (/disclaim|not investment advice|subscribe/i.test(B[j].narration || "")) last = j; idx = last; }
+          Array.prototype.splice.apply(B, [idx, 0].concat(made[k])); });
+        c.board = retime(B); save(); return skipped; });
+  }
+  function narrationText(c) { return (c.board || []).map(function (s) { return String(s.narration || "").trim(); }).filter(Boolean).join("\n\n"); }
+
+  /* ---------- renderers for data scenes ---------- */
+  function chartBox(W, H, u, v) { return { x0: (v ? 70 : 140) * u, x1: W - (v ? 150 : 230) * u, y0: H * (v ? .2 : .2), y1: H * (v ? .6 : .7) }; }
+  function drawCandles(x, W, H, u, tl, p, c, s, col, v, withIns) {
+    var K = V.cand; if (!K) return kinetic(x, "CHART LOADING…", W, H, u, tl, col, function () { return false; }, null, 70 * u);
+    var A = s.data || {}, N = v ? 90 : 160, all = analyze(K), S = K.slice(-N), off = K.length - S.length, b = chartBox(W, H, u, v), lo = Infinity, hi = -Infinity;
+    S.forEach(function (d) { lo = Math.min(lo, d.l); hi = Math.max(hi, d.h); }); (A.sup || []).concat(A.res || []).forEach(function (L) { if (L > lo * .85 && L < hi * 1.15) { lo = Math.min(lo, L); hi = Math.max(hi, L); } }); var pad = (hi - lo) * .06; lo -= pad; hi += pad;
+    var X = function (i) { return b.x0 + (b.x1 - b.x0) * (i + .5) / S.length; }, Y = function (val) { return b.y1 - (b.y1 - b.y0) * (val - lo) / (hi - lo); }, cw = Math.max(2 * u, (b.x1 - b.x0) / S.length * .62);
+    x.fillStyle = "rgba(0,0,0,.35)"; roundRect(x, b.x0 - 30 * u, b.y0 - 90 * u, b.x1 - b.x0 + 60 * u + (v ? 130 : 200) * u, b.y1 - b.y0 + 160 * u, 20 * u); x.fill();
+    txt(x, "$" + c.ticker + " · DAILY", b.x0, b.y0 - 70 * u, 30 * u, "#d6d3d1", "left", 900);
+    for (var gi = 0; gi <= 4; gi++) { var gv = lo + (hi - lo) * gi / 4, gy = Y(gv); x.strokeStyle = "rgba(255,255,255,.07)"; x.lineWidth = 1; x.beginPath(); x.moveTo(b.x0, gy); x.lineTo(b.x1, gy); x.stroke(); txt(x, d$(gv), b.x1 + 14 * u, gy - 12 * u, 20 * u, "#a8a29e", "left", 700); }
+    var shown = Math.floor(S.length * ease(p / .4));
+    for (var i = 0; i < shown; i++) { var d = S[i], up = d.c >= d.o, cc = up ? "#22c55e" : "#ef4444"; x.strokeStyle = cc; x.fillStyle = cc; x.lineWidth = Math.max(1, 1.5 * u); x.beginPath(); x.moveTo(X(i), Y(d.h)); x.lineTo(X(i), Y(d.l)); x.stroke(); var yt = Y(Math.max(d.o, d.c)), yb = Y(Math.min(d.o, d.c)); x.fillRect(X(i) - cw / 2, yt, cw, Math.max(1.5 * u, yb - yt)); }
+    var mp = ease((p - .4) / .2); [[all.s50, "#38bdf8", "50-DAY"], [all.s200, "#f59e0b", "200-DAY"]].forEach(function (m, mi) { if (mp <= 0) return; x.strokeStyle = m[1]; x.lineWidth = 4 * u; x.beginPath(); var st = false, lastI = Math.floor(S.length * mp) - 1; for (var k = 0; k <= lastI; k++) { var mv = m[0][off + k]; if (mv == null) continue; st ? x.lineTo(X(k), Y(mv)) : x.moveTo(X(k), Y(mv)); st = true; } x.stroke(); var lv = m[0][off + lastI]; if (lv != null && mp >= 1) txt(x, m[2], X(lastI) - 10 * u, Y(lv) + (mi ? 10 : -34) * u, 20 * u, m[1], "right", 900, 5 * u); });
+    var lp = ease((p - .58) / .25);
+    if (lp > 0) {
+      [[A.sup || [], "#22c55e", "SUPPORT"], [A.res || [], "#ef4444", "RESISTANCE"]].forEach(function (g) { g[0].forEach(function (L, j) { if (L < lo || L > hi) return; var yy = Y(L); x.globalAlpha = .18; x.fillStyle = g[1]; x.fillRect(b.x0, yy - 10 * u, (b.x1 - b.x0) * lp, 20 * u); x.globalAlpha = 1; x.setLineDash([14 * u, 8 * u]); x.strokeStyle = g[1]; x.lineWidth = 3 * u; x.beginPath(); x.moveTo(b.x0, yy); x.lineTo(b.x0 + (b.x1 - b.x0) * lp, yy); x.stroke(); x.setLineDash([]); if (lp > .9) { x.fillStyle = g[1]; roundRect(x, b.x0 + 10 * u, yy - 40 * u, 250 * u, 30 * u, 6 * u); x.fill(); txt(x, g[2] + " " + d$(L), b.x0 + 20 * u, yy - 36 * u, 20 * u, "#fff", "left", 900); } }); });
+      [[A.hi, "52-WK HIGH"], [A.lo, "52-WK LOW"]].forEach(function (h) { if (!h[0] || h[0] < lo || h[0] > hi) return; var yy = Y(h[0]); x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = 2 * u; x.setLineDash([4 * u, 6 * u]); x.beginPath(); x.moveTo(b.x1 - (b.x1 - b.x0) * .3 * lp, yy); x.lineTo(b.x1, yy); x.stroke(); x.setLineDash([]); txt(x, h[1], b.x1 - 10 * u, yy - 30 * u, 18 * u, "#fff", "right", 900, 4 * u); });
+      (A.gaps || []).forEach(function (g) { for (var k = 0; k < S.length; k++) if (S[k].t >= g.t) { if (k === 0) return; x.strokeStyle = "#fde047"; x.lineWidth = 3 * u; x.strokeRect(X(k) - cw * 1.5, Y(Math.max(S[k].o, S[k - 1].c)) - 8 * u, cw * 3, Math.abs(Y(S[k].o) - Y(S[k - 1].c)) + 16 * u); txt(x, "GAP " + (g.pct > 0 ? "+" : "") + (g.pct * 100).toFixed(0) + "%", X(k), Y(Math.max(S[k].o, S[k - 1].c)) - 40 * u, 18 * u, "#fde047", "center", 900, 4 * u); return; } });
+    }
+    if (withIns && A.tr) { var ip = ease((p - .35) / .45); A.tr.forEach(function (t, j) { if (j / A.tr.length > ip) return; for (var k = 0; k < S.length; k++) if (S[k].t >= t.t) { var sell = t.code === "S", yy = sell ? Y(S[k].h) - 30 * u : Y(S[k].l) + 30 * u, r = Math.min(30, 8 + Math.sqrt(t.v / 1e5) * 3) * u; x.fillStyle = sell ? "rgba(239,68,68,.85)" : "rgba(34,197,94,.9)"; x.beginPath(); x.arc(X(k), yy, r, 0, 7); x.fill(); x.strokeStyle = "#fff"; x.lineWidth = 2 * u; x.stroke(); if (t.v > 1e6) txt(x, (sell ? "SOLD " : "BOUGHT ") + fmt(t.v), X(k), yy + (sell ? -r - 30 * u : r + 6 * u), 18 * u, "#fff", "center", 900, 4 * u); return; } });
+      var ls = b.y1 + 20 * u; x.fillStyle = "rgba(239,68,68,.9)"; x.beginPath(); x.arc(b.x0 + 12 * u, ls + 14 * u, 10 * u, 0, 7); x.fill(); txt(x, "INSIDER SALE", b.x0 + 30 * u, ls + 2 * u, 20 * u, "#fff", "left", 800); x.fillStyle = "rgba(34,197,94,.9)"; x.beginPath(); x.arc(b.x0 + 230 * u, ls + 14 * u, 10 * u, 0, 7); x.fill(); txt(x, "INSIDER BUY", b.x0 + 248 * u, ls + 2 * u, 20 * u, "#fff", "left", 800); }
+    var lastD = S[Math.max(0, shown - 1)]; if (lastD && shown) { x.fillStyle = col[0]; roundRect(x, b.x1 + 6 * u, Y(lastD.c) - 18 * u, 120 * u, 36 * u, 8 * u); x.fill(); txt(x, d$(lastD.c), b.x1 + 66 * u, Y(lastD.c) - 13 * u, 22 * u, "#fff", "center", 900); }
+  }
+  function drawTA(x, W, H, u, tl, p, c, s, col, v) {
+    var K = V.cand, D = s.data || {}; if (!K) return kinetic(x, "TECHNICALS", W, H, u, tl, col, function () { return false; }, null, 80 * u);
+    var A = analyze(K), N = v ? 90 : 160, off = K.length - N, L = v ? 60 * u : 140 * u, R = W - (v ? 60 : 140) * u, X = function (i) { return L + (R - L) * (i + .5) / N; }, k = ease(p / .5);
+    kinetic(x, "THE TECHNICALS", W, H, u, tl, col, function () { return false; }, H * .08, (v ? 58 : 60) * u);
+    // RSI panel
+    var y0 = H * (v ? .2 : .17), y1 = H * (v ? .33 : .34), Yr = function (r) { return y1 - (y1 - y0) * r / 100; };
+    x.fillStyle = "rgba(0,0,0,.4)"; x.fillRect(L, y0, R - L, y1 - y0); x.fillStyle = "rgba(239,68,68,.15)"; x.fillRect(L, Yr(100), R - L, Yr(70) - Yr(100)); x.fillStyle = "rgba(34,197,94,.15)"; x.fillRect(L, Yr(30), R - L, Yr(0) - Yr(30));
+    txt(x, "RSI " + Math.round(A.rsiNow) + (A.rsiNow > 70 ? " · OVERBOUGHT" : A.rsiNow < 30 ? " · OVERSOLD" : " · NEUTRAL"), L + 14 * u, y0 + 10 * u, 26 * u, A.rsiNow > 70 ? "#fca5a5" : A.rsiNow < 30 ? "#86efac" : "#fff", "left", 900, 5 * u);
+    x.strokeStyle = "#a78bfa"; x.lineWidth = 4 * u; x.beginPath(); for (var i = 0; i < N * k; i++) { var r = A.rsi[off + i]; if (r == null) continue; i ? x.lineTo(X(i), Yr(r)) : x.moveTo(X(i), Yr(r)); } x.stroke();
+    // MACD histogram
+    var m0 = y1 + 40 * u, m1 = m0 + (y1 - y0) * .9, mx = 0; for (i = 0; i < N; i++) mx = Math.max(mx, Math.abs(A.hist[off + i] || 0)); var mid = (m0 + m1) / 2, kk = ease((p - .25) / .4);
+    x.fillStyle = "rgba(0,0,0,.4)"; x.fillRect(L, m0, R - L, m1 - m0); txt(x, "MACD" + (A.cross ? " · CROSSED " + (A.cross.up ? "UP ▲" : "DOWN ▼") + " " + A.cross.ago + "D AGO" : ""), L + 14 * u, m0 + 10 * u, 26 * u, A.cross ? (A.cross.up ? "#86efac" : "#fca5a5") : "#fff", "left", 900, 5 * u);
+    for (i = 0; i < N * kk; i++) { var h = A.hist[off + i] || 0, hh = h / (mx || 1) * (m1 - m0) / 2 * .9; x.fillStyle = h >= 0 ? "rgba(34,197,94,.85)" : "rgba(239,68,68,.85)"; x.fillRect(X(i) - 2 * u, hh >= 0 ? mid - hh : mid, Math.max(2 * u, (R - L) / N * .6), Math.abs(hh)); }
+    // volume
+    var v0 = m1 + 40 * u, v1 = v0 + (y1 - y0) * .7, vm = 0; for (i = 0; i < N; i++) vm = Math.max(vm, K[off + i].v || 0); var vk = ease((p - .45) / .35);
+    txt(x, "VOLUME" + (A.spikes[0] ? " · SPIKE " + A.spikes[0].x.toFixed(1) + "× ON " + dshort(A.spikes[0].t).toUpperCase() : ""), L + 14 * u, v0 - 34 * u, 24 * u, "#fde047", "left", 900, 5 * u);
+    for (i = 0; i < N * vk; i++) { var vv = K[off + i].v || 0, sp = A.spikes.some(function (q) { return q.i === off + i; }); x.fillStyle = sp ? "#fde047" : "rgba(255,255,255,.35)"; var bh = vv / (vm || 1) * (v1 - v0); x.fillRect(X(i) - 2 * u, v1 - bh, Math.max(2 * u, (R - L) / N * .6), bh); }
+    if (p > .75) { var sk = back((p - .75) / .15), word = A.trend.toUpperCase(), tc = A.trend === "uptrend" ? "#22c55e" : A.trend === "downtrend" ? "#ef4444" : "#f59e0b"; x.save(); x.translate(W / 2, H * (v ? .64 : .5)); x.rotate(-.06); x.scale(sk, sk); x.font = "900 " + 70 * u + "px " + FONT; var ww = x.measureText(word).width + 60 * u; x.fillStyle = "rgba(0,0,0,.75)"; roundRect(x, -ww / 2, -55 * u, ww, 110 * u, 16 * u); x.fill(); x.strokeStyle = tc; x.lineWidth = 8 * u; x.stroke(); txt(x, word, 0, -38 * u, 70 * u, tc, "center", 900); x.restore(); }
+  }
+  function drawOptions(x, W, H, u, tl, p, c, s, col, v) {
+    var o = s.data || {}, S = o.strikes || [], n = S.length; if (!n) return;
+    kinetic(x, "WHERE TRADERS ARE BETTING", W, H, u, tl, col, function () { return false; }, H * .06, (v ? 52 : 56) * u);
+    var top = H * (v ? .16 : .17), bot = H * (v ? .5 : .56), cx = W / 2, half = (W * (v ? .38 : .3)), mx = 0; S.forEach(function (r) { mx = Math.max(mx, r.c, r.p); });
+    var rowH = (bot - top) / n, k = ease(p / .5);
+    txt(x, "◀ PUT BETS (bearish)", cx - 20 * u, top - 46 * u, 24 * u, "#fca5a5", "right", 900); txt(x, "CALL BETS (bullish) ▶", cx + 20 * u, top - 46 * u, 24 * u, "#86efac", "left", 900);
+    S.slice().reverse().forEach(function (r, i) { var y = top + i * rowH, h = Math.max(4 * u, rowH * .7), near = Math.abs(r.k - o.price) / o.price < .012;
+      x.fillStyle = "rgba(239,68,68,.85)"; x.fillRect(cx - 60 * u - half * r.p / mx * k, y, half * r.p / mx * k, h); x.fillStyle = "rgba(34,197,94,.85)"; x.fillRect(cx + 60 * u, y, half * r.c / mx * k, h);
+      txt(x, d$(r.k), cx, y + h / 2 - 11 * u, 20 * u, near ? "#fde047" : "#e7e5e4", "center", 900); });
+    var py = top + (n - 1 - S.reduce(function (a, r, i) { return Math.abs(r.k - o.price) < Math.abs(S[a].k - o.price) ? i : a; }, 0)) * rowH + rowH * .35;
+    if (p > .35) { x.strokeStyle = "#fde047"; x.lineWidth = 3 * u; x.setLineDash([10 * u, 8 * u]); x.beginPath(); x.moveTo(cx - half - 80 * u, py); x.lineTo(cx + half + 80 * u, py); x.stroke(); x.setLineDash([]); txt(x, "PRICE " + d$(o.price), cx + half + 70 * u, py - 30 * u, 22 * u, "#fde047", "right", 900, 5 * u); }
+    if (p > .55) { var st = back((p - .55) / .2), by = bot + 30 * u, items = [["PUT/CALL", o.pcOI.toFixed(2), o.pcOI > 1.2 ? "#fca5a5" : o.pcOI < .7 ? "#86efac" : "#fff"], ["EXPECTED MOVE", "±" + (o.move / o.price * 100).toFixed(0) + "%", "#fde047"], ["MAX PAIN", d$(o.maxPain), "#c4b5fd"], ["EXPIRES", new Date(o.exp + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase(), "#fff"]];
+      items.forEach(function (it, i) { var bw = (W - 200 * u) / 4, bx = 100 * u + i * bw; x.save(); x.translate(bx + bw / 2, by + 50 * u); x.scale(st, st); x.fillStyle = "rgba(0,0,0,.6)"; roundRect(x, -bw / 2 + 10 * u, -50 * u, bw - 20 * u, 100 * u, 14 * u); x.fill(); txt(x, it[0], 0, -40 * u, (v ? 18 : 20) * u, "#a8a29e", "center", 900); txt(x, it[1], 0, -12 * u, (v ? 34 : 44) * u, it[2], "center", 900); x.restore(); }); }
+    txt(x, "Open interest by strike · CBOE delayed data" + (o.asof ? " · " + String(o.asof).slice(0, 10) : ""), W / 2, H - 46 * u, 18 * u, "#78716c", "center", 700);
+  }
+  function drawAbout(x, W, H, u, tl, p, c, s, col, v) {
+    var D = s.data || {}, it = (D.items || []).slice(0, 5);
+    txt(x, (c.ticker ? "$" + c.ticker + " · " : "") + c.name.toUpperCase(), W / 2, H * .08, 30 * u, "#a8a29e", "center", 900);
+    x.font = "900 " + (v ? 58 : 64) * u + "px " + FONT; wrapText(x, (D.part === 2 ? "HOW THEY MAKE MONEY" : D.one || "").toUpperCase(), W * .85).slice(0, 2).forEach(function (l, i) { txt(x, l, W / 2, H * .13 + i * 74 * u, (v ? 58 : 64) * u, "#fff", "center", 900, 8 * u); });
+    var n = it.length || 1, cols = v ? 1 : Math.min(n, 5), cw = v ? W * .8 : (W - 200 * u) / cols, ch = v ? 150 * u : 300 * u;
+    it.forEach(function (q, i) { var k = back((tl - .4 - i * .35) / .4); if (k <= 0) return; var cx = v ? W / 2 : 100 * u + cw * (i + .5), cy = v ? H * .3 + i * 170 * u : H * .5; x.save(); x.translate(cx, cy); x.scale(k, k);
+      x.fillStyle = "rgba(255,255,255,.1)"; x.strokeStyle = "rgba(255,255,255,.25)"; x.lineWidth = 2 * u; roundRect(x, -cw / 2 + 14 * u, -ch / 2, cw - 28 * u, ch, 22 * u); x.fill(); x.stroke();
+      if (v) { txt(x, q.emoji || "•", -cw / 2 + 50 * u, -40 * u, 70 * u, "#fff", "left", 400); txt(x, String(q.name || "").toUpperCase(), -cw / 2 + 150 * u, -28 * u, 34 * u, "#fff", "left", 900); if (q.share) txt(x, q.share, cw / 2 - 40 * u, -28 * u, 40 * u, col[0], "right", 900); }
+      else { txt(x, q.emoji || "•", 0, -ch / 2 + 30 * u, 90 * u, "#fff", "center", 400); x.font = "900 " + 30 * u + "px " + FONT; wrapText(x, String(q.name || "").toUpperCase(), cw - 60 * u).slice(0, 2).forEach(function (l, j) { txt(x, l, 0, 10 * u + j * 36 * u, 30 * u, "#fff", "center", 900); }); if (q.share) txt(x, q.share, 0, ch / 2 - 70 * u, 46 * u, col[0], "center", 900); }
+      x.restore(); });
+    if (D.part === 2 && p > .5) { var k2 = back((p - .5) / .2); x.save(); x.translate(W / 2, H * (v ? .66 : .72)); x.scale(k2, k2); txt(x, "WHO PAYS: " + String(D.cust || "").toUpperCase(), 0, 0, (v ? 30 : 34) * u, "#fde047", "center", 900, 6 * u); if (D.rev) txt(x, fmt(D.rev) + " A YEAR IN REVENUE", 0, 50 * u, 40 * u, "#fff", "center", 900, 6 * u); x.restore(); }
+  }
+  function drawFlow(x, W, H, u, tl, p, c, s, col, v) {
+    var D = s.data || {}; if (!D.rev) return; var parts = [["Making the product", D.cogs, "#64748b"], ["Research", D.rd, "#8b5cf6"], ["Sales & overhead", D.sga, "#f59e0b"], ["Other costs, interest & tax", D.other, "#78716c"], [D.ni >= 0 ? "PROFIT" : "LOSS", Math.abs(D.ni), D.ni >= 0 ? "#22c55e" : "#ef4444"]].filter(function (q) { return q[1] > 0; });
+    kinetic(x, "WHERE EVERY $100 GOES", W, H, u, tl, col, function () { return false; }, H * .07, (v ? 56 : 62) * u);
+    var x0 = (v ? 70 : 160) * u, x1 = W * (v ? .5 : .55), top = H * .2, hgt = H * (v ? .4 : .5), tot = parts.reduce(function (a, q) { return a + q[1]; }, 0), k = ease(p / .7);
+    x.fillStyle = "#e7e5e4"; x.fillRect(x0, top, 40 * u, hgt); x.save(); x.translate(x0 - 20 * u, top + hgt / 2); x.rotate(-Math.PI / 2); txt(x, "REVENUE " + fmt(D.rev) + " (" + D.y + ")", 0, -20 * u, 26 * u, "#fff", "center", 900); x.restore();
+    var yL = top, yR = top - 10 * u, gap = 26 * u, hR = hgt - gap * (parts.length - 1);
+    parts.forEach(function (q, i) { var h = hgt * q[1] / tot, h2 = hR * q[1] / tot, kk = ease((k * parts.length) - i); if (kk > 0) { var xe = x0 + 40 * u + (x1 - x0 - 40 * u) * kk; x.globalAlpha = .75; x.fillStyle = q[2]; x.beginPath(); x.moveTo(x0 + 40 * u, yL); x.bezierCurveTo((x0 + x1) / 2, yL, (x0 + x1) / 2, yR, xe, yR); x.lineTo(xe, yR + h2); x.bezierCurveTo((x0 + x1) / 2, yR + h2, (x0 + x1) / 2, yL + h, x0 + 40 * u, yL + h); x.closePath(); x.fill(); x.globalAlpha = 1;
+        if (kk >= 1) { x.fillStyle = q[2]; x.fillRect(x1, yR, 30 * u, h2); var lab = "$" + Math.round(q[1] / D.rev * 100) + "  " + q[0].toUpperCase(); txt(x, lab, x1 + 50 * u, yR + h2 / 2 - 22 * u, (q[0] === "PROFIT" || q[0] === "LOSS" ? 44 : 32) * u, q[0] === "PROFIT" ? "#86efac" : q[0] === "LOSS" ? "#fca5a5" : "#fff", "left", 900, 6 * u); } }
+      yL += h; yR += h2 + gap; });
+  }
+  function drawEarnings(x, W, H, u, tl, p, c, s, col, v) {
+    var Q = (s.data || {}).q || []; if (!Q.length) return; kinetic(x, "BEAT OR MISS?", W, H, u, tl, col, function () { return false; }, H * .07, (v ? 60 : 66) * u);
+    var L = (v ? 60 : 160) * u, R = W - L, base = H * (v ? .42 : .46), mh = H * (v ? .16 : .2), mx = 0; Q.forEach(function (q) { mx = Math.max(mx, Math.abs(q.sp || 0)); }); mx = Math.max(mx, 5);
+    x.strokeStyle = "rgba(255,255,255,.4)"; x.lineWidth = 3 * u; x.beginPath(); x.moveTo(L, base); x.lineTo(R, base); x.stroke(); txt(x, "ESTIMATE", L, base + 8 * u, 18 * u, "#a8a29e", "left", 800);
+    Q.forEach(function (q, i) { var k = back((tl - .3 - i * .25) / .35); if (k <= 0) return; var bw = (R - L) / Q.length, bx = L + bw * i + bw * .2, hh = Math.abs(q.sp || 0) / mx * mh * Math.min(1, k), beat = q.rep >= q.est;
+      x.fillStyle = beat ? "#22c55e" : "#ef4444"; roundRect(x, bx, beat ? base - hh : base, bw * .6, Math.max(6 * u, hh), 8 * u); x.fill();
+      txt(x, (q.sp >= 0 ? "+" : "") + (q.sp || 0).toFixed(0) + "%", bx + bw * .3, beat ? base - hh - 44 * u : base + hh + 10 * u, (v ? 24 : 30) * u, beat ? "#86efac" : "#fca5a5", "center", 900, 5 * u);
+      txt(x, beat ? "BEAT" : "MISS", bx + bw * .3, beat ? base + 14 * u : base - 36 * u, (v ? 16 : 20) * u, "#fff", "center", 900);
+      txt(x, String(q.d).slice(2, 7).replace("-", "/"), bx + bw * .3, base + mh + 50 * u, (v ? 16 : 20) * u, "#a8a29e", "center", 800); });
+  }
+  function drawPeers(x, W, H, u, tl, p, c, s, col, v) {
+    var A = (s.data || {}).all || []; if (!A.length) return; var M = [["REVENUE GROWTH", "g"], ["PROFIT MARGIN", "m"], ["DEBT / ASSETS (lower is better)", "d"]], mi = Math.min(2, Math.floor(p * 3)), m = M[mi], lp = (p * 3) % 1;
+    kinetic(x, "VS. THE COMPETITION", W, H, u, tl, col, function () { return false; }, H * .07, (v ? 56 : 62) * u);
+    txt(x, m[0], W / 2, H * .2, 40 * u, "#fde047", "center", 900, 6 * u);
+    var vals = A.map(function (a) { return a[m[1]]; }), mx = Math.max.apply(null, vals.map(function (q) { return Math.abs(q || 0); })) || 1, L = W * (v ? .3 : .28), R = W * .88, top = H * .3, rh = H * (v ? .08 : .1), k = ease(lp / .5);
+    A.slice().sort(function (a, b) { return (b[m[1]] || -9) - (a[m[1]] || -9); }).forEach(function (a, i) { var y = top + i * rh * 1.25, val = a[m[1]] || 0, w = (R - L) * Math.abs(val) / mx * k;
+      txt(x, "$" + a.ticker, L - 20 * u, y + rh / 2 - 22 * u, (v ? 34 : 40) * u, a.me ? col[0] : "#fff", "right", 900, 5 * u);
+      x.fillStyle = a.me ? col[0] : "rgba(255,255,255,.35)"; roundRect(x, L, y, Math.max(8 * u, w), rh, 12 * u); x.fill(); txt(x, (val * 100).toFixed(0) + "%", L + Math.max(8 * u, w) + 16 * u, y + rh / 2 - 20 * u, 36 * u, "#fff", "left", 900, 5 * u); });
+  }
+  function drawCount(x, W, H, u, tl, p, c, s, col, v) {
+    var D = s.data || {}, k = back(tl / .45), sz = (v ? 360 : 420) * u; x.save(); x.translate(W / 2, H * (v ? .3 : .36)); x.scale(Math.min(1.3, 2.4 - 1.4 * Math.min(1, k)), Math.min(1.3, 2.4 - 1.4 * Math.min(1, k))); x.rotate((1 - Math.min(1, k)) * .3); x.globalAlpha = Math.min(1, tl * 3);
+    x.shadowColor = col[0]; x.shadowBlur = 90 * u; txt(x, "#" + D.n, 0, -sz / 2, sz, col[0], "center", 900, 16 * u); x.shadowBlur = 0; x.restore(); x.globalAlpha = 1;
+    if (tl > .6) kinetic(x, D.title || s.onscreen, W, H, u, tl - .6, col, function () { return false; }, H * (v ? .5 : .62), (v ? 62 : 66) * u);
+    var e = evFor(c, s.src); if (e && p > .5) { x.font = "500 " + 30 * u + "px Georgia,serif"; var L = wrapText(x, "“" + e.text.slice(0, 160) + (e.text.length > 160 ? "…" : "") + "”", W * .7).slice(0, 2); x.globalAlpha = ease((p - .5) / .2); L.forEach(function (l, i) { txt(x, l, W / 2, H * (v ? .62 : .72) + i * 40 * u, 30 * u, "#e7e5e4", "center", 500, 6 * u); }); x.globalAlpha = 1; }
+  }
+  function drawPoll(x, W, H, u, tl, p, c, s, col, v) {
+    var D = s.data || {}; txt(x, "🗳️ YOU DECIDE", W / 2, H * .1, 40 * u, "#fde047", "center", 900, 6 * u);
+    x.font = "900 " + (v ? 64 : 72) * u + "px " + FONT; wrapText(x, String(D.q || "").toUpperCase(), W * .85).slice(0, 3).forEach(function (l, i) { var k = back((tl - i * .15) / .4); x.save(); x.translate(W / 2, H * .2 + i * 84 * u); x.scale(Math.max(0, k), Math.max(0, k)); txt(x, l, 0, 0, (v ? 64 : 72) * u, "#fff", "center", 900, 9 * u); x.restore(); });
+    var rv = p > .62; [["A", D.a, "#38bdf8"], ["B", D.b, "#f472b6"]].forEach(function (o, i) { var k = back((tl - .8 - i * .2) / .35); if (k <= 0) return; var bw = v ? W * .8 : W * .36, bh = 130 * u, bx = v ? W / 2 : W / 2 + (i ? 1 : -1) * (bw / 2 + 30 * u), by = H * (v ? .44 + i * .11 : .52); x.save(); x.translate(bx, by); x.scale(k, k); x.globalAlpha = rv ? .5 : 1;
+      x.fillStyle = o[2]; roundRect(x, -bw / 2, -bh / 2, bw, bh, 26 * u); x.fill(); txt(x, o[0], -bw / 2 + 50 * u, -40 * u, 70 * u, "#0c0a09", "left", 900); txt(x, String(o[1] || "").toUpperCase(), 30 * u, -24 * u, (v ? 38 : 44) * u, "#0c0a09", "center", 900); x.restore(); x.globalAlpha = 1; });
+    if (!rv && p > .3) { var left = Math.max(0, Math.ceil((.62 - p) * s._dur)); txt(x, "COMMENT A OR B  ·  " + left, W / 2, H * (v ? .64 : .64), 34 * u, "#fde047", "center", 900, 6 * u); }
+    if (rv) { var k3 = back((p - .62) / .2); x.save(); x.translate(W / 2, H * (v ? .62 : .6)); x.scale(k3, k3); x.fillStyle = "rgba(0,0,0,.8)"; x.font = "900 " + 40 * u + "px " + FONT; var L2 = wrapText(x, "THE DATA SAYS: " + String(D.reveal || "").toUpperCase(), W * .8).slice(0, 3); roundRect(x, -W * .43, -20 * u, W * .86, L2.length * 50 * u + 40 * u, 18 * u); x.fill(); L2.forEach(function (l, i) { txt(x, l, 0, i * 50 * u, 40 * u, i ? "#fff" : "#fde047", "center", 900); }); x.restore(); }
+  }
+  function drawScorecard(x, W, H, u, tl, p, c, s, col, v) {
+    var G = (s.data || {}).G || []; x.fillStyle = "#f5f5f4"; var cw = v ? W * .88 : W * .62, ch = H * (v ? .58 : .66), cx = (W - cw) / 2, cy = H * (v ? .1 : .07); x.save(); x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 50 * u; roundRect(x, cx, cy, cw, ch, 16 * u); x.fill(); x.restore();
+    txt(x, "REPORT CARD", W / 2, cy + 30 * u, (v ? 54 : 56) * u, "#1c1917", "center", 900); txt(x, (c.ticker ? "$" + c.ticker + " · " : "") + c.name, W / 2, cy + 96 * u, 26 * u, "#78716c", "center", 800);
+    var rh = (ch - 170 * u) / G.length, gc = { A: "#16a34a", B: "#65a30d", C: "#d97706", D: "#ea580c", F: "#dc2626", "?": "#78716c" };
+    G.forEach(function (g, i) { var y = cy + 150 * u + i * rh, k = (p * (G.length + 1)) - i - .5; x.strokeStyle = "rgba(0,0,0,.1)"; x.lineWidth = 2 * u; x.beginPath(); x.moveTo(cx + 40 * u, y + rh - 4 * u); x.lineTo(cx + cw - 40 * u, y + rh - 4 * u); x.stroke();
+      txt(x, g[0].toUpperCase(), cx + 50 * u, y + rh / 2 - 34 * u, (v ? 38 : 42) * u, "#1c1917", "left", 900); txt(x, g[2] || "", cx + 50 * u, y + rh / 2 + 14 * u, (v ? 20 : 22) * u, "#78716c", "left", 700);
+      if (k > 0) { var sk = back(Math.min(1, k / .6)), sc = 2.5 - 1.5 * Math.min(1, sk); x.save(); x.translate(cx + cw - 110 * u, y + rh / 2); x.rotate(-.12); x.scale(sc, sc); x.globalAlpha = Math.min(1, k * 2); x.strokeStyle = gc[g[1]]; x.lineWidth = 6 * u; x.beginPath(); x.arc(0, 0, 52 * u, 0, 7); x.stroke(); txt(x, g[1], 0, -44 * u, 84 * u, gc[g[1]], "center", 900); x.restore(); x.globalAlpha = 1; } });
+  }
+  function drawThenNow(x, W, H, u, tl, p, c, s, col, v) {
+    var D = s.data || {}, k1 = ease(tl / .5), k2 = ease((p - .45) / .25), half = v ? W : W / 2;
+    x.save(); x.translate(v ? 0 : -(1 - k1) * W * .5, 0); x.fillStyle = "#f5f5f4"; var px = v ? 60 * u : 70 * u, py = v ? H * .12 : H * .2, pw = half - px * 2, ph = v ? H * .32 : H * .52; roundRect(x, px, py, pw, ph, 12 * u); x.fill();
+    txt(x, "THEN · " + (D.then || ""), px + 30 * u, py + 24 * u, 30 * u, "#78716c", "left", 900); txt(x, "WHAT THEY SAID", px + 30 * u, py + 64 * u, 40 * u, "#1c1917", "left", 900);
+    x.font = "500 " + 32 * u + "px Georgia,serif"; wrapText(x, "“" + (D.quote || "") + "”", pw - 60 * u).slice(0, v ? 5 : 7).forEach(function (l, i) { txt(x, l, px + 30 * u, py + 130 * u + i * 44 * u, 32 * u, "#1c1917", "left", 500); });
+    txt(x, "SOURCE: " + (D.src || "").toUpperCase(), px + 30 * u, py + ph - 40 * u, 18 * u, "#a8a29e", "left", 800); x.restore();
+    if (k2 > 0) { var nx = v ? 60 * u : half + 70 * u, ny = v ? H * .48 : H * .2, nw = half - (v ? 120 : 140) * u, vc = D.verdict === "delivered" ? "#22c55e" : D.verdict === "missed" ? "#ef4444" : "#f59e0b"; x.save(); x.globalAlpha = k2; x.translate(0, (1 - k2) * 60 * u);
+      x.fillStyle = "rgba(0,0,0,.65)"; x.strokeStyle = vc; x.lineWidth = 5 * u; roundRect(x, nx, ny, nw, ph, 12 * u); x.fill(); x.stroke(); txt(x, "NOW", nx + 30 * u, ny + 24 * u, 30 * u, vc, "left", 900); txt(x, "WHAT HAPPENED", nx + 30 * u, ny + 64 * u, 40 * u, "#fff", "left", 900);
+      x.font = "900 " + 46 * u + "px " + FONT; wrapText(x, String(D.now || "").toUpperCase(), nw - 60 * u).slice(0, 4).forEach(function (l, i) { txt(x, l, nx + 30 * u, ny + 140 * u + i * 56 * u, 46 * u, "#fff", "left", 900); }); x.restore(); x.globalAlpha = 1;
+      if (p > .75) { var sk = back((p - .75) / .15), w = (D.verdict || "mixed").toUpperCase(); x.save(); x.translate(W / 2, v ? H * .86 : H * .84); x.rotate(-.1); x.scale(sk, sk); x.strokeStyle = vc; x.lineWidth = 10 * u; x.font = "900 " + 80 * u + "px " + FONT; var ww = x.measureText(w).width + 60 * u; roundRect(x, -ww / 2, -55 * u, ww, 110 * u, 14 * u); x.stroke(); txt(x, w, 0, -40 * u, 80 * u, vc, "center", 900); x.restore(); } }
+  }
+
   function pMake(el) {
     if (needCase(el)) return; var c = C(), B = c.board || []; c.vopt = c.vopt || { vertical: false, from: 1, to: B.length, title: "", pos: "" };
     var o = c.vopt; if (!o.to || o.to > B.length) o.to = B.length; if (o.music == null) o.music = true; if (!o.musicMood) o.musicMood = c.fmt === "built" ? "upbeat" : "tense"; if (o.photos == null) o.photos = true;
@@ -792,8 +1072,10 @@
       '<h3>4️⃣ Which scenes</h3><div class="ff-row"><span>From scene</span><input type="number" id="vFrom" min="1" max="' + B.length + '" value="' + o.from + '" style="width:90px"><span>to</span><input type="number" id="vTo" min="1" max="' + B.length + '" value="' + o.to + '" style="width:90px"><span class="ff-sub" style="margin:0">of ' + B.length + ' (all = full video; ~6–9 scenes = a Short)</span></div>' +
       '<h3>5️⃣ Title on the intro</h3><input type="text" id="vTitle" placeholder="' + esc(c.name) + '" value="' + esc(o.title) + '">' +
       '<h3>6️⃣ Your position (shown at the end)</h3><input type="text" id="vPos" placeholder="We hold no position in this stock." value="' + esc(o.pos) + '">' +
-      '<div class="ff-row" style="margin-top:14px"><button class="ff-btn" id="vPrev">▶ Preview</button><button class="ff-btn ghost" id="vStop">⏹ Stop</button><button class="ff-btn red" id="vExp">⬇ Export video</button></div><div class="ff-sub" id="vMsg" style="margin-top:8px"></div>' +
-      '</div><div><canvas id="vCan" style="width:100%;border-radius:14px;background:#000;display:block"></canvas><p class="ff-sub" style="margin-top:8px">💡 Want even more variety? In 🎞️ Storyboard, click 🎬 Build again: new storyboards use stamps, giant numbers, price charts, timelines and evidence boards.</p></div></div></div>' +
+      '<div class="ff-row" style="margin-top:14px"><button class="ff-btn red" id="vExp">⬇ Export video</button><button class="ff-btn ghost" id="vStop">⏹ Stop</button><button class="ff-btn ghost" id="vCopyVO">📋 Copy voiceover text</button></div><p class="ff-sub" style="margin:6px 0 0">Use the player under the video to watch, pause, drag and skip. Export always records the whole thing from the start.</p><div class="ff-sub" id="vMsg" style="margin-top:8px"></div>' +
+      '</div><div><canvas id="vCan" style="width:100%;border-radius:14px;background:#000;display:block;cursor:pointer" title="Click to play or pause"></canvas>' +
+      '<div class="ff-player"><button class="ff-btn sm" id="vStart" title="Back to start">⏮</button><button class="ff-btn sm" id="vBack" title="Back 5 seconds">⏪ 5s</button><button class="ff-btn red sm" id="vPlay" style="min-width:96px">▶ Play</button><button class="ff-btn sm" id="vFwd" title="Forward 5 seconds">5s ⏩</button><input type="range" id="vScrub" min="0" max="10" step="0.05" value="0" style="flex:1;min-width:160px;accent-color:#e11d48"><span id="vTime" class="ff-sub" style="margin:0;font-variant-numeric:tabular-nums;min-width:90px;text-align:right">0:00 / 0:00</span><select id="vSpeed" style="width:auto;padding:5px 8px"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>' +
+      '<div class="ff-chips" style="margin-top:8px">' + B.map(function (s2, i) { return '<button data-jump="' + i + '" title="' + esc((s2.narration || "").slice(0, 80)) + '">' + (i + 1) + ' ' + (ICON[s2.type] || "🎬") + '</button>'; }).join("") + '</div><p class="ff-sub" style="margin-top:8px">💡 Want even more variety? In 🎞️ Storyboard, click 🎬 Build again: new storyboards use stamps, giant numbers, price charts, timelines and evidence boards.</p></div></div></div>' +
       '<div class="ff-card"><h2>🖼️ Scenes</h2><p class="ff-sub">Change a scene\'s style with the menu. Want your own picture or clip on a scene (a filing screenshot, an AI clip)? Click <b>+ picture/clip</b>. Pictures stay until you refresh the page.</p>' +
       B.map(function (s, i) { return '<div class="ff-scene"><div><div class="t">#' + (i + 1) + ' · ' + esc(s.t || "") + '</div><div class="ty">' + (V.media[i] ? "🖼️" : (ICON[s.type] || "🎬")) + '</div></div><div><b>🎙️ ' + esc(s.narration || "") + '</b><p class="ff-sub" style="margin:4px 0 6px">👁️ ' + esc(s.onscreen || "") + (s.big ? ' · 💥 ' + esc(s.big) : '') + '</p><div class="ff-row"><select data-st="' + i + '" style="width:auto;padding:6px 10px">' + [["text", "🔤 Big text"], ["filing", "📄 Filing page"], ["stat", "💥 Giant number"], ["stamp", "🚩 Stamp"], ["chart", "📊 Score gauges"], ["price", "📈 Stock chart"], ["timeline", "🗓️ Timeline"], ["board", "🕵️ Evidence board"], ["broll", "🎥 Photo/clip"]].map(function (t) { return '<option value="' + t[0] + '"' + ((s.type === t[0] || (t[0] === "board" && s.type === "map")) ? " selected" : "") + '>' + t[1] + '</option>'; }).join("") + '</select><label class="ff-btn ghost sm" style="cursor:pointer">' + (V.media[i] ? "✅ " + esc(V.media[i].name) + " (change)" : "+ picture/clip") + '<input type="file" data-vm="' + i + '" accept="image/*,video/*" style="display:none"></label></div></div></div>'; }).join("") + '</div>';
     var can = $("#vCan"), W = o.vertical ? 1080 : 1920, H = o.vertical ? 1920 : 1080; can.width = W; can.height = H; if (o.vertical) can.style.maxWidth = "380px";
@@ -805,42 +1087,52 @@
     $$("[data-vz]").forEach(function (b) { b.onclick = function () { if (V.running) return; o.vertical = b.getAttribute("data-vz") === "1"; V.auto = {}; save(); paint(); }; });
     $$("[data-mu]").forEach(function (b) { b.onclick = function () { var m = b.getAttribute("data-mu"); o.music = m !== "off"; if (m !== "off") o.musicMood = m; save(); paint(); }; });
     $("#vPh").onchange = function () { o.photos = this.checked; save(); };
+    $("#vCopyVO").onclick = function () { var t = narrationText(c); if (!t) return toast("Build the storyboard first."); navigator.clipboard && navigator.clipboard.writeText(t); toast("Copied the voiceover text"); };
     $$("[data-st]").forEach(function (sel) { sel.onchange = function () { B[+sel.getAttribute("data-st")].type = sel.value; save(); P = plan(c, o, audDur); drawFrame(x, W, H, c, P, P.scenes.filter(function (q) { return q.i === +sel.getAttribute("data-st"); }).map(function (q) { return q.start + q.dur * .7; })[0] || 1.6, o); }; });
     $("#vAud").onchange = function () { var f = this.files[0]; if (!f) return; var a = new Audio(URL.createObjectURL(f)); a.preload = "auto"; a.onloadedmetadata = function () { V.audio = a; V.audioName = f.name; V.src = null; audDur = a.duration; P = plan(c, o, audDur); $("#vAudN").textContent = "✅ " + f.name + " (" + Math.round(a.duration) + " sec)"; msg(); }; };
     $$("[data-vm]").forEach(function (inp) { inp.onchange = function () { var f = inp.files[0]; if (!f) return; var i = +inp.getAttribute("data-vm"), url = URL.createObjectURL(f), vid = /^video/.test(f.type), m = vid ? document.createElement("video") : new Image(); if (vid) { m.muted = true; m.loop = true; m.playsInline = true; } m.src = url; V.media[i] = { el: m, name: f.name, vid: vid }; toast("Added to scene " + (i + 1)); setTimeout(paint, 300); }; });
-    function run(record) {
-      if (!B.length) return toast("Build the storyboard first."); if (V.running) return; upd(); audDur = V.audio ? V.audio.duration : 0; P = plan(c, o, audDur);
-      V.running = true; msg("Getting things ready…");
-      prepAssets(c, P, o, function (t) { msg(t); }).then(function () {
-        if (!V.running) return;
-        if (V.noPhotos && /PHOTO_KEY/.test(V.noPhotos)) $("#vPhNote").innerHTML = "⚠️ Photos need a free Pixabay key added to the site. Steps are in 🎓 Start Here → step 6.";
-        var ac = audioGraph(); ac.resume(); var a = V.audio, rec = null, chunks = [], sound = [];
-        if (a) { a.pause(); a.currentTime = P.aStart; if (!V.src) { try { V.src = ac.createMediaElementSource(a); V.src.connect(V.master); } catch (e) {} } }
-        var t0 = performance.now(), at0 = ac.currentTime + .05; if (o.music) sound = scheduleSound(ac, P, o, at0);
-        V.stopSound = function () { sound.forEach(function (n) { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} }); try { sound[0] && sound[0].disconnect(); } catch (e) {} };
-        if (record) {
-          var stream = can.captureStream(30); try { stream.addTrack(V.dest.stream.getAudioTracks()[0]); } catch (e) {}
-          var types = ["video/mp4;codecs=avc1,mp4a", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"], mt = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
-          if (!mt) { V.running = false; V.stopSound(); return toast("This browser can't record video. Use Google Chrome or Microsoft Edge."); }
-          rec = new MediaRecorder(stream, { mimeType: mt, videoBitsPerSecond: 10000000 }); rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
-          rec.onstop = function () { var ext = /mp4/.test(mt) ? "mp4" : "webm", blob = new Blob(chunks, { type: mt.split(";")[0] }), aa = document.createElement("a"); aa.href = URL.createObjectURL(blob); aa.download = (c.ticker || "case") + (o.vertical ? "-short" : "") + "-video." + ext; document.body.appendChild(aa); aa.click(); aa.remove(); msg("✅ Done! <b>" + aa.download + "</b> is in your Downloads folder (" + Math.round(blob.size / 1e6) + " MB). Upload it at <a href='https://studio.youtube.com' target='_blank' rel='noopener'>studio.youtube.com</a>." + (V.auto && Object.keys(V.auto).length ? "<br>Photo credits: " + esc(Object.keys(V.auto).map(function (k) { return V.auto[k].by; }).filter(function (b, i, A) { return b && A.indexOf(b) === i; }).join(", ")) + " (put this in your description)." : "")); };
-          rec.start(1000);
-        }
-        var audioStarted = false;
-        (function tick() {
-          if (!V.running) return; var T = (performance.now() - t0) / 1000;
-          if (a && !audioStarted && T >= P.intro) { audioStarted = true; a.play(); }
-          if (a && audioStarted && a.currentTime - P.aStart > P.aLen + .2) a.pause();
-          drawFrame(x, W, H, c, P, T, o);
-          if (record) msg("🔴 Recording… " + Math.floor(T) + " / " + Math.round(P.total) + " sec. <b>Keep this tab open and on screen.</b>");
-          if (T >= P.total) { V.running = false; if (a) a.pause(); V.stopSound(); if (rec) rec.stop(); else msg(); return; }
-          V.timer = setTimeout(tick, 1000 / 30);
-        })();
-      });
+    /* ---- player: play/pause, scrub, ±5s, speed, scene jumps; export always renders from 0 at 1× ---- */
+    var PL = V.pl = { T: 0, playing: false, speed: 1, rec: null };
+    function stopAll() { PL.playing = false; clearTimeout(V.timer); if (V.audio) V.audio.pause(); V.stopSound && V.stopSound(); V.stopSound = null; setBtn(); }
+    function setBtn() { var b = $("#vPlay"); if (b) b.innerHTML = PL.playing ? "⏸ Pause" : "▶ Play"; }
+    function fmtT(t) { t = Math.max(0, t); return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); }
+    function show(T) { PL.T = Math.max(0, Math.min(P.total, T)); drawFrame(x, W, H, c, P, PL.T, o); var sc = $("#vScrub"); if (sc && !PL.dragging) sc.value = PL.T; var tl = $("#vTime"); if (tl) tl.textContent = fmtT(PL.T) + " / " + fmtT(P.total); $$("[data-jump]").forEach(function (j) { var q = P.scenes[+j.getAttribute("data-jump")]; j.classList.toggle("on", !!q && PL.T >= q.start && PL.T < q.start + q.dur); }); }
+    function syncAudio() { var a = V.audio; if (!a) return; var off = PL.T - P.intro; if (PL.playing && off >= 0 && off <= P.aLen) { a.playbackRate = PL.speed; try { a.currentTime = P.aStart + off; } catch (e) {} a.play(); } else a.pause(); }
+    function startMusic() { V.stopSound && V.stopSound(); V.stopSound = null; if (!o.music || PL.speed !== 1) return; var ac = audioGraph(); ac.resume(); var nodes = scheduleSound(ac, P, o, ac.currentTime + .05 - PL.T, PL.T); V.stopSound = function () { nodes.forEach(function (n) { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} }); try { nodes[0] && nodes[0].disconnect(); } catch (e) {} }; }
+    function hookVoice() { var a = V.audio; if (a && !V.src) { try { var ac = audioGraph(); V.src = ac.createMediaElementSource(a); V.src.connect(V.master); } catch (e) {} } }
+    function loop(last) {
+      if (!PL.playing) return; var now = performance.now(), dt = (now - last) / 1000 * PL.speed;
+      PL.T += dt; var a = V.audio, off = PL.T - P.intro;
+      if (a && PL.speed === 1 && !a.paused && off > .3 && off < P.aLen - .3) PL.T = P.intro + (a.currentTime - P.aStart); // follow the voice exactly
+      if (a && a.paused && off >= 0 && off < P.aLen - .2) syncAudio(); if (a && !a.paused && off > P.aLen) a.pause();
+      show(PL.T);
+      if (PL.rec) $("#vMsg").innerHTML = "🔴 Recording… " + Math.floor(PL.T) + " / " + Math.round(P.total) + " sec. <b>Keep this tab open and on screen.</b>";
+      if (PL.T >= P.total) { stopAll(); if (PL.rec) { var r = PL.rec; PL.rec = null; r.stop(); } return; }
+      V.timer = setTimeout(function () { loop(now); }, 1000 / 30);
     }
-    $("#vPrev").onclick = function () { run(false); };
-    $("#vExp").onclick = function () { run(true); };
-    $("#vStop").onclick = function () { if (!V.running) return; V.running = false; clearTimeout(V.timer); if (V.audio) V.audio.pause(); V.stopSound && V.stopSound(); msg("Stopped."); };
+    function play() { if (!B.length) return toast("Build the storyboard first."); if (PL.playing) return; upd(); audDur = V.audio ? V.audio.duration : 0; var keepT = PL.T; P = plan(c, o, audDur); if (keepT >= P.total - .1) keepT = 0; PL.T = keepT;
+      if (!V.assetsReady) { $("#vMsg").textContent = "Getting things ready…"; } prepAssets(c, P, o, function (t) { $("#vMsg").textContent = t; }).then(function () { V.assetsReady = true; msg(); hookVoice(); audioGraph().resume(); PL.playing = true; setBtn(); syncAudio(); startMusic(); loop(performance.now()); }); }
+    function seek(T) { show(T); if (PL.playing) { syncAudio(); startMusic(); } }
+    $("#vPlay").onclick = function () { if (PL.rec) return; if (PL.playing) stopAll(); else play(); };
+    $("#vBack").onclick = function () { if (!PL.rec) seek(PL.T - 5); }; $("#vFwd").onclick = function () { if (!PL.rec) seek(PL.T + 5); };
+    $("#vStart").onclick = function () { if (!PL.rec) seek(0); };
+    $("#vSpeed").onchange = function () { PL.speed = +this.value; if (V.audio) V.audio.playbackRate = PL.speed; if (PL.playing) { syncAudio(); startMusic(); } if (PL.speed !== 1 && o.music) toast("Music is muted while previewing at " + PL.speed + "×"); };
+    var sc = $("#vScrub"); sc.max = P.total; sc.oninput = function () { if (PL.rec) return; PL.dragging = true; show(+sc.value); }; sc.onchange = function () { PL.dragging = false; if (!PL.rec) seek(+sc.value); };
+    $$("[data-jump]").forEach(function (j) { j.onclick = function () { if (PL.rec) return; var q = P.scenes[+j.getAttribute("data-jump")]; if (q) seek(q.start + .01); }; });
+    can.onclick = function () { $("#vPlay").click(); };
+    $("#vExp").onclick = function () {
+      if (!B.length) return toast("Build the storyboard first."); if (PL.rec) return; stopAll(); upd(); audDur = V.audio ? V.audio.duration : 0; P = plan(c, o, audDur); sc.max = P.total; PL.T = 0; PL.speed = 1; $("#vSpeed").value = "1";
+      $("#vMsg").textContent = "Getting things ready…";
+      prepAssets(c, P, o, function (t) { $("#vMsg").textContent = t; }).then(function () { V.assetsReady = true; hookVoice(); var ac = audioGraph(); ac.resume();
+        var stream = can.captureStream(30); try { stream.addTrack(V.dest.stream.getAudioTracks()[0]); } catch (e) {}
+        var types = ["video/mp4;codecs=avc1,mp4a", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"], mt = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
+        if (!mt) return toast("This browser can't record video. Use Google Chrome or Microsoft Edge.");
+        var chunks = [], rec = new MediaRecorder(stream, { mimeType: mt, videoBitsPerSecond: 10000000 }); rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = function () { var ext = /mp4/.test(mt) ? "mp4" : "webm", blob = new Blob(chunks, { type: mt.split(";")[0] }), aa = document.createElement("a"); aa.href = URL.createObjectURL(blob); aa.download = (c.ticker || "case") + (o.vertical ? "-short" : "") + "-video." + ext; document.body.appendChild(aa); aa.click(); aa.remove(); $("#vMsg").innerHTML = "✅ Done! <b>" + aa.download + "</b> is in your Downloads folder (" + Math.round(blob.size / 1e6) + " MB). Upload it at <a href='https://studio.youtube.com' target='_blank' rel='noopener'>studio.youtube.com</a>." + (V.auto && Object.keys(V.auto).length ? "<br>Photo credits: " + esc(Object.keys(V.auto).map(function (k) { return V.auto[k].by; }).filter(function (b, i, A) { return b && A.indexOf(b) === i; }).join(", ")) + " (put this in your description)." : ""); };
+        rec.start(1000); PL.rec = rec; PL.playing = true; setBtn(); syncAudio(); startMusic(); loop(performance.now()); });
+    };
+    $("#vStop").onclick = function () { if (PL.rec) { var r = PL.rec; PL.rec = null; stopAll(); r.stop(); $("#vMsg").textContent = "Export stopped early. The part recorded so far was downloaded."; } else { stopAll(); show(0); msg("Stopped."); } };
+    show(1.6);
   }
 
   window.FilingFiles = { mount: mount, _V: V, _S: function () { return S; }, _t: { voiceOnly: voiceOnly, plan: plan, scores: scores, formFlag: formFlag, excerpt: excerpt, riskHtml: riskHtml, f4Text: f4Text } };
