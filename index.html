@@ -520,6 +520,8 @@ body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
   <button class="nav" id="navlab" type="button">Setup Lab</button>
   <button class="nav" id="navzone" type="button">Zones</button>
   <button class="nav" id="navprac" type="button">Practice charts</button>
+  <button class="nav" id="navstrat" type="button">Strategies</button>
+  <button class="nav" id="navts" type="button">Tradescripts</button>
   <button class="nav" id="navvol" type="button">Volume</button>
   <button class="nav" id="navbot" type="button">Trading Bot</button>
   <button class="nav" id="navailab" type="button">AI Lab</button>
@@ -576,6 +578,8 @@ body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
 <div class="wrap" id="optv" hidden></div>
 <div class="wrap" id="chartsv" hidden></div>
 <div class="wrap" id="pracv" hidden></div>
+<div class="wrap" id="stratv" hidden></div>
+<div class="wrap" id="tsv" hidden></div>
 <div class="wrap" id="movv" hidden></div>
 <div class="wrap" id="pulsev" hidden></div>
 <div class="wrap" id="guruv" hidden></div>
@@ -1431,7 +1435,7 @@ function applyDefaults(){try{
  if(settings.name&&!$("name").value.trim())$("name").value=settings.name;
  if(settings.voice)$("voice").value=settings.voice;
  if(settings.grouping&&$("grouping"))$("grouping").value=settings.grouping}catch(e){}}
-["home","studio","entry","pagev"].forEach(function(i){new MutationObserver(function(){if(!$(i).hidden){$("settingsv").hidden=true;$("profilev").hidden=true;$("tickerv").hidden=true;$("pubv").hidden=true;$("notifv").hidden=true;$("planv").hidden=true;$("invv").hidden=true;$("rlv").hidden=true;$("newsv").hidden=true;$("alv").hidden=true;$("scv").hidden=true;$("labv").hidden=true;$("zonev").hidden=true;$("pracv").hidden=true;$("futv").hidden=true;$("dayv").hidden=true;$("navday").classList.remove("on");$("navfut").classList.remove("on");$("navprac").classList.remove("on");$("navzone").classList.remove("on");$("navlab").classList.remove("on");$("navsc").classList.remove("on");$("navnews").classList.remove("on");$("navrl").classList.remove("on");$("gdv").hidden=true;$("navgd").classList.remove("on");$("navinv").classList.remove("on");$("navplan").classList.remove("on");$("navnotif").classList.remove("on");$("navset").classList.remove("on");$("navprofile").classList.remove("on");$("navpub").classList.remove("on");$("navcoach").classList.remove("on")}}).observe($(i),{attributes:true,attributeFilter:["hidden"]})});
+["home","studio","entry","pagev"].forEach(function(i){new MutationObserver(function(){if(!$(i).hidden){$("settingsv").hidden=true;$("profilev").hidden=true;$("tickerv").hidden=true;$("pubv").hidden=true;$("notifv").hidden=true;$("planv").hidden=true;$("invv").hidden=true;$("rlv").hidden=true;$("newsv").hidden=true;$("alv").hidden=true;$("scv").hidden=true;$("labv").hidden=true;$("zonev").hidden=true;$("pracv").hidden=true;$("stratv").hidden=true;$("tsv").hidden=true;$("futv").hidden=true;$("dayv").hidden=true;$("navday").classList.remove("on");$("navfut").classList.remove("on");$("navprac").classList.remove("on");$("navstrat").classList.remove("on");$("navts").classList.remove("on");$("navzone").classList.remove("on");$("navlab").classList.remove("on");$("navsc").classList.remove("on");$("navnews").classList.remove("on");$("navrl").classList.remove("on");$("gdv").hidden=true;$("navgd").classList.remove("on");$("navinv").classList.remove("on");$("navplan").classList.remove("on");$("navnotif").classList.remove("on");$("navset").classList.remove("on");$("navprofile").classList.remove("on");$("navpub").classList.remove("on");$("navcoach").classList.remove("on")}}).observe($(i),{attributes:true,attributeFilter:["hidden"]})});
 /* ---------- Trade Plan: risk sizing + A+ checklist + plan log ---------- */
 var PLK="stockspot-plans-v1",PLD="stockspot-plan-draft-v1",plans=[],plLoaded=false,pl=null,rk=null,plPend=[],plEditId="";
 function todayStr(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
@@ -2973,8 +2977,12 @@ window.loadSiteVis=function(){try{if(!window.stockspotRPC)return;window.stockspo
 setTimeout(window.loadSiteVis,300);
 function showCharts(){hideViews();$("navcharts").classList.add("on");$("chartsv").hidden=false;if(window.ChartsPage)window.ChartsPage.mount($("chartsv"));else $("chartsv").textContent="The Charts page could not load. Refresh the page.";window.scrollTo(0,0)}
 $("navcharts").addEventListener("click",showCharts);
-function showPractice(){hideViews();$("navprac").classList.add("on");$("pracv").hidden=false;if(window.PracticeChart)window.PracticeChart.mount($("pracv"));else $("pracv").textContent="Practice charts could not load. Refresh the page.";window.scrollTo(0,0)}
+function showPractice(){hideViews();$("navprac").classList.add("on");$("pracv").hidden=false;if(window.Strategies)window.Strategies.mountPractice($("pracv"));else if(window.PracticeChart)window.PracticeChart.mount($("pracv"));else $("pracv").textContent="Practice charts could not load. Click the browser's refresh button (the circular arrow at the top left).";window.scrollTo(0,0)}
 $("navprac").addEventListener("click",showPractice);
+function showStrat(){hideViews();$("navstrat").classList.add("on");$("stratv").hidden=false;if(window.Strategies)window.Strategies.mount($("stratv"));else $("stratv").textContent="Strategies could not load. Click the browser's refresh button (the circular arrow at the top left).";window.scrollTo(0,0)}
+$("navstrat").addEventListener("click",showStrat);
+function showTS(){hideViews();$("navts").classList.add("on");$("tsv").hidden=false;if(window.TradeScripts)window.TradeScripts.mount($("tsv"));else $("tsv").textContent="Tradescripts could not load. Click the browser's refresh button (the circular arrow at the top left).";window.scrollTo(0,0)}
+$("navts").addEventListener("click",showTS);
 function showMovers(){hideViews();$("navmov").classList.add("on");$("movv").hidden=false;if(window.ParabolicMovers)window.ParabolicMovers.mount($("movv"));else $("movv").textContent="Parabolic movers could not load. Refresh the page."}
 $("navmov").addEventListener("click",showMovers);
 function showPulse(){hideViews();$("navpulse").classList.add("on");$("pulsev").hidden=false;if(window.MarketPulse)window.MarketPulse.mount($("pulsev"));else $("pulsev").textContent="Market Pulse could not load. Refresh the page."}
@@ -3309,8 +3317,8 @@ async function saveProfile(){if(store.db)await store.db.doc("meta/profile").set(
 function myAvUrl(){return prof.src||(prof.aid?blobUrl(prof.aid):"")}
 function avatarHTML(cls,url,name){var A=window.stockspotAuth||{},u=url!=null?url:myAvUrl(),nm=name||A.username||A.email||"?";
  return '<div class="pf-av'+(cls?" "+cls:"")+'">'+(u?'<img alt="" src="'+esc(u)+'">':esc((nm.charAt(0)||"?").toUpperCase()))+'</div>'}
-function hideViews(){["fbsv","home","studio","entry","pagev","settingsv","profilev","tickerv","pubv","notifv","planv","alv","scv","labv","zonev","pracv","futv","optv","trafficv","chartsv","movv","pulsev","guruv","gduxv","gbondev","gfabv","mplanv","volv","botv","ailabv","ffv","budgetv","whatifv","invv","flipv","gdv","rlv","newsv","dayv"].forEach(function(i){$(i).hidden=true});
- ["navfbhome","navfbex","navfbbuild","navfbclear","navfbproof","navfbprice","navfbgoals","navfbideas","navfbcoach","navfbprop","navmplan","navvol","navbot","navailab","navff","navbudget","navwhatif","navday","navhome","navstudio","navset","navprofile","navpub","navcoach","navnotif","navplan","navinv","navgd","navrl","navnews","navsc","navlab","navzone","navprac","navfut","navopt","navtraffic","navcharts","navmov","navpulse","navguru","navgdux","navgbonde","navgfab","navmplan","navvol","navbudget","navwhatif","navflip"].forEach(function(i){$(i).classList.remove("on")});curDate="";curPage=""}
+function hideViews(){["fbsv","home","studio","entry","pagev","settingsv","profilev","tickerv","pubv","notifv","planv","alv","scv","labv","zonev","pracv","stratv","tsv","futv","optv","trafficv","chartsv","movv","pulsev","guruv","gduxv","gbondev","gfabv","mplanv","volv","botv","ailabv","ffv","budgetv","whatifv","invv","flipv","gdv","rlv","newsv","dayv"].forEach(function(i){$(i).hidden=true});
+ ["navfbhome","navfbex","navfbbuild","navfbclear","navfbproof","navfbprice","navfbgoals","navfbideas","navfbcoach","navfbprop","navmplan","navvol","navbot","navailab","navff","navbudget","navwhatif","navday","navhome","navstudio","navset","navprofile","navpub","navcoach","navnotif","navplan","navinv","navgd","navrl","navnews","navsc","navlab","navzone","navprac","navstrat","navts","navfut","navopt","navtraffic","navcharts","navmov","navpulse","navguru","navgdux","navgbonde","navgfab","navmplan","navvol","navbudget","navwhatif","navflip"].forEach(function(i){$(i).classList.remove("on")});curDate="";curPage=""}
 function paintProfNav(){$("navprofile").classList.toggle("on",profTab!=="coach");$("navcoach").classList.toggle("on",profTab==="coach")}
 function tipTile(v,l,c,tip){return '<div class="hm-tile tipw" tabindex="0"><b'+(c?' class="'+c+'"':'')+'>'+v+'</b><span>'+l+' <i class="tipq" aria-hidden="true">?</i></span><div class="tipb" role="tooltip">'+tip+'</div></div>'}
 function recordBlock(){var all=allTrades();if(!all.length)return '<div class="pf-panel hint" style="margin:8px 0">No saved trades yet. Save a day in Studio and your record shows here.</div>';
@@ -4099,6 +4107,8 @@ restore();try{vidPaint()}catch(e){}loadImgs();showStats();renderImgs();initStore
 <script src="guru-dux.js"></script>
 <script src="guru-bonde.js"></script>
 <script src="guru-fabio.js"></script>
+<script src="strategies.js"></script>
+<script src="tradescripts.js"></script>
 <script src="budget.js"></script>
 <script src="plan.js"></script>
 <script src="volume.js"></script>

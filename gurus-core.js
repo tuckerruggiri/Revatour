@@ -61,7 +61,7 @@
     var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     if (!K || !K.length) return;
     var n = K.length, show = Math.min(n, o.show || n), s0 = n - show, cut = o.upto != null ? Math.max(s0 + 1, Math.min(n, o.upto)) : n;
-    var PW = o.profile ? Math.max(70, Math.min(160, W * 0.17)) : 0, padR = 64, padL = 6, top = 24, volH = o.vol === false ? 0 : Math.round(H * 0.15), bot = 6;
+    var PW = o.profile ? Math.max(70, Math.min(160, W * 0.17)) : 0, padR = o.axis === false ? 6 : 64, padL = 6, top = 24, volH = o.vol === false ? 0 : Math.round(H * 0.15), bot = 6;
     var cw = W - padR - PW - padL, pH = H - top - volH - bot - 8;
     var lo = Infinity, hi = -Infinity; for (var i = s0; i < n; i++) { lo = Math.min(lo, K[i].l); hi = Math.max(hi, K[i].h); }
     (o.lines || []).forEach(function (l) { if (l.p > lo * 0.7 && l.p < hi * 1.3) { lo = Math.min(lo, l.p); hi = Math.max(hi, l.p); } });
@@ -73,7 +73,7 @@
     var F = "'Instrument Sans',sans-serif";
     // grid + price axis
     g.font = "600 11px " + F; g.textAlign = "left";
-    for (var q = 0; q <= 4; q++) { var pv = lo + (hi - lo) * q / 4, yy = y(pv); g.strokeStyle = line; g.globalAlpha = .6; g.lineWidth = 1; g.beginPath(); g.moveTo(padL, yy); g.lineTo(W - padR, yy); g.stroke(); g.globalAlpha = 1; g.fillStyle = mute; g.fillText(fmtP(pv), W - padR + 6, yy + 4); }
+    for (var q = 0; q <= (o.axis === false ? -1 : 4); q++) { var pv = lo + (hi - lo) * q / 4, yy = y(pv); g.strokeStyle = line; g.globalAlpha = .6; g.lineWidth = 1; g.beginPath(); g.moveTo(padL, yy); g.lineTo(W - padR, yy); g.stroke(); g.globalAlpha = 1; g.fillStyle = mute; g.fillText(fmtP(pv), W - padR + 6, yy + 4); }
     // zones (bar ranges) and bands (price ranges)
     (o.zones || []).forEach(function (z) { var a = Math.max(s0, z.a), b = Math.min(cut - 1, z.b); if (b < a) return; g.fillStyle = z.col; g.globalAlpha = .13; g.fillRect(x(a) - bw / 2, top, (b - a + 1) * bw, pH); g.globalAlpha = 1; if (z.txt) { g.font = "800 11px " + F; g.fillStyle = z.col; g.fillText(z.txt, x(a) - bw / 2 + 4, top + pH - 6); } });
     (o.bands || []).forEach(function (z) { var a = y(Math.max(z.p1, z.p2)), b = y(Math.min(z.p1, z.p2)); g.fillStyle = z.col; g.globalAlpha = .14; g.fillRect(padL, a, cw, Math.max(2, b - a)); g.globalAlpha = 1; if (z.txt) { g.font = "800 11px " + F; g.fillStyle = z.col; g.fillText(z.txt, padL + 6, a + 13); } });
