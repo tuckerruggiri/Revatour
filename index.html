@@ -523,6 +523,7 @@ body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
   <button class="nav" id="navvol" type="button">Volume</button>
   <button class="nav" id="navbot" type="button">Trading Bot</button>
   <button class="nav" id="navailab" type="button">AI Lab</button>
+  <button class="nav" id="navff" type="button">Filing Files</button>
   <button class="nav" id="navfut" type="button">Futures</button>
   <button class="nav" id="navcharts" type="button">Charts</button>
   <button class="nav" id="navopt" type="button">Options school</button>
@@ -579,6 +580,7 @@ body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
 <div class="wrap" id="volv" hidden></div>
 <div class="wrap" id="botv" hidden></div>
 <div class="wrap" id="ailabv" hidden></div>
+<div class="wrap" id="ffv" hidden></div>
 <div class="wrap" id="budgetv" hidden></div>
 <div class="wrap" id="whatifv" hidden></div>
 <div class="wrap" id="dayv" hidden></div>
@@ -2983,6 +2985,8 @@ function showBot(){hideViews();$("navbot").classList.add("on");$("botv").hidden=
 $("navbot").addEventListener("click",showBot);
 function showAILab(){hideViews();$("navailab").classList.add("on");$("ailabv").hidden=false;if(window.AILab)window.AILab.mount($("ailabv"));else $("ailabv").textContent="AI Lab could not load. Click the browser's refresh button.";window.scrollTo(0,0)}
 $("navailab").addEventListener("click",showAILab);
+function showFF(){hideViews();$("navff").classList.add("on");$("ffv").hidden=false;if(window.FilingFiles)window.FilingFiles.mount($("ffv"));else $("ffv").textContent="Filing Files could not load. Click the browser's refresh button.";window.scrollTo(0,0)}
+$("navff").addEventListener("click",showFF);
 function showWhatIf(){hideViews();$("navwhatif").classList.add("on");$("whatifv").hidden=false;if(window.WhatIf)window.WhatIf.mount($("whatifv"));else $("whatifv").textContent="What If could not load. Click the browser's refresh button.";window.scrollTo(0,0)}
 $("navwhatif").addEventListener("click",showWhatIf);
 function showFlip(){hideViews();$("navflip").classList.add("on");$("flipv").hidden=false;if(window.Flipbook)window.Flipbook.mount($("flipv"));else $("flipv").textContent="Flipbook could not load. Refresh the page."}
@@ -3295,8 +3299,8 @@ async function saveProfile(){if(store.db)await store.db.doc("meta/profile").set(
 function myAvUrl(){return prof.src||(prof.aid?blobUrl(prof.aid):"")}
 function avatarHTML(cls,url,name){var A=window.stockspotAuth||{},u=url!=null?url:myAvUrl(),nm=name||A.username||A.email||"?";
  return '<div class="pf-av'+(cls?" "+cls:"")+'">'+(u?'<img alt="" src="'+esc(u)+'">':esc((nm.charAt(0)||"?").toUpperCase()))+'</div>'}
-function hideViews(){["fbsv","home","studio","entry","pagev","settingsv","profilev","tickerv","pubv","notifv","planv","alv","scv","labv","zonev","pracv","futv","optv","trafficv","chartsv","movv","pulsev","guruv","mplanv","volv","botv","ailabv","budgetv","whatifv","invv","flipv","gdv","rlv","newsv","dayv"].forEach(function(i){$(i).hidden=true});
- ["navfbhome","navfbex","navfbbuild","navfbclear","navfbproof","navfbprice","navfbgoals","navfbideas","navfbcoach","navfbprop","navmplan","navvol","navbot","navailab","navbudget","navwhatif","navday","navhome","navstudio","navset","navprofile","navpub","navcoach","navnotif","navplan","navinv","navgd","navrl","navnews","navsc","navlab","navzone","navprac","navfut","navopt","navtraffic","navcharts","navmov","navpulse","navguru","navmplan","navvol","navbudget","navwhatif","navflip"].forEach(function(i){$(i).classList.remove("on")});curDate="";curPage=""}
+function hideViews(){["fbsv","home","studio","entry","pagev","settingsv","profilev","tickerv","pubv","notifv","planv","alv","scv","labv","zonev","pracv","futv","optv","trafficv","chartsv","movv","pulsev","guruv","mplanv","volv","botv","ailabv","ffv","budgetv","whatifv","invv","flipv","gdv","rlv","newsv","dayv"].forEach(function(i){$(i).hidden=true});
+ ["navfbhome","navfbex","navfbbuild","navfbclear","navfbproof","navfbprice","navfbgoals","navfbideas","navfbcoach","navfbprop","navmplan","navvol","navbot","navailab","navff","navbudget","navwhatif","navday","navhome","navstudio","navset","navprofile","navpub","navcoach","navnotif","navplan","navinv","navgd","navrl","navnews","navsc","navlab","navzone","navprac","navfut","navopt","navtraffic","navcharts","navmov","navpulse","navguru","navmplan","navvol","navbudget","navwhatif","navflip"].forEach(function(i){$(i).classList.remove("on")});curDate="";curPage=""}
 function paintProfNav(){$("navprofile").classList.toggle("on",profTab!=="coach");$("navcoach").classList.toggle("on",profTab==="coach")}
 function tipTile(v,l,c,tip){return '<div class="hm-tile tipw" tabindex="0"><b'+(c?' class="'+c+'"':'')+'>'+v+'</b><span>'+l+' <i class="tipq" aria-hidden="true">?</i></span><div class="tipb" role="tooltip">'+tip+'</div></div>'}
 function recordBlock(){var all=allTrades();if(!all.length)return '<div class="pf-panel hint" style="margin:8px 0">No saved trades yet. Save a day in Studio and your record shows here.</div>';
@@ -4087,6 +4091,7 @@ restore();try{vidPaint()}catch(e){}loadImgs();showStats();renderImgs();initStore
 <script src="botengine.js"></script>
 <script src="bot.js"></script>
 <script src="ailab.js"></script>
+<script src="ffiles.js"></script>
 <script src="whatif.js"></script>
 <script src="flipbook-data.js"></script>
 <script src="flipbook.js"></script>

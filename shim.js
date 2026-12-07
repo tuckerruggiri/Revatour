@@ -225,6 +225,9 @@
     bot: async function (action, body) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
       var r = await fetch('/api/schwab/bot-' + action, { method: body ? 'POST' : 'GET', headers: Object.assign({ Authorization: 'Bearer ' + tok }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
       var j = await r.json().catch(function () { return {}; }); if (!r.ok && !j.error) j.error = 'Bot request failed (' + r.status + ')'; return j; },
+    filings: async function (action, q) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
+      var r = await fetch('/api/schwab/fil-' + action + (q ? '?' + new URLSearchParams(q).toString() : ''), { headers: { Authorization: 'Bearer ' + tok } });
+      var j = await r.json().catch(function () { return {}; }); if (!r.ok && !j.error) j.error = 'SEC request failed (' + r.status + ')'; return j; },
     candles: async function (q) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
       var r = await fetch('/api/candles?' + new URLSearchParams(q || {}).toString(), { headers: { Authorization: 'Bearer ' + tok } });
       var j = await r.json().catch(function () { return {}; }); if (!r.ok && !j.error) j.error = 'Could not load candles.'; return j; },
