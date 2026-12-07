@@ -375,12 +375,18 @@
       '<div class="ff-card"><h2>🖼️ Title & thumbnail lab</h2><p class="ff-sub">Titles and thumbnails decide whether anyone clicks. Get 10 of each, then test your top 3.</p><button class="ff-btn" id="ffTitles">Generate titles + thumbnails</button><div class="ff-out" id="ffTiOut" style="' + (c.titles ? "" : "display:none;") + 'margin-top:10px">' + md(c.titles || "") + '</div></div></div>';
     $("#ffSb").onclick = function () {
       if (!c.script) return toast("Write the script first.");
-      var box = $("#ffSbOut"); box.innerHTML = '<span class="ff-spin"></span> Breaking the script into scenes…';
-      ai("Convert this YouTube script into a storyboard. Return ONLY a JSON array, no prose. Each item: {\"t\":\"0:00\",\"sec\":6,\"type\":\"filing|chart|map|text|broll|host\",\"narration\":\"exact words spoken\",\"onscreen\":\"what the viewer sees\",\"prompt\":\"for broll: a cinematic AI video prompt (places, objects, abstract, NEVER real identifiable people); for filing: which document and which sentence to highlight; for chart: chart spec\",\"src\":\"S#\",\"music\":\"mood\"}. Scenes 4–10 seconds. Keep [S#] in src.\n\nSCRIPT:\n" + c.script.slice(0, 60000)).then(function (r) {
-        var t = r && r.text || "", a = t.indexOf("["), b = t.lastIndexOf("]"), arr = null; try { arr = JSON.parse(t.slice(a, b + 1)); } catch (e) {}
-        if (!arr) { box.innerHTML = '<div class="ff-warn">The AI answer wasn\'t in the right shape. Click Build again.</div>'; return; }
-        c.board = arr; save(); box.innerHTML = sceneHtml(arr); bindScenes();
-      }).catch(function (e) { box.textContent = "Couldn't reach the AI: " + e.message; });
+      var box = $("#ffSbOut"), parts = chunks(c.script, 260), all = [], i = 0, fails = 0;
+      function step() {
+        if (i >= parts.length) {
+          if (!all.length) { box.innerHTML = '<div class="ff-warn">The AI didn\'t return any scenes. Click 🎬 Build again. If it keeps happening, shorten the script.</div>'; return; }
+          c.board = retime(all); save(); box.innerHTML = (fails ? '<div class="ff-warn">' + fails + ' part(s) came back empty and were skipped. Click Build again to retry them.</div>' : '') + sceneHtml(c.board); bindScenes(); toast("Storyboard ready: " + c.board.length + " scenes"); return;
+        }
+        box.innerHTML = '<span class="ff-spin"></span> Building scenes for part ' + (i + 1) + ' of ' + parts.length + '… (' + all.length + ' scenes so far)' + (all.length ? sceneHtml(retime(all)) : "");
+        ai("Turn this part of a YouTube script into storyboard scenes. Output ONE scene per line as a JSON object, and nothing else (no list brackets, no code fences, no commentary). Keys: \"sec\" (4-10), \"type\" (filing|chart|map|text|broll|host), \"narration\" (exact words spoken, copied from the script), \"onscreen\" (what the viewer sees), \"prompt\" (broll: a cinematic AI video prompt of places/objects/abstract scenes, NEVER real identifiable people; filing: which document and sentence to highlight; chart: what to plot), \"src\" (the [S#] tag if the line has one, without brackets), \"music\" (mood, 1-3 words). Skip lines starting with VISUAL: as narration but use them for onscreen/prompt. Keep each line short.\n\nSCRIPT PART " + (i + 1) + " OF " + parts.length + ":\n" + parts[i]).then(function (r) {
+          var got = parseScenes(r && r.text || ""); if (!got.length) fails++; all = all.concat(got); i++; step();
+        }).catch(function (e) { box.innerHTML = '<div class="ff-warn">Couldn\'t reach the AI: ' + esc(e.message) + '</div>' + (all.length ? sceneHtml(retime(all)) : ""); if (all.length) { c.board = retime(all); save(); } });
+      }
+      step();
     };
     function bindScenes() { $$("[data-cp]").forEach(function (b) { b.onclick = function () { var s = (c.board || [])[+b.getAttribute("data-cp")]; navigator.clipboard && navigator.clipboard.writeText(s.prompt || ""); toast("Prompt copied"); }; }); }
     bindScenes();
@@ -388,6 +394,18 @@
     $("#ffTitles").onclick = function () { aiInto($("#ffTiOut"), "For a YouTube investigation about " + c.name + " (" + (c.ticker || "") + "), format " + FORMATS[c.fmt || "receipts"][0] + ":\n## 10 titles (under 60 characters, curiosity gap, factual, no accusations of crimes; mark the top 3 with ⭐)\n## 10 thumbnail concepts: layout, big text (max 4 words), image (no real faces unless licensed; use logos only for commentary context, documents, red circles, charts), color scheme, emotion\n## A/B test plan for the top 3\n\nSCRIPT SUMMARY:\n" + (c.script || evList(c)).slice(0, 15000), function (t) { c.titles = t; save(); }); };
     $("#ffExp").onclick = function () { var b = new Blob([pkg(c)], { type: "text/markdown" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = (c.ticker || "case") + "-production-package.md"; document.body.appendChild(a); a.click(); a.remove(); };
   }
+  function chunks(t, maxWords) {
+    var paras = String(t).split(/\n\s*\n|\n(?=\[)/), out = [], cur = [], n = 0;
+    paras.forEach(function (p) { var w = (p.match(/\S+/g) || []).length; if (n + w > maxWords && cur.length) { out.push(cur.join("\n\n")); cur = []; n = 0; } cur.push(p); n += w; });
+    if (cur.length) out.push(cur.join("\n\n")); return out.filter(function (x) { return x.trim(); });
+  }
+  function parseScenes(t) {
+    t = String(t).replace(/```(?:json)?/gi, "").replace(/[\u201c\u201d]/g, '"');
+    var out = [], m, re = /\{[^{}]*\}/g;
+    while ((m = re.exec(t))) { try { var o = JSON.parse(m[0]); if (o && (o.narration || o.onscreen)) out.push(o); } catch (e) {} }
+    return out;
+  }
+  function retime(arr) { var s = 0; return arr.map(function (x) { var sec = Math.min(15, Math.max(3, +x.sec || 6)), mm = Math.floor(s / 60), ss = Math.round(s % 60); x.t = mm + ":" + (ss < 10 ? "0" : "") + ss; x.sec = sec; x.src = String(x.src || "").replace(/[\[\]]/g, ""); s += sec; return x; }); }
   function sceneHtml(B) { return B.length ? '<p class="ff-sub">' + B.length + ' scenes · about ' + Math.round(B.reduce(function (s, x) { return s + (+x.sec || 6); }, 0) / 6) / 10 + ' minutes</p>' + B.map(function (s, i) { return '<div class="ff-scene"><div><div class="t">' + esc(s.t || "") + '</div><div class="ty">' + (ICON[s.type] || "🎬") + '</div><small>' + esc(s.type || "") + '</small></div><div><b>🎙️ ' + esc(s.narration || "") + '</b>' + (s.src ? ' <span class="ff-src">' + esc(s.src) + '</span>' : '') + '<p class="ff-sub" style="margin:6px 0 0">👁️ ' + esc(s.onscreen || "") + (s.music ? ' · 🎵 ' + esc(s.music) : '') + '</p>' + (s.prompt ? '<div class="ff-row" style="margin-top:6px"><code style="font-size:.78rem;flex:1">' + esc(s.prompt) + '</code><button class="ff-btn ghost sm" data-cp="' + i + '">Copy prompt</button></div>' : '') + '</div></div>'; }).join("") : '<div class="ff-empty"><b>🎞️</b>No storyboard yet.</div>'; }
   function pkg(c) {
     return "# " + c.name + " (" + (c.ticker || "") + "): production package\n\n## Script\n\n" + (c.script || "") + "\n\n## Storyboard\n\n" + (c.board || []).map(function (s) { return "- **" + s.t + "** [" + s.type + "] " + s.narration + "\n  - On screen: " + s.onscreen + (s.prompt ? "\n  - Prompt: " + s.prompt : "") + (s.src ? "\n  - Source: " + s.src : ""); }).join("\n") + "\n\n## Sources\n\n" + (c.ev || []).map(function (e, i) { return "S" + (i + 1) + ". " + (e.src && e.src.label || "") + " " + (e.src && e.src.url || "") + "\n   > " + e.text.replace(/\n/g, " "); }).join("\n") + "\n\n## Shorts\n\n" + (c.shorts || "") + "\n\n## Titles & thumbnails\n\n" + (c.titles || "") + "\n\n## Description\n\n" + descText(c) + "\n";
