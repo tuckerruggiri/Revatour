@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var KEY = "ss-filingfiles", host = null, S = load(), MEM = {}, ready = null;
-  function blank() { return { tab: "case", cur: null, cases: {}, calls: [], recent: [], ts: 0 }; }
+  function blank() { return { tab: "start", cur: null, cases: {}, calls: [], recent: [], ts: 0 }; }
   function load() { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { return blank(); } }
   function save() { S.ts = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (window.StockPrefs && window.StockPrefs.ready && window.StockPrefs.ready()) window.StockPrefs.set("filingfiles", S); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -83,7 +83,7 @@
     '.ff-toasts{position:fixed;right:18px;bottom:18px;z-index:10000;display:grid;gap:8px}.ff-toast{background:#0c0a09;color:#fff;padding:11px 16px;border-radius:12px;font:800 .86rem sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}';
 
   /* ---------- shell ---------- */
-  var TABS = [["case", "🗂️ Case Board"], ["flags", "🚩 Red Flags"], ["web", "🕸️ Insiders & Connections"], ["script", "🎬 Script Studio"], ["board", "🎞️ Storyboard"], ["pub", "✅ Publish"], ["track", "📈 Track Record"], ["play", "📚 Playbook"]];
+  var TABS = [["start", "🎓 Start Here"], ["case", "🗂️ Case Board"], ["flags", "🚩 Red Flags"], ["web", "🕸️ Insiders & Connections"], ["script", "🎬 Script Studio"], ["board", "🎞️ Storyboard"], ["make", "🎥 Make Video"], ["pub", "✅ Publish"], ["track", "📈 Track Record"], ["play", "📚 Playbook"]];
   function mount(el) {
     host = el;
     if (!document.getElementById("ff-css")) { var st = document.createElement("style"); st.id = "ff-css"; st.textContent = CSS; document.head.appendChild(st); }
@@ -111,9 +111,9 @@
     q.onkeydown = function (e) { if (e.key === "Enter") look(true); };
     $("#ffGo").onclick = function () { look(true); };
     var body = $("#ffBody");
-    ({ case: pCase, flags: pFlags, web: pWeb, script: pScript, board: pBoard, pub: pPub, track: pTrack, play: pPlay }[S.tab] || pCase)(body);
+    ({ start: pStart, make: pMake, case: pCase, flags: pFlags, web: pWeb, script: pScript, board: pBoard, pub: pPub, track: pTrack, play: pPlay }[S.tab] || pCase)(body);
   }
-  function openCase(cik) { S.cur = String(cik); if (S.tab === "play" || S.tab === "track") S.tab = "case"; save(); paint(); }
+  function openCase(cik) { S.cur = String(cik); if (S.tab === "play" || S.tab === "track" || S.tab === "start") S.tab = "case"; save(); paint(); }
   function needCase(el) { if (C()) return false; el.innerHTML = '<div class="ff-card ff-empty"><b>🗂️</b><h2>Open a case first</h2><p>Type a ticker in the search box at the top (try a company you already suspect, or one you think is great).</p></div>' + setupBox(); return true; }
   function setupBox() {
     var st = MEM.status; if (!st || st.ready !== false) return "";
@@ -343,13 +343,14 @@
       '<h3>Your angle (optional)</h3><textarea id="ffAngle" placeholder="e.g. Revenue grew 80% but cash flow went negative and the auditor quit.">' + esc(c.angle || "") + '</textarea>' +
       '<div class="ff-row" style="margin-top:10px"><button class="ff-btn red" id="ffWrite">✍️ Write the script</button><button class="ff-btn ghost" id="ffHooks">🎣 10 opening hooks</button></div><div class="ff-out" id="ffHookOut" style="display:none;margin-top:10px"></div></div>' +
       '<div class="ff-card"><h2>🛡️ Legal wording check</h2><p class="ff-sub">Words like "fraud" or "Ponzi" about a real person are how channels get sued. Red highlights = rewrite it as "the filing shows… which raises the question…"</p><div class="ff-out" id="ffRisk">' + riskHtml(c.script || "") + '</div><div class="ff-row" style="margin-top:10px"><button class="ff-btn" id="ffSafe">🤖 Make it lawsuit-safe (keep it juicy)</button></div><div class="ff-out" id="ffSafeOut" style="display:none;margin-top:10px"></div></div></div>' +
-      '<div class="ff-card"><div class="ff-row" style="justify-content:space-between"><h2 style="margin:0">📝 Script (you can edit it)</h2><div class="ff-row"><span class="ff-sub" id="ffWords" style="margin:0"></span><button class="ff-btn ghost sm" id="ffCopy">Copy</button></div></div><textarea id="ffScript" style="min-height:460px;margin-top:10px;font:450 .95rem/1.6 Georgia,serif">' + esc(c.script || "") + '</textarea><div class="ff-out" id="ffLive" style="display:none;margin-top:10px"></div></div>';
+      '<div class="ff-card"><div class="ff-row" style="justify-content:space-between"><h2 style="margin:0">📝 Script (you can edit it)</h2><div class="ff-row"><span class="ff-sub" id="ffWords" style="margin:0"></span><button class="ff-btn ghost sm" id="ffCopy">Copy</button><button class="ff-btn sm" id="ffCopyV">📋 Copy voice-only script</button></div></div><textarea id="ffScript" style="min-height:460px;margin-top:10px;font:450 .95rem/1.6 Georgia,serif">' + esc(c.script || "") + '</textarea><div class="ff-out" id="ffLive" style="display:none;margin-top:10px"></div></div>';
     function words() { var w = ($("#ffScript").value.match(/\S+/g) || []).length; $("#ffWords").textContent = w + " words ≈ " + Math.round(w / 150 * 10) / 10 + " min of narration"; }
     words();
     $$("[data-fm]").forEach(function (b) { b.onclick = function () { c.fmt = b.getAttribute("data-fm"); save(); paint(); }; });
     $$("[data-ln]").forEach(function (b) { b.onclick = function () { c.len = b.getAttribute("data-ln"); save(); paint(); }; });
     $("#ffAngle").onchange = function () { c.angle = this.value; save(); };
     $("#ffScript").oninput = function () { c.script = this.value; words(); clearTimeout(MEM.st); MEM.st = setTimeout(function () { save(); $("#ffRisk").innerHTML = riskHtml(c.script); }, 600); };
+    $("#ffCopyV").onclick = function () { var t = voiceOnly($("#ffScript").value); if (!t) return toast("No script yet."); navigator.clipboard && navigator.clipboard.writeText(t); toast("Copied just the spoken words. Paste it into ElevenLabs."); };
     $("#ffCopy").onclick = function () { navigator.clipboard && navigator.clipboard.writeText($("#ffScript").value); toast("Copied"); };
     $("#ffWrite").onclick = function () {
       var live = $("#ffLive");
@@ -447,5 +448,223 @@
       '<div class="ff-card"><h2>📖 Form cheat sheet</h2><table class="ff-table"><tr><th>Form</th><th>What it is</th><th>What to hunt for</th></tr>' + [["10-K / 10-Q", "Annual / quarterly report", "Risk factors that changed vs last year, related-party note, going concern, revenue recognition changes"], ["8-K 4.01", "Auditor change", "Did the auditor quit? Any 'disagreements'?"], ["8-K 4.02", "Non-reliance", "Old financials can't be trusted. The biggest red flag there is."], ["8-K 5.02", "Exec / director change", "CFO leaving suddenly, especially near a report date"], ["NT 10-K / NT 10-Q", "Late filing notice", "Why are they late? Read the explanation."], ["Form 4", "Insider trade", "Codes S vs P, clusters, footnotes (pledges, trusts, gifts), 10b5-1"], ["S-1 / S-3 / 424B", "Selling shares", "Dilution, ATM programs, toxic converts, who the underwriter is"], ["DEF 14A", "Proxy", "Pay, board members' other jobs, related-party transactions"], ["SC 13D / 13G", "Big holders", "Activists, insiders building stakes, who controls votes"], ["Form D", "Private raise", "Side entities raising money, often missed"]].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join("") + '</table></div>';
   }
 
-  window.FilingFiles = { mount: mount, _S: function () { return S; }, _t: { scores: scores, formFlag: formFlag, excerpt: excerpt, riskHtml: riskHtml, f4Text: f4Text } };
+  /* ================= START HERE (guide) ================= */
+  var WORDS = [
+    ["Script", "The words the narrator says, written out. Revatour writes it for you in 🎬 Script Studio."],
+    ["Voiceover", "The recording of someone reading the script out loud. Either an AI voice (ElevenLabs) or your own voice."],
+    ["Storyboard", "The script split into small scenes (5–10 seconds each), with a note on what picture shows during each one. Revatour makes it in 🎞️ Storyboard."],
+    ["B-roll", "Background footage that plays while the narrator talks, like a slow shot of an office building, money, or a city at night. It's \"extra\" video that isn't the main point. Optional: the 🎥 Make Video tab already makes visuals for every scene without it."],
+    ["AI video tool", "A website (like Runway or Google Veo) where you type a description like \"slow drone shot over a glass office tower at night\" and it makes a 5–10 second clip. Optional."],
+    ["Render / Export", "Turning all the pieces (pictures, voice, captions) into one finished video file you can upload."],
+    ["Captions", "The words shown at the bottom of the screen. Most people watch with sound off, so they matter a lot. 🎥 Make Video adds them automatically."],
+    ["Thumbnail", "The small picture people see before they click your video. It's the #1 reason people click (or don't)."],
+    ["Shorts", "Vertical videos under 60 seconds (like TikTok). They bring new people to your channel."],
+    ["MP3 / WebM", "File types. MP3 = audio (your voiceover). WebM = video (what Revatour exports; YouTube accepts it)."]
+  ];
+  var GUIDE = [
+    ["acct", "1. Make your YouTube channel (one time, 5 min)", "Your channel is where the videos live. Use your Filing Files Gmail so it's separate from your personal life.", [
+      "Go to <a href='https://www.youtube.com/create_channel' target='_blank' rel='noopener'><b>youtube.com/create_channel</b></a>.",
+      "If it asks you to sign in, sign in with <b>filingfiles.research@gmail.com</b>.",
+      "Click <b>Create a channel</b>. Name it <b>Filing Files</b>. Click <b>Create channel</b>.",
+      "Done. You don't need to upload anything yet."], null],
+    ["research", "2. Investigate a company (30–60 min)", "Find the story. This is the part that makes your channel better than everyone else's.", [
+      "Click <b>🗂️ Case Board</b> (button below). Type a ticker in the search box at the top and press <b>Enter</b>.",
+      "Click <b>🕵️ Auto-investigate</b> (red button). Wait about 1 minute and read the result.",
+      "Click the filings it mentions in the <b>Filing timeline</b>. The filing opens on the right.",
+      "With your mouse, <b>highlight</b> an important sentence, then click <b>📌 Add selection to evidence</b>. Do this 5–10 times.",
+      "Click <b>🚩 Red Flags</b>, then <b>📌 Add scorecard to evidence</b>.",
+      "Optional: <b>🕸️ Insiders & Connections</b> → <b>Load insider trades</b> → 📌 big sales."], "case"],
+    ["script", "3. Write the script (10 min)", "The AI writes it from your evidence. You just check it.", [
+      "Click <b>🎬 Script Studio</b> (button below).",
+      "Under <b>Format</b>, click <b>🧾 Receipts</b> (for red flags) or <b>🏆 Built Different</b> (for great companies).",
+      "Under <b>Length</b>, click <b>8 minutes</b> for your first one.",
+      "Click <b>✍️ Write the script</b> and wait 1–2 minutes.",
+      "Read it. If the <b>🛡️ Legal wording check</b> box shows red words, click <b>🤖 Make it lawsuit-safe</b> and fix those sentences in the script box."], "script"],
+    ["voice", "4. Make the voiceover (15 min)", "You need one audio file of the script being read. Pick ONE of these two:", [
+      "<b>Option A: AI voice (easiest).</b> Go to <a href='https://elevenlabs.io/app/speech-synthesis/text-to-speech' target='_blank' rel='noopener'><b>ElevenLabs Text to Speech</b></a> and sign up with your Filing Files Gmail (the $5/month Starter plan allows YouTube use).",
+      "In Revatour's <b>🎬 Script Studio</b>, click <b>📋 Copy voice-only script</b>. That copies just the spoken words (no VISUAL lines, no [S1] tags).",
+      "Back in ElevenLabs: click in the big text box and paste (right-click → <b>Paste</b>). On the right, click the voice name and pick a deep, calm voice (search \"narrator\" or \"documentary\").",
+      "Click <b>Generate speech</b>. When it finishes, click the <b>download arrow ⬇</b>. An <b>MP3</b> file lands in your <b>Downloads</b> folder.",
+      "<b>Option B: your own voice.</b> On your HP, click the Windows Start button, type <b>Sound Recorder</b>, open it, click the red record button, read the voice-only script, click stop. It saves an audio file in Documents → Sound Recordings."], "script"],
+    ["board", "5. Build the storyboard (5 min)", "Splits the script into scenes so the video maker knows what to show and when.", [
+      "Click <b>🎞️ Storyboard</b> (button below).",
+      "Click <b>🎬 Build storyboard from script</b>. Wait until it says <b>Storyboard ready</b>.",
+      "While you're there, click <b>Generate titles + thumbnails</b> and pick your favorite ⭐ title."], "board"],
+    ["make", "6. Make the video (Revatour builds it)", "This is the step that builds the actual video file for you.", [
+      "Click <b>🎥 Make Video</b> (button below).",
+      "Click <b>1️⃣ Choose voiceover file</b> and pick the MP3 from your <b>Downloads</b> folder.",
+      "Optional: next to any scene, click <b>+ picture</b> to add your own image (like a screenshot). Scenes without one get automatic visuals.",
+      "Click <b>▶ Preview</b> to watch it. Click <b>⏹ Stop</b> when you've seen enough.",
+      "Click <b>⬇ Export video</b>. <b>Keep this browser tab open and on screen</b> until it finishes (it records in real time: an 8-minute video takes about 9 minutes).",
+      "The finished video downloads to your <b>Downloads</b> folder as <b>…-video.webm</b>."], "make"],
+    ["thumb", "7. Make the thumbnail (15 min)", "A thumbnail is the small picture people see before clicking.", [
+      "Go to <a href='https://www.canva.com/create/youtube-thumbnails/' target='_blank' rel='noopener'><b>Canva YouTube Thumbnails</b></a> and sign up free with your Filing Files Gmail.",
+      "Click <b>Create a YouTube Thumbnail</b>. Pick a dark, bold template.",
+      "Click the text and type 2–4 BIG words (from your ⭐ thumbnail idea), like <b>\"AUDITOR QUIT\"</b>.",
+      "Upload a screenshot of the filing (Windows key + Shift + S to screenshot), drag it in, and add a red circle or arrow from <b>Elements</b>.",
+      "Click <b>Share</b> → <b>Download</b> → <b>PNG</b> → <b>Download</b>."], null],
+    ["publish", "8. Safety check before posting (10 min)", "Protects you from lawsuits and YouTube strikes.", [
+      "Click <b>✅ Publish</b> (button below) and tick every box honestly.",
+      "Copy the <b>Right-of-reply email</b> and send it from your Filing Files Gmail to the company's investor relations email (Google: \"<i>company name</i> investor relations contact\"). Wait 2–3 days for a reply before posting.",
+      "Copy the <b>YouTube description</b> for the next step."], "pub"],
+    ["upload", "9. Upload to YouTube (15 min)", "Put it live.", [
+      "Go to <a href='https://studio.youtube.com' target='_blank' rel='noopener'><b>studio.youtube.com</b></a> (signed in as Filing Files).",
+      "Click <b>Create</b> (top right, camera icon with a +) → <b>Upload videos</b> → <b>Select files</b> → pick the <b>.webm</b> video from Downloads.",
+      "<b>Title:</b> paste your ⭐ title. <b>Description:</b> paste the description from ✅ Publish.",
+      "<b>Thumbnail:</b> click <b>Upload file</b> and pick your Canva PNG.",
+      "Scroll to <b>Audience</b>: choose <b>No, it's not made for kids</b>.",
+      "Click <b>Show more</b> → <b>Altered content</b>: choose <b>Yes</b> only if you used realistic AI video clips. (The automatic Revatour visuals are graphics, not realistic footage, so usually <b>No</b>.)",
+      "Click <b>Next</b> 3 times → choose <b>Public</b> → <b>Publish</b>. 🎉"], null],
+    ["shorts", "10. Make 3–5 Shorts from it (30 min)", "Shorts bring new viewers to the full video.", [
+      "Click <b>🎥 Make Video</b> (button below). Under <b>Size</b>, click <b>📱 Short (vertical)</b>.",
+      "Set <b>From scene</b> and <b>To scene</b> to a juicy 40–55 second part (the storyboard shows times).",
+      "Use the same voiceover MP3. It plays the matching part automatically.",
+      "Export, then upload at studio.youtube.com the same way. YouTube makes vertical videos under 60 seconds into Shorts automatically. Put <b>#shorts</b> in the title."], "make"],
+    ["after", "11. After you post", "This is how channels grow.", [
+      "Log the call in <b>📈 Track Record</b>.",
+      "For the first hour, reply to every comment.",
+      "After 2 days: YouTube Studio → <b>Analytics</b>. Look at two numbers: <b>Impressions click-through rate</b> (aim for 5%+; if it's low, change the thumbnail) and <b>Average view duration</b> (if people leave early, make the first 10 seconds stronger next time)."], "track"]
+  ];
+  function pStart(el) {
+    S.guide = S.guide || {}; var n = GUIDE.filter(function (g) { return S.guide[g[0]]; }).length;
+    el.innerHTML = '<div class="ff-card"><h2>🎓 Start here: your first YouTube video, step by step</h2><p class="ff-sub">You don\'t need any video experience. Revatour does the research, writes the script, and <b>builds the video file for you</b>. Follow the steps in order and tick each one when it\'s done. Your progress saves.</p><div class="ff-row"><div style="flex:1;height:14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden"><i style="display:block;height:100%;width:' + Math.round(n / GUIDE.length * 100) + '%;background:linear-gradient(90deg,#e11d48,#f97316)"></i></div><b>' + n + ' / ' + GUIDE.length + '</b></div>' +
+      '<div class="ff-grid ff-g3" style="margin-top:14px"><div class="ff-gauge"><div class="lab">What a video is</div><p class="ff-sub" style="margin:6px 0 0">🎙️ <b>Voice</b> (someone reading the script) + 🖼️ <b>pictures</b> that change every few seconds + 💬 <b>captions</b>. That\'s it.</p></div><div class="ff-gauge"><div class="lab">What Revatour does</div><p class="ff-sub" style="margin:6px 0 0">Research, script, storyboard, all the pictures, captions, and the finished video file.</p></div><div class="ff-gauge"><div class="lab">What you do</div><p class="ff-sub" style="margin:6px 0 0">Make the voice recording (step 4), a thumbnail (step 7), and upload (step 9).</p></div></div></div>' +
+      GUIDE.map(function (g) { var d = !!S.guide[g[0]]; return '<div class="ff-card" style="' + (d ? "opacity:.65" : "") + '"><div class="ff-row" style="justify-content:space-between"><h2 style="margin:0">' + (d ? "✅ " : "") + esc(g[1]) + '</h2><label class="ff-row" style="cursor:pointer"><input type="checkbox" data-gd="' + g[0] + '"' + (d ? " checked" : "") + '> <b>Done</b></label></div><p class="ff-sub" style="margin:6px 0 10px">' + esc(g[2]) + '</p><ol style="margin:0;padding-left:22px;line-height:1.85">' + g[3].map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ol>' + (g[4] ? '<div class="ff-row" style="margin-top:10px"><button class="ff-btn red sm" data-goto="' + g[4] + '">Go there →</button></div>' : '') + '</div>'; }).join("") +
+      '<div class="ff-card"><h2>📖 Words you\'ll see (plain English)</h2><div class="ff-grid ff-g2">' + WORDS.map(function (w) { return '<div class="ff-ev" style="border-left-color:#0c0a09"><b>' + esc(w[0]) + '</b><small style="font-size:.88rem">' + esc(w[1]) + '</small></div>'; }).join("") + '</div></div>' +
+      '<div class="ff-card"><h2>⭐ Later, when you want fancier videos (optional)</h2><ul style="margin:0;padding-left:20px;line-height:1.8"><li><b>AI b-roll clips:</b> in 🎞️ Storyboard, scenes marked 🎥 have a <b>Copy prompt</b> button. Paste it at <a href="https://runwayml.com" target="_blank" rel="noopener">runwayml.com</a>, download the clip, and add it to that scene in 🎥 Make Video with <b>+ picture/clip</b>.</li><li><b>Pro editing:</b> <a href="https://www.capcut.com" target="_blank" rel="noopener">CapCut</a> (free) lets you fine-tune timing, music and effects by hand.</li><li><b>All-in-one AI video sites</b> (InVideo, Pictory) can also turn a script into a video, but they use generic stock footage and can\'t show your actual filing receipts, which is your edge.</li></ul></div>';
+    $$("[data-gd]").forEach(function (x) { x.onchange = function () { S.guide[x.getAttribute("data-gd")] = x.checked; save(); paint(); }; });
+    $$("[data-goto]").forEach(function (b) { b.onclick = function () { S.tab = b.getAttribute("data-goto"); save(); paint(); window.scrollTo(0, 0); }; });
+  }
+
+  /* ================= MAKE VIDEO (renders the storyboard into a video file) ================= */
+  var V = { media: {}, audio: null, audioName: "", running: false };
+  function voiceOnly(t) { return String(t || "").split(/\n/).filter(function (l) { return !/^\s*(VISUAL|ON ?SCREEN|MUSIC|SFX)\s*:/i.test(l); }).join("\n").replace(/\[S\d+\]/g, "").replace(/^\s*\[[A-Z0-9 :&\/+'-]+\]\s*$/gm, "").replace(/\*\*/g, "").replace(/^#+\s*/gm, "").replace(/\n{3,}/g, "\n\n").trim(); }
+  function wrapText(x, text, maxW) { var words = String(text || "").split(/\s+/), lines = [], cur = ""; words.forEach(function (w) { var t = cur ? cur + " " + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }); if (cur) lines.push(cur); return lines; }
+  function evFor(c, src) { var m = /S?(\d+)/.exec(String(src || "")); var e = m && (c.ev || [])[+m[1] - 1]; return e || null; }
+  function plan(c, opt, audioDur) {
+    var B = (c.board || []).slice(Math.max(0, opt.from - 1), opt.to || undefined), intro = 3.5, outro = 6;
+    var wc = B.map(function (s) { return Math.max(3, (String(s.narration || "").match(/\S+/g) || []).length); }), tw = wc.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var full = (c.board || []).map(function (s) { return Math.max(3, (String(s.narration || "").match(/\S+/g) || []).length); }), fw = full.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var before = full.slice(0, Math.max(0, opt.from - 1)).reduce(function (a, b) { return a + b; }, 0);
+    var aStart = audioDur ? audioDur * before / fw : 0, aLen = audioDur ? audioDur * tw / fw : 0;
+    var t = intro, sc = B.map(function (s, i) { var d = audioDur ? aLen * wc[i] / tw : Math.max(3, +s.sec || 6); var o = { s: s, i: (opt.from - 1) + i, start: t, dur: d }; t += d; return o; });
+    return { intro: intro, outro: outro, scenes: sc, total: t + outro, aStart: aStart, aLen: aLen };
+  }
+  function drawFrame(x, W, H, c, P, T, opt) {
+    var v = opt.vertical, u = Math.min(W, H) / 1080;
+    // background
+    var g = x.createRadialGradient(W * (.3 + .2 * Math.sin(T / 7)), H * .2, 50 * u, W / 2, H / 2, Math.max(W, H));
+    g.addColorStop(0, "#3b0a14"); g.addColorStop(.5, "#120808"); g.addColorStop(1, "#050505"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.globalAlpha = .06; x.strokeStyle = "#fff"; x.lineWidth = 1; for (var gx = (T * 12) % (80 * u); gx < W; gx += 80 * u) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); } for (var gy = 0; gy < H; gy += 80 * u) { x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); } x.globalAlpha = 1;
+    var cur = null; P.scenes.forEach(function (o) { if (T >= o.start && T < o.start + o.dur) cur = o; });
+    x.textBaseline = "top";
+    if (T < P.intro) { // intro card
+      var k = Math.min(1, T / 1.2); x.globalAlpha = k; x.fillStyle = "#fb7185"; x.font = "900 " + 34 * u + "px Inter,Arial"; x.textAlign = "center"; x.fillText("FILING FILES", W / 2, H * .3);
+      x.fillStyle = "#fff"; x.font = "900 " + (v ? 74 : 88) * u + "px Inter,Arial"; var L = wrapText(x, opt.title || c.name, W * .82); L.forEach(function (l, i) { x.fillText(l, W / 2, H * .38 + i * (v ? 86 : 100) * u); });
+      x.fillStyle = "#a8a29e"; x.font = "600 " + 30 * u + "px Inter,Arial"; x.fillText("An investigation using public SEC filings", W / 2, H * .38 + L.length * (v ? 86 : 100) * u + 30 * u); x.globalAlpha = 1; x.textAlign = "left"; return;
+    }
+    if (!cur) { // outro
+      x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "900 " + 60 * u + "px Inter,Arial"; x.fillText("Read the filings yourself:", W / 2, H * .3); x.fillStyle = "#fb7185"; x.font = "800 " + 40 * u + "px Inter,Arial"; x.fillText("Sources in the description", W / 2, H * .3 + 90 * u);
+      x.fillStyle = "#a8a29e"; x.font = "500 " + 26 * u + "px Inter,Arial"; wrapText(x, "This video is opinion and research based on public SEC filings. Not investment advice. Do your own research. " + (opt.pos || "We hold no position in this stock."), W * .8).forEach(function (l, i) { x.fillText(l, W / 2, H * .55 + i * 38 * u); });
+      x.fillStyle = "#fff"; x.font = "900 " + 34 * u + "px Inter,Arial"; x.fillText("SUBSCRIBE  ·  FILING FILES", W / 2, H * .82); x.textAlign = "left"; return;
+    }
+    var s = cur.s, p = (T - cur.start) / cur.dur, med = V.media[cur.i], pad = 70 * u;
+    if (med && med.el && (med.el.naturalWidth || med.el.videoWidth)) { // user picture/clip with slow zoom
+      var iw = med.el.naturalWidth || med.el.videoWidth, ih = med.el.naturalHeight || med.el.videoHeight, sc = Math.max(W / iw, H / ih) * (1.04 + .08 * p);
+      if (med.vid && med.el.paused) { try { med.el.currentTime = 0; med.el.play(); } catch (e) {} }
+      x.drawImage(med.el, (W - iw * sc) / 2, (H - ih * sc) / 2, iw * sc, ih * sc); x.fillStyle = "rgba(0,0,0,.45)"; x.fillRect(0, 0, W, H);
+      bigText(x, s.onscreen, W, H, u, p, v);
+    } else if (s.type === "filing") {
+      var e = evFor(c, s.src), q = e ? e.text : (s.onscreen || s.narration), lab = e && e.src ? e.src.label : "SEC filing";
+      var cw = W - pad * 2, ch = H * (v ? .5 : .62), cx = pad, cy = H * (v ? .2 : .14) + (1 - Math.min(1, p * 4)) * 40 * u;
+      x.font = "500 " + 44 * u + "px Georgia,serif"; var L2 = wrapText(x, "“" + q.slice(0, 520) + (q.length > 520 ? "…" : "") + "”", cw - 72 * u), lh = 60 * u, maxL = Math.floor((ch - 130 * u) / lh); L2 = L2.slice(0, maxL);
+      ch = Math.min(ch, 150 * u + L2.length * lh); cy = H * (v ? .42 : .44) - ch / 2 + (1 - Math.min(1, p * 4)) * 40 * u;
+      x.fillStyle = "#f5f5f4"; x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 40 * u; roundRect(x, cx, cy, cw, ch, 18 * u); x.fill(); x.shadowBlur = 0;
+      x.fillStyle = "#e11d48"; x.font = "800 " + 24 * u + "px Inter,Arial"; x.fillText("📄  " + lab.toUpperCase(), cx + 36 * u, cy + 28 * u);
+      x.font = "500 " + 44 * u + "px Georgia,serif";
+      var shown = Math.floor(Math.min(1, p * 1.7) * L2.join(" ").length), used = 0, hl = Math.max(0, Math.min(1, (p - .45) * 2.2));
+      L2.forEach(function (l, i) { var yy = cy + 80 * u + i * lh, w = x.measureText(l).width; if (hl > 0) { x.fillStyle = "rgba(253,224,71,.85)"; x.fillRect(cx + 34 * u, yy - 4 * u, w * Math.min(1, Math.max(0, hl * L2.length - i)), lh - 6 * u); } var vis = Math.max(0, Math.min(l.length, shown - used)); used += l.length + 1; x.fillStyle = "#1c1917"; x.fillText(l.slice(0, vis), cx + 36 * u, yy); });
+      x.fillStyle = "#78716c"; x.font = "600 " + 20 * u + "px Inter,Arial"; x.fillText("Source: sec.gov" + (s.src ? "  ·  " + String(s.src) : ""), cx + 36 * u, cy + ch - 40 * u);
+    } else if (s.type === "chart" && c.sc) {
+      var items = [["Beneish M-Score", c.sc.M, -4, 1, -1.78, "above = manipulation zone"], ["Altman Z-Score", c.sc.Z, -2, 6, 1.1, "below = distress zone"], ["Piotroski F-Score", c.sc.F, 0, 9, 4, "out of 9"]].filter(function (it) { return it[1] != null; });
+      x.fillStyle = "#fff"; x.font = "900 " + 52 * u + "px Inter,Arial"; wrapText(x, s.onscreen || "The numbers", W - pad * 2).slice(0, 2).forEach(function (l, i) { x.fillText(l, pad, H * .12 + i * 62 * u); });
+      items.forEach(function (it, i) { var y0 = H * (v ? .32 : .36) + i * (v ? 210 : 150) * u, bw = W - pad * 2, f = Math.max(0, Math.min(1, (it[1] - it[2]) / (it[3] - it[2]))) * Math.min(1, p * 2.5 - i * .3);
+        x.fillStyle = "#d6d3d1"; x.font = "800 " + 28 * u + "px Inter,Arial"; x.fillText(it[0] + "  (" + it[5] + ")", pad, y0); x.fillStyle = "rgba(255,255,255,.12)"; roundRect(x, pad, y0 + 44 * u, bw, 46 * u, 23 * u); x.fill();
+        var bad = i === 0 ? it[1] > it[4] : i === 1 ? it[1] < it[4] : it[1] < it[4]; x.fillStyle = bad ? "#e11d48" : "#22c55e"; roundRect(x, pad, y0 + 44 * u, Math.max(46 * u, bw * f), 46 * u, 23 * u); x.fill();
+        x.fillStyle = "#fff"; x.font = "900 " + 34 * u + "px Inter,Arial"; x.fillText(String(Math.round(it[1] * 100) / 100), pad + Math.max(46 * u, bw * f) + 14 * u, y0 + 48 * u); });
+    } else if (s.type === "map") {
+      var ppl = (MEM["ppl" + c.cik] || []).slice(0, 8), n = Math.max(ppl.length, 6), cx2 = W / 2, cy2 = H * .45, R = Math.min(W, H) * .3;
+      for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2 + T * .08, px = cx2 + Math.cos(a) * R, py = cy2 + Math.sin(a) * R * .8, k2 = Math.min(1, Math.max(0, p * 3 - i * .15));
+        x.globalAlpha = k2; x.strokeStyle = "#e11d48"; x.lineWidth = 3 * u; x.beginPath(); x.moveTo(cx2, cy2); x.lineTo(px, py); x.stroke(); x.fillStyle = "#fb7185"; x.beginPath(); x.arc(px, py, 22 * u, 0, 7); x.fill();
+        if (ppl[i]) { x.fillStyle = "#fff"; x.font = "700 " + 22 * u + "px Inter,Arial"; x.textAlign = "center"; x.fillText(ppl[i].name.slice(0, 22), px, py + 30 * u); x.textAlign = "left"; } x.globalAlpha = 1; }
+      x.fillStyle = "#fff"; x.beginPath(); x.arc(cx2, cy2, 60 * u, 0, 7); x.fill(); x.fillStyle = "#0c0a09"; x.font = "900 " + 30 * u + "px Inter,Arial"; x.textAlign = "center"; x.fillText(c.ticker || "?", cx2, cy2 - 16 * u); x.textAlign = "left";
+      bigText(x, s.onscreen, W, H, u, p, v, true);
+    } else bigText(x, s.onscreen || s.narration, W, H, u, p, v);
+    // chrome: channel bug, ticker, progress, captions
+    x.fillStyle = "#e11d48"; roundRect(x, 30 * u, 30 * u, 190 * u, 44 * u, 10 * u); x.fill(); x.fillStyle = "#fff"; x.font = "900 " + 22 * u + "px Inter,Arial"; x.fillText("FILING FILES", 48 * u, 41 * u);
+    if (c.ticker) { x.fillStyle = "rgba(255,255,255,.9)"; x.font = "900 " + 26 * u + "px Inter,Arial"; x.textAlign = "right"; x.fillText("$" + c.ticker, W - 36 * u, 38 * u); x.textAlign = "left"; }
+    x.fillStyle = "rgba(255,255,255,.15)"; x.fillRect(0, H - 8 * u, W, 8 * u); x.fillStyle = "#e11d48"; x.fillRect(0, H - 8 * u, W * T / P.total, 8 * u);
+    var words = String(s.narration || "").split(/\s+/).filter(Boolean), per = 7, chunks = Math.max(1, Math.ceil(words.length / per)), ci = Math.min(chunks - 1, Math.floor(p * chunks)), cap = words.slice(ci * per, ci * per + per).join(" ");
+    if (cap) { x.font = "900 " + (v ? 50 : 46) * u + "px Inter,Arial"; x.textAlign = "center"; var CL = wrapText(x, cap, W * .86), by = H * (v ? .78 : .84) - (CL.length - 1) * 56 * u; CL.forEach(function (l, i) { x.lineWidth = 10 * u; x.strokeStyle = "rgba(0,0,0,.9)"; x.strokeText(l, W / 2, by + i * 58 * u); x.fillStyle = i === CL.length - 1 ? "#fde047" : "#fff"; x.fillText(l, W / 2, by + i * 58 * u); }); x.textAlign = "left"; }
+  }
+  function bigText(x, t, W, H, u, p, v, top) {
+    x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "900 " + (v ? 72 : 76) * u + "px Inter,Arial"; var L = wrapText(x, String(t || "").replace(/\[S\d+\]/g, "").slice(0, 140), W * .84).slice(0, 4), y0 = top ? H * .08 : H * .5 - L.length * 44 * u - 60 * u;
+    L.forEach(function (l, i) { var k = Math.max(0, Math.min(1, p * 5 - i * .4)); x.globalAlpha = k; x.fillText(l, W / 2, y0 + i * 90 * u + (1 - k) * 30 * u); }); x.globalAlpha = 1; x.textAlign = "left";
+  }
+  function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function pMake(el) {
+    if (needCase(el)) return; var c = C(), B = c.board || []; c.vopt = c.vopt || { vertical: false, from: 1, to: B.length, title: "", pos: "" };
+    var o = c.vopt; if (!o.to || o.to > B.length) o.to = B.length;
+    el.innerHTML = '<div class="ff-card"><h2>🎥 Make Video</h2><p class="ff-sub">Revatour turns your storyboard into a finished video: animated filing quotes with highlights, score charts, the connections map, big text scenes, captions, an intro and an outro. You only add the voiceover.</p>' +
+      (!B.length ? '<div class="ff-warn">No storyboard yet. Go to <b>🎞️ Storyboard</b> and click <b>🎬 Build storyboard from script</b> first.</div>' : '') +
+      '<div class="ff-grid ff-g2"><div>' +
+      '<h3>1️⃣ Voiceover (MP3 from ElevenLabs or your recording)</h3><div class="ff-row"><label class="ff-btn red" style="cursor:pointer">Choose voiceover file<input type="file" id="vAud" accept="audio/*" style="display:none"></label><span class="ff-sub" style="margin:0" id="vAudN">' + (V.audio ? "✅ " + esc(V.audioName) : "No file yet (you can preview without it)") + '</span></div>' +
+      '<h3>2️⃣ Size</h3><div class="ff-chips"><button data-vz="0" class="' + (o.vertical ? "" : "on") + '">🖥️ YouTube video (wide)</button><button data-vz="1" class="' + (o.vertical ? "on" : "") + '">📱 Short (vertical)</button></div>' +
+      '<h3>3️⃣ Which scenes</h3><div class="ff-row"><span>From scene</span><input type="number" id="vFrom" min="1" max="' + B.length + '" value="' + o.from + '" style="width:90px"><span>to</span><input type="number" id="vTo" min="1" max="' + B.length + '" value="' + o.to + '" style="width:90px"><span class="ff-sub" style="margin:0">of ' + B.length + ' (use all for the full video; pick ~6–9 for a Short)</span></div>' +
+      '<h3>4️⃣ Title on the intro card</h3><input type="text" id="vTitle" placeholder="' + esc(c.name) + '" value="' + esc(o.title) + '">' +
+      '<h3>5️⃣ Your position (shown on the outro)</h3><input type="text" id="vPos" placeholder="We hold no position in this stock." value="' + esc(o.pos) + '">' +
+      '<div class="ff-row" style="margin-top:14px"><button class="ff-btn" id="vPrev">▶ Preview</button><button class="ff-btn ghost" id="vStop">⏹ Stop</button><button class="ff-btn red" id="vExp">⬇ Export video</button></div><div class="ff-sub" id="vMsg" style="margin-top:8px"></div>' +
+      '</div><div><canvas id="vCan" style="width:100%;border-radius:14px;background:#000;display:block"></canvas></div></div></div>' +
+      '<div class="ff-card"><h2>🖼️ Scenes</h2><p class="ff-sub">Every scene already gets an automatic visual. Want a real picture instead (a filing screenshot, a photo of the building, an AI clip)? Click <b>+ picture/clip</b> on that scene. Pictures stay until you refresh the page.</p>' +
+      B.map(function (s, i) { return '<div class="ff-scene"><div><div class="t">#' + (i + 1) + ' · ' + esc(s.t || "") + '</div><div class="ty">' + (V.media[i] ? "🖼️" : (ICON[s.type] || "🎬")) + '</div></div><div><b>🎙️ ' + esc(s.narration || "") + '</b><p class="ff-sub" style="margin:4px 0 6px">👁️ ' + esc(s.onscreen || "") + '</p><label class="ff-btn ghost sm" style="cursor:pointer">' + (V.media[i] ? "✅ " + esc(V.media[i].name) + " (change)" : "+ picture/clip") + '<input type="file" data-vm="' + i + '" accept="image/*,video/*" style="display:none"></label></div></div>'; }).join("") + '</div>';
+    var can = $("#vCan"), W = o.vertical ? 1080 : 1920, H = o.vertical ? 1920 : 1080; can.width = W; can.height = H; if (o.vertical) can.style.maxWidth = "380px";
+    var x = can.getContext("2d"), audDur = V.audio ? V.audio.duration || 0 : 0, P = plan(c, o, audDur); if (B.length) drawFrame(x, W, H, c, P, 0.8, o);
+    function upd() { o.from = Math.max(1, Math.min(B.length, +$("#vFrom").value || 1)); o.to = Math.max(o.from, Math.min(B.length, +$("#vTo").value || B.length)); o.title = $("#vTitle").value; o.pos = $("#vPos").value; save(); }
+    ["#vFrom", "#vTo", "#vTitle", "#vPos"].forEach(function (q) { $(q).onchange = function () { upd(); P = plan(c, o, audDur); msg(); }; });
+    function msg(t) { $("#vMsg").innerHTML = t || ("Video length: <b>" + Math.floor(P.total / 60) + ":" + String(Math.round(P.total % 60)).padStart(2, "0") + "</b>" + (V.audio ? "" : " (timing from the storyboard; add the voiceover for perfect timing)")); }
+    msg();
+    $$("[data-vz]").forEach(function (b) { b.onclick = function () { if (V.running) return; o.vertical = b.getAttribute("data-vz") === "1"; save(); paint(); }; });
+    $("#vAud").onchange = function () { var f = this.files[0]; if (!f) return; var a = new Audio(URL.createObjectURL(f)); a.preload = "auto"; a.onloadedmetadata = function () { V.audio = a; V.audioName = f.name; audDur = a.duration; P = plan(c, o, audDur); $("#vAudN").textContent = "✅ " + f.name + " (" + Math.round(a.duration) + " sec)"; msg(); }; };
+    $$("[data-vm]").forEach(function (inp) { inp.onchange = function () { var f = inp.files[0]; if (!f) return; var i = +inp.getAttribute("data-vm"), url = URL.createObjectURL(f), vid = /^video/.test(f.type), m = vid ? document.createElement("video") : new Image(); if (vid) { m.muted = true; m.loop = true; m.playsInline = true; } m.src = url; V.media[i] = { el: m, name: f.name, vid: vid }; toast("Added to scene " + (i + 1)); setTimeout(paint, 300); }; });
+    function run(record) {
+      if (!B.length) return toast("Build the storyboard first."); if (V.running) return; upd(); audDur = V.audio ? V.audio.duration : 0; P = plan(c, o, audDur);
+      V.running = true; var t0 = performance.now(), rec = null, chunks = [], ac = null, a = V.audio;
+      if (a) { a.pause(); a.currentTime = P.aStart; }
+      if (record) {
+        var stream = can.captureStream(30);
+        if (a) { try { ac = V.ac || (V.ac = new (window.AudioContext || window.webkitAudioContext)()); if (!V.src) { V.src = ac.createMediaElementSource(a); V.dest = ac.createMediaStreamDestination(); V.src.connect(V.dest); V.src.connect(ac.destination); } ac.resume(); stream.addTrack(V.dest.stream.getAudioTracks()[0]); } catch (e) { toast("Audio couldn't be added: " + e.message); } }
+        var types = ["video/mp4;codecs=avc1,mp4a", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"], mt = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
+        if (!mt) { V.running = false; return toast("This browser can't record video. Use Google Chrome or Microsoft Edge."); }
+        rec = new MediaRecorder(stream, { mimeType: mt, videoBitsPerSecond: 8000000 }); rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = function () { var ext = /mp4/.test(mt) ? "mp4" : "webm", blob = new Blob(chunks, { type: mt.split(";")[0] }), aa = document.createElement("a"); aa.href = URL.createObjectURL(blob); aa.download = (c.ticker || "case") + (o.vertical ? "-short" : "") + "-video." + ext; document.body.appendChild(aa); aa.click(); aa.remove(); msg("✅ Done! <b>" + aa.download + "</b> is in your Downloads folder (" + Math.round(blob.size / 1e6) + " MB). Upload it at <a href='https://studio.youtube.com' target='_blank' rel='noopener'>studio.youtube.com</a>."); };
+        rec.start(1000);
+      }
+      var audioStarted = false;
+      function tick() {
+        if (!V.running) return; var T = (performance.now() - t0) / 1000;
+        if (a && !audioStarted && T >= P.intro) { audioStarted = true; a.play(); }
+        if (a && audioStarted && a.currentTime - P.aStart > P.aLen + .2) a.pause();
+        drawFrame(x, W, H, c, P, T, o);
+        if (record) msg("🔴 Recording… " + Math.floor(T) + " / " + Math.round(P.total) + " sec. <b>Keep this tab open and on screen.</b>");
+        if (T >= P.total) { V.running = false; if (a) a.pause(); if (rec) rec.stop(); else msg(); return; }
+        V.timer = setTimeout(tick, 1000 / 30);
+      }
+      tick();
+    }
+    $("#vPrev").onclick = function () { run(false); };
+    $("#vExp").onclick = function () { run(true); };
+    $("#vStop").onclick = function () { if (!V.running) return; V.running = false; clearTimeout(V.timer); if (V.audio) V.audio.pause(); msg("Stopped."); };
+  }
+
+  window.FilingFiles = { mount: mount, _V: V, _S: function () { return S; }, _t: { voiceOnly: voiceOnly, plan: plan, scores: scores, formFlag: formFlag, excerpt: excerpt, riskHtml: riskHtml, f4Text: f4Text } };
 })();
