@@ -537,7 +537,7 @@
   /* ---------------- styles ---------------- */
   function injectCss() {
     if (document.getElementById("gu-css")) return;
-    var c = '#guruv{max-width:none!important;width:100%;box-sizing:border-box;padding-left:28px;padding-right:28px}@media(max-width:760px){#guruv{padding-left:12px;padding-right:12px}}.gu{--g:#16a34a;--g2:#22c55e;--gold:#f59e0b;--pk:#ec4899;--bl:#2563eb;--pu:#a855f7;width:100%;padding:8px 0 40px;font-family:"Instrument Sans",sans-serif;color:var(--ink)}' +
+    var c = '#guruv,#gduxv,#gbondev,#gfabv{max-width:none!important;width:100%;box-sizing:border-box;padding-left:28px;padding-right:28px}@media(max-width:760px){#guruv,#gduxv,#gbondev,#gfabv{padding-left:12px;padding-right:12px}}.gu{--g:#16a34a;--g2:#22c55e;--gold:#f59e0b;--pk:#ec4899;--bl:#2563eb;--pu:#a855f7;width:100%;padding:8px 0 40px;font-family:"Instrument Sans",sans-serif;color:var(--ink)}' +
       '.gu-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;padding:30px 32px;border-radius:24px;color:#fff;background:radial-gradient(1200px 300px at 0% 0%,#22c55e55,transparent),radial-gradient(800px 300px at 100% 100%,#f59e0b44,transparent),linear-gradient(135deg,#052e1a,#0b3d2a 55%,#11221a);position:relative;overflow:hidden}' +
       '.gu-hero::after{content:"";position:absolute;right:-40px;top:-30px;width:320px;height:200px;background:repeating-linear-gradient(90deg,transparent 0 14px,#ffffff10 14px 22px);transform:skewY(-12deg)}' +
       '.gu-hl{max-width:900px;position:relative;z-index:1}.gu-eye{margin:0 0 6px;font:800 .72rem "Instrument Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#86efac}.gu-hero h1{margin:0;font:800 clamp(2rem,4vw,3.3rem)/1.02 "Instrument Sans",sans-serif;letter-spacing:-.02em}.gu-hero h1 span{background:linear-gradient(90deg,#86efac,#fde047);-webkit-background-clip:text;background-clip:text;color:transparent}.gu-sub{margin:12px 0 0;font-size:1.05rem;line-height:1.5;color:#d1fae5;max-width:780px}' +
@@ -575,5 +575,5 @@
     var st = document.createElement("style"); st.id = "gu-css"; st.textContent = c; document.head.appendChild(st);
   }
 
-  window.Gurus = { mount: mount, _analyze: analyze, _gen: gen, _shapes: SHAPES, _findVcp: findVcp };
+  window.Gurus = { mount: mount, _analyze: analyze, _gen: gen, _shapes: SHAPES, _findVcp: findVcp, _css: injectCss, _universe: UNIVERSE };
 })();

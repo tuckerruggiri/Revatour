@@ -53,7 +53,7 @@
     navmov: ["zap", "Parabolic movers"], navpulse: ["pulse", "Market pulse"], navnews: ["news", "News"], navzone: ["layers", "Zones"],
     navinv: ["pie", "Investments"], navflip: ["book", "My book"], navfbhome: ["star", "Overview"], navfbex: ["book", "Example book"], navfbbuild: ["pencil", "Build your book"], navfbclear: ["layers", "Clear page"], navfbproof: ["book", "See it printed"], navfbcoach: ["user", "For coaches"], navfbprop: ["award", "For prop firms"], navfbprice: ["dollar", "Pricing"], navfbgoals: ["target", "Goals"], navfbideas: ["check", "Ideas checklist"], navrl: ["ladder", "Risk Ladder"],
     navstudio: ["book", "Studio"], navsc: ["award", "Scorecard"], navlab: ["flask", "Setup Lab"], navprac: ["play", "Practice charts"], navcoach: ["spark", "AI Coach"], navvol: ["candles", "Volume"], navbot: ["spark", "Trading Bot"], navailab: ["flask", "AI Lab"], navff: ["search", "Filing Files"],
-    navprofile: ["user", "Profile"], navpub: ["send", "Publishes"], navnotif: ["inbox", "Notifications"], navgd: ["help", "How-To"], navset: ["gear", "Settings"], navtraffic: ["pulse", "Visitors"], navguru: ["trend", "Mark Minervini"], navmplan: ["list", "My Monthly Plan"], navbudget: ["dollar", "Budget Review"], navwhatif: ["spark", "What If…"]
+    navprofile: ["user", "Profile"], navpub: ["send", "Publishes"], navnotif: ["inbox", "Notifications"], navgd: ["help", "How-To"], navset: ["gear", "Settings"], navtraffic: ["pulse", "Visitors"], navguru: ["trend", "Mark Minervini"], navgdux: ["flame", "Steven Dux"], navgbonde: ["zap", "Pradeep Bonde"], navgfab: ["pulse", "Fabio Valentini"], navmplan: ["list", "My Monthly Plan"], navbudget: ["dollar", "Budget Review"], navwhatif: ["spark", "What If…"]
   };
   P.sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
   P.cal = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>';
@@ -70,7 +70,7 @@
     ["AI Lab", "#8b5cf6", "flask", ["navailab"]],
     ["Filing Files", "#e11d48", "search", ["navff"]],
     ["Research", "#2b7de0", "search", ["navpulse", "navnews", "navzone", "navmov"]],
-    ["Gurus", "#16a34a", "award", ["navguru"]],
+    ["Gurus", "#16a34a", "award", ["navguru", "navgdux", "navgbonde", "navgfab"]],
     ["Money", "#059669", "dollar", ["navmplan", "navbudget", "navwhatif"]],
     ["Review & practice", "#8b4fe0", "book", ["navstudio", "navsc", "navlab", "navprac", "navvol", "navcoach"]],
     ["You", "#7d8793", "user", YOU]
@@ -120,7 +120,7 @@
   var KEY = "ss-navlayout-v3", CKEY = "ss-navsec-v3", RKEY = "ss-navrecent", layout, editing = false, pp = null, arm = null, dragId = null, dragFrom = null, pushT = null;
   function sanitize(L) {
     if (!L || !Array.isArray(L.sections)) return defaults();
-    var out = { ts: +L.ts || 0, rec: L.rec !== false, pg: L.pg === "top" ? "top" : "bottom", v: 20, sections: [] };
+    var out = { ts: +L.ts || 0, rec: L.rec !== false, pg: L.pg === "top" ? "top" : "bottom", v: 21, sections: [] };
     L.sections.slice(0, 14).forEach(function (s) {
       var seen = {}, ids = (s.ids || []).filter(function (i) { if (!ITEMS[i] || seen[i]) return false; seen[i] = 1; return true; });
       out.sections.push({ id: String(s.id || uid()), n: String(s.n || "Section").slice(0, 24), c: hex(s.c), ic: P[s.ic] ? s.ic : "", ids: ids });
@@ -178,6 +178,10 @@
     if (!(L.v >= 20) && !out.sections.some(function (s) { return s.ids.indexOf("navff") > -1; })) {
       var ai = out.sections.findIndex(function (s) { return s.ids.indexOf("navailab") > -1; });
       out.sections.splice(ai < 0 ? out.sections.length : ai + 1, 0, { id: uid(), n: "Filing Files", c: "#e11d48", ic: "search", ids: ["navff"] });
+    }
+    if (!(L.v >= 21)) {
+      var gs = out.sections.filter(function (s) { return s.ids.indexOf("navguru") > -1; })[0]; if (!gs) { gs = { id: uid(), n: "Gurus", c: "#16a34a", ic: "award", ids: [] }; out.sections.push(gs); }
+      ["navgdux", "navgbonde", "navgfab"].forEach(function (id) { if (out.sections.some(function (s) { return s.ids.indexOf(id) > -1; })) return; if (gs) gs.ids.push(id); });
     }
     return out;
   }
