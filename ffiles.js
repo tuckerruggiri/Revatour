@@ -1204,11 +1204,11 @@
         if (!items.length) { var ks = Object.keys(board).filter(function (k) { return board[k] && board[k].items && board[k].items.length; }).sort(); if (ks.length) { day = ks[ks.length - 1]; items = board[day].items; } }
         var dayL = items.map(function (i) { return String(i.sym || "").toUpperCase(); }).filter(okSym), main = ((window.StockWatch && window.StockWatch.list && window.StockWatch.list()) || (window.WL && window.WL.syms) || []).filter(function (x) { return okSym(x) && dayL.indexOf(x) < 0; });
         if (!dayL.length && !main.length) { box.innerHTML = '<p class="ff-sub">Your Trading day list and main watchlist are both empty. Type tickers above instead.</p>'; return; }
-        var chips = function (L, on) { return '<div class="ff-chips">' + L.map(function (s2) { return '<button data-wl="' + s2 + '" class="' + ((on || M.syms.indexOf(s2) > -1) ? "on" : "") + '">' + s2 + '</button>'; }).join("") + '</div>'; };
+        var chips = function (L, on) { return '<div class="ff-chips">' + L.map(function (s2) { return '<button data-mwl="' + s2 + '" class="' + ((on || M.syms.indexOf(s2) > -1) ? "on" : "") + '">' + s2 + '</button>'; }).join("") + '</div>'; };
         box.innerHTML = (dayL.length ? '<p class="ff-sub" style="margin:0 0 6px"><b>📅 Trading day list' + (day === tk ? " (today)" : " (from " + esc(day) + ")") + '</b>. All selected; click any to unselect:</p>' + chips(dayL, true) : '<p class="ff-sub">Nothing on today\'s Trading day list yet.</p>') +
           (main.length ? '<p class="ff-sub" style="margin:10px 0 6px"><b>⭐ Main watchlist</b>. Click to add:</p>' + chips(main, false) : '') + '<button class="ff-btn sm" id="mWLok" style="margin-top:8px">Add selected</button>';
-        $$("[data-wl]").forEach(function (b2) { b2.onclick = function () { b2.classList.toggle("on"); }; });
-        $("#mWLok").onclick = function () { addSyms($$("[data-wl].on").map(function (b2) { return b2.getAttribute("data-wl"); }).join(" ")); }; }); };
+        $$("[data-mwl]").forEach(function (b2) { b2.onclick = function () { b2.classList.toggle("on"); }; });
+        $("#mWLok").onclick = function () { addSyms($$("[data-mwl].on").map(function (b2) { return b2.getAttribute("data-mwl"); }).join(" ")); }; }); };
     $("#mGo").onclick = function () {
       if (!M.syms.length) return toast("Add at least one ticker."); var msg = $("#mMsg"), b = $("#mGo"); b.disabled = true; msg.innerHTML = '<span class="ff-spin"></span> Getting the earnings calendar…';
       api("ecal", { syms: M.syms.join(",") }).catch(function () { return {}; }).then(function (ec) { var done = 0;
