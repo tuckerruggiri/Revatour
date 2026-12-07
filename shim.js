@@ -228,6 +228,9 @@
     filings: async function (action, q) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
       var r = await fetch('/api/schwab/fil-' + action + (q ? '?' + new URLSearchParams(q).toString() : ''), { headers: { Authorization: 'Bearer ' + tok } });
       var j = await r.json().catch(function () { return {}; }); if (!r.ok && !j.error) j.error = 'SEC request failed (' + r.status + ')'; return j; },
+    filingsBlob: async function (action, q) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
+      var r = await fetch('/api/schwab/fil-' + action + '?' + new URLSearchParams(q || {}).toString(), { headers: { Authorization: 'Bearer ' + tok } });
+      return r.ok ? r.blob() : null; },
     candles: async function (q) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
       var r = await fetch('/api/candles?' + new URLSearchParams(q || {}).toString(), { headers: { Authorization: 'Bearer ' + tok } });
       var j = await r.json().catch(function () { return {}; }); if (!r.ok && !j.error) j.error = 'Could not load candles.'; return j; },
