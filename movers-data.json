@@ -1,33 +1,34 @@
 {
- "asof": "Dec 4, 2026",
+ "asof": "Dec 7, 2026 (picks carried over from Dec 4; prices refreshed to Dec 4 closes)",
  "tape": [
   {
-   "l": "S&P 500",
+   "l": "SPY (S&P 500 ETF) Dec 4",
+   "v": "728.08",
+   "d": -1.5
+  },
+  {
+   "l": "S&P 500 Dec 3",
    "v": "7,405.98",
    "d": 0.06
   },
   {
-   "l": "Dow",
+   "l": "Dow Dec 3",
    "v": "51,156.87",
    "d": -0.2
   },
   {
-   "l": "Nasdaq",
+   "l": "Nasdaq Dec 3",
    "v": "24,773.02",
    "d": 0.34
   },
   {
-   "l": "Gold",
+   "l": "Gold Dec 3",
    "v": "$3,768",
    "d": 2.41
   }
  ],
  "tapeSrc": "https://orientink.substack.com/p/flat-indexes-hide-a-violent-rotation",
  "events": [
-  {
-   "d": "2026-12-04",
-   "l": "November jobs report"
-  },
   {
    "d": "2026-12-07",
    "l": "VWAV, VIVS, LABT, CIGL reverse splits"
@@ -448,9 +449,9 @@
     }
    ],
    "ddv": "watch",
-   "px": 26.58,
-   "pxN": "Dec 3 close (Alpha Vantage)",
-   "chg": 3.71
+   "px": 31.89,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": 19.98
   },
   {
    "kind": "day",
@@ -484,9 +485,9 @@
     }
    ],
    "ddv": "watch",
-   "px": 76.72,
-   "pxN": "Dec 3 close (Alpha Vantage)",
-   "chg": -5.4,
+   "px": 88.28,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": 15.07,
    "soc": "Stocktwits: 'extremely bullish', message volume up 1,900% in 24h (Dec 4)"
   },
   {
@@ -522,9 +523,9 @@
     }
    ],
    "ddv": "watch",
-   "px": 69.26,
-   "pxN": "Dec 3 close (Alpha Vantage)",
-   "chg": -28.32,
+   "px": 75.92,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": 9.62,
    "soc": "Stocktwits: 'extremely bullish' on 'high' message volume (Dec 4)"
   },
   {
@@ -596,9 +597,9 @@
     }
    ],
    "ddv": "watch",
-   "px": 17.66,
-   "pxN": "Dec 3 close (Stocktwits)",
-   "chg": 6.0,
+   "px": 18.08,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": 2.38,
    "soc": "Stocktwits: 'bullish' on 'high' message volume (Dec 3)"
   },
   {
@@ -627,9 +628,9 @@
     }
    ],
    "ddv": "watch",
-   "px": 34.64,
-   "pxN": "Dec 3 close (Motley Fool)",
-   "chg": 20.32
+   "px": 30.99,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": -10.54
   },
   {
    "kind": "swing",
@@ -657,9 +658,10 @@
     }
    ],
    "ddv": "watch",
-   "px": 341.86,
-   "pxN": "Dec 1 close (24/7 Wall St.)",
-   "catDate": "2026-12-09"
+   "px": 317.18,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "catDate": "2026-12-09",
+   "chg": -7.82
   },
   {
    "kind": "swing",
@@ -790,9 +792,10 @@
     }
    ],
    "ddv": "watch",
-   "px": 101.06,
-   "pxN": "Dec 1 open (MarketBeat)",
-   "catDate": "2026-12-08"
+   "px": 102.56,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "catDate": "2026-12-08",
+   "chg": -0.56
   },
   {
    "kind": "swing",
@@ -977,9 +980,9 @@
     }
    ],
    "ddv": "watch",
-   "px": 1.65,
-   "pxN": "Dec 3 close (Alpha Vantage)",
-   "chg": 0.61,
+   "px": 1.64,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": -0.61,
    "catDate": "2027-03-31",
    "stage": 3,
    "stageN": "Spike already ran on the news."
@@ -1010,9 +1013,9 @@
     }
    ],
    "ddv": "watch",
-   "px": 3.53,
-   "pxN": "Dec 3 close (Alpha Vantage)",
-   "chg": 17.28,
+   "px": 3.37,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": -4.53,
    "stage": 3,
    "stageN": "Spike already ran.",
    "soc": "AltIndex: 55 Reddit mentions in 24 hours (Dec 4)"
@@ -1051,8 +1054,8 @@
    ],
    "ddv": "red",
    "px": 1.2,
-   "pxN": "Dec 3 close (Alpha Vantage)",
-   "chg": 15.38,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": 0.0,
    "stage": 4,
    "stageN": "Likely trap: study only.",
    "soc": "AltIndex: 10 Reddit mentions in 24 hours (Dec 4)"
@@ -1148,7 +1151,7 @@
     "buy": -1,
     "dil": 0
    },
-   "why": "Study example: shares rose from $0.05 to $0.275 the day after the company filed for Chapter 11.",
+   "why": "Study example: shares rose from $0.05 to $0.275 the day after the company filed for Chapter 11. It then fell 52.5% on Dec 4 (Alpha Vantage close).",
    "risk": "Common shareholders are often wiped out in bankruptcy.",
    "src": "https://www.sec.gov/Archives/edgar/data/0002001557/000200155726000209/innv-20261202.htm",
    "srcN": "SEC 8-K, Dec 3; Alpha Vantage",
@@ -1167,9 +1170,9 @@
     }
    ],
    "ddv": "red",
-   "px": 0.275,
-   "pxN": "Dec 3 close (Alpha Vantage)",
-   "chg": 440.28,
+   "px": 0.1307,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": -52.47,
    "stage": 4,
    "stageN": "Likely trap: study only.",
    "soc": "AltIndex: 10 Reddit mentions in 24 hours (Dec 4)"
@@ -1207,9 +1210,9 @@
     }
    ],
    "ddv": "red",
-   "px": 0.424,
-   "pxN": "Dec 3 close (Alpha Vantage)",
-   "chg": 160.6,
+   "px": 0.3938,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": -7.12,
    "stage": 4,
    "stageN": "Likely trap: study only.",
    "soc": "AltIndex: 4 Reddit mentions in 24 hours (Dec 4)"
@@ -1364,9 +1367,9 @@
     }
    ],
    "ddv": "red",
-   "px": 0.2013,
-   "pxN": "Dec 3 close (Alpha Vantage)",
-   "chg": -27.07,
+   "px": 0.2027,
+   "pxN": "Dec 4 close (Alpha Vantage)",
+   "chg": 1.35,
    "catDate": "2026-12-07",
    "stage": 4,
    "stageN": "Likely trap: study only."

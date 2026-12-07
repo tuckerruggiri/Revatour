@@ -1,9 +1,9 @@
 {
  "started": "2026-11-04",
- "asof": "2026-12-04",
+ "asof": "2026-12-07",
  "bench": "SPY",
- "spyLast": 739.18,
- "spyLastD": "2026-12-03",
+ "spyLast": 728.08,
+ "spyLastD": "2026-12-04",
  "horizon": {
   "day": 1,
   "radar": 10,
@@ -258,8 +258,8 @@
    "entry": 331.37,
    "entryN": "Nov 4, 10:13 am ET",
    "spy": 766.81,
-   "last": 324.3,
-   "lastD": "2026-11-30",
+   "last": 317.18,
+   "lastD": "2026-12-04",
    "status": "open"
   },
   {
@@ -2159,7 +2159,10 @@
    "spy": 715.87,
    "last": 207.45,
    "lastD": "2026-11-27",
-   "status": "open"
+   "status": "closed",
+   "closed": 207.45,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "radar-HOS-20261120",
@@ -2171,7 +2174,10 @@
    "spy": 715.87,
    "last": 5.53,
    "lastD": "2026-11-27",
-   "status": "open"
+   "status": "closed",
+   "closed": 5.53,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "radar-STWD-20261120",
@@ -2183,7 +2189,10 @@
    "spy": 715.87,
    "last": 11.55,
    "lastD": "2026-11-27",
-   "status": "open"
+   "status": "closed",
+   "closed": 11.55,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "radar-BRSP-20261120",
@@ -2195,7 +2204,10 @@
    "spy": 728.32,
    "last": 3.33,
    "lastD": "2026-11-27",
-   "status": "open"
+   "status": "closed",
+   "closed": 3.33,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "radar-KURA-20261120",
@@ -2219,7 +2231,10 @@
    "spy": 728.32,
    "last": 22.5,
    "lastD": "2026-11-27",
-   "status": "open"
+   "status": "closed",
+   "closed": 22.5,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "day-AAOI-20261120",
@@ -2276,7 +2291,10 @@
    "spy": 716.7,
    "last": 87.99,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 87.99,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "swing-ADI-20261120",
@@ -2288,7 +2306,10 @@
    "spy": 728.32,
    "last": 350.87,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 350.87,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "swing-DELL-20261120",
@@ -2300,7 +2321,10 @@
    "spy": 718.78,
    "last": 328.4,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 328.4,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "swing-DE-20261120",
@@ -2312,7 +2336,10 @@
    "spy": 728.32,
    "last": 658.96,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 658.96,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "swing-BBIO-20261120",
@@ -2324,7 +2351,10 @@
    "spy": 728.32,
    "last": 89.11,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 89.11,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "swing-VRTX-20261120",
@@ -2336,7 +2366,10 @@
    "spy": 716.7,
    "last": 517.73,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 517.73,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "invest-IBM-20261120",
@@ -2480,7 +2513,10 @@
    "spy": 689.81,
    "last": 6.705,
    "lastD": "2026-11-27",
-   "status": "open"
+   "status": "closed",
+   "closed": 6.705,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "radar-SONO-20261123",
@@ -2492,7 +2528,10 @@
    "spy": 728.32,
    "last": 17.89,
    "lastD": "2026-11-27",
-   "status": "open"
+   "status": "closed",
+   "closed": 17.89,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "radar-EFC-20261123",
@@ -2504,7 +2543,10 @@
    "spy": 728.32,
    "last": 11.55,
    "lastD": "2026-11-27",
-   "status": "open"
+   "status": "closed",
+   "closed": 11.55,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "radar-CRMD-20261123",
@@ -2516,7 +2558,10 @@
    "spy": 728.32,
    "last": 5.72,
    "lastD": "2026-11-27",
-   "status": "open"
+   "status": "closed",
+   "closed": 5.72,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "day-ZS-20261123",
@@ -2618,7 +2663,10 @@
    "spy": 728.32,
    "last": 177.6,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 177.6,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "penny-SVRA-20261123",
@@ -3789,8 +3837,8 @@
    "entry": 312.34,
    "entryN": "Nov 27 close (Alpha Vantage)",
    "spy": 728.32,
-   "last": 324.3,
-   "lastD": "2026-11-30",
+   "last": 317.18,
+   "lastD": "2026-12-04",
    "status": "open"
   },
   {
@@ -3837,9 +3885,12 @@
    "entry": 2.35,
    "entryN": "Nov 30 premarket, 5:27am ET (stocksetups); Nov 27 close $1.37",
    "spy": 728.32,
-   "last": 3.53,
-   "lastD": "2026-12-03",
-   "status": "open"
+   "last": 3.37,
+   "lastD": "2026-12-04",
+   "status": "closed",
+   "closed": 3.37,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "penny-BBD-20261130",
@@ -3851,7 +3902,10 @@
    "spy": 728.32,
    "last": 2.8,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 2.8,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "penny-PYPD-20261130",
@@ -3863,7 +3917,10 @@
    "spy": 728.32,
    "last": 4.4,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 4.4,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "penny-ALVO-20261130",
@@ -3875,7 +3932,10 @@
    "spy": 728.32,
    "last": 3.69,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 3.69,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "penny-MNDR-20261130",
@@ -3887,7 +3947,10 @@
    "spy": 728.32,
    "last": 1.37,
    "lastD": "2026-11-30",
-   "status": "open"
+   "status": "closed",
+   "closed": 1.37,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "penny-TRUG-20261130",
@@ -4677,8 +4740,8 @@
    "entry": 101.06,
    "entryN": "Dec 1 open (MarketBeat)",
    "spy": 739.05,
-   "last": 101.06,
-   "lastD": "2026-12-02",
+   "last": 102.56,
+   "lastD": "2026-12-04",
    "status": "open"
   },
   {
@@ -4787,7 +4850,10 @@
    "spy": 739.05,
    "last": 0.7191,
    "lastD": "2026-12-02",
-   "status": "open"
+   "status": "closed",
+   "closed": 0.7191,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "micro-ZNB-20261202",
@@ -4799,7 +4865,10 @@
    "spy": 739.05,
    "last": 0.27,
    "lastD": "2026-12-02",
-   "status": "open"
+   "status": "closed",
+   "closed": 0.27,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "micro-INV-20261202",
@@ -4809,9 +4878,12 @@
    "entry": 0.1,
    "entryN": "Dec 2 premarket (StockAnalysis)",
    "spy": 739.05,
-   "last": 0.275,
-   "lastD": "2026-12-03",
-   "status": "open"
+   "last": 0.1307,
+   "lastD": "2026-12-04",
+   "status": "closed",
+   "closed": 0.1307,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "micro-BAOS-20261202",
@@ -4823,7 +4895,10 @@
    "spy": 739.05,
    "last": 0.14,
    "lastD": "2026-12-02",
-   "status": "open"
+   "status": "closed",
+   "closed": 0.14,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "micro-CCHH-20261202",
@@ -4835,7 +4910,10 @@
    "spy": 739.05,
    "last": 0.6,
    "lastD": "2026-12-02",
-   "status": "open"
+   "status": "closed",
+   "closed": 0.6,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "micro-ELPW-20261202",
@@ -4847,7 +4925,10 @@
    "spy": 739.05,
    "last": 0.83,
    "lastD": "2026-12-02",
-   "status": "open"
+   "status": "closed",
+   "closed": 0.83,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "radar-VANI-20261203",
@@ -5103,8 +5184,8 @@
    "entry": 1.64,
    "entryN": "Dec 2 close (Alpha Vantage)",
    "spy": 738.86,
-   "last": 1.65,
-   "lastD": "2026-12-03",
+   "last": 1.64,
+   "lastD": "2026-12-04",
    "status": "open"
   },
   {
@@ -5151,8 +5232,8 @@
    "entry": 0.276,
    "entryN": "Dec 2 close (Alpha Vantage)",
    "spy": 738.86,
-   "last": 0.2013,
-   "lastD": "2026-12-03",
+   "last": 0.2027,
+   "lastD": "2026-12-04",
    "status": "open"
   },
   {
@@ -5283,9 +5364,12 @@
    "entry": 26.58,
    "entryN": "Dec 3 close (Alpha Vantage)",
    "spy": 739.18,
-   "last": 26.58,
+   "last": 31.89,
    "lastD": "2026-12-04",
-   "status": "open"
+   "status": "closed",
+   "closed": 31.89,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "day-DOCU-20261204",
@@ -5295,9 +5379,12 @@
    "entry": 76.72,
    "entryN": "Dec 3 close (Alpha Vantage)",
    "spy": 739.18,
-   "last": 76.72,
+   "last": 88.28,
    "lastD": "2026-12-04",
-   "status": "open"
+   "status": "closed",
+   "closed": 88.28,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "day-VSXY-20261204",
@@ -5307,9 +5394,12 @@
    "entry": 69.26,
    "entryN": "Dec 3 close (Alpha Vantage)",
    "spy": 739.18,
-   "last": 69.26,
+   "last": 75.92,
    "lastD": "2026-12-04",
-   "status": "open"
+   "status": "closed",
+   "closed": 75.92,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "day-SLS-20261204",
@@ -5319,9 +5409,12 @@
    "entry": 17.66,
    "entryN": "Dec 3 close (Stocktwits)",
    "spy": 739.18,
-   "last": 17.66,
+   "last": 18.08,
    "lastD": "2026-12-04",
-   "status": "open"
+   "status": "closed",
+   "closed": 18.08,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "day-IONQ-20261204",
@@ -5331,9 +5424,12 @@
    "entry": 34.64,
    "entryN": "Dec 3 close (Motley Fool)",
    "spy": 739.18,
-   "last": 34.64,
+   "last": 30.99,
    "lastD": "2026-12-04",
-   "status": "open"
+   "status": "closed",
+   "closed": 30.99,
+   "closedD": "2026-12-07",
+   "spyClosed": 728.08
   },
   {
    "id": "invest-ABT-20261204",
@@ -5415,7 +5511,7 @@
    "entry": 0.424,
    "entryN": "Dec 3 close (Alpha Vantage)",
    "spy": 739.18,
-   "last": 0.424,
+   "last": 0.3938,
    "lastD": "2026-12-04",
    "status": "open"
   },

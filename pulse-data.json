@@ -1,21 +1,21 @@
 {
- "asof": "Dec 4, 2026 (premarket, before the 8:30am ET jobs report)",
- "headline": "Tech futures are down sharply before the jobs report after a report that OpenAI revenue ran below target; on Dec 3 the S&P 500 was +0.06%, the Dow -0.20% and bitcoin fell about 12%.",
- "regime": "Hiking regime with yields above 5%: Fed funds 3.75-4.00%, a 25bp hike on Dec 9 priced at about 92% (CME FedWatch via TipRanks), and the 10-year near 5.06-5.08%.",
+ "asof": "Dec 7, 2026 (refreshed from Dec 4 data; web page access was limited this run)",
+ "headline": "November payrolls fell 6,000 against about +86,000 expected, and SPY closed Dec 4 down 1.50%; the Fed meets Dec 8-9 with a quarter-point hike still expected per the Dec 4 report.",
+ "regime": "Hiking-bias regime: Fed funds 3.75-4.00% with a 25bp hike expected Dec 9 (odds last sourced Dec 4 at about 92%); the 10-year was last sourced near 5.06-5.08% (Dec 3).",
  "lean": [
   {
    "h": "Today",
    "sub": "day trades",
-   "s": -35,
-   "t": "AI demand scare and jobs risk",
-   "why": "Nasdaq 100 futures -1.88% and S&P futures -0.80% at 5:35am ET (TipRanks)."
+   "s": -40,
+   "t": "Weak jobs and a 1.5% SPY drop",
+   "why": "SPY closed 728.08, -1.50% on Dec 4 (Alpha Vantage); payrolls -6,000 vs +86,000 expected."
   },
   {
    "h": "Next 2-4 weeks",
    "sub": "swing trades",
    "s": -15,
    "t": "Fed and CPI ahead",
-   "why": "FOMC decision Dec 9 and CPI Dec 10; futures also lean to a January hike (OrientInk)."
+   "why": "FOMC decision Dec 9 and CPI Dec 10; payrolls were negative but unemployment fell to 4.0% and wages rose 0.2% (StockAnalysis, Dec 4)."
   },
   {
    "h": "6-12 months",
@@ -34,12 +34,12 @@
   {
    "l": "Dec hike odds",
    "v": "25bp about 92%",
-   "n": "CME FedWatch via TipRanks, Dec 4; Weekend Spread had 91.5% and 8.5% for 50bp"
+   "n": "CME FedWatch via TipRanks, Dec 4; Weekend Spread had 91.5% and 8.5% for 50bp; last sourced Dec 4 premarket, not refreshed after the jobs report"
   },
   {
    "l": "10-year yield",
    "v": "5.06-5.08%",
-   "n": "Dec 3 close; sources differ (Weekend Spread 5.059%, OrientInk 5.08%)"
+   "n": "Dec 3 close; sources differ (Weekend Spread 5.059%, OrientInk 5.08%); older value, not refreshed Dec 7"
   },
   {
    "l": "30-yr mortgage",
@@ -49,22 +49,22 @@
   {
    "l": "Dollar index",
    "v": "~104.8 (older)",
-   "n": "Older value; Dec 3 sources say near a 21-month high but give no level"
+   "n": "Older value; Dec 3 sources say near a 21-month high but give no level; older value, not refreshed Dec 7"
   },
   {
    "l": "Gold",
    "v": "~$3,768",
-   "n": "Dec 3 (OrientInk), +2.41%; lower premarket Dec 4"
+   "n": "Dec 3 (OrientInk), +2.41%; lower premarket Dec 4; older value, not refreshed Dec 7"
   },
   {
    "l": "WTI oil",
    "v": "$84.25",
-   "n": "Dec 3 January settle, -3.15% (OrientInk)"
+   "n": "Dec 3 January settle, -3.15% (OrientInk); older value, not refreshed Dec 7"
   },
   {
    "l": "VIX",
    "v": "18.40",
-   "n": "Dec 3 close (Weekend Spread); about 20-21 premarket Dec 4"
+   "n": "Dec 3 close (Weekend Spread); about 20-21 premarket Dec 4; older value, not refreshed Dec 7"
   }
  ],
  "sectors": [
@@ -191,6 +191,33 @@
  ],
  "news": [
   {
+   "id": "spy-dec4",
+   "cat": "stocks",
+   "head": "SPY falls 1.50% on Dec 4 to 728.08",
+   "when": "Dec 4",
+   "src": "https://www.alphavantage.co/",
+   "srcN": "Alpha Vantage quote, Dec 4 close",
+   "mean": "SPY opened at 734.11, ranged 725.67-736.20 and closed down 11.10 from 739.18 on 54.1M shares.",
+   "react": [
+    [
+     "SPY",
+     -1,
+     "-1.50%"
+    ],
+    [
+     "Tech",
+     -1,
+     "AI-demand worries were in play premarket"
+    ]
+   ],
+   "hist": "Rule of thumb: a 1%+ drop on a jobs day often reflects rate and growth worries together.",
+   "histN": "",
+   "histU": "",
+   "today": "Watch whether Dec 7 follows through.",
+   "later": "The Dec 9 Fed decision is the next big test.",
+   "conf": 2
+  },
+  {
    "histN": "",
    "histU": "",
    "id": "openai-miss",
@@ -225,56 +252,34 @@
   {
    "histN": "",
    "histU": "",
-   "id": "jobs-today",
+   "id": "jobs-nov",
    "cat": "economy",
-   "head": "November payrolls due 8:30am ET; consensus about 86,000 to 93,000",
+   "head": "November payrolls -6,000 vs about +86,000 expected; unemployment 4.0%",
    "when": "Dec 4",
-   "src": "https://www.tipranks.com/news/stock-market-today-dec-4-markets-await-jobs-report-openai-revenue-miss-weighs-on-sentiment",
-   "srcN": "TipRanks, Dec 4",
-   "mean": "October added 165,000 and unemployment was 4.1%.",
+   "src": "https://stockanalysis.com/news/us-jobs-report-november-2026/",
+   "srcN": "StockAnalysis, Dec 4",
+   "mean": "Unemployment fell to 4.0% from 4.1%; September was revised to +3,000 and October to +144,000 (78,000 lower combined); wages rose 0.2% on the month and 3.0% on the year.",
    "react": [
     [
      "10-year",
      0,
-     "Event risk"
+     "Reaction not sourced"
     ],
     [
-     "Small caps",
+     "Fed hike odds",
      0,
-     "Event risk"
-    ]
-   ],
-   "hist": "Rule of thumb: a strong report lifts yields.",
-   "today": "Expect fast moves at 8:30am.",
-   "later": "One print rarely changes the trend.",
-   "conf": 3
-  },
-  {
-   "histN": "",
-   "histU": "",
-   "id": "asia-selloff",
-   "cat": "stocks",
-   "head": "Asian markets fall on the AI report",
-   "when": "Dec 4",
-   "src": "https://www.tipranks.com/news/stock-market-today-dec-4-markets-await-jobs-report-openai-revenue-miss-weighs-on-sentiment",
-   "srcN": "TipRanks, Dec 4",
-   "mean": "Nikkei -2.70%, Shenzhen -2.55%, Hang Seng -1.17%.",
-   "react": [
-    [
-     "Asia tech",
-     -1,
-     "Sold off"
+     "Report still says a quarter-point hike is expected Dec 9"
     ],
     [
-     "Nasdaq",
-     -1,
-     "Futures down"
+     "Health care",
+     1,
+     "+17,000 jobs"
     ]
    ],
-   "hist": "Rule of thumb: overseas weakness can add to an opening gap.",
-   "today": "Watch Europe and the US open.",
-   "later": "Global tech exposure is correlated.",
-   "conf": 2
+   "hist": "Rule of thumb: a negative print with falling unemployment gives the Fed mixed signals.",
+   "today": "Watch how traders price the Dec 9 decision.",
+   "later": "Revisions and the 12-month average of 67,000 a month show hiring slowing.",
+   "conf": 3
   },
   {
    "histN": "",
@@ -566,9 +571,9 @@
  ],
  "calendar": [
   {
-   "d": "2026-12-04",
-   "t": "November jobs report (8:30am ET); University of Michigan sentiment (10am ET)",
-   "usual": "A strong report raises 50bp odds; a weak one eases them."
+   "d": "2026-12-07",
+   "t": "Reverse splits effective for VWAV, VIVS, LABT, CIGL (per prior run)",
+   "usual": "Post-split small caps often fall."
   },
   {
    "d": "2026-12-08",
@@ -602,11 +607,11 @@
   }
  ],
  "scen": {
-  "title": "What if November payrolls (Dec 4, 8:30am ET) are... (consensus about +86K to +93K vs October +165K; unemployment 4.1%)",
+  "title": "What if November CPI (Dec 10, 8:30am ET) is... (consensus not sourced this run; the Fed meets Dec 9)",
   "opts": [
    {
     "k": "hot",
-    "l": "Hot (payrolls well above about 90K, unemployment at or below 4.1%)",
+    "l": "Hot (above forecast)",
     "out": [
      [
       "10-year yield",
@@ -642,7 +647,7 @@
    },
    {
     "k": "mid",
-    "l": "In line (payrolls near 90K, unemployment near 4.1%)",
+    "l": "In line (near forecast)",
     "out": [
      [
       "10-year yield",
@@ -678,7 +683,7 @@
    },
    {
     "k": "cold",
-    "l": "Cold (payrolls well below 90K or unemployment above 4.1%)",
+    "l": "Cold (below forecast)",
     "out": [
      [
       "10-year yield",
