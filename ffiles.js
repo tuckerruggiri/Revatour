@@ -383,7 +383,7 @@
           c.board = retime(all); save(); box.innerHTML = (fails ? '<div class="ff-warn">' + fails + ' part(s) came back empty and were skipped. Click Build again to retry them.</div>' : '') + sceneHtml(c.board); bindScenes(); toast("Storyboard ready: " + c.board.length + " scenes"); return;
         }
         box.innerHTML = '<span class="ff-spin"></span> Building scenes for part ' + (i + 1) + ' of ' + parts.length + '… (' + all.length + ' scenes so far)' + (all.length ? sceneHtml(retime(all)) : "");
-        ai("Turn this part of a YouTube script into storyboard scenes. Output ONE scene per line as a JSON object, and nothing else (no list brackets, no code fences, no commentary). Keys: \"sec\" (4-10), \"type\" (filing|chart|map|text|broll|host), \"narration\" (exact words spoken, copied from the script), \"onscreen\" (what the viewer sees), \"prompt\" (broll: a cinematic AI video prompt of places/objects/abstract scenes, NEVER real identifiable people; filing: which document and sentence to highlight; chart: what to plot), \"src\" (the [S#] tag if the line has one, without brackets), \"music\" (mood, 1-3 words). Skip lines starting with VISUAL: as narration but use them for onscreen/prompt. Keep each line short.\n\nSCRIPT PART " + (i + 1) + " OF " + parts.length + ":\n" + parts[i]).then(function (r) {
+        ai("Turn this part of a YouTube script into storyboard scenes. Output ONE scene per line as a JSON object, and nothing else (no list brackets, no code fences, no commentary). Keys: \"sec\" (4-10), \"type\" (filing = show a quoted filing sentence | stat = one giant number like -62% or $1.2M | stamp = a RED FLAG or BUILT DIFFERENT stamp moment | price = the stock price chart | chart = forensic score gauges | timeline = filing dates in order | board = evidence board of people/companies | text = punchy kinetic words | broll = mood photo), \"big\" (for stat: the number exactly as spoken; for stamp: 1-3 stamp words), \"emph\" (1-3 key words to color), \"search\" (2-4 word stock-photo search for the background, e.g. \"office tower night\"), \"mood\" (bad|good|neutral). Vary the types a lot: never 2 text scenes in a row, use stat/stamp for the biggest moments, \"narration\" (exact words spoken, copied from the script), \"onscreen\" (what the viewer sees), \"prompt\" (broll: a cinematic AI video prompt of places/objects/abstract scenes, NEVER real identifiable people; filing: which document and sentence to highlight; chart: what to plot), \"src\" (the [S#] tag if the line has one, without brackets), \"music\" (mood, 1-3 words). Skip lines starting with VISUAL: as narration but use them for onscreen/prompt. Keep each line short.\n\nSCRIPT PART " + (i + 1) + " OF " + parts.length + ":\n" + parts[i]).then(function (r) {
           var got = parseScenes(r && r.text || ""); if (!got.length) fails++; all = all.concat(got); i++; step();
         }).catch(function (e) { box.innerHTML = '<div class="ff-warn">Couldn\'t reach the AI: ' + esc(e.message) + '</div>' + (all.length ? sceneHtml(retime(all)) : ""); if (all.length) { c.board = retime(all); save(); } });
       }
@@ -496,7 +496,9 @@
       "Optional: next to any scene, click <b>+ picture</b> to add your own image (like a screenshot). Scenes without one get automatic visuals.",
       "Click <b>▶ Preview</b> to watch it. Click <b>⏹ Stop</b> when you've seen enough.",
       "Click <b>⬇ Export video</b>. <b>Keep this browser tab open and on screen</b> until it finishes (it records in real time: an 8-minute video takes about 9 minutes).",
-      "The finished video downloads to your <b>Downloads</b> folder as <b>…-video.webm</b>."], "make"],
+      "The finished video downloads to your <b>Downloads</b> folder as <b>…-video.webm</b> (or .mp4).",
+      "<b>One-time, for real photos in your videos (free, 5 min):</b> go to <a href='https://www.pexels.com/join/' target='_blank' rel='noopener'><b>pexels.com/join</b></a> and sign up with your Filing Files Gmail. Then open <a href='https://www.pexels.com/api/new/' target='_blank' rel='noopener'><b>pexels.com/api/new</b></a>, fill in the short form (project: \"YouTube research videos\"), and click <b>Generate API key</b>. Copy the key.",
+      "In <a href='https://vercel.com/dashboard' target='_blank' rel='noopener'><b>Vercel</b></a>: your <b>Revatour</b> project → <b>Settings</b> → <b>Environment Variables</b> → Key: <code>PEXELS_KEY</code>, Value: paste the key → <b>Save</b>. Then <b>Deployments</b> → <b>⋯</b> on the top row → <b>Redeploy</b>. Wait for <b>Ready</b>, then click the browser's refresh button."], "make"],
     ["thumb", "7. Make the thumbnail (15 min)", "A thumbnail is the small picture people see before clicking.", [
       "Go to <a href='https://www.canva.com/create/youtube-thumbnails/' target='_blank' rel='noopener'><b>Canva YouTube Thumbnails</b></a> and sign up free with your Filing Files Gmail.",
       "Click <b>Create a YouTube Thumbnail</b>. Pick a dark, bold template.",
@@ -537,7 +539,7 @@
   }
 
   /* ================= MAKE VIDEO (renders the storyboard into a video file) ================= */
-  var V = { media: {}, audio: null, audioName: "", running: false };
+  var V = { media: {}, auto: {}, audio: null, audioName: "", running: false };
   function voiceOnly(t) { return String(t || "").split(/\n/).filter(function (l) { return !/^\s*(VISUAL|ON ?SCREEN|MUSIC|SFX)\s*:/i.test(l); }).join("\n").replace(/\[S\d+\]/g, "").replace(/^\s*\[[A-Z0-9 :&\/+'-]+\]\s*$/gm, "").replace(/\*\*/g, "").replace(/^#+\s*/gm, "").replace(/\n{3,}/g, "\n\n").trim(); }
   function wrapText(x, text, maxW) { var words = String(text || "").split(/\s+/), lines = [], cur = ""; words.forEach(function (w) { var t = cur ? cur + " " + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }); if (cur) lines.push(cur); return lines; }
   function evFor(c, src) { var m = /S?(\d+)/.exec(String(src || "")); var e = m && (c.ev || [])[+m[1] - 1]; return e || null; }
@@ -550,120 +552,261 @@
     var t = intro, sc = B.map(function (s, i) { var d = audioDur ? aLen * wc[i] / tw : Math.max(3, +s.sec || 6); var o = { s: s, i: (opt.from - 1) + i, start: t, dur: d }; t += d; return o; });
     return { intro: intro, outro: outro, scenes: sc, total: t + outro, aStart: aStart, aLen: aLen };
   }
-  function drawFrame(x, W, H, c, P, T, opt) {
-    var v = opt.vertical, u = Math.min(W, H) / 1080;
-    // background
-    var g = x.createRadialGradient(W * (.3 + .2 * Math.sin(T / 7)), H * .2, 50 * u, W / 2, H / 2, Math.max(W, H));
-    g.addColorStop(0, "#3b0a14"); g.addColorStop(.5, "#120808"); g.addColorStop(1, "#050505"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.globalAlpha = .06; x.strokeStyle = "#fff"; x.lineWidth = 1; for (var gx = (T * 12) % (80 * u); gx < W; gx += 80 * u) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); } for (var gy = 0; gy < H; gy += 80 * u) { x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); } x.globalAlpha = 1;
-    var cur = null; P.scenes.forEach(function (o) { if (T >= o.start && T < o.start + o.dur) cur = o; });
-    x.textBaseline = "top";
-    if (T < P.intro) { // intro card
-      var k = Math.min(1, T / 1.2); x.globalAlpha = k; x.fillStyle = "#fb7185"; x.font = "900 " + 34 * u + "px Inter,Arial"; x.textAlign = "center"; x.fillText("FILING FILES", W / 2, H * .3);
-      x.fillStyle = "#fff"; x.font = "900 " + (v ? 74 : 88) * u + "px Inter,Arial"; var L = wrapText(x, opt.title || c.name, W * .82); L.forEach(function (l, i) { x.fillText(l, W / 2, H * .38 + i * (v ? 86 : 100) * u); });
-      x.fillStyle = "#a8a29e"; x.font = "600 " + 30 * u + "px Inter,Arial"; x.fillText("An investigation using public SEC filings", W / 2, H * .38 + L.length * (v ? 86 : 100) * u + 30 * u); x.globalAlpha = 1; x.textAlign = "left"; return;
+  /* ---------- video engine v2: cinematic renderer ---------- */
+  var FONT = '"Instrument Sans",Inter,"Segoe UI",Arial,sans-serif';
+  var MOOD = { bad: ["#e11d48", "#3b0a14"], good: ["#22c55e", "#052e16"], neutral: ["#f59e0b", "#1c1407"] };
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); }
+  function back(t) { t = Math.max(0, Math.min(1, t)); var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  function rnd(i) { var s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); }
+  function moodOf(s, c) { if (s.mood && MOOD[s.mood]) return s.mood; if (c.fmt === "built") return "good"; var t = (s.narration || "") + " " + (s.onscreen || ""); return /strong|grew|record|beat|cash machine|moat|bought|buying|great/i.test(t) && !/doubt|weak|sold|resign|restat|loss|risk/i.test(t) ? "good" : /doubt|weak|sold|resign|restat|loss|risk|warning|flag|quit|late|dilut|debt|lawsuit/i.test(t) ? "bad" : "neutral"; }
+  function bigOf(s) { if (s.big) return String(s.big); var m = /[-−+]?\$?\d[\d,.]*\s?(?:%|[BMK]\b|billion|million)?/i.exec((s.onscreen || "") + " " + (s.narration || "")); return m ? m[0].trim() : ""; }
+  function emphWords(s) { var e = (s.emph ? (Array.isArray(s.emph) ? s.emph : String(s.emph).split(/,\s*/)) : []).map(function (w) { return w.toLowerCase(); }); return function (w) { var l = w.toLowerCase().replace(/[^\w$%.-]/g, ""); return e.some(function (x) { return x && x.split(/\s+/).indexOf(l) > -1; }) || /\d|\$|%/.test(w); }; }
+  function cover(x, img, W, H, z, px, py) { var iw = img.naturalWidth || img.videoWidth, ih = img.naturalHeight || img.videoHeight; if (!iw) return false; var sc = Math.max(W / iw, H / ih) * z; x.drawImage(img, (W - iw * sc) / 2 + px, (H - ih * sc) / 2 + py, iw * sc, ih * sc); return true; }
+  function sceneBg(x, W, H, c, o, T, P, col) {
+    var med = V.media[o.i] || V.auto[o.i], tl = T - o.start, dir = o.i % 4;
+    if (med && med.el) {
+      var z = 1.08 + .12 * tl / o.dur, px = (dir === 0 ? -1 : dir === 1 ? 1 : 0) * 60 * tl / o.dur, py = (dir === 2 ? -1 : dir === 3 ? 1 : 0) * 40 * tl / o.dur;
+      if (med.vid && med.el.paused) { try { med.el.play(); } catch (e) {} }
+      if (cover(x, med.el, W, H, z, px, py)) { var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(.5, "rgba(0,0,0,.35)"); g.addColorStop(1, "rgba(0,0,0,.85)"); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = .18; x.fillStyle = col[0]; x.fillRect(0, 0, W, H); x.globalAlpha = 1; return true; }
     }
-    if (!cur) { // outro
-      x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "900 " + 60 * u + "px Inter,Arial"; x.fillText("Read the filings yourself:", W / 2, H * .3); x.fillStyle = "#fb7185"; x.font = "800 " + 40 * u + "px Inter,Arial"; x.fillText("Sources in the description", W / 2, H * .3 + 90 * u);
-      x.fillStyle = "#a8a29e"; x.font = "500 " + 26 * u + "px Inter,Arial"; wrapText(x, "This video is opinion and research based on public SEC filings. Not investment advice. Do your own research. " + (opt.pos || "We hold no position in this stock."), W * .8).forEach(function (l, i) { x.fillText(l, W / 2, H * .55 + i * 38 * u); });
-      x.fillStyle = "#fff"; x.font = "900 " + 34 * u + "px Inter,Arial"; x.fillText("SUBSCRIBE  ·  FILING FILES", W / 2, H * .82); x.textAlign = "left"; return;
-    }
-    var s = cur.s, p = (T - cur.start) / cur.dur, med = V.media[cur.i], pad = 70 * u;
-    if (med && med.el && (med.el.naturalWidth || med.el.videoWidth)) { // user picture/clip with slow zoom
-      var iw = med.el.naturalWidth || med.el.videoWidth, ih = med.el.naturalHeight || med.el.videoHeight, sc = Math.max(W / iw, H / ih) * (1.04 + .08 * p);
-      if (med.vid && med.el.paused) { try { med.el.currentTime = 0; med.el.play(); } catch (e) {} }
-      x.drawImage(med.el, (W - iw * sc) / 2, (H - ih * sc) / 2, iw * sc, ih * sc); x.fillStyle = "rgba(0,0,0,.45)"; x.fillRect(0, 0, W, H);
-      bigText(x, s.onscreen, W, H, u, p, v);
-    } else if (s.type === "filing") {
-      var e = evFor(c, s.src), q = e ? e.text : (s.onscreen || s.narration), lab = e && e.src ? e.src.label : "SEC filing";
-      var cw = W - pad * 2, ch = H * (v ? .5 : .62), cx = pad, cy = H * (v ? .2 : .14) + (1 - Math.min(1, p * 4)) * 40 * u;
-      x.font = "500 " + 44 * u + "px Georgia,serif"; var L2 = wrapText(x, "“" + q.slice(0, 520) + (q.length > 520 ? "…" : "") + "”", cw - 72 * u), lh = 60 * u, maxL = Math.floor((ch - 130 * u) / lh); L2 = L2.slice(0, maxL);
-      ch = Math.min(ch, 150 * u + L2.length * lh); cy = H * (v ? .42 : .44) - ch / 2 + (1 - Math.min(1, p * 4)) * 40 * u;
-      x.fillStyle = "#f5f5f4"; x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 40 * u; roundRect(x, cx, cy, cw, ch, 18 * u); x.fill(); x.shadowBlur = 0;
-      x.fillStyle = "#e11d48"; x.font = "800 " + 24 * u + "px Inter,Arial"; x.fillText("📄  " + lab.toUpperCase(), cx + 36 * u, cy + 28 * u);
-      x.font = "500 " + 44 * u + "px Georgia,serif";
-      var shown = Math.floor(Math.min(1, p * 1.7) * L2.join(" ").length), used = 0, hl = Math.max(0, Math.min(1, (p - .45) * 2.2));
-      L2.forEach(function (l, i) { var yy = cy + 80 * u + i * lh, w = x.measureText(l).width; if (hl > 0) { x.fillStyle = "rgba(253,224,71,.85)"; x.fillRect(cx + 34 * u, yy - 4 * u, w * Math.min(1, Math.max(0, hl * L2.length - i)), lh - 6 * u); } var vis = Math.max(0, Math.min(l.length, shown - used)); used += l.length + 1; x.fillStyle = "#1c1917"; x.fillText(l.slice(0, vis), cx + 36 * u, yy); });
-      x.fillStyle = "#78716c"; x.font = "600 " + 20 * u + "px Inter,Arial"; x.fillText("Source: sec.gov" + (s.src ? "  ·  " + String(s.src) : ""), cx + 36 * u, cy + ch - 40 * u);
-    } else if (s.type === "chart" && c.sc) {
-      var items = [["Beneish M-Score", c.sc.M, -4, 1, -1.78, "above = manipulation zone"], ["Altman Z-Score", c.sc.Z, -2, 6, 1.1, "below = distress zone"], ["Piotroski F-Score", c.sc.F, 0, 9, 4, "out of 9"]].filter(function (it) { return it[1] != null; });
-      x.fillStyle = "#fff"; x.font = "900 " + 52 * u + "px Inter,Arial"; wrapText(x, s.onscreen || "The numbers", W - pad * 2).slice(0, 2).forEach(function (l, i) { x.fillText(l, pad, H * .12 + i * 62 * u); });
-      items.forEach(function (it, i) { var y0 = H * (v ? .32 : .36) + i * (v ? 210 : 150) * u, bw = W - pad * 2, f = Math.max(0, Math.min(1, (it[1] - it[2]) / (it[3] - it[2]))) * Math.min(1, p * 2.5 - i * .3);
-        x.fillStyle = "#d6d3d1"; x.font = "800 " + 28 * u + "px Inter,Arial"; x.fillText(it[0] + "  (" + it[5] + ")", pad, y0); x.fillStyle = "rgba(255,255,255,.12)"; roundRect(x, pad, y0 + 44 * u, bw, 46 * u, 23 * u); x.fill();
-        var bad = i === 0 ? it[1] > it[4] : i === 1 ? it[1] < it[4] : it[1] < it[4]; x.fillStyle = bad ? "#e11d48" : "#22c55e"; roundRect(x, pad, y0 + 44 * u, Math.max(46 * u, bw * f), 46 * u, 23 * u); x.fill();
-        x.fillStyle = "#fff"; x.font = "900 " + 34 * u + "px Inter,Arial"; x.fillText(String(Math.round(it[1] * 100) / 100), pad + Math.max(46 * u, bw * f) + 14 * u, y0 + 48 * u); });
-    } else if (s.type === "map") {
-      var ppl = (MEM["ppl" + c.cik] || []).slice(0, 8), n = Math.max(ppl.length, 6), cx2 = W / 2, cy2 = H * .45, R = Math.min(W, H) * .3;
-      for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2 + T * .08, px = cx2 + Math.cos(a) * R, py = cy2 + Math.sin(a) * R * .8, k2 = Math.min(1, Math.max(0, p * 3 - i * .15));
-        x.globalAlpha = k2; x.strokeStyle = "#e11d48"; x.lineWidth = 3 * u; x.beginPath(); x.moveTo(cx2, cy2); x.lineTo(px, py); x.stroke(); x.fillStyle = "#fb7185"; x.beginPath(); x.arc(px, py, 22 * u, 0, 7); x.fill();
-        if (ppl[i]) { x.fillStyle = "#fff"; x.font = "700 " + 22 * u + "px Inter,Arial"; x.textAlign = "center"; x.fillText(ppl[i].name.slice(0, 22), px, py + 30 * u); x.textAlign = "left"; } x.globalAlpha = 1; }
-      x.fillStyle = "#fff"; x.beginPath(); x.arc(cx2, cy2, 60 * u, 0, 7); x.fill(); x.fillStyle = "#0c0a09"; x.font = "900 " + 30 * u + "px Inter,Arial"; x.textAlign = "center"; x.fillText(c.ticker || "?", cx2, cy2 - 16 * u); x.textAlign = "left";
-      bigText(x, s.onscreen, W, H, u, p, v, true);
-    } else bigText(x, s.onscreen || s.narration, W, H, u, p, v);
-    // chrome: channel bug, ticker, progress, captions
-    x.fillStyle = "#e11d48"; roundRect(x, 30 * u, 30 * u, 190 * u, 44 * u, 10 * u); x.fill(); x.fillStyle = "#fff"; x.font = "900 " + 22 * u + "px Inter,Arial"; x.fillText("FILING FILES", 48 * u, 41 * u);
-    if (c.ticker) { x.fillStyle = "rgba(255,255,255,.9)"; x.font = "900 " + 26 * u + "px Inter,Arial"; x.textAlign = "right"; x.fillText("$" + c.ticker, W - 36 * u, 38 * u); x.textAlign = "left"; }
-    x.fillStyle = "rgba(255,255,255,.15)"; x.fillRect(0, H - 8 * u, W, 8 * u); x.fillStyle = "#e11d48"; x.fillRect(0, H - 8 * u, W * T / P.total, 8 * u);
-    var words = String(s.narration || "").split(/\s+/).filter(Boolean), per = 7, chunks = Math.max(1, Math.ceil(words.length / per)), ci = Math.min(chunks - 1, Math.floor(p * chunks)), cap = words.slice(ci * per, ci * per + per).join(" ");
-    if (cap) { x.font = "900 " + (v ? 50 : 46) * u + "px Inter,Arial"; x.textAlign = "center"; var CL = wrapText(x, cap, W * .86), by = H * (v ? .78 : .84) - (CL.length - 1) * 56 * u; CL.forEach(function (l, i) { x.lineWidth = 10 * u; x.strokeStyle = "rgba(0,0,0,.9)"; x.strokeText(l, W / 2, by + i * 58 * u); x.fillStyle = i === CL.length - 1 ? "#fde047" : "#fff"; x.fillText(l, W / 2, by + i * 58 * u); }); x.textAlign = "left"; }
+    var g2 = x.createRadialGradient(W * (.5 + .3 * Math.sin(T / 5)), H * (.35 + .1 * Math.cos(T / 4)), 10, W / 2, H / 2, Math.max(W, H) * .8); g2.addColorStop(0, col[1]); g2.addColorStop(1, "#050505"); x.fillStyle = g2; x.fillRect(0, 0, W, H);
+    x.fillStyle = "rgba(255,255,255,.5)"; for (var i = 0; i < 60; i++) { var sx = (rnd(i) * W + T * (8 + rnd(i + 9) * 25)) % W, sy = (rnd(i + 3) * H - T * (5 + rnd(i + 7) * 15) % H + H) % H, r = 1 + rnd(i + 5) * 2.5; x.globalAlpha = .15 + .35 * rnd(i + 11); x.beginPath(); x.arc(sx, sy, r, 0, 7); x.fill(); }
+    x.globalAlpha = 1; return false;
   }
-  function bigText(x, t, W, H, u, p, v, top) {
-    x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "900 " + (v ? 72 : 76) * u + "px Inter,Arial"; var L = wrapText(x, String(t || "").replace(/\[S\d+\]/g, "").slice(0, 140), W * .84).slice(0, 4), y0 = top ? H * .08 : H * .5 - L.length * 44 * u - 60 * u;
-    L.forEach(function (l, i) { var k = Math.max(0, Math.min(1, p * 5 - i * .4)); x.globalAlpha = k; x.fillText(l, W / 2, y0 + i * 90 * u + (1 - k) * 30 * u); }); x.globalAlpha = 1; x.textAlign = "left";
+  function overlays(x, W, H, u, T) {
+    var v = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.7)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
+    x.fillStyle = "rgba(255,255,255,.035)"; for (var i = 0; i < 220; i++) x.fillRect(Math.random() * W, Math.random() * H, 2 * u, 2 * u);
+  }
+  function txt(x, s, a, b, size, color, align, weight, stroke) { x.font = (weight || 900) + " " + size + "px " + FONT; x.textAlign = align || "left"; if (stroke) { x.lineWidth = stroke; x.strokeStyle = "rgba(0,0,0,.85)"; x.lineJoin = "round"; x.strokeText(s, a, b); } x.fillStyle = color; x.fillText(s, a, b); }
+  function kinetic(x, t, W, H, u, tl, col, isE, y0, size) {
+    x.font = "900 " + size + "px " + FONT; var lines = wrapText(x, String(t || "").replace(/\[S\d+\]/g, "").slice(0, 160).toUpperCase(), W * .84).slice(0, 4), lh = size * 1.12, n = 0, top = y0 == null ? H * .46 - lines.length * lh / 2 : y0;
+    lines.forEach(function (l, li) { var ws = l.split(" "), tw = x.measureText(l).width, xx = W / 2 - tw / 2;
+      ws.forEach(function (w) { var k = back((tl - .12 * n) / .35), ww = x.measureText(w + " ").width; n++; if (k <= 0) { xx += ww; return; } x.save(); x.globalAlpha = Math.min(1, k * 1.5); x.translate(xx + ww / 2, top + li * lh + lh / 2); x.scale(.6 + .4 * k, .6 + .4 * k); txt(x, w, -ww / 2, -size / 2, size, isE(w) ? col[0] : "#fff", "left", 900, 8 * u); x.restore(); xx += ww; }); });
+    return top + lines.length * lh;
+  }
+  function captions(x, s, W, H, u, p, v, col) {
+    var words = String(s.narration || "").split(/\s+/).filter(Boolean); if (!words.length) return;
+    var tot = words.reduce(function (a, w) { return a + w.length + 2; }, 0), acc = 0, cur = 0; for (var i = 0; i < words.length; i++) { acc += words[i].length + 2; if (acc / tot > p) { cur = i; break; } cur = i; }
+    var per = v ? 3 : 5, g0 = Math.floor(cur / per) * per, grp = words.slice(g0, g0 + per), size = (v ? 68 : 58) * u, isE = emphWords(s);
+    x.font = "900 " + size + "px " + FONT; var gap = 26 * u, ws = grp.map(function (w) { return x.measureText(w.toUpperCase()).width; }), tw = ws.reduce(function (a, b) { return a + b; }, 0) + gap * (grp.length - 1), xx = W / 2 - tw / 2, y = H * (v ? .74 : .8);
+    grp.forEach(function (w, j) { var W2 = w.toUpperCase(), ww = ws[j], on = g0 + j === cur, sc = on ? 1.08 : 1; x.save(); x.translate(xx + ww / 2, y); x.scale(sc, sc); if (on) { x.fillStyle = col[0]; x.globalAlpha = .92; roundRect(x, -ww / 2 - 10 * u, -size * .6, ww + 20 * u, size * 1.2, 12 * u); x.fill(); x.globalAlpha = 1; } txt(x, W2, -ww / 2, -size / 2, size, on ? "#fff" : isE(w) ? "#fde047" : "#fff", "left", 900, 9 * u); x.restore(); xx += ww + gap; });
+  }
+  function drawFrame(x, W, H, c, P, T, opt) {
+    var v = opt.vertical, u = Math.min(W, H) / 1080; x.textBaseline = "top"; x.textAlign = "left";
+    var cur = null; P.scenes.forEach(function (o) { if (T >= o.start && T < o.start + o.dur) cur = o; });
+    if (T < P.intro) return intro(x, W, H, u, T, c, opt, v);
+    if (!cur) return outro(x, W, H, u, T - (P.total - P.outro), c, opt, v);
+    var s = cur.s, tl = T - cur.start, p = tl / cur.dur, mood = moodOf(s, c), col = MOOD[mood], type = s.type || "text";
+    x.save();
+    var tr = cur.i % 3, k = ease(tl / .45); // transition in
+    if (tr === 0) { var z = 1.25 - .25 * k; x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2); }
+    else if (tr === 1) x.translate((1 - k) * W * .35, 0); else x.translate(0, (1 - k) * H * .25);
+    var hit = (type === "stamp" || type === "stat") ? Math.max(0, 1 - Math.abs(tl - .45) / .25) : 0; if (hit) x.translate(Math.sin(T * 90) * 14 * hit * u, Math.cos(T * 77) * 10 * hit * u);
+    var hasPhoto = sceneBg(x, W, H, c, cur, T, P, col), isE = emphWords(s);
+    if (type === "filing") drawFiling(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "stat") drawStat(x, W, H, u, tl, s, col, v, isE);
+    else if (type === "stamp") drawStamp(x, W, H, u, tl, s, col, v, mood, isE);
+    else if (type === "chart" && c.sc) drawGauges(x, W, H, u, tl, c, s, v, isE);
+    else if ((type === "price" || type === "chart") && V.price) drawPrice(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "timeline" && V.events && V.events.length) drawTimeline(x, W, H, u, tl, p, s, col, v);
+    else if (type === "map" || type === "board") drawBoard(x, W, H, u, tl, p, c, s, col, v);
+    else kinetic(x, s.onscreen || s.narration, W, H, u, tl, col, isE, null, (v ? 92 : 104) * u);
+    x.restore();
+    if (tl < .14) { x.fillStyle = "rgba(255,255,255," + (.55 * (1 - tl / .14)) + ")"; x.fillRect(0, 0, W, H); }
+    overlays(x, W, H, u, T);
+    // channel bug, ticker, chapter, progress
+    x.fillStyle = "#e11d48"; roundRect(x, 34 * u, 34 * u, 210 * u, 48 * u, 10 * u); x.fill(); txt(x, "● FILING FILES", 52 * u, 45 * u, 24 * u, "#fff");
+    if (c.ticker) { x.fillStyle = "rgba(0,0,0,.55)"; roundRect(x, W - 200 * u, 34 * u, 166 * u, 48 * u, 10 * u); x.fill(); txt(x, "$" + c.ticker, W - 117 * u, 45 * u, 26 * u, "#fff", "center"); }
+    x.fillStyle = "rgba(255,255,255,.15)"; x.fillRect(0, H - 10 * u, W, 10 * u); x.fillStyle = col[0]; x.fillRect(0, H - 10 * u, W * T / P.total, 10 * u);
+    captions(x, s, W, H, u, p, v, col);
+    x.textAlign = "left";
+  }
+  function intro(x, W, H, u, T, c, opt, v) {
+    x.fillStyle = "#050505"; x.fillRect(0, 0, W, H); var col = MOOD[c.fmt === "built" ? "good" : "bad"];
+    for (var i = 0; i < 14; i++) { x.globalAlpha = .08; x.fillStyle = col[0]; x.fillRect(0, (rnd(i) * H + T * 300 * (rnd(i + 1) + .2)) % H, W, (2 + rnd(i + 2) * 6) * u); } x.globalAlpha = 1;
+    var k = back(T / .6); x.save(); x.translate(W / 2, H * .3); x.rotate(-.08); x.scale(2.2 - 1.2 * Math.min(1, k), 2.2 - 1.2 * Math.min(1, k)); x.globalAlpha = Math.min(1, T * 3);
+    x.strokeStyle = col[0]; x.lineWidth = 8 * u; roundRect(x, -230 * u, -50 * u, 460 * u, 100 * u, 12 * u); x.stroke(); txt(x, "CASE FILE #" + (c.cik || "").slice(-4), 0, -30 * u, 54 * u, col[0], "center"); x.restore(); x.globalAlpha = 1;
+    var t = (opt.title || c.name).toUpperCase(), size = (v ? 86 : 104) * u; x.font = "900 " + size + "px " + FONT; var L = wrapText(x, t, W * .86), shown = Math.floor(Math.max(0, T - .5) * 40);
+    var used = 0; L.forEach(function (l, i) { var vis = Math.max(0, Math.min(l.length, shown - used)); used += l.length; var gl = vis < l.length ? (Math.random() - .5) * 10 * u : 0; txt(x, l.slice(0, vis), W / 2 + gl, H * .45 + i * size * 1.1, size, "#fff", "center", 900, 10 * u); });
+    if (T > 2) txt(x, "AN INVESTIGATION USING PUBLIC SEC FILINGS", W / 2, H * .45 + L.length * size * 1.1 + 30 * u, 30 * u, "#a8a29e", "center", 800);
+    overlays(x, W, H, u, T); x.textAlign = "left";
+  }
+  function outro(x, W, H, u, t, c, opt, v) {
+    x.fillStyle = "#050505"; x.fillRect(0, 0, W, H); var k = back(t / .5);
+    txt(x, "READ THE FILINGS YOURSELF", W / 2, H * .2, (v ? 64 : 76) * u, "#fff", "center", 900); txt(x, "Every source is linked in the description", W / 2, H * .2 + 100 * u, 36 * u, "#fb7185", "center", 800);
+    x.save(); x.translate(W / 2, H * .5); x.scale(k, k); x.fillStyle = "#e11d48"; roundRect(x, -240 * u, -50 * u, 480 * u, 100 * u, 50 * u); x.fill(); txt(x, "▶  SUBSCRIBE", 0, -26 * u, 50 * u, "#fff", "center", 900); x.restore();
+    x.font = "500 " + 26 * u + "px " + FONT; wrapText(x, "Opinion and research based on public SEC filings. Not investment advice. Do your own research. " + (opt.pos || "We hold no position in this stock."), W * .8).forEach(function (l, i) { txt(x, l, W / 2, H * .7 + i * 38 * u, 26 * u, "#a8a29e", "center", 500); });
+    overlays(x, W, H, u, t); x.textAlign = "left";
+  }
+  function drawFiling(x, W, H, u, tl, p, c, s, col, v) {
+    var e = evFor(c, s.src), q = e ? e.text : (s.onscreen || s.narration), lab = e && e.src ? e.src.label : "SEC filing", pad = (v ? 60 : 170) * u, cw = W - pad * 2;
+    x.font = "500 " + 46 * u + "px Georgia,serif"; var L = wrapText(x, "“" + q.slice(0, 420) + (q.length > 420 ? "…" : "") + "”", cw - 90 * u).slice(0, v ? 9 : 6), lh = 64 * u, ch = 210 * u + L.length * lh;
+    var k = ease(tl / .6), rot = (1 - k) * -.12, zoom = 1 + ease((p - .55) / .45) * .12, cy = H * (v ? .4 : .45) - ch / 2;
+    x.save(); x.translate(W / 2, cy + ch / 2); x.rotate(rot); x.scale(zoom * (.8 + .2 * k), zoom * (.8 + .2 * k)); x.translate(-W / 2, -(cy + ch / 2));
+    x.shadowColor = "rgba(0,0,0,.7)"; x.shadowBlur = 60 * u; x.shadowOffsetY = 20 * u; x.fillStyle = "#fafaf9"; roundRect(x, pad, cy, cw, ch, 10 * u); x.fill(); x.shadowBlur = 0; x.shadowOffsetY = 0;
+    x.strokeStyle = "rgba(37,99,235,.12)"; x.lineWidth = 2 * u; for (var yy = cy + 130 * u; yy < cy + ch - 20 * u; yy += lh) { x.beginPath(); x.moveTo(pad + 30 * u, yy + lh - 8 * u); x.lineTo(pad + cw - 30 * u, yy + lh - 8 * u); x.stroke(); }
+    txt(x, "UNITED STATES SECURITIES AND EXCHANGE COMMISSION", pad + 44 * u, cy + 34 * u, 20 * u, "#78716c", "left", 800); txt(x, lab.toUpperCase(), pad + 44 * u, cy + 66 * u, 34 * u, "#1c1917", "left", 900);
+    var hl = ease((p - .3) / .4), shown = Math.floor(ease(tl / 1.4) * L.join(" ").length), used = 0, isE = emphWords(s), circ = null;
+    L.forEach(function (l, i) { var y = cy + 130 * u + i * lh; x.font = "500 " + 46 * u + "px Georgia,serif"; var w = x.measureText(l).width, frac = Math.max(0, Math.min(1, hl * L.length - i));
+      if (frac > 0) { x.fillStyle = "rgba(253,224,71,.9)"; x.fillRect(pad + 42 * u, y + 4 * u, w * frac, lh - 12 * u); }
+      var vis = Math.max(0, Math.min(l.length, shown - used)); used += l.length + 1; x.fillStyle = "#1c1917"; x.textAlign = "left"; x.fillText(l.slice(0, vis), pad + 45 * u, y + 8 * u);
+      if (!circ) { var m = /(substantial doubt|going concern|material weakness|restate\w*|related part\w*|resign\w*|subpoena|default|dilut\w*|\d[\d,.]*%|\$[\d,.]+\s?\w*)/i.exec(l); if (m) { var bx = x.measureText(l.slice(0, m.index)).width, bw = x.measureText(m[0]).width; circ = [pad + 45 * u + bx + bw / 2, y + 8 * u + 24 * u, bw / 2 + 26 * u, 46 * u]; } } });
+    if (circ && p > .55) { x.strokeStyle = col[0] === "#22c55e" ? "#16a34a" : "#dc2626"; x.lineWidth = 7 * u; x.lineCap = "round"; x.beginPath(); x.ellipse(circ[0], circ[1], circ[2], circ[3], -.05, -1, -1 + ease((p - .55) / .25) * 6.6); x.stroke(); }
+    txt(x, "SOURCE: SEC.GOV  ·  " + String(s.src || "").toUpperCase(), pad + 44 * u, cy + ch - 46 * u, 20 * u, "#a8a29e", "left", 800);
+    x.restore();
+  }
+  function drawStat(x, W, H, u, tl, s, col, v, isE) {
+    var big = bigOf(s) || "!", m = /([-−+]?)(\$?)([\d,.]+)(.*)/.exec(big), k = ease((tl - .2) / .7), shown = big;
+    if (m) { var n = parseFloat(m[3].replace(/,/g, "")), dec = (m[3].split(".")[1] || "").length; if (isFinite(n)) shown = m[1] + m[2] + (n * k).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[4]; }
+    var sc = tl < .2 ? 0 : back((tl - .2) / .35), size = (v ? 190 : 230) * u; x.save(); x.translate(W / 2, H * .38); x.scale(sc, sc);
+    x.shadowColor = col[0]; x.shadowBlur = 80 * u; txt(x, shown, 0, -size / 2, size, col[0], "center", 900, 14 * u); x.shadowBlur = 0; x.restore();
+    if (tl > .6) kinetic(x, s.onscreen || "", W, H, u, tl - .6, col, isE, H * .38 + size * .7, (v ? 56 : 60) * u);
+  }
+  function drawStamp(x, W, H, u, tl, s, col, v, mood, isE) {
+    kinetic(x, s.onscreen || s.narration, W, H, u, tl + .5, col, isE, H * (v ? .55 : .6), (v ? 54 : 58) * u);
+    if (tl < .3) return; var k = Math.min(1, (tl - .3) / .18), sc = 3 - 2 * k, word = (s.big || (mood === "good" ? "BUILT DIFFERENT" : "RED FLAG")).toUpperCase(), size = (v ? 120 : 150) * u;
+    x.save(); x.translate(W / 2, H * .34); x.rotate(-.14); x.scale(sc, sc); x.globalAlpha = Math.min(1, k * 1.5); x.font = "900 " + size + "px " + FONT; var w = x.measureText(word).width + 80 * u;
+    x.strokeStyle = col[0]; x.lineWidth = 14 * u; x.setLineDash([]); roundRect(x, -w / 2, -size * .75, w, size * 1.5, 18 * u); x.stroke(); x.lineWidth = 4 * u; roundRect(x, -w / 2 + 16 * u, -size * .75 + 16 * u, w - 32 * u, size * 1.5 - 32 * u, 10 * u); x.stroke();
+    txt(x, word, 0, -size / 2, size, col[0], "center", 900); x.globalCompositeOperation = "destination-out"; for (var i = 0; i < 90; i++) { x.fillRect((rnd(i) - .5) * w, (rnd(i + 50) - .5) * size * 1.4, 6 * u * rnd(i + 3), 6 * u * rnd(i + 4)); } x.globalCompositeOperation = "source-over"; x.restore();
+  }
+  function drawGauges(x, W, H, u, tl, c, s, v, isE) {
+    kinetic(x, s.onscreen || "THE FORENSIC SCORES", W, H, u, tl, MOOD.neutral, isE, H * .1, (v ? 60 : 66) * u);
+    var G = [["BENEISH M", c.sc.M, -4, 1, -1.78, true], ["ALTMAN Z", c.sc.Z, -1, 5, 1.1, false], ["PIOTROSKI F", c.sc.F, 0, 9, 4, false]].filter(function (g) { return g[1] != null; }), n = G.length, R = (v ? 200 : 210) * u;
+    G.forEach(function (g, i) { var cx = v ? W / 2 : W * (i + 1) / (n + 1), cy = v ? H * (.33 + i * .2) : H * .52, k = ease((tl - .3 - i * .35) / .9), f = Math.max(0, Math.min(1, (g[1] - g[2]) / (g[3] - g[2]))), th = (g[4] - g[2]) / (g[3] - g[2]), rr = v ? R * .62 : R;
+      x.lineWidth = 34 * u * (v ? .7 : 1); [[0, th, g[5] ? "#22c55e" : "#e11d48"], [th, 1, g[5] ? "#e11d48" : "#22c55e"]].forEach(function (z) { x.strokeStyle = z[2]; x.globalAlpha = .85; x.beginPath(); x.arc(cx, cy, rr, Math.PI + z[0] * Math.PI, Math.PI + z[1] * Math.PI); x.stroke(); }); x.globalAlpha = 1;
+      var a = Math.PI + f * k * Math.PI + (k < 1 ? 0 : Math.sin(tl * 9) * .02); x.strokeStyle = "#fff"; x.lineWidth = 8 * u; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a) * rr * .9, cy + Math.sin(a) * rr * .9); x.stroke(); x.fillStyle = "#fff"; x.beginPath(); x.arc(cx, cy, 14 * u, 0, 7); x.fill();
+      txt(x, g[0], cx, cy + 24 * u, 30 * u, "#d6d3d1", "center", 900); txt(x, (Math.round(g[1] * k * 100) / 100).toString(), cx, cy + 62 * u, 52 * u, "#fff", "center", 900, 6 * u); });
+  }
+  function drawPrice(x, W, H, u, tl, p, c, s, col, v) {
+    var C2 = V.price, pad = 100 * u, top = H * .2, bot = H * (v ? .62 : .7), lo = Infinity, hi = -Infinity; C2.forEach(function (d) { lo = Math.min(lo, d.c); hi = Math.max(hi, d.c); });
+    var X = function (i) { return pad + (W - pad * 2) * i / (C2.length - 1); }, Y = function (val) { return bot - (bot - top) * (val - lo) / (hi - lo || 1); }, n = Math.max(2, Math.floor(ease(tl / 2.2) * C2.length)), last = C2[n - 1], ch = last.c / C2[0].c - 1, cc = ch < 0 ? "#e11d48" : "#22c55e";
+    txt(x, "$" + c.ticker + "  ·  1 YEAR", pad, top - 100 * u, 34 * u, "#d6d3d1", "left", 900);
+    var g = x.createLinearGradient(0, top, 0, bot); g.addColorStop(0, cc + "66"); g.addColorStop(1, cc + "00"); x.beginPath(); x.moveTo(X(0), bot); for (var i = 0; i < n; i++) x.lineTo(X(i), Y(C2[i].c)); x.lineTo(X(n - 1), bot); x.closePath(); x.fillStyle = g; x.fill();
+    x.shadowColor = cc; x.shadowBlur = 25 * u; x.strokeStyle = cc; x.lineWidth = 6 * u; x.beginPath(); for (i = 0; i < n; i++) (i ? x.lineTo : x.moveTo).call(x, X(i), Y(C2[i].c)); x.stroke(); x.shadowBlur = 0;
+    x.fillStyle = "#fff"; x.beginPath(); x.arc(X(n - 1), Y(last.c), 12 * u, 0, 7); x.fill();
+    (V.events || []).forEach(function (e, j) { var idx = -1; for (var q = 0; q < C2.length; q++) if (C2[q].t >= e.t) { idx = q; break; } if (idx < 0 || idx >= n) return; x.setLineDash([8 * u, 8 * u]); x.strokeStyle = "rgba(255,255,255,.5)"; x.lineWidth = 2 * u; x.beginPath(); x.moveTo(X(idx), top); x.lineTo(X(idx), bot); x.stroke(); x.setLineDash([]); txt(x, "🚩 " + e.label.slice(0, 22), X(idx), top + 10 * u + (j % 3) * 30 * u, 22 * u, "#fde047", "center", 800, 5 * u); });
+    txt(x, (ch >= 0 ? "+" : "") + (ch * 100).toFixed(1) + "%", W - pad, top - 120 * u, 96 * u, cc, "right", 900, 10 * u); txt(x, "$" + last.c.toFixed(2), W - pad, top - 20 * u, 40 * u, "#fff", "right", 900);
+  }
+  function drawTimeline(x, W, H, u, tl, p, s, col, v) {
+    var E = V.events.slice(-8), n = E.length, y = H * .48, pad = 120 * u, shown = Math.min(n, Math.floor(tl / .5) + 1);
+    kinetic(x, s.onscreen || "THE TIMELINE", W, H, u, tl, col, function () { return false; }, H * .12, (v ? 60 : 64) * u);
+    x.strokeStyle = "rgba(255,255,255,.4)"; x.lineWidth = 6 * u; x.beginPath(); x.moveTo(pad, y); x.lineTo(pad + (W - pad * 2) * ease(tl / .8), y); x.stroke();
+    E.forEach(function (e, i) { if (i >= shown) return; var xx = pad + (W - pad * 2) * (n === 1 ? .5 : i / (n - 1)), k = back((tl - i * .5) / .4), up = i % 2 === 0;
+      x.save(); x.translate(xx, y); x.scale(k, k); x.fillStyle = e.hot ? "#e11d48" : "#f59e0b"; x.beginPath(); x.arc(0, 0, 18 * u, 0, 7); x.fill();
+      x.font = "800 " + 24 * u + "px " + FONT; var L = wrapText(x, e.label, 260 * u).slice(0, 3); L.forEach(function (l, j) { txt(x, l, 0, (up ? -150 * u : 60 * u) + j * 30 * u, 24 * u, "#fff", "center", 800, 5 * u); }); txt(x, e.date, 0, up ? -184 * u : 26 * u + 120 * u, 22 * u, "#fde047", "center", 900, 5 * u); x.restore(); });
+  }
+  function drawBoard(x, W, H, u, tl, p, c, s, col, v) {
+    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#5b3a1e"); g.addColorStop(1, "#3b2412"); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = "rgba(0,0,0,.12)"; for (var i = 0; i < 500; i++) x.fillRect(rnd(i) * W, rnd(i + 99) * H, 3 * u, 3 * u);
+    var ppl = (MEM["ppl" + c.cik] || []).slice(0, 6), names = ppl.length ? ppl.map(function (q) { return q.name; }) : (c.links || []).length ? (c.links || []).reduce(function (a, l) { [l.a, l.b].forEach(function (z) { if (a.indexOf(z) < 0 && a.length < 6) a.push(z); }); return a; }, []) : /,/.test(s.onscreen || "") ? s.onscreen.split(/,/).slice(0, 6) : ["The CEO", "The CFO", "The board", "The auditor", "The lenders"], n = names.length, cx = W / 2, cy = H * .44, R = Math.min(W, H) * (v ? .32 : .36);
+    var pts = names.map(function (nm, j) { var a = j / n * Math.PI * 2 - Math.PI / 2 + .3; return [cx + Math.cos(a) * R * (v ? .9 : 1.5), cy + Math.sin(a) * R * .8, nm, (rnd(j) - .5) * .15]; });
+    pts.forEach(function (q, j) { var k = ease((tl - .3 - j * .3) / .5); if (k <= 0) return; x.strokeStyle = "#dc2626"; x.lineWidth = 5 * u; x.beginPath(); x.moveTo(cx, cy); x.quadraticCurveTo((cx + q[0]) / 2, (cy + q[1]) / 2 + 40 * u, cx + (q[0] - cx) * k, cy + (q[1] - cy) * k); x.stroke(); });
+    function card(a, b, label, sub, rot, k, big) { if (k <= 0) return; var w = (big ? 330 : 270) * u, h = (big ? 170 : 130) * u; x.save(); x.translate(a, b); x.rotate(rot + Math.sin(tl * 1.5 + a) * .01); x.scale(back(k), back(k)); x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 25 * u; x.fillStyle = big ? "#fef3c7" : "#fafaf9"; x.fillRect(-w / 2, -h / 2, w, h); x.shadowBlur = 0; x.fillStyle = "#dc2626"; x.beginPath(); x.arc(0, -h / 2 + 4 * u, 12 * u, 0, 7); x.fill();
+      x.font = "900 " + (big ? 44 : 28) * u + "px " + FONT; wrapText(x, label, w - 30 * u).slice(0, 2).forEach(function (l, i2) { txt(x, l, 0, -h / 2 + 30 * u + i2 * (big ? 50 : 34) * u, (big ? 44 : 28) * u, "#1c1917", "center", 900); }); if (sub) txt(x, sub, 0, h / 2 - 34 * u, 20 * u, "#78716c", "center", 800); x.restore(); }
+    card(cx, cy, c.ticker ? "$" + c.ticker : c.name, c.name.slice(0, 26), -.03, ease(tl / .4), true);
+    pts.forEach(function (q, j) { card(q[0], q[1], q[2], ppl[j] ? (ppl[j].role || "").slice(0, 24) : "", q[3], ease((tl - .3 - j * .3) / .5)); });
   }
   function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+
+  /* ---------- sound: music bed + effects, made in the browser (no copyright issues) ---------- */
+  function audioGraph() { var ac = V.ac || (V.ac = new (window.AudioContext || window.webkitAudioContext)()); if (!V.dest) { V.dest = ac.createMediaStreamDestination(); V.master = ac.createGain(); V.master.connect(V.dest); V.master.connect(ac.destination); } return ac; }
+  function noiseBuf(ac) { if (V.nb) return V.nb; var b = ac.createBuffer(1, ac.sampleRate * 1.5, ac.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return (V.nb = b); }
+  function scheduleSound(ac, P, o, t0) {
+    var nodes = [], out = ac.createGain(); out.gain.value = o.musicVol == null ? .5 : o.musicVol; out.connect(V.master); nodes.push(out);
+    var good = o.musicMood === "upbeat", bpm = good ? 112 : 84, beat = 60 / bpm, end = t0 + P.total, root = good ? 55 * Math.pow(2, 7 / 12) : 55;
+    // pad drone
+    [1, 1.5, good ? 1.26 : 1.19, 2].forEach(function (m, i) { var os = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); os.type = "sawtooth"; os.frequency.value = root * m * (i === 3 ? 1.003 : 1); f.type = "lowpass"; f.frequency.value = 500; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.035, t0 + 3); g.gain.setValueAtTime(.035, end - 3); g.gain.linearRampToValueAtTime(0, end); os.connect(f); f.connect(g); g.connect(out); os.start(t0); os.stop(end); nodes.push(os); });
+    // pulse + hat
+    for (var t = t0 + P.intro; t < end - P.outro; t += beat) { var k = ac.createOscillator(), kg = ac.createGain(); k.frequency.setValueAtTime(110, t); k.frequency.exponentialRampToValueAtTime(40, t + .18); kg.gain.setValueAtTime(.32, t); kg.gain.exponentialRampToValueAtTime(.001, t + .25); k.connect(kg); kg.connect(out); k.start(t); k.stop(t + .3);
+      var h = ac.createBufferSource(), hf = ac.createBiquadFilter(), hg = ac.createGain(); h.buffer = noiseBuf(ac); hf.type = "highpass"; hf.frequency.value = 7000; hg.gain.setValueAtTime(.05, t + beat / 2); hg.gain.exponentialRampToValueAtTime(.001, t + beat / 2 + .05); h.connect(hf); hf.connect(hg); hg.connect(out); h.start(t + beat / 2, 0, .06); }
+    // arp
+    var notes = good ? [0, 4, 7, 12, 7, 4] : [0, 3, 7, 10, 7, 3]; for (var j = 0, ta = t0 + P.intro; ta < end - P.outro; ta += beat / 2, j++) { if (j % 16 > 11) continue; var a = ac.createOscillator(), ag = ac.createGain(); a.type = "triangle"; a.frequency.value = root * 4 * Math.pow(2, notes[j % notes.length] / 12); ag.gain.setValueAtTime(.03, ta); ag.gain.exponentialRampToValueAtTime(.001, ta + .2); a.connect(ag); ag.connect(out); a.start(ta); a.stop(ta + .22); }
+    // whoosh on each scene, boom on stamps/stats
+    P.scenes.forEach(function (sc) { var ts = t0 + sc.start; var w = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = ac.createGain(); w.buffer = noiseBuf(ac); wf.type = "bandpass"; wf.Q.value = 2; wf.frequency.setValueAtTime(300, ts - .2); wf.frequency.exponentialRampToValueAtTime(3000, ts + .15); wg.gain.setValueAtTime(0, ts - .2); wg.gain.linearRampToValueAtTime(.25, ts); wg.gain.exponentialRampToValueAtTime(.001, ts + .35); w.connect(wf); wf.connect(wg); wg.connect(out); w.start(ts - .2, 0, .6);
+      if (sc.s.type === "stamp" || sc.s.type === "stat") { var tb = ts + .45, b = ac.createOscillator(), bg = ac.createGain(); b.frequency.setValueAtTime(90, tb); b.frequency.exponentialRampToValueAtTime(30, tb + .6); bg.gain.setValueAtTime(.9, tb); bg.gain.exponentialRampToValueAtTime(.001, tb + .8); b.connect(bg); bg.connect(out); b.start(tb); b.stop(tb + .9); } });
+    return nodes;
+  }
+
+  /* ---------- assets: photos (Pexels), price history, filing timeline ---------- */
+  function prepAssets(c, P, o, say) {
+    var jobs = [];
+    if (c.ticker && !V.price && P.scenes.some(function (q) { return q.s.type === "price" || q.s.type === "chart"; }) && window.stockspotSocial && window.stockspotSocial.candles) {
+      say("Loading the stock price…"); jobs.push(window.stockspotSocial.candles({ symbol: c.ticker, interval: "1d", start: Date.now() - 365 * 864e5, end: Date.now() }).then(function (r) { if (r && r.candles && r.candles.length > 5) V.price = r.candles.filter(function (d) { return d.c; }); }).catch(function () {}));
+    }
+    var L = MEM["l" + c.cik]; V.events = L ? L.filings.map(function (f) { var fl = formFlag(f); return fl && /🔥|⚠️/.test(fl[0]) && new Date(f.date) > new Date(Date.now() - 400 * 864e5) ? { t: +new Date(f.date), date: f.date, label: fl[1].replace(/\s*\(.*$/, ""), hot: fl[0] === "🔥" } : null; }).filter(Boolean).reverse() : (V.events || []);
+    if (o.photos !== false && window.stockspotSocial && window.stockspotSocial.filingsBlob) {
+      var need = P.scenes.filter(function (q) { return !V.media[q.i] && !V.auto[q.i] && /^(text|broll|host|stat|stamp)$/.test(q.s.type || "text"); }).slice(0, 30);
+      if (need.length) jobs.push(api("photo", { q: "test" }).then(function (r) {
+        if (!r || r.error || !r.photos) { V.noPhotos = (r && r.error) || "no photos"; return; }
+        var i = 0; return pool(need, 3, function (q) { var term = (q.s.search || String(q.s.onscreen || q.s.narration || "").replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter(function (w) { return w.length > 4; }).slice(0, 3).join(" ") || "stock market").slice(0, 60);
+          say("Finding photos… " + (++i) + "/" + need.length);
+          return api("photo", { q: term, v: o.vertical ? "1" : "" }).then(function (rr) { var ph = rr && rr.photos && rr.photos[q.i % Math.max(1, Math.min(3, rr.photos.length))]; if (!ph) return; return window.stockspotSocial.filingsBlob("img", { u: ph.src }).then(function (b) { if (!b) return; var im = new Image(); im.src = URL.createObjectURL(b); V.auto[q.i] = { el: im, name: "Pexels: " + ph.by, by: ph.by }; return new Promise(function (res) { im.onload = res; im.onerror = res; }); }); }); });
+      }));
+    }
+    return Promise.all(jobs);
+  }
+
   function pMake(el) {
     if (needCase(el)) return; var c = C(), B = c.board || []; c.vopt = c.vopt || { vertical: false, from: 1, to: B.length, title: "", pos: "" };
-    var o = c.vopt; if (!o.to || o.to > B.length) o.to = B.length;
-    el.innerHTML = '<div class="ff-card"><h2>🎥 Make Video</h2><p class="ff-sub">Revatour turns your storyboard into a finished video: animated filing quotes with highlights, score charts, the connections map, big text scenes, captions, an intro and an outro. You only add the voiceover.</p>' +
+    var o = c.vopt; if (!o.to || o.to > B.length) o.to = B.length; if (o.music == null) o.music = true; if (!o.musicMood) o.musicMood = c.fmt === "built" ? "upbeat" : "tense"; if (o.photos == null) o.photos = true;
+    V.auto = V.autoCase === c.cik ? (V.auto || {}) : {}; V.autoCase = c.cik; if (V.priceCase !== c.cik) { V.price = null; V.priceCase = c.cik; }
+    el.innerHTML = '<div class="ff-card"><h2>🎥 Make Video</h2><p class="ff-sub">Turns your storyboard into a cinematic video: real photos with slow zooms, filing pages flying in with highlights and red circles, giant numbers that slam in, RED FLAG stamps, the stock chart drawing itself, an evidence board with red strings, word-by-word captions, music and sound effects. You only add the voiceover.</p>' +
       (!B.length ? '<div class="ff-warn">No storyboard yet. Go to <b>🎞️ Storyboard</b> and click <b>🎬 Build storyboard from script</b> first.</div>' : '') +
       '<div class="ff-grid ff-g2"><div>' +
       '<h3>1️⃣ Voiceover (MP3 from ElevenLabs or your recording)</h3><div class="ff-row"><label class="ff-btn red" style="cursor:pointer">Choose voiceover file<input type="file" id="vAud" accept="audio/*" style="display:none"></label><span class="ff-sub" style="margin:0" id="vAudN">' + (V.audio ? "✅ " + esc(V.audioName) : "No file yet (you can preview without it)") + '</span></div>' +
       '<h3>2️⃣ Size</h3><div class="ff-chips"><button data-vz="0" class="' + (o.vertical ? "" : "on") + '">🖥️ YouTube video (wide)</button><button data-vz="1" class="' + (o.vertical ? "on" : "") + '">📱 Short (vertical)</button></div>' +
-      '<h3>3️⃣ Which scenes</h3><div class="ff-row"><span>From scene</span><input type="number" id="vFrom" min="1" max="' + B.length + '" value="' + o.from + '" style="width:90px"><span>to</span><input type="number" id="vTo" min="1" max="' + B.length + '" value="' + o.to + '" style="width:90px"><span class="ff-sub" style="margin:0">of ' + B.length + ' (use all for the full video; pick ~6–9 for a Short)</span></div>' +
-      '<h3>4️⃣ Title on the intro card</h3><input type="text" id="vTitle" placeholder="' + esc(c.name) + '" value="' + esc(o.title) + '">' +
-      '<h3>5️⃣ Your position (shown on the outro)</h3><input type="text" id="vPos" placeholder="We hold no position in this stock." value="' + esc(o.pos) + '">' +
+      '<h3>3️⃣ Music & photos</h3><div class="ff-chips"><button data-mu="tense" class="' + (o.music && o.musicMood === "tense" ? "on" : "") + '">🕵️ Tense investigation music</button><button data-mu="upbeat" class="' + (o.music && o.musicMood === "upbeat" ? "on" : "") + '">🚀 Upbeat (great company)</button><button data-mu="off" class="' + (o.music ? "" : "on") + '">🔇 No music</button></div><label class="ff-row" style="margin-top:6px"><input type="checkbox" id="vPh"' + (o.photos ? " checked" : "") + '> Add real photos automatically (free, from Pexels)</label><div class="ff-sub" id="vPhNote" style="margin:4px 0 0"></div>' +
+      '<h3>4️⃣ Which scenes</h3><div class="ff-row"><span>From scene</span><input type="number" id="vFrom" min="1" max="' + B.length + '" value="' + o.from + '" style="width:90px"><span>to</span><input type="number" id="vTo" min="1" max="' + B.length + '" value="' + o.to + '" style="width:90px"><span class="ff-sub" style="margin:0">of ' + B.length + ' (all = full video; ~6–9 scenes = a Short)</span></div>' +
+      '<h3>5️⃣ Title on the intro</h3><input type="text" id="vTitle" placeholder="' + esc(c.name) + '" value="' + esc(o.title) + '">' +
+      '<h3>6️⃣ Your position (shown at the end)</h3><input type="text" id="vPos" placeholder="We hold no position in this stock." value="' + esc(o.pos) + '">' +
       '<div class="ff-row" style="margin-top:14px"><button class="ff-btn" id="vPrev">▶ Preview</button><button class="ff-btn ghost" id="vStop">⏹ Stop</button><button class="ff-btn red" id="vExp">⬇ Export video</button></div><div class="ff-sub" id="vMsg" style="margin-top:8px"></div>' +
-      '</div><div><canvas id="vCan" style="width:100%;border-radius:14px;background:#000;display:block"></canvas></div></div></div>' +
-      '<div class="ff-card"><h2>🖼️ Scenes</h2><p class="ff-sub">Every scene already gets an automatic visual. Want a real picture instead (a filing screenshot, a photo of the building, an AI clip)? Click <b>+ picture/clip</b> on that scene. Pictures stay until you refresh the page.</p>' +
-      B.map(function (s, i) { return '<div class="ff-scene"><div><div class="t">#' + (i + 1) + ' · ' + esc(s.t || "") + '</div><div class="ty">' + (V.media[i] ? "🖼️" : (ICON[s.type] || "🎬")) + '</div></div><div><b>🎙️ ' + esc(s.narration || "") + '</b><p class="ff-sub" style="margin:4px 0 6px">👁️ ' + esc(s.onscreen || "") + '</p><label class="ff-btn ghost sm" style="cursor:pointer">' + (V.media[i] ? "✅ " + esc(V.media[i].name) + " (change)" : "+ picture/clip") + '<input type="file" data-vm="' + i + '" accept="image/*,video/*" style="display:none"></label></div></div>'; }).join("") + '</div>';
+      '</div><div><canvas id="vCan" style="width:100%;border-radius:14px;background:#000;display:block"></canvas><p class="ff-sub" style="margin-top:8px">💡 Want even more variety? In 🎞️ Storyboard, click 🎬 Build again: new storyboards use stamps, giant numbers, price charts, timelines and evidence boards.</p></div></div></div>' +
+      '<div class="ff-card"><h2>🖼️ Scenes</h2><p class="ff-sub">Change a scene\'s style with the menu. Want your own picture or clip on a scene (a filing screenshot, an AI clip)? Click <b>+ picture/clip</b>. Pictures stay until you refresh the page.</p>' +
+      B.map(function (s, i) { return '<div class="ff-scene"><div><div class="t">#' + (i + 1) + ' · ' + esc(s.t || "") + '</div><div class="ty">' + (V.media[i] ? "🖼️" : (ICON[s.type] || "🎬")) + '</div></div><div><b>🎙️ ' + esc(s.narration || "") + '</b><p class="ff-sub" style="margin:4px 0 6px">👁️ ' + esc(s.onscreen || "") + (s.big ? ' · 💥 ' + esc(s.big) : '') + '</p><div class="ff-row"><select data-st="' + i + '" style="width:auto;padding:6px 10px">' + [["text", "🔤 Big text"], ["filing", "📄 Filing page"], ["stat", "💥 Giant number"], ["stamp", "🚩 Stamp"], ["chart", "📊 Score gauges"], ["price", "📈 Stock chart"], ["timeline", "🗓️ Timeline"], ["board", "🕵️ Evidence board"], ["broll", "🎥 Photo/clip"]].map(function (t) { return '<option value="' + t[0] + '"' + ((s.type === t[0] || (t[0] === "board" && s.type === "map")) ? " selected" : "") + '>' + t[1] + '</option>'; }).join("") + '</select><label class="ff-btn ghost sm" style="cursor:pointer">' + (V.media[i] ? "✅ " + esc(V.media[i].name) + " (change)" : "+ picture/clip") + '<input type="file" data-vm="' + i + '" accept="image/*,video/*" style="display:none"></label></div></div></div>'; }).join("") + '</div>';
     var can = $("#vCan"), W = o.vertical ? 1080 : 1920, H = o.vertical ? 1920 : 1080; can.width = W; can.height = H; if (o.vertical) can.style.maxWidth = "380px";
-    var x = can.getContext("2d"), audDur = V.audio ? V.audio.duration || 0 : 0, P = plan(c, o, audDur); if (B.length) drawFrame(x, W, H, c, P, 0.8, o);
+    var x = can.getContext("2d"), audDur = V.audio ? V.audio.duration || 0 : 0, P = plan(c, o, audDur); if (B.length) drawFrame(x, W, H, c, P, 1.6, o);
     function upd() { o.from = Math.max(1, Math.min(B.length, +$("#vFrom").value || 1)); o.to = Math.max(o.from, Math.min(B.length, +$("#vTo").value || B.length)); o.title = $("#vTitle").value; o.pos = $("#vPos").value; save(); }
     ["#vFrom", "#vTo", "#vTitle", "#vPos"].forEach(function (q) { $(q).onchange = function () { upd(); P = plan(c, o, audDur); msg(); }; });
     function msg(t) { $("#vMsg").innerHTML = t || ("Video length: <b>" + Math.floor(P.total / 60) + ":" + String(Math.round(P.total % 60)).padStart(2, "0") + "</b>" + (V.audio ? "" : " (timing from the storyboard; add the voiceover for perfect timing)")); }
-    msg();
-    $$("[data-vz]").forEach(function (b) { b.onclick = function () { if (V.running) return; o.vertical = b.getAttribute("data-vz") === "1"; save(); paint(); }; });
-    $("#vAud").onchange = function () { var f = this.files[0]; if (!f) return; var a = new Audio(URL.createObjectURL(f)); a.preload = "auto"; a.onloadedmetadata = function () { V.audio = a; V.audioName = f.name; audDur = a.duration; P = plan(c, o, audDur); $("#vAudN").textContent = "✅ " + f.name + " (" + Math.round(a.duration) + " sec)"; msg(); }; };
+    msg(); if (V.noPhotos) $("#vPhNote").innerHTML = /PEXELS_KEY/.test(V.noPhotos) ? "⚠️ Photos need a free Pexels key added to the site. Steps are in 🎓 Start Here → step 6." : "";
+    $$("[data-vz]").forEach(function (b) { b.onclick = function () { if (V.running) return; o.vertical = b.getAttribute("data-vz") === "1"; V.auto = {}; save(); paint(); }; });
+    $$("[data-mu]").forEach(function (b) { b.onclick = function () { var m = b.getAttribute("data-mu"); o.music = m !== "off"; if (m !== "off") o.musicMood = m; save(); paint(); }; });
+    $("#vPh").onchange = function () { o.photos = this.checked; save(); };
+    $$("[data-st]").forEach(function (sel) { sel.onchange = function () { B[+sel.getAttribute("data-st")].type = sel.value; save(); P = plan(c, o, audDur); drawFrame(x, W, H, c, P, P.scenes.filter(function (q) { return q.i === +sel.getAttribute("data-st"); }).map(function (q) { return q.start + q.dur * .7; })[0] || 1.6, o); }; });
+    $("#vAud").onchange = function () { var f = this.files[0]; if (!f) return; var a = new Audio(URL.createObjectURL(f)); a.preload = "auto"; a.onloadedmetadata = function () { V.audio = a; V.audioName = f.name; V.src = null; audDur = a.duration; P = plan(c, o, audDur); $("#vAudN").textContent = "✅ " + f.name + " (" + Math.round(a.duration) + " sec)"; msg(); }; };
     $$("[data-vm]").forEach(function (inp) { inp.onchange = function () { var f = inp.files[0]; if (!f) return; var i = +inp.getAttribute("data-vm"), url = URL.createObjectURL(f), vid = /^video/.test(f.type), m = vid ? document.createElement("video") : new Image(); if (vid) { m.muted = true; m.loop = true; m.playsInline = true; } m.src = url; V.media[i] = { el: m, name: f.name, vid: vid }; toast("Added to scene " + (i + 1)); setTimeout(paint, 300); }; });
     function run(record) {
       if (!B.length) return toast("Build the storyboard first."); if (V.running) return; upd(); audDur = V.audio ? V.audio.duration : 0; P = plan(c, o, audDur);
-      V.running = true; var t0 = performance.now(), rec = null, chunks = [], ac = null, a = V.audio;
-      if (a) { a.pause(); a.currentTime = P.aStart; }
-      if (record) {
-        var stream = can.captureStream(30);
-        if (a) { try { ac = V.ac || (V.ac = new (window.AudioContext || window.webkitAudioContext)()); if (!V.src) { V.src = ac.createMediaElementSource(a); V.dest = ac.createMediaStreamDestination(); V.src.connect(V.dest); V.src.connect(ac.destination); } ac.resume(); stream.addTrack(V.dest.stream.getAudioTracks()[0]); } catch (e) { toast("Audio couldn't be added: " + e.message); } }
-        var types = ["video/mp4;codecs=avc1,mp4a", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"], mt = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
-        if (!mt) { V.running = false; return toast("This browser can't record video. Use Google Chrome or Microsoft Edge."); }
-        rec = new MediaRecorder(stream, { mimeType: mt, videoBitsPerSecond: 8000000 }); rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
-        rec.onstop = function () { var ext = /mp4/.test(mt) ? "mp4" : "webm", blob = new Blob(chunks, { type: mt.split(";")[0] }), aa = document.createElement("a"); aa.href = URL.createObjectURL(blob); aa.download = (c.ticker || "case") + (o.vertical ? "-short" : "") + "-video." + ext; document.body.appendChild(aa); aa.click(); aa.remove(); msg("✅ Done! <b>" + aa.download + "</b> is in your Downloads folder (" + Math.round(blob.size / 1e6) + " MB). Upload it at <a href='https://studio.youtube.com' target='_blank' rel='noopener'>studio.youtube.com</a>."); };
-        rec.start(1000);
-      }
-      var audioStarted = false;
-      function tick() {
-        if (!V.running) return; var T = (performance.now() - t0) / 1000;
-        if (a && !audioStarted && T >= P.intro) { audioStarted = true; a.play(); }
-        if (a && audioStarted && a.currentTime - P.aStart > P.aLen + .2) a.pause();
-        drawFrame(x, W, H, c, P, T, o);
-        if (record) msg("🔴 Recording… " + Math.floor(T) + " / " + Math.round(P.total) + " sec. <b>Keep this tab open and on screen.</b>");
-        if (T >= P.total) { V.running = false; if (a) a.pause(); if (rec) rec.stop(); else msg(); return; }
-        V.timer = setTimeout(tick, 1000 / 30);
-      }
-      tick();
+      V.running = true; msg("Getting things ready…");
+      prepAssets(c, P, o, function (t) { msg(t); }).then(function () {
+        if (!V.running) return;
+        if (V.noPhotos && /PEXELS_KEY/.test(V.noPhotos)) $("#vPhNote").innerHTML = "⚠️ Photos need a free Pexels key added to the site. Steps are in 🎓 Start Here → step 6.";
+        var ac = audioGraph(); ac.resume(); var a = V.audio, rec = null, chunks = [], sound = [];
+        if (a) { a.pause(); a.currentTime = P.aStart; if (!V.src) { try { V.src = ac.createMediaElementSource(a); V.src.connect(V.master); } catch (e) {} } }
+        var t0 = performance.now(), at0 = ac.currentTime + .05; if (o.music) sound = scheduleSound(ac, P, o, at0);
+        V.stopSound = function () { sound.forEach(function (n) { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} }); try { sound[0] && sound[0].disconnect(); } catch (e) {} };
+        if (record) {
+          var stream = can.captureStream(30); try { stream.addTrack(V.dest.stream.getAudioTracks()[0]); } catch (e) {}
+          var types = ["video/mp4;codecs=avc1,mp4a", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"], mt = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
+          if (!mt) { V.running = false; V.stopSound(); return toast("This browser can't record video. Use Google Chrome or Microsoft Edge."); }
+          rec = new MediaRecorder(stream, { mimeType: mt, videoBitsPerSecond: 10000000 }); rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+          rec.onstop = function () { var ext = /mp4/.test(mt) ? "mp4" : "webm", blob = new Blob(chunks, { type: mt.split(";")[0] }), aa = document.createElement("a"); aa.href = URL.createObjectURL(blob); aa.download = (c.ticker || "case") + (o.vertical ? "-short" : "") + "-video." + ext; document.body.appendChild(aa); aa.click(); aa.remove(); msg("✅ Done! <b>" + aa.download + "</b> is in your Downloads folder (" + Math.round(blob.size / 1e6) + " MB). Upload it at <a href='https://studio.youtube.com' target='_blank' rel='noopener'>studio.youtube.com</a>." + (V.auto && Object.keys(V.auto).length ? "<br>Photos by Pexels creators: " + esc(Object.keys(V.auto).map(function (k) { return V.auto[k].by; }).filter(function (b, i, A) { return b && A.indexOf(b) === i; }).join(", ")) + " (put this in your description)." : "")); };
+          rec.start(1000);
+        }
+        var audioStarted = false;
+        (function tick() {
+          if (!V.running) return; var T = (performance.now() - t0) / 1000;
+          if (a && !audioStarted && T >= P.intro) { audioStarted = true; a.play(); }
+          if (a && audioStarted && a.currentTime - P.aStart > P.aLen + .2) a.pause();
+          drawFrame(x, W, H, c, P, T, o);
+          if (record) msg("🔴 Recording… " + Math.floor(T) + " / " + Math.round(P.total) + " sec. <b>Keep this tab open and on screen.</b>");
+          if (T >= P.total) { V.running = false; if (a) a.pause(); V.stopSound(); if (rec) rec.stop(); else msg(); return; }
+          V.timer = setTimeout(tick, 1000 / 30);
+        })();
+      });
     }
     $("#vPrev").onclick = function () { run(false); };
     $("#vExp").onclick = function () { run(true); };
-    $("#vStop").onclick = function () { if (!V.running) return; V.running = false; clearTimeout(V.timer); if (V.audio) V.audio.pause(); msg("Stopped."); };
+    $("#vStop").onclick = function () { if (!V.running) return; V.running = false; clearTimeout(V.timer); if (V.audio) V.audio.pause(); V.stopSound && V.stopSound(); msg("Stopped."); };
   }
 
   window.FilingFiles = { mount: mount, _V: V, _S: function () { return S; }, _t: { voiceOnly: voiceOnly, plan: plan, scores: scores, formFlag: formFlag, excerpt: excerpt, riskHtml: riskHtml, f4Text: f4Text } };
