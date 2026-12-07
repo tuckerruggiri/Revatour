@@ -497,8 +497,9 @@
       "Click <b>▶ Preview</b> to watch it. Click <b>⏹ Stop</b> when you've seen enough.",
       "Click <b>⬇ Export video</b>. <b>Keep this browser tab open and on screen</b> until it finishes (it records in real time: an 8-minute video takes about 9 minutes).",
       "The finished video downloads to your <b>Downloads</b> folder as <b>…-video.webm</b> (or .mp4).",
-      "<b>One-time, for real photos in your videos (free, 5 min):</b> go to <a href='https://www.pexels.com/join/' target='_blank' rel='noopener'><b>pexels.com/join</b></a> and sign up with your Filing Files Gmail. Then open <a href='https://www.pexels.com/api/new/' target='_blank' rel='noopener'><b>pexels.com/api/new</b></a>, fill in the short form (project: \"YouTube research videos\"), and click <b>Generate API key</b>. Copy the key.",
-      "In <a href='https://vercel.com/dashboard' target='_blank' rel='noopener'><b>Vercel</b></a>: your <b>Revatour</b> project → <b>Settings</b> → <b>Environment Variables</b> → Key: <code>PEXELS_KEY</code>, Value: paste the key → <b>Save</b>. Then <b>Deployments</b> → <b>⋯</b> on the top row → <b>Redeploy</b>. Wait for <b>Ready</b>, then click the browser's refresh button."], "make"],
+      "<b>One-time, for real photos in your videos (free, 5 min):</b> go to <a href='https://pixabay.com/accounts/register/' target='_blank' rel='noopener'><b>pixabay.com/accounts/register</b></a> and sign up with your Filing Files Gmail (then click the link in the confirmation email Pixabay sends you).",
+      "Go to <a href='https://pixabay.com/api/docs/#api_search_images' target='_blank' rel='noopener'><b>pixabay.com/api/docs</b></a> while logged in. Scroll down to <b>Parameters</b>: next to <b>key (required)</b> you'll see <b>Your API key:</b> followed by a long string of letters and numbers in green. Highlight it and copy it (right-click → <b>Copy</b>).",
+      "In <a href='https://vercel.com/dashboard' target='_blank' rel='noopener'><b>Vercel</b></a>: your <b>Revatour</b> project → <b>Settings</b> → <b>Environment Variables</b> → Key: <code>PIXABAY_KEY</code>, Value: paste the key → <b>Save</b>. Then <b>Deployments</b> → <b>⋯</b> on the top row → <b>Redeploy</b>. Wait for <b>Ready</b>, then click the browser's refresh button."], "make"],
     ["thumb", "7. Make the thumbnail (15 min)", "A thumbnail is the small picture people see before clicking.", [
       "Go to <a href='https://www.canva.com/create/youtube-thumbnails/' target='_blank' rel='noopener'><b>Canva YouTube Thumbnails</b></a> and sign up free with your Filing Files Gmail.",
       "Click <b>Create a YouTube Thumbnail</b>. Pick a dark, bold template.",
@@ -726,7 +727,7 @@
     return nodes;
   }
 
-  /* ---------- assets: photos (Pexels), price history, filing timeline ---------- */
+  /* ---------- assets: photos (Pixabay or Pexels), price history, filing timeline ---------- */
   function prepAssets(c, P, o, say) {
     var jobs = [];
     if (c.ticker && !V.price && P.scenes.some(function (q) { return q.s.type === "price" || q.s.type === "chart"; }) && window.stockspotSocial && window.stockspotSocial.candles) {
@@ -739,7 +740,7 @@
         if (!r || r.error || !r.photos) { V.noPhotos = (r && r.error) || "no photos"; return; }
         var i = 0; return pool(need, 3, function (q) { var term = (q.s.search || String(q.s.onscreen || q.s.narration || "").replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter(function (w) { return w.length > 4; }).slice(0, 3).join(" ") || "stock market").slice(0, 60);
           say("Finding photos… " + (++i) + "/" + need.length);
-          return api("photo", { q: term, v: o.vertical ? "1" : "" }).then(function (rr) { var ph = rr && rr.photos && rr.photos[q.i % Math.max(1, Math.min(3, rr.photos.length))]; if (!ph) return; return window.stockspotSocial.filingsBlob("img", { u: ph.src }).then(function (b) { if (!b) return; var im = new Image(); im.src = URL.createObjectURL(b); V.auto[q.i] = { el: im, name: "Pexels: " + ph.by, by: ph.by }; return new Promise(function (res) { im.onload = res; im.onerror = res; }); }); }); });
+          return api("photo", { q: term, v: o.vertical ? "1" : "" }).then(function (rr) { var ph = rr && rr.photos && rr.photos[q.i % Math.max(1, Math.min(3, rr.photos.length))]; if (!ph) return; return window.stockspotSocial.filingsBlob("img", { u: ph.src }).then(function (b) { if (!b) return; var im = new Image(); im.src = URL.createObjectURL(b); V.auto[q.i] = { el: im, name: "Photo: " + ph.by, by: ph.by }; return new Promise(function (res) { im.onload = res; im.onerror = res; }); }); }); });
       }));
     }
     return Promise.all(jobs);
@@ -754,7 +755,7 @@
       '<div class="ff-grid ff-g2"><div>' +
       '<h3>1️⃣ Voiceover (MP3 from ElevenLabs or your recording)</h3><div class="ff-row"><label class="ff-btn red" style="cursor:pointer">Choose voiceover file<input type="file" id="vAud" accept="audio/*" style="display:none"></label><span class="ff-sub" style="margin:0" id="vAudN">' + (V.audio ? "✅ " + esc(V.audioName) : "No file yet (you can preview without it)") + '</span></div>' +
       '<h3>2️⃣ Size</h3><div class="ff-chips"><button data-vz="0" class="' + (o.vertical ? "" : "on") + '">🖥️ YouTube video (wide)</button><button data-vz="1" class="' + (o.vertical ? "on" : "") + '">📱 Short (vertical)</button></div>' +
-      '<h3>3️⃣ Music & photos</h3><div class="ff-chips"><button data-mu="tense" class="' + (o.music && o.musicMood === "tense" ? "on" : "") + '">🕵️ Tense investigation music</button><button data-mu="upbeat" class="' + (o.music && o.musicMood === "upbeat" ? "on" : "") + '">🚀 Upbeat (great company)</button><button data-mu="off" class="' + (o.music ? "" : "on") + '">🔇 No music</button></div><label class="ff-row" style="margin-top:6px"><input type="checkbox" id="vPh"' + (o.photos ? " checked" : "") + '> Add real photos automatically (free, from Pexels)</label><div class="ff-sub" id="vPhNote" style="margin:4px 0 0"></div>' +
+      '<h3>3️⃣ Music & photos</h3><div class="ff-chips"><button data-mu="tense" class="' + (o.music && o.musicMood === "tense" ? "on" : "") + '">🕵️ Tense investigation music</button><button data-mu="upbeat" class="' + (o.music && o.musicMood === "upbeat" ? "on" : "") + '">🚀 Upbeat (great company)</button><button data-mu="off" class="' + (o.music ? "" : "on") + '">🔇 No music</button></div><label class="ff-row" style="margin-top:6px"><input type="checkbox" id="vPh"' + (o.photos ? " checked" : "") + '> Add real photos automatically (free, from Pixabay)</label><div class="ff-sub" id="vPhNote" style="margin:4px 0 0"></div>' +
       '<h3>4️⃣ Which scenes</h3><div class="ff-row"><span>From scene</span><input type="number" id="vFrom" min="1" max="' + B.length + '" value="' + o.from + '" style="width:90px"><span>to</span><input type="number" id="vTo" min="1" max="' + B.length + '" value="' + o.to + '" style="width:90px"><span class="ff-sub" style="margin:0">of ' + B.length + ' (all = full video; ~6–9 scenes = a Short)</span></div>' +
       '<h3>5️⃣ Title on the intro</h3><input type="text" id="vTitle" placeholder="' + esc(c.name) + '" value="' + esc(o.title) + '">' +
       '<h3>6️⃣ Your position (shown at the end)</h3><input type="text" id="vPos" placeholder="We hold no position in this stock." value="' + esc(o.pos) + '">' +
@@ -767,7 +768,7 @@
     function upd() { o.from = Math.max(1, Math.min(B.length, +$("#vFrom").value || 1)); o.to = Math.max(o.from, Math.min(B.length, +$("#vTo").value || B.length)); o.title = $("#vTitle").value; o.pos = $("#vPos").value; save(); }
     ["#vFrom", "#vTo", "#vTitle", "#vPos"].forEach(function (q) { $(q).onchange = function () { upd(); P = plan(c, o, audDur); msg(); }; });
     function msg(t) { $("#vMsg").innerHTML = t || ("Video length: <b>" + Math.floor(P.total / 60) + ":" + String(Math.round(P.total % 60)).padStart(2, "0") + "</b>" + (V.audio ? "" : " (timing from the storyboard; add the voiceover for perfect timing)")); }
-    msg(); if (V.noPhotos) $("#vPhNote").innerHTML = /PEXELS_KEY/.test(V.noPhotos) ? "⚠️ Photos need a free Pexels key added to the site. Steps are in 🎓 Start Here → step 6." : "";
+    msg(); if (V.noPhotos) $("#vPhNote").innerHTML = /PHOTO_KEY/.test(V.noPhotos) ? "⚠️ Photos need a free Pixabay key added to the site. Steps are in 🎓 Start Here → step 6." : "";
     $$("[data-vz]").forEach(function (b) { b.onclick = function () { if (V.running) return; o.vertical = b.getAttribute("data-vz") === "1"; V.auto = {}; save(); paint(); }; });
     $$("[data-mu]").forEach(function (b) { b.onclick = function () { var m = b.getAttribute("data-mu"); o.music = m !== "off"; if (m !== "off") o.musicMood = m; save(); paint(); }; });
     $("#vPh").onchange = function () { o.photos = this.checked; save(); };
@@ -779,7 +780,7 @@
       V.running = true; msg("Getting things ready…");
       prepAssets(c, P, o, function (t) { msg(t); }).then(function () {
         if (!V.running) return;
-        if (V.noPhotos && /PEXELS_KEY/.test(V.noPhotos)) $("#vPhNote").innerHTML = "⚠️ Photos need a free Pexels key added to the site. Steps are in 🎓 Start Here → step 6.";
+        if (V.noPhotos && /PHOTO_KEY/.test(V.noPhotos)) $("#vPhNote").innerHTML = "⚠️ Photos need a free Pixabay key added to the site. Steps are in 🎓 Start Here → step 6.";
         var ac = audioGraph(); ac.resume(); var a = V.audio, rec = null, chunks = [], sound = [];
         if (a) { a.pause(); a.currentTime = P.aStart; if (!V.src) { try { V.src = ac.createMediaElementSource(a); V.src.connect(V.master); } catch (e) {} } }
         var t0 = performance.now(), at0 = ac.currentTime + .05; if (o.music) sound = scheduleSound(ac, P, o, at0);
@@ -789,7 +790,7 @@
           var types = ["video/mp4;codecs=avc1,mp4a", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"], mt = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
           if (!mt) { V.running = false; V.stopSound(); return toast("This browser can't record video. Use Google Chrome or Microsoft Edge."); }
           rec = new MediaRecorder(stream, { mimeType: mt, videoBitsPerSecond: 10000000 }); rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
-          rec.onstop = function () { var ext = /mp4/.test(mt) ? "mp4" : "webm", blob = new Blob(chunks, { type: mt.split(";")[0] }), aa = document.createElement("a"); aa.href = URL.createObjectURL(blob); aa.download = (c.ticker || "case") + (o.vertical ? "-short" : "") + "-video." + ext; document.body.appendChild(aa); aa.click(); aa.remove(); msg("✅ Done! <b>" + aa.download + "</b> is in your Downloads folder (" + Math.round(blob.size / 1e6) + " MB). Upload it at <a href='https://studio.youtube.com' target='_blank' rel='noopener'>studio.youtube.com</a>." + (V.auto && Object.keys(V.auto).length ? "<br>Photos by Pexels creators: " + esc(Object.keys(V.auto).map(function (k) { return V.auto[k].by; }).filter(function (b, i, A) { return b && A.indexOf(b) === i; }).join(", ")) + " (put this in your description)." : "")); };
+          rec.onstop = function () { var ext = /mp4/.test(mt) ? "mp4" : "webm", blob = new Blob(chunks, { type: mt.split(";")[0] }), aa = document.createElement("a"); aa.href = URL.createObjectURL(blob); aa.download = (c.ticker || "case") + (o.vertical ? "-short" : "") + "-video." + ext; document.body.appendChild(aa); aa.click(); aa.remove(); msg("✅ Done! <b>" + aa.download + "</b> is in your Downloads folder (" + Math.round(blob.size / 1e6) + " MB). Upload it at <a href='https://studio.youtube.com' target='_blank' rel='noopener'>studio.youtube.com</a>." + (V.auto && Object.keys(V.auto).length ? "<br>Photo credits: " + esc(Object.keys(V.auto).map(function (k) { return V.auto[k].by; }).filter(function (b, i, A) { return b && A.indexOf(b) === i; }).join(", ")) + " (put this in your description)." : "")); };
           rec.start(1000);
         }
         var audioStarted = false;
