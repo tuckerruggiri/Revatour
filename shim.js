@@ -228,6 +228,9 @@
     filings: async function (action, q) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
       var r = await fetch('/api/schwab/fil-' + action + (q ? '?' + new URLSearchParams(q).toString() : ''), { headers: { Authorization: 'Bearer ' + tok } });
       var j = await r.json().catch(function () { return {}; }); if (!r.ok && !j.error) j.error = 'SEC request failed (' + r.status + ')'; return j; },
+    filingsPost: async function (action, body) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
+      var r = await fetch('/api/schwab/fil-' + action, { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+      var ct = r.headers.get('content-type') || ''; if (/audio|image|octet/.test(ct)) return { blob: await r.blob() }; return await r.json().catch(function () { return { error: 'Request failed (' + r.status + ')' }; }); },
     filingsBlob: async function (action, q) { await ready; var tok = (await sb.auth.getSession()).data.session.access_token;
       var r = await fetch('/api/schwab/fil-' + action + '?' + new URLSearchParams(q || {}).toString(), { headers: { Authorization: 'Bearer ' + tok } });
       return r.ok ? r.blob() : null; },

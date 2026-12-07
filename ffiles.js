@@ -99,7 +99,7 @@
     '.ff-toasts{position:fixed;right:18px;bottom:18px;z-index:10000;display:grid;gap:8px}.ff-toast{background:#0c0a09;color:#fff;padding:11px 16px;border-radius:12px;font:800 .86rem sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}';
 
   /* ---------- shell ---------- */
-  var TABS = [["start", "🎓 Start Here"], ["case", "🗂️ Case Board"], ["flags", "🚩 Red Flags"], ["web", "🕸️ Insiders & Connections"], ["script", "🎬 Script Studio"], ["board", "🎞️ Storyboard"], ["make", "🎥 Make Video"], ["pub", "✅ Publish"], ["track", "📈 Track Record"], ["play", "📚 Playbook"]];
+  var TABS = [["start", "🎓 Start Here"], ["morning", "🌅 Morning"], ["case", "🗂️ Case Board"], ["flags", "🚩 Red Flags"], ["web", "🕸️ Insiders & Connections"], ["script", "🎬 Script Studio"], ["board", "🎞️ Storyboard"], ["make", "🎥 Make Video"], ["pub", "✅ Publish"], ["track", "📈 Track Record"], ["play", "📚 Playbook"]];
   function mount(el) {
     host = el;
     if (!document.getElementById("ff-css")) { var st = document.createElement("style"); st.id = "ff-css"; st.textContent = CSS; document.head.appendChild(st); }
@@ -128,7 +128,7 @@
     $("#ffGo").onclick = function () { look(true); };
     var body = $("#ffBody");
     MEM.help = HELP[S.tab];
-    ({ start: pStart, make: pMake, case: pCase, flags: pFlags, web: pWeb, script: pScript, board: pBoard, pub: pPub, track: pTrack, play: pPlay }[S.tab] || pCase)(body);
+    ({ start: pStart, morning: pMorning, make: pMake, case: pCase, flags: pFlags, web: pWeb, script: pScript, board: pBoard, pub: pPub, track: pTrack, play: pPlay }[S.tab] || pCase)(body);
     if (MEM.help && C()) body.insertAdjacentHTML("afterbegin", '<div class="ff-help"><b class="h">📍 What to do on this page</b><ol style="list-style:none;padding-left:0">' + MEM.help.map(function (h) { return '<li>' + h + '</li>'; }).join("") + '</ol></div>');
   }
   var HELP = {
@@ -140,7 +140,7 @@
     make: ["1. Click <b>Choose voiceover file</b> and pick your MP3 (optional for a test).", "2. Pick the size, music and scenes. The selected option turns orange ✓.", "3. Click <b>▶ Preview</b>. If you like it, click <b>⬇ Export video</b> and keep the tab open until it finishes.", "4. Then go to <b>✅ Publish</b>."],
     pub: ["1. Tick every box honestly.", "2. Copy the right-of-reply email and send it from your Filing Files Gmail.", "3. Copy the description for YouTube."]
   };
-  function openCase(cik) { S.cur = String(cik); if (S.tab === "play" || S.tab === "track" || S.tab === "start") S.tab = "case"; save(); paint(); }
+  function openCase(cik) { S.cur = String(cik); if (S.tab === "play" || S.tab === "track" || S.tab === "start" || S.tab === "morning") S.tab = "case"; save(); paint(); }
   function needCase(el) { if (C()) return false; el.innerHTML = '<div class="ff-card ff-empty"><b>🗂️</b><h2>Open a case first</h2><p>Type a ticker in the search box at the top (try a company you already suspect, or one you think is great).</p></div>' + setupBox(); return true; }
   function setupBox() {
     var st = MEM.status; if (!st || st.ready !== false) return "";
@@ -403,7 +403,7 @@
   }
 
   /* ================= STORYBOARD ================= */
-  var ICON = { filing: "📄", chart: "📊", map: "🕸️", text: "🔤", broll: "🎥", host: "🎙️", stat: "💥", stamp: "🚩", price: "📈", timeline: "🗓️", board: "🕵️", candles: "🕯️", ta: "📐", insiders: "👤", options: "🎯", about: "🏢", flow: "💸", earnings: "📊", peers: "🏁", thennow: "⏳", poll: "🗳️", count: "🔢", scorecard: "🧾", is: "📄", bs: "⚖️", cf: "💵" };
+  var ICON = { lineup: "☀️", market: "🌎", mcard: "🎫", mlevels: "📏", mplan: "🎯", filing: "📄", chart: "📊", map: "🕸️", text: "🔤", broll: "🎥", host: "🎙️", stat: "💥", stamp: "🚩", price: "📈", timeline: "🗓️", board: "🕵️", candles: "🕯️", ta: "📐", insiders: "👤", options: "🎯", about: "🏢", flow: "💸", earnings: "📊", peers: "🏁", thennow: "⏳", poll: "🗳️", count: "🔢", scorecard: "🧾", is: "📄", bs: "⚖️", cf: "💵" };
   function pBoard(el) {
     if (needCase(el)) return; var c = C(), B = c.board || [];
     el.innerHTML = '<div class="ff-card"><div class="ff-row" style="justify-content:space-between"><div><h2 style="margin:0">🎞️ Storyboard</h2><p class="ff-sub" style="margin:4px 0 0">Turns your script into scenes: narration, what\'s on screen, and ready-to-paste prompts for AI video tools.</p></div><div class="ff-row"><button class="ff-btn red" id="ffSb">🎬 Build storyboard from script</button><button class="ff-btn ghost" id="ffExp">⬇ Download production package</button></div></div>' + (!c.script ? '<div class="ff-warn" style="margin-top:10px">No script yet. Write one in 🎬 Script Studio first.</div>' : '') + '<div id="ffSbOut" style="margin-top:12px">' + sceneHtml(B) + '</div></div>' +
@@ -589,7 +589,7 @@
   function voiceOnly(t) { return String(t || "").split(/\n/).filter(function (l) { return !/^\s*(VISUAL|ON ?SCREEN|MUSIC|SFX)\s*:/i.test(l); }).join("\n").replace(/\[S\d+\]/g, "").replace(/^\s*\[[A-Z0-9 :&\/+'-]+\]\s*$/gm, "").replace(/\*\*/g, "").replace(/^#+\s*/gm, "").replace(/\n{3,}/g, "\n\n").trim(); }
   function wrapText(x, text, maxW) { var words = String(text || "").split(/\s+/), lines = [], cur = ""; words.forEach(function (w) { var t = cur ? cur + " " + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }); if (cur) lines.push(cur); return lines; }
   function evFor(c, src) { var m = /S?(\d+)/.exec(String(src || "")); var e = m && (c.ev || [])[+m[1] - 1]; return e || null; }
-  var DATA_T = /^(candles|insiders|ta|options|flow|earnings|peers|scorecard|thennow|about|poll|count|chart|price|timeline|board|map|is|bs|cf)$/;
+  var DATA_T = /^(candles|insiders|ta|options|flow|earnings|peers|scorecard|thennow|about|poll|count|chart|price|timeline|board|map|is|bs|cf|market|mcard|mlevels|mplan)$/;
   function sid(s) { if (!s.id) s.id = "s" + Math.random().toString(36).slice(2, 9); return s.id; }
   function plan(c, opt, audioDur) {
     var B = (c.board || []).slice(Math.max(0, opt.from - 1), opt.to || undefined), intro = 3.5, outro = 6;
@@ -597,9 +597,10 @@
     var full = (c.board || []).map(function (s) { return Math.max(3, (String(s.narration || "").match(/\S+/g) || []).length); }), fw = full.reduce(function (a, b) { return a + b; }, 0) || 1;
     var before = full.slice(0, Math.max(0, opt.from - 1)).reduce(function (a, b) { return a + b; }, 0);
     var aStart = audioDur ? audioDur * before / fw : 0, aLen = audioDur ? audioDur * tw / fw : 0;
-    var t = intro, vs = 0, sc = B.map(function (s, i) { sid(s); var vd = audioDur ? aLen * wc[i] / tw : Math.max(3, +s.sec || 6), dt = DATA_T.test(s.type || ""), hold = s.hold != null && s.hold !== "" ? +s.hold : (dt ? 3 : 0), d = Math.max(vd + hold, dt ? 9 : 0);
-      var o = { s: s, i: (opt.from - 1) + i, id: s.id, start: t, dur: d, vd: vd, vstart: vs }; t += d; vs += vd; return o; });
-    return { intro: intro, outro: outro, scenes: sc, total: t + outro, aStart: aStart, aLen: aLen };
+    B.forEach(sid); var VM = V.vmap && V.vmap.cik === c.cik && B.every(function (s) { var tx = spokenText(s); return !tx || V.vmap.texts[s.id] === tx; }) ? V.vmap : null; if (VM) { aStart = 0; aLen = VM.total; }
+    var t = intro, vs = 0, sc = B.map(function (s, i) { var dt = DATA_T.test(s.type || ""), silent = VM ? !(VM.durs[s.id] > 0) : false, vd = VM ? (silent ? Math.max(2, +s.sec || 3) : VM.durs[s.id] + .3) : audioDur ? aLen * wc[i] / tw : Math.max(3, +s.sec || 6), hold = s.hold != null && s.hold !== "" ? +s.hold : (dt ? 3 : 0), d = Math.max(vd + hold, dt ? 9 : 0);
+      var o = { s: s, i: (opt.from - 1) + i, id: s.id, start: t, dur: d, vd: vd, vstart: VM ? (VM.starts[s.id] || 0) : vs, silent: silent }; t += d; vs += vd; return o; });
+    return { intro: intro, outro: outro, scenes: sc, total: t + outro, aStart: aStart, aLen: aLen, exact: !!VM };
   }
   function looksLikeDirection(t) { t = String(t || ""); return /\b(flips?|slams?|appears?|zooms?|fades?|pans?|cuts? to|shows?|showing|reveals?|card|animat\w*|highlight\w*|on[- ]screen|camera|transition|b-roll|overlay|graphic|footage|close-up|stamp|drops? in|slides? in|counter)\b/i.test(t) || t.split(/\s+/).length > 9; }
   function screenText(s) { var t = s.onscreen || ""; if (!looksLikeDirection(t)) return t; if (s.big) return String(s.big); var n = String(s.narration || "").replace(/\[S\d+\]/g, "").split(/[.,;:!?—]/)[0].split(/\s+/).filter(Boolean); return n.slice(0, 6).join(" ") + (n.length > 6 ? "…" : ""); }
@@ -654,7 +655,7 @@
     if (tr === 0) { var z = 1.25 - .25 * k; x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2); }
     else if (tr === 1) x.translate((1 - k) * W * .35, 0); else x.translate(0, (1 - k) * H * .25);
     var hit = (type === "stamp" || type === "stat") ? Math.max(0, 1 - Math.abs(tl - .45) / .25) : 0; if (hit) x.translate(Math.sin(T * 90) * 14 * hit * u, Math.cos(T * 77) * 10 * hit * u);
-    var DATA = /^(candles|insiders|ta|options|flow|earnings|peers|scorecard|thennow|about|poll|count|is|bs|cf)$/.test(type), hasPhoto = DATA ? (sceneBg(x, W, H, c, { i: -1, start: cur.start, dur: cur.dur }, T, P, col), false) : sceneBg(x, W, H, c, cur, T, P, col), isE = emphWords(s);
+    var DATA = /^(candles|insiders|ta|options|flow|earnings|peers|scorecard|thennow|about|poll|count|is|bs|cf|lineup|market|mcard|mlevels|mplan)$/.test(type), hasPhoto = DATA ? (sceneBg(x, W, H, c, { i: -1, start: cur.start, dur: cur.dur }, T, P, col), false) : sceneBg(x, W, H, c, cur, T, P, col), isE = emphWords(s);
     s._dur = cur.dur;
     if (type === "candles") drawCandles(x, W, H, u, tl, p, c, s, col, v, false);
     else if (type === "insiders") drawCandles(x, W, H, u, tl, p, c, s, col, v, true);
@@ -668,6 +669,11 @@
     else if (type === "poll") drawPoll(x, W, H, u, tl, p, c, s, col, v);
     else if (type === "scorecard") drawScorecard(x, W, H, u, tl, p, c, s, col, v);
     else if (type === "thennow") drawThenNow(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "lineup") drawLineup(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "market") drawMarket(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "mcard") drawMCard(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "mlevels") drawMLevels(x, W, H, u, tl, p, c, s, col, v);
+    else if (type === "mplan") drawMPlan(x, W, H, u, tl, p, c, s, col, v);
     else if (type === "is") drawIS(x, W, H, u, tl, p, c, s, col, v);
     else if (type === "bs") drawBS(x, W, H, u, tl, p, c, s, col, v);
     else if (type === "cf") drawCF(x, W, H, u, tl, p, c, s, col, v);
@@ -684,7 +690,7 @@
     overlays(x, W, H, u, T);
     // channel bug, ticker, chapter, progress
     x.fillStyle = "#e11d48"; roundRect(x, 34 * u, 34 * u, 210 * u, 48 * u, 10 * u); x.fill(); txt(x, "● FILING FILES", 52 * u, 45 * u, 24 * u, "#fff");
-    if (c.ticker) { x.fillStyle = "rgba(0,0,0,.55)"; roundRect(x, W - 200 * u, 34 * u, 166 * u, 48 * u, 10 * u); x.fill(); txt(x, "$" + c.ticker, W - 117 * u, 45 * u, 26 * u, "#fff", "center"); }
+    var bugT = (s.data && s.data.sym) || c.ticker; if (bugT) { x.fillStyle = "rgba(0,0,0,.55)"; roundRect(x, W - 200 * u, 34 * u, 166 * u, 48 * u, 10 * u); x.fill(); txt(x, "$" + bugT, W - 117 * u, 45 * u, 26 * u, "#fff", "center"); }
     x.fillStyle = "rgba(255,255,255,.15)"; x.fillRect(0, H - 10 * u, W, 10 * u); x.fillStyle = col[0]; x.fillRect(0, H - 10 * u, W * T / P.total, 10 * u);
     captions(x, s, W, H, u, p, v, col);
     x.textAlign = "left";
@@ -693,17 +699,17 @@
     x.fillStyle = "#050505"; x.fillRect(0, 0, W, H); var col = MOOD[c.fmt === "built" ? "good" : "bad"];
     for (var i = 0; i < 14; i++) { x.globalAlpha = .08; x.fillStyle = col[0]; x.fillRect(0, (rnd(i) * H + T * 300 * (rnd(i + 1) + .2)) % H, W, (2 + rnd(i + 2) * 6) * u); } x.globalAlpha = 1;
     var k = back(T / .6); x.save(); x.translate(W / 2, H * .3); x.rotate(-.08); x.scale(2.2 - 1.2 * Math.min(1, k), 2.2 - 1.2 * Math.min(1, k)); x.globalAlpha = Math.min(1, T * 3);
-    x.strokeStyle = col[0]; x.lineWidth = 8 * u; roundRect(x, -230 * u, -50 * u, 460 * u, 100 * u, 12 * u); x.stroke(); txt(x, "CASE FILE #" + (c.cik || "").slice(-4), 0, -30 * u, 54 * u, col[0], "center"); x.restore(); x.globalAlpha = 1;
+    var stampT = c.kind === "morning" ? "☀️ PRE-MARKET" : "CASE FILE #" + (c.cik || "").slice(-4); x.font = "900 " + 54 * u + "px " + FONT; var sw = x.measureText(stampT).width + 70 * u; x.strokeStyle = col[0]; x.lineWidth = 8 * u; roundRect(x, -sw / 2, -50 * u, sw, 100 * u, 12 * u); x.stroke(); txt(x, stampT, 0, -30 * u, 54 * u, col[0], "center"); x.restore(); x.globalAlpha = 1;
     var t = (opt.title || c.name).toUpperCase(), size = (v ? 86 : 104) * u; x.font = "900 " + size + "px " + FONT; var L = wrapText(x, t, W * .86), shown = Math.floor(Math.max(0, T - .5) * 40);
     var used = 0; L.forEach(function (l, i) { var vis = Math.max(0, Math.min(l.length, shown - used)); used += l.length; var gl = vis < l.length ? (Math.random() - .5) * 10 * u : 0; txt(x, l.slice(0, vis), W / 2 + gl, H * .45 + i * size * 1.1, size, "#fff", "center", 900, 10 * u); });
-    if (T > 2) txt(x, "AN INVESTIGATION USING PUBLIC SEC FILINGS", W / 2, H * .45 + L.length * size * 1.1 + 30 * u, 30 * u, "#a8a29e", "center", 800);
+    if (T > 2) txt(x, c.kind === "morning" ? "LEVELS · CATALYSTS · GAME PLAN" : "AN INVESTIGATION USING PUBLIC SEC FILINGS", W / 2, H * .45 + L.length * size * 1.1 + 30 * u, 30 * u, "#a8a29e", "center", 800);
     overlays(x, W, H, u, T); x.textAlign = "left";
   }
   function outro(x, W, H, u, t, c, opt, v) {
     x.fillStyle = "#050505"; x.fillRect(0, 0, W, H); var k = back(t / .5);
-    txt(x, "READ THE FILINGS YOURSELF", W / 2, H * .2, (v ? 64 : 76) * u, "#fff", "center", 900); txt(x, "Every source is linked in the description", W / 2, H * .2 + 100 * u, 36 * u, "#fb7185", "center", 800);
+    txt(x, c.kind === "morning" ? "WHAT ARE YOU TRADING TODAY?" : "READ THE FILINGS YOURSELF", W / 2, H * .2, (v ? 56 : 76) * u, "#fff", "center", 900); txt(x, c.kind === "morning" ? "Drop your ticker in the comments" : "Every source is linked in the description", W / 2, H * .2 + 100 * u, 36 * u, "#fb7185", "center", 800);
     x.save(); x.translate(W / 2, H * .5); x.scale(k, k); x.fillStyle = "#e11d48"; roundRect(x, -240 * u, -50 * u, 480 * u, 100 * u, 50 * u); x.fill(); txt(x, "▶  SUBSCRIBE", 0, -26 * u, 50 * u, "#fff", "center", 900); x.restore();
-    x.font = "500 " + 26 * u + "px " + FONT; wrapText(x, "Opinion and research based on public SEC filings. Not investment advice. Do your own research. " + (opt.pos || "We hold no position in this stock."), W * .8).forEach(function (l, i) { txt(x, l, W / 2, H * .7 + i * 38 * u, 26 * u, "#a8a29e", "center", 500); });
+    x.font = "500 " + 26 * u + "px " + FONT; wrapText(x, c.kind === "morning" ? "Educational content, not financial advice. " + (opt.pos || "I may trade these stocks today.") + " Manage your risk." : "Opinion and research based on public SEC filings. Not investment advice. Do your own research. " + (opt.pos || "We hold no position in this stock."), W * .8).forEach(function (l, i) { txt(x, l, W / 2, H * .7 + i * 38 * u, 26 * u, "#a8a29e", "center", 500); });
     overlays(x, W, H, u, t); x.textAlign = "left";
   }
   function drawFiling(x, W, H, u, tl, p, c, s, col, v) {
@@ -1125,6 +1131,179 @@
       if (p > .75) { var sk = back((p - .75) / .15), w = (D.verdict || "mixed").toUpperCase(); x.save(); x.translate(W / 2, v ? H * .86 : H * .84); x.rotate(-.1); x.scale(sk, sk); x.strokeStyle = vc; x.lineWidth = 10 * u; x.font = "900 " + 80 * u + "px " + FONT; var ww = x.measureText(w).width + 60 * u; roundRect(x, -ww / 2, -55 * u, ww, 110 * u, 14 * u); x.stroke(); txt(x, w, 0, -40 * u, 80 * u, vc, "center", 900); x.restore(); } }
   }
 
+  /* ================= 🌅 MORNING WATCHLIST ================= */
+  var ETF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  function et(t) { var o = {}; ETF.formatToParts(new Date(t)).forEach(function (p) { o[p.type] = p.value; }); var h = +o.hour % 24; return { d: o.year + "-" + o.month + "-" + o.day, m: h * 60 + +o.minute }; }
+  function todayET() { return et(Date.now()).d; }
+  function niceDay(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); }
+  function toOpen() { var n = et(Date.now()), left = 570 - n.m; return left > 0 && left < 600 ? left : 0; }
+  function roundLv(p) { var st = p < 20 ? 1 : p < 100 ? 5 : p < 500 ? 10 : 50; return [Math.floor(p / st) * st, Math.ceil(p / st) * st]; }
+  function mResearch(sym, say, ecal) {
+    var R = { sym: sym, when: Date.now() }, ss = window.stockspotSocial;
+    var dP = ss.candles({ symbol: sym, interval: "1d", start: Date.now() - 400 * 864e5, end: Date.now() }).catch(function () { return {}; });
+    var iP = ss.candles({ symbol: sym, interval: "5m", start: Date.now() - 4 * 864e5, end: Date.now(), ext: "1" }).catch(function () { return {}; });
+    var nP = api("news", { sym: sym }).catch(function () { return {}; });
+    var sP = api("lookup", { q: sym }).then(function (r) { var h = r.hits && r.hits.filter(function (x) { return x.ticker === sym; })[0]; if (!h) return null; R.name = h.name; R.cik = String(h.cik);
+      return api("list", { cik: h.cik }).then(function (L) { if (L.error) return null; var cut = Date.now() - 6 * 864e5; return L.filings.filter(function (f) { return +new Date(f.date) >= cut; }).slice(0, 12).map(function (f) { var fl = formFlag(f); return { form: f.form, date: f.date, items: f.items, flag: fl ? fl[1] : "", hot: fl ? fl[0] : "", url: secUrl(h.cik, f) }; }); }); }).catch(function () { return null; });
+    return Promise.all([dP, iP, nP, sP]).then(function (rs) {
+      var today = todayET(), D = (rs[0].candles || []).filter(function (d) { return d.c && d.h; }), I = (rs[1].candles || []).filter(function (d) { return d.c; });
+      R.name = R.name || rs[0].name || sym; R.news = (rs[2].items || []).slice(0, 8); R.filings = rs[3] || []; R.earn = ecal && ecal[sym] || null;
+      if (D.length < 20) { R.error = "Not enough price history for " + sym; return R; }
+      var Dc = D.filter(function (d) { return et(d.t).d < today; }), prev = Dc[Dc.length - 1];
+      var byDay = {}; I.forEach(function (b) { var e = et(b.t); (byDay[e.d] = byDay[e.d] || []).push({ b: b, m: e.m }); });
+      var tb = byDay[today] || [], pm = tb.filter(function (x) { return x.m >= 240 && x.m < 570; }).map(function (x) { return x.b; }), rth = tb.filter(function (x) { return x.m >= 570 && x.m < 960; }).map(function (x) { return x.b; });
+      var last = I.length ? I[I.length - 1].c : prev.c;
+      R.prev = { h: prev.h, l: prev.l, c: prev.c, o: prev.o, v: prev.v, d: et(prev.t).d }; R.last = last; R.gap = last / prev.c - 1; R.open = rth.length > 0;
+      R.pm = pm.length ? { h: Math.max.apply(null, pm.map(function (b) { return b.h || b.c; })), l: Math.min.apply(null, pm.map(function (b) { return b.l || b.c; })), v: pm.reduce(function (a, b) { return a + (b.v || 0); }, 0) } : null;
+      var vols = Dc.map(function (d) { return d.v || 0; }), avg20 = vols.slice(-21, -1).reduce(function (a, b) { return a + b; }, 0) / Math.max(1, Math.min(20, vols.length - 1));
+      R.vol = { last5: Dc.slice(-5).map(function (d) { return { d: et(d.t).d, v: d.v || 0, up: d.c >= d.o }; }), avg20: avg20, rvol: (prev.v || 0) / (avg20 || 1) };
+      var A = analyze(Dc), w5 = Dc.slice(-5), cand = [["Yesterday's high", prev.h], ["Yesterday's low", prev.l], ["Gap fill (yesterday's close)", prev.c], ["5-day high", Math.max.apply(null, w5.map(function (d) { return d.h; }))], ["5-day low", Math.min.apply(null, w5.map(function (d) { return d.l; }))], ["52-week high", A.hi], ["52-week low", A.lo], ["50-day average", A.p50], ["200-day average", A.p200]];
+      if (R.pm) { cand.push(["Premarket high", R.pm.h]); cand.push(["Premarket low", R.pm.l]); }
+      A.sup.forEach(function (v) { cand.push(["Support (buyers stepped in before)", v]); }); A.res.forEach(function (v) { cand.push(["Resistance (sellers before)", v]); });
+      roundLv(last).forEach(function (v) { cand.push(["Round number", v]); });
+      var seen = [], lv = cand.filter(function (c2) { return c2[1] && isFinite(c2[1]) && Math.abs(c2[1] / last - 1) < .35; }).sort(function (a, b) { return Math.abs(a[1] - last) - Math.abs(b[1] - last); }).filter(function (c2) { if (seen.some(function (v) { return Math.abs(v / c2[1] - 1) < .004; })) return false; seen.push(c2[1]); return true; });
+      R.above = lv.filter(function (c2) { return c2[1] > last; }).slice(0, 4).map(function (c2) { return { label: c2[0], v: +c2[1].toFixed(2) }; });
+      R.below = lv.filter(function (c2) { return c2[1] <= last; }).slice(0, 4).map(function (c2) { return { label: c2[0], v: +c2[1].toFixed(2) }; });
+      R.trend = A.trend; R.rsi = Math.round(A.rsiNow || 50);
+      R.bars = Dc.slice(-30).map(function (d) { return [d.t, +d.o.toFixed(2), +d.h.toFixed(2), +d.l.toFixed(2), +d.c.toFixed(2), d.v || 0]; });
+      say("Writing the game plan for " + sym + "…");
+      return aiJSON("You are a sharp, energetic day-trading YouTuber recording a pre-market watchlist. Write the plan for " + sym + " (" + R.name + ") using ONLY these facts. Levels must be numbers from the LEVELS list. Never promise outcomes; say 'I'm watching for'. No investment advice.\nFACTS: price " + last.toFixed(2) + " (" + (R.gap * 100).toFixed(1) + "% vs yesterday's close " + prev.c.toFixed(2) + "), premarket volume " + (R.pm ? Math.round(R.pm.v) : "n/a") + ", yesterday's volume " + Math.round(prev.v || 0) + " vs 20-day average " + Math.round(avg20) + ", daily trend: " + A.trend + ", RSI " + R.rsi + ".\nLEVELS ABOVE: " + R.above.map(function (x) { return x.label + " " + x.v; }).join("; ") + "\nLEVELS BELOW: " + R.below.map(function (x) { return x.label + " " + x.v; }).join("; ") + "\nNEWS (last 48h): " + (R.news.map(function (n) { return "- " + n.title + " (" + n.time + ")"; }).join("\n") || "none") + "\nSEC FILINGS (last 6 days): " + (R.filings.map(function (f) { return f.date + " " + f.form + " " + f.flag; }).join("; ") || "none") + "\nEARNINGS: " + (R.earn ? R.earn.date : "none soon") +
+        "\nReturn ONLY JSON: {\"headline\":\"max 6 words\",\"catalyst\":\"max 14 words, or 'No fresh catalyst'\",\"bias\":\"long|short|both|wait\",\"long\":{\"trigger\":\"e.g. Holds above 182.40\",\"target\":\"e.g. 185.10\",\"stop\":\"e.g. Below 181.20\"},\"short\":{\"trigger\":\"...\",\"target\":\"...\",\"stop\":\"...\"},\"n1\":\"18-28 spoken words: what's happening, the catalyst and the volume\",\"n2\":\"18-28 spoken words: the key levels to watch\",\"n3\":\"20-32 spoken words: the long and short game plan\"}").then(function (j) { R.plan = j || null; return R; });
+    });
+  }
+  function mBoard(M) {
+    var L = M.syms.map(function (s) { return M.res[s]; }).filter(function (r) { return r && !r.error && r.plan && r.inc !== false; }), day = niceDay(M.date), B = [];
+    var mk = function (o) { o.seg = "m"; return o; };
+    B.push(mk({ type: "lineup", mood: "neutral", data: { list: L.map(function (r) { return { sym: r.sym, gap: r.gap, head: r.plan.headline }; }), open: toOpen(), day: day }, onscreen: "TODAY'S WATCHLIST", narration: "Good morning! It's " + day.split(",")[0] + ", and here's my watchlist before the bell: " + L.map(function (r) { return r.sym; }).join(", ") + ". Levels, catalysts, and the game plan for each. Let's go." }));
+    if (M.mkt && M.mkt.length) B.push(mk({ type: "market", mood: M.mkt[0].gap >= 0 ? "good" : "bad", data: { list: M.mkt }, onscreen: "THE MARKET", narration: "First, the market. " + M.mkt.map(function (q) { return q.sym + " is " + (q.gap >= 0 ? "up " : "down ") + Math.abs(q.gap * 100).toFixed(1) + " percent"; }).join(", and ") + " in the premarket." }));
+    L.forEach(function (r) { var d = { sym: r.sym, r: { sym: r.sym, name: r.name, last: r.last, gap: r.gap, pm: r.pm, vol: r.vol, above: r.above, below: r.below, bars: r.bars, plan: r.plan, trend: r.trend, rsi: r.rsi } };
+      B.push(mk({ type: "mcard", mood: r.gap >= 0 ? "good" : "bad", data: d, onscreen: r.plan.headline, narration: r.plan.n1 }));
+      B.push(mk({ type: "mlevels", mood: "neutral", data: d, onscreen: "KEY LEVELS", narration: r.plan.n2 }));
+      B.push(mk({ type: "mplan", mood: r.plan.bias === "short" ? "bad" : r.plan.bias === "long" ? "good" : "neutral", data: d, onscreen: "THE GAME PLAN", narration: r.plan.n3 })); });
+    B.push(mk({ type: "text", mood: "neutral", onscreen: "WHICH ONE ARE YOU TRADING?", narration: "That's the list. Which one are you trading today? Tell me in the comments. This is not financial advice, and I may trade these stocks today. See you at the bell." }));
+    return retime(B);
+  }
+  function pMorning(el) {
+    var M = S.morning = S.morning && S.morning.date === todayET() ? S.morning : { date: todayET(), syms: (S.morning && S.morning.syms) || [], res: {} };
+    var left = toOpen();
+    el.innerHTML = '<div class="ff-help"><b class="h">📍 Your morning routine (about 10 minutes)</b><ol style="list-style:none;padding-left:0"><li>1. Add today\'s tickers (type them, or pull from your Watchlist).</li><li>2. Click <b>🔎 Research all</b>. Revatour finds levels, premarket moves, volume, news, SEC filings and earnings dates, then writes a long/short game plan for each.</li><li>3. Check the plans and edit anything (it\'s your call).</li><li>4. Click <b>🎬 Build today\'s video</b>. It opens in 🎥 Make Video, where <b>🤖 Make AI voice</b> narrates it automatically. Then export.</li><li>5. Make a Short per ticker with the buttons at the bottom.</li></ol></div>' +
+      '<div class="ff-card"><div class="ff-row" style="justify-content:space-between"><h2 style="margin:0">🌅 Morning Watchlist · ' + esc(niceDay(M.date)) + '</h2><span class="ff-tag" style="font-size:.9rem">' + (left ? "🔔 Market opens in " + Math.floor(left / 60) + "h " + (left % 60) + "m" : "Market hours / after the open") + '</span></div>' +
+      '<div class="ff-row" style="margin-top:12px"><input type="text" id="mAdd" placeholder="Type tickers, e.g. NVDA TSLA SMCI" style="max-width:420px"><button class="ff-btn" id="mAddB">+ Add</button><button class="ff-btn ghost" id="mWL">📥 Pick from my Watchlist</button><button class="ff-btn ghost sm" id="mClr">Clear all</button></div><div id="mWLbox" style="display:none;margin-top:10px"></div>' +
+      '<div class="ff-chips" style="margin-top:12px">' + (M.syms.length ? M.syms.map(function (s2) { return '<button class="on" data-mrm="' + s2 + '" title="Remove">' + s2 + ' ✕</button>'; }).join("") : '<span class="ff-sub">No tickers yet.</span>') + '</div>' +
+      '<div class="ff-row" style="margin-top:12px"><button class="ff-btn red" id="mGo">🔎 Research all (' + M.syms.length + ')</button><span class="ff-sub" id="mMsg" style="margin:0"></span></div></div>' +
+      '<div id="mList">' + M.syms.map(function (s2) { return mCardHtml(M.res[s2], s2); }).join("") + '</div>' +
+      (Object.keys(M.res).some(function (k) { return M.res[k] && M.res[k].plan; }) ? '<div class="ff-card"><h2>🎬 Make the video</h2><div class="ff-row"><button class="ff-btn red" id="mBuild">🎬 Build today\'s video</button><span class="ff-sub" style="margin:0">Then in 🎥 Make Video: <b>🤖 Make AI voice</b> → <b>▶ Play</b> → <b>⬇ Export</b>.</span></div><h3>📱 Shorts (one per ticker)</h3><div class="ff-row">' + M.syms.filter(function (s2) { return M.res[s2] && M.res[s2].plan; }).map(function (s2) { return '<button class="ff-btn ghost sm" data-msh="' + s2 + '">📱 $' + s2 + ' Short</button>'; }).join("") + '</div><h3>📝 YouTube title & description</h3><textarea id="mDesc" style="min-height:200px">' + esc(mDesc(M)) + '</textarea><div class="ff-row" style="margin-top:6px"><button class="ff-btn ghost sm" id="mCpD">Copy</button></div></div>' : '');
+    function addSyms(t) { String(t || "").toUpperCase().split(/[\s,;]+/).forEach(function (x) { x = x.replace(/^\$/, ""); if (/^[A-Z][A-Z.]{0,5}$/.test(x) && M.syms.indexOf(x) < 0 && M.syms.length < 12) M.syms.push(x); }); save(); paint(); }
+    $("#mAddB").onclick = function () { addSyms($("#mAdd").value); }; $("#mAdd").onkeydown = function (e) { if (e.key === "Enter") addSyms(this.value); };
+    $("#mClr").onclick = function () { M.syms = []; M.res = {}; save(); paint(); };
+    $$("[data-mrm]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-mrm"); M.syms = M.syms.filter(function (x) { return x !== k; }); delete M.res[k]; save(); paint(); }; });
+    $("#mWL").onclick = function () { var box = $("#mWLbox"); box.style.display = "block"; box.innerHTML = '<span class="ff-spin"></span> Loading your Watchlist…';
+      Promise.resolve(typeof wlLoad === "function" ? wlLoad() : null).then(function () { var L = (window.WL && window.WL.syms) || []; if (!L.length) { box.innerHTML = '<p class="ff-sub">Your Watchlist page is empty. Type tickers instead.</p>'; return; }
+        box.innerHTML = '<p class="ff-sub" style="margin:0 0 6px">Tick the ones you\'re watching today:</p><div class="ff-chips">' + L.map(function (s2) { return '<button data-wl="' + s2 + '" class="' + (M.syms.indexOf(s2) > -1 ? "on" : "") + '">' + s2 + '</button>'; }).join("") + '</div><button class="ff-btn sm" id="mWLok" style="margin-top:8px">Add selected</button>';
+        $$("[data-wl]").forEach(function (b) { b.onclick = function () { b.classList.toggle("on"); }; });
+        $("#mWLok").onclick = function () { addSyms($$("[data-wl].on").map(function (b) { return b.getAttribute("data-wl"); }).join(" ")); }; }); };
+    $("#mGo").onclick = function () {
+      if (!M.syms.length) return toast("Add at least one ticker."); var msg = $("#mMsg"), b = $("#mGo"); b.disabled = true; msg.innerHTML = '<span class="ff-spin"></span> Getting the earnings calendar…';
+      api("ecal", { syms: M.syms.join(",") }).catch(function () { return {}; }).then(function (ec) { var done = 0;
+        var mkt = ["SPY", "QQQ"].map(function (sy) { return window.stockspotSocial.candles({ symbol: sy, interval: "5m", start: Date.now() - 4 * 864e5, end: Date.now(), ext: "1" }).then(function (r) { var I = (r.candles || []).filter(function (d) { return d.c; }); var d1 = window.stockspotSocial.candles({ symbol: sy, interval: "1d", start: Date.now() - 10 * 864e5, end: Date.now() }); return d1.then(function (dd) { var D = (dd.candles || []).filter(function (d) { return d.c && et(d.t).d < todayET(); }); var pc = D.length ? D[D.length - 1].c : null, last = I.length ? I[I.length - 1].c : pc; return pc ? { sym: sy, gap: last / pc - 1, last: last } : null; }); }).catch(function () { return null; }); });
+        Promise.all(mkt).then(function (m) { M.mkt = m.filter(Boolean); save(); });
+        return pool(M.syms.slice(), 2, function (sy) { msg.innerHTML = '<span class="ff-spin"></span> Researching ' + sy + '… (' + done + '/' + M.syms.length + ' done)'; return mResearch(sy, function (t) { msg.innerHTML = '<span class="ff-spin"></span> ' + esc(t); }, ec && ec.dates).then(function (R) { M.res[sy] = R; done++; save(); var slot = $('[data-mcard="' + sy + '"]'); if (slot) slot.outerHTML = mCardHtml(R, sy); }).catch(function (e) { M.res[sy] = { sym: sy, error: e.message }; done++; }); });
+      }).then(function () { b.disabled = false; save(); paint(); toast("Research done. Check the plans, then build the video."); });
+    };
+    $$("[data-mpe]").forEach(function (inp) { inp.onchange = function () { var a = inp.getAttribute("data-mpe").split("|"), r = M.res[a[0]]; if (!r || !r.plan) return; if (a[2]) r.plan[a[1]][a[2]] = inp.value; else r.plan[a[1]] = inp.value; save(); }; });
+    $$("[data-minc]").forEach(function (cb) { cb.onchange = function () { var r = M.res[cb.getAttribute("data-minc")]; if (r) { r.inc = cb.checked; save(); } }; });
+    $$("[data-mredo]").forEach(function (b) { b.onclick = function () { var sy = b.getAttribute("data-mredo"); b.disabled = true; b.textContent = "Researching…"; mResearch(sy, function () {}, null).then(function (R) { M.res[sy] = R; save(); paint(); }); }; });
+    var bb = $("#mBuild"); if (bb) bb.onclick = function () { var k = "m-" + M.date, B2 = mBoard(M); if (!B2.length) return toast("Research the tickers first.");
+      Object.keys(S.cases).filter(function (k2) { return /^m-\d{4}/.test(k2) && k2 !== k; }).sort().reverse().slice(2).forEach(function (k2) { delete S.cases[k2]; }); S.recent = S.recent.filter(function (r2) { return !/^m-/.test(r2.cik) || S.cases[r2.cik]; });
+      S.cases[k] = { cik: k, kind: "morning", ticker: "", name: "Morning Watchlist " + M.date, board: B2, ev: [], links: [], chk: {}, fmt: "morning", vopt: { vertical: false, from: 1, to: B2.length, title: "Morning Watchlist · " + niceDay(M.date).split(",").slice(1).join(",").trim(), pos: "I may trade these stocks today. Not financial advice.", music: true, musicMood: "upbeat", photos: false } };
+      S.cur = k; S.tab = "make"; save(); paint(); window.scrollTo(0, 0); toast("Video built. Now click 🤖 Make AI voice."); };
+    $$("[data-msh]").forEach(function (b) { b.onclick = function () { var sy = b.getAttribute("data-msh"), k = "m-" + M.date, c2 = S.cases[k]; if (!c2) return toast("Click 🎬 Build today's video first.");
+      var idx = c2.board.map(function (s2, i) { return s2.data && s2.data.sym === sy ? i : -1; }).filter(function (i) { return i > -1; }); if (!idx.length) return toast("That ticker isn't in the built video. Build again.");
+      c2.vopt.vertical = true; c2.vopt.from = idx[0] + 1; c2.vopt.to = idx[idx.length - 1] + 1; c2.vopt.title = "$" + sy + " · Today's game plan"; S.cur = k; S.tab = "make"; V.auto = {}; save(); paint(); window.scrollTo(0, 0); toast("Short set up for $" + sy + ". Make AI voice (if needed), then Export."); }; });
+    var cp = $("#mCpD"); if (cp) cp.onclick = function () { navigator.clipboard && navigator.clipboard.writeText($("#mDesc").value); toast("Copied"); };
+  }
+  function mDesc(M) { var L = M.syms.filter(function (s2) { return M.res[s2] && M.res[s2].plan; }), d = niceDay(M.date);
+    return "TITLE: Stocks to Watch Today (" + d.split(",").slice(1).join(",").trim() + "): " + L.slice(0, 4).map(function (s2) { return "$" + s2; }).join(", ") + " | Levels & Game Plan\n\nMy pre-market watchlist for " + d + ": key levels, catalysts, volume and my long/short game plan for each ticker.\n\n" + L.map(function (s2) { var r = M.res[s2]; return "$" + s2 + ": " + r.plan.headline + "\n  Above: " + r.above.map(function (x) { return x.v; }).join(" / ") + "\n  Below: " + r.below.map(function (x) { return x.v; }).join(" / ") + (r.news[0] ? "\n  News: " + r.news[0].title + " " + r.news[0].url : ""); }).join("\n\n") +
+      "\n\nDISCLOSURE: Educational content, not financial advice. I am a day trader and may trade any of these stocks today, long or short. Levels and plans can change fast; do your own research and manage your risk.\n\n#stockmarket #daytrading #stockstowatch " + L.map(function (s2) { return "#" + s2; }).join(" "); }
+  function mCardHtml(r, sym) {
+    if (!r) return '<div class="ff-card" data-mcard="' + sym + '"><h2>$' + sym + '</h2><p class="ff-sub">Not researched yet.</p></div>';
+    if (r.error) return '<div class="ff-card" data-mcard="' + sym + '"><h2>$' + sym + '</h2><div class="ff-warn">' + esc(r.error) + '</div><button class="ff-btn sm" data-mredo="' + sym + '">Try again</button></div>';
+    var p = r.plan || {}, gp = (r.gap * 100).toFixed(1), fld = function (side, k, lab) { return '<label class="ff-lab">' + lab + '</label><input type="text" data-mpe="' + sym + '|' + side + '|' + k + '" value="' + esc(p[side] && p[side][k] || "") + '">'; };
+    return '<div class="ff-card" data-mcard="' + sym + '"><div class="ff-row" style="justify-content:space-between"><h2 style="margin:0">$' + sym + ' <span class="ff-sub">' + esc(r.name || "") + '</span></h2><div class="ff-row"><label class="ff-row"><input type="checkbox" data-minc="' + sym + '"' + (r.inc === false ? "" : " checked") + '> In the video</label><button class="ff-btn ghost sm" data-mredo="' + sym + '">↻ Refresh</button></div></div>' +
+      '<div class="ff-grid ff-g4" style="margin-top:10px"><div class="ff-gauge"><div class="lab">Price</div><b>' + d$(r.last) + '</b><span class="v ' + (r.gap >= 0 ? "good" : "bad") + '">' + (r.gap >= 0 ? "+" : "") + gp + '% vs close</span></div><div class="ff-gauge"><div class="lab">Premarket</div><b style="font-size:1.2rem">' + (r.pm ? "H " + d$(r.pm.h) + " · L " + d$(r.pm.l) : "—") + '</b><span class="ff-sub">Vol ' + (r.pm ? fmt(r.pm.v).replace("$", "") : "—") + '</span></div><div class="ff-gauge"><div class="lab">Volume (yesterday vs avg)</div><b>' + r.vol.rvol.toFixed(1) + '×</b><span class="ff-sub">' + r.vol.last5.map(function (x) { return fmt(x.v).replace("$", ""); }).join(" · ") + '</span></div><div class="ff-gauge"><div class="lab">Trend · RSI · Earnings</div><b style="font-size:1.05rem">' + esc(r.trend) + ' · ' + r.rsi + '</b><span class="ff-sub">' + (r.earn ? "📅 Earnings " + esc(r.earn.date) : "No earnings in 3 months") + '</span></div></div>' +
+      '<div class="ff-grid ff-g2" style="margin-top:12px"><div><h3>📏 Levels</h3><table class="ff-table">' + r.above.slice().reverse().map(function (x) { return '<tr><td style="color:#ef4444">▲ ' + d$(x.v) + '</td><td>' + esc(x.label) + '</td></tr>'; }).join("") + '<tr><td><b>● ' + d$(r.last) + '</b></td><td><b>Now</b></td></tr>' + r.below.map(function (x) { return '<tr><td style="color:#22c55e">▼ ' + d$(x.v) + '</td><td>' + esc(x.label) + '</td></tr>'; }).join("") + '</table></div>' +
+      '<div><h3>⚡ Catalysts</h3>' + (r.news.length ? r.news.slice(0, 5).map(function (n) { return '<div class="ff-ev" style="border-left-color:#f59e0b"><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + ' ↗</a><small>' + esc(n.source || "") + ' · ' + esc(String(n.time).slice(0, 22)) + '</small></div>'; }).join("") : '<p class="ff-sub">No headlines found.</p>') + (r.filings.length ? '<p class="ff-sub" style="margin-top:6px"><b>New SEC filings:</b> ' + r.filings.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + (f.hot || "") + ' ' + esc(f.form) + ' ' + esc(f.date) + '</a>'; }).join(" · ") + '</p>' : '') + '</div></div>' +
+      (r.plan ? '<h3>🎯 Game plan (edit anything)</h3><div class="ff-grid ff-g2"><div><label class="ff-lab">Headline</label><input type="text" data-mpe="' + sym + '|headline" value="' + esc(p.headline || "") + '"><label class="ff-lab" style="margin-top:6px">Catalyst</label><input type="text" data-mpe="' + sym + '|catalyst" value="' + esc(p.catalyst || "") + '"></div><div><label class="ff-lab">Bias</label><select data-mpe="' + sym + '|bias">' + ["long", "short", "both", "wait"].map(function (b) { return '<option' + (p.bias === b ? " selected" : "") + '>' + b + '</option>'; }).join("") + '</select></div>' +
+        '<div style="border-left:4px solid #22c55e;padding-left:10px"><b style="color:#22c55e">LONG</b>' + fld("long", "trigger", "Trigger") + fld("long", "target", "Target") + fld("long", "stop", "Stop / invalidation") + '</div><div style="border-left:4px solid #ef4444;padding-left:10px"><b style="color:#ef4444">SHORT</b>' + fld("short", "trigger", "Trigger") + fld("short", "target", "Target") + fld("short", "stop", "Stop / invalidation") + '</div></div>' +
+        '<label class="ff-lab" style="margin-top:8px">🎙️ What the narrator says (3 parts)</label>' + ["n1", "n2", "n3"].map(function (k) { return '<textarea data-mpe="' + sym + '|' + k + '" style="min-height:44px;margin-bottom:6px">' + esc(p[k] || "") + '</textarea>'; }).join("") : '<div class="ff-warn">The AI plan didn\'t come back. Click ↻ Refresh.</div>') + '</div>';
+  }
+  /* ---- morning renderers ---- */
+  function drawLineup(x, W, H, u, tl, p, c, s, col, v) {
+    var D = s.data || {}, L = D.list || []; txt(x, "☀️ " + String(D.day || "").toUpperCase(), W / 2, H * .07, 30 * u, "#fde047", "center", 900, 6 * u);
+    kinetic(x, "TODAY'S WATCHLIST", W, H, u, tl, col, function () { return false; }, H * .12, (v ? 76 : 90) * u);
+    if (D.open) { var k0 = back((tl - .4) / .4); x.save(); x.translate(W / 2, H * .3); x.scale(k0, k0); x.fillStyle = "#e11d48"; roundRect(x, -230 * u, -30 * u, 460 * u, 60 * u, 30 * u); x.fill(); txt(x, "🔔 OPEN IN " + Math.floor(D.open / 60) + "H " + (D.open % 60) + "M", 0, -18 * u, 32 * u, "#fff", "center", 900); x.restore(); }
+    var n = L.length, cols = v ? 1 : Math.min(n, 4), rowsN = Math.ceil(n / cols), cw = v ? W * .82 : (W - 200 * u) / cols, ch = v ? 120 * u : 220 * u;
+    L.forEach(function (q, i) { var k = back((tl - .8 - i * .3) / .35); if (k <= 0) return; var cx = v ? W / 2 : 100 * u + cw * ((i % cols) + .5), cy = v ? H * .4 + i * 140 * u : H * (rowsN > 1 ? .45 : .55) + Math.floor(i / cols) * (ch + 30 * u), up = q.gap >= 0;
+      x.save(); x.translate(cx, cy); x.scale(k, k); x.fillStyle = "rgba(0,0,0,.55)"; x.strokeStyle = up ? "#22c55e" : "#ef4444"; x.lineWidth = 4 * u; roundRect(x, -cw / 2 + 14 * u, -ch / 2, cw - 28 * u, ch, 22 * u); x.fill(); x.stroke();
+      if (v) { txt(x, "$" + q.sym, -cw / 2 + 50 * u, -30 * u, 56 * u, "#fff", "left", 900); txt(x, (up ? "+" : "") + (q.gap * 100).toFixed(1) + "%", cw / 2 - 50 * u, -30 * u, 52 * u, up ? "#86efac" : "#fca5a5", "right", 900); }
+      else { txt(x, "$" + q.sym, 0, -ch / 2 + 26 * u, 64 * u, "#fff", "center", 900); txt(x, (up ? "▲ +" : "▼ ") + (q.gap * 100).toFixed(1) + "%", 0, -ch / 2 + 100 * u, 44 * u, up ? "#86efac" : "#fca5a5", "center", 900); x.font = "800 " + 22 * u + "px " + FONT; wrapText(x, String(q.head || "").toUpperCase(), cw - 60 * u).slice(0, 1).forEach(function (l) { txt(x, l, 0, -ch / 2 + 160 * u, 22 * u, "#d6d3d1", "center", 800); }); }
+      x.restore(); });
+  }
+  function drawMarket(x, W, H, u, tl, p, c, s, col, v) {
+    var L = (s.data || {}).list || []; kinetic(x, "THE MARKET THIS MORNING", W, H, u, tl, col, function () { return false; }, H * .1, (v ? 64 : 72) * u);
+    L.forEach(function (q, i) { var k = back((tl - .5 - i * .35) / .4); if (k <= 0) return; var up = q.gap >= 0, cx = v ? W / 2 : W * (i + 1) / (L.length + 1), cy = v ? H * (.35 + i * .2) : H * .5; x.save(); x.translate(cx, cy); x.scale(k, k);
+      x.fillStyle = up ? "rgba(34,197,94,.18)" : "rgba(239,68,68,.18)"; x.strokeStyle = up ? "#22c55e" : "#ef4444"; x.lineWidth = 5 * u; roundRect(x, -260 * u, -140 * u, 520 * u, 280 * u, 30 * u); x.fill(); x.stroke();
+      txt(x, q.sym, 0, -110 * u, 60 * u, "#fff", "center", 900); txt(x, (up ? "+" : "") + (q.gap * 100).toFixed(2) + "%", 0, -30 * u, 100 * u, up ? "#86efac" : "#fca5a5", "center", 900, 8 * u); txt(x, "PREMARKET", 0, 90 * u, 24 * u, "#d6d3d1", "center", 900); x.restore(); });
+  }
+  function drawMCard(x, W, H, u, tl, p, c, s, col, v) {
+    var r = (s.data || {}).r || {}, P2 = r.plan || {}, up = r.gap >= 0, k = back(tl / .5);
+    x.save(); x.translate(W / 2, H * (v ? .12 : .14)); x.scale(Math.min(1.2, k), Math.min(1.2, k)); txt(x, "$" + r.sym, 0, 0, (v ? 140 : 150) * u, "#fff", "center", 900, 12 * u); x.restore();
+    txt(x, String(r.name || "").toUpperCase().slice(0, 40), W / 2, H * (v ? .12 : .14) + (v ? 160 : 170) * u, 26 * u, "#a8a29e", "center", 800);
+    var chips = [[d$(r.last), "#fff", "PRICE"], [(up ? "+" : "") + (r.gap * 100).toFixed(1) + "%", up ? "#86efac" : "#fca5a5", "VS. CLOSE"], [r.pm ? fmt(r.pm.v).replace("$", "") : "—", "#fde047", "PREMARKET VOL"], [r.vol ? r.vol.rvol.toFixed(1) + "×" : "—", "#c4b5fd", "VOLUME VS AVG"]];
+    chips.forEach(function (ch, i) { var kk = back((tl - .5 - i * .2) / .35); if (kk <= 0) return; var bw = v ? W * .42 : (W - 260 * u) / 4, cx = v ? W / 2 + (i % 2 ? 1 : -1) * (bw / 2 + 12 * u) : 130 * u + bw * (i + .5), cy = v ? H * .32 + Math.floor(i / 2) * 150 * u : H * .44;
+      x.save(); x.translate(cx, cy); x.scale(kk, kk); x.fillStyle = "rgba(0,0,0,.55)"; roundRect(x, -bw / 2 + 10 * u, -60 * u, bw - 20 * u, 120 * u, 18 * u); x.fill(); txt(x, ch[0], 0, -46 * u, 54 * u, ch[1], "center", 900); txt(x, ch[2], 0, 20 * u, 20 * u, "#a8a29e", "center", 900); x.restore(); });
+    var V5 = r.vol && r.vol.last5 || [], vm = Math.max.apply(null, V5.map(function (q) { return q.v; }).concat([r.vol ? r.vol.avg20 : 1])) || 1, bx0 = W * (v ? .1 : .15), bw2 = W * (v ? .8 : .3) / Math.max(1, V5.length), by = H * (v ? .64 : .7), bh = H * .12;
+    if (tl > 1) { txt(x, "VOLUME · LAST 5 DAYS", bx0, by - bh - 44 * u, 22 * u, "#d6d3d1", "left", 900); V5.forEach(function (q, i) { var kk = ease((tl - 1 - i * .15) / .4), h = bh * q.v / vm * kk; x.fillStyle = q.up ? "#22c55e" : "#ef4444"; x.fillRect(bx0 + i * bw2 + 4 * u, by - h, bw2 - 8 * u, h); }); var ay = by - bh * (r.vol.avg20 / vm); x.setLineDash([8 * u, 6 * u]); x.strokeStyle = "#fde047"; x.lineWidth = 3 * u; x.beginPath(); x.moveTo(bx0, ay); x.lineTo(bx0 + bw2 * V5.length, ay); x.stroke(); x.setLineDash([]); txt(x, "AVG", bx0 + bw2 * V5.length + 8 * u, ay - 12 * u, 20 * u, "#fde047", "left", 900); }
+    if (!v && p > .35) { var kk2 = back((p - .35) / .2); x.save(); x.translate(W * .7, H * .66); x.scale(kk2, kk2); x.fillStyle = "rgba(253,224,71,.95)"; roundRect(x, -330 * u, -70 * u, 660 * u, 140 * u, 18 * u); x.fill(); txt(x, "⚡ CATALYST", -300 * u, -56 * u, 22 * u, "#0c0a09", "left", 900); x.font = "900 " + 30 * u + "px " + FONT; wrapText(x, String(P2.catalyst || "No fresh catalyst").toUpperCase(), 600 * u).slice(0, 2).forEach(function (l, i) { txt(x, l, -300 * u, -20 * u + i * 36 * u, 30 * u, "#0c0a09", "left", 900); }); x.restore(); }
+  }
+  function drawMLevels(x, W, H, u, tl, p, c, s, col, v) {
+    var r = (s.data || {}).r || {}, K = (r.bars || []).map(function (b) { return { t: b[0], o: b[1], h: b[2], l: b[3], c: b[4] }; }); if (!K.length) return;
+    var Lv = (r.above || []).map(function (q) { return [q, "#ef4444"]; }).concat((r.below || []).map(function (q) { return [q, "#22c55e"]; })), lo = Infinity, hi = -Infinity;
+    K.forEach(function (d) { lo = Math.min(lo, d.l); hi = Math.max(hi, d.h); }); Lv.forEach(function (q) { lo = Math.min(lo, q[0].v); hi = Math.max(hi, q[0].v); }); lo = Math.min(lo, r.last); hi = Math.max(hi, r.last); var pad = (hi - lo) * .06; lo -= pad; hi += pad;
+    var x0 = (v ? 50 : 110) * u, x1 = W * (v ? .55 : .52), y0 = H * .14, y1 = H * (v ? .66 : .72), X = function (i) { return x0 + (x1 - x0) * (i + .5) / (K.length + 3); }, Y = function (val) { return y1 - (y1 - y0) * (val - lo) / (hi - lo); }, cw = (x1 - x0) / (K.length + 3) * .62, sh = Math.floor(K.length * ease(p / .35));
+    txt(x, "$" + r.sym + " · KEY LEVELS", x0, y0 - 64 * u, 40 * u, "#fff", "left", 900, 6 * u);
+    for (var i = 0; i < sh; i++) { var d = K[i], upc = d.c >= d.o; x.strokeStyle = x.fillStyle = upc ? "#22c55e" : "#ef4444"; x.lineWidth = 2 * u; x.beginPath(); x.moveTo(X(i), Y(d.h)); x.lineTo(X(i), Y(d.l)); x.stroke(); var yt = Y(Math.max(d.o, d.c)); x.fillRect(X(i) - cw / 2, yt, cw, Math.max(2 * u, Y(Math.min(d.o, d.c)) - yt)); }
+    if (sh >= K.length) { var px = X(K.length + 1); x.fillStyle = "#fde047"; x.beginPath(); x.arc(px, Y(r.last), 12 * u, 0, 7); x.fill(); x.setLineDash([6 * u, 6 * u]); x.strokeStyle = "#fde047"; x.lineWidth = 2 * u; x.beginPath(); x.moveTo(X(K.length - 1), Y(K[K.length - 1].c)); x.lineTo(px, Y(r.last)); x.stroke(); x.setLineDash([]); txt(x, "NOW " + d$(r.last), px, Y(r.last) + 18 * u, 22 * u, "#fde047", "center", 900, 5 * u); }
+    Lv.sort(function (a, b) { return b[0].v - a[0].v; }).forEach(function (q, j) { var k = ease((p - .3 - j * .06) / .15); if (k <= 0) return; var yy = Y(q[0].v), xe = x0 + (W - (v ? 50 : 110) * u - x0) * k;
+      x.strokeStyle = q[1]; x.lineWidth = 3 * u; x.setLineDash(/Premarket/.test(q[0].label) ? [10 * u, 8 * u] : []); x.beginPath(); x.moveTo(x0, yy); x.lineTo(Math.min(xe, x1 + 20 * u), yy); x.stroke(); x.setLineDash([]);
+      if (k >= 1) { var lx = x1 + 40 * u, lw = W - (v ? 50 : 110) * u - lx; x.fillStyle = q[1]; roundRect(x, lx, yy - 24 * u, lw, 48 * u, 10 * u); x.fill(); txt(x, d$(q[0].v), lx + 16 * u, yy - 18 * u, (v ? 26 : 32) * u, "#fff", "left", 900); x.font = "800 " + (v ? 16 : 22) * u + "px " + FONT; txt(x, (wrapText(x, q[0].label.toUpperCase(), lw - 170 * u)[0] || ""), lx + (v ? 120 : 160) * u, yy - 13 * u, (v ? 16 : 22) * u, "#fff", "left", 800); } });
+  }
+  function drawMPlan(x, W, H, u, tl, p, c, s, col, v) {
+    var r = (s.data || {}).r || {}, P2 = r.plan || {}; txt(x, "$" + r.sym + " · THE GAME PLAN", W / 2, H * .06, (v ? 50 : 56) * u, "#fff", "center", 900, 8 * u);
+    [["long", "LONG", "#22c55e", "▲"], ["short", "SHORT", "#ef4444", "▼"]].forEach(function (sd, i) { var k = ease((tl - .3 - i * .5) / .5); if (k <= 0) return; var q = P2[sd[0]] || {}, bw = v ? W * .86 : W * .42, bh = v ? H * .27 : H * .56, bx = v ? (W - bw) / 2 : (i ? W / 2 + 20 * u : W / 2 - 20 * u - bw), by = v ? H * (.14 + i * .3) : H * .16;
+      x.save(); x.globalAlpha = k; x.translate((1 - k) * (i ? 80 : -80) * u, 0); x.fillStyle = "rgba(0,0,0,.6)"; x.strokeStyle = sd[2]; x.lineWidth = 6 * u; roundRect(x, bx, by, bw, bh, 26 * u); x.fill(); x.stroke();
+      x.fillStyle = sd[2]; roundRect(x, bx, by, bw, (v ? 64 : 80) * u, 26 * u); x.fill(); txt(x, sd[3] + " " + sd[1] + " IF…", bx + bw / 2, by + (v ? 12 : 16) * u, (v ? 40 : 48) * u, "#fff", "center", 900);
+      [["TRIGGER", q.trigger], ["TARGET", q.target], ["STOP", q.stop]].forEach(function (row, j) { var ry = by + (v ? 84 : 110) * u + j * (v ? 72 : 120) * u; txt(x, row[0], bx + 30 * u, ry, (v ? 18 : 22) * u, "#a8a29e", "left", 900); x.font = "900 " + (v ? 30 : 38) * u + "px " + FONT; txt(x, (wrapText(x, String(row[1] || "—").toUpperCase(), bw - 60 * u)[0] || ""), bx + 30 * u, ry + (v ? 22 : 28) * u, (v ? 30 : 38) * u, "#fff", "left", 900); });
+      x.restore(); x.globalAlpha = 1; });
+    if (p > .7 && P2.bias) { var sk = back((p - .7) / .15), b = String(P2.bias).toUpperCase(), bc = P2.bias === "long" ? "#22c55e" : P2.bias === "short" ? "#ef4444" : "#f59e0b"; x.save(); x.translate(W / 2, v ? H * .74 : H * .75); x.rotate(-.06); x.scale(sk, sk); x.font = "900 " + 46 * u + "px " + FONT; var ww = x.measureText("MY LEAN: " + b).width + 60 * u; x.fillStyle = "rgba(0,0,0,.85)"; roundRect(x, -ww / 2, -40 * u, ww, 80 * u, 14 * u); x.fill(); x.strokeStyle = bc; x.lineWidth = 6 * u; x.stroke(); txt(x, "MY LEAN: " + b, 0, -26 * u, 46 * u, bc, "center", 900); x.restore(); }
+  }
+
+  /* ---- 🤖 auto voice (ElevenLabs via the site): one clip per scene, joined with tiny gaps, exact scene timing ---- */
+  function wavFromBuffer(buf) { var ch = buf.numberOfChannels, len = buf.length * ch * 2 + 44, ab = new ArrayBuffer(len), dv = new DataView(ab), w = function (o, s2) { for (var i = 0; i < s2.length; i++) dv.setUint8(o + i, s2.charCodeAt(i)); };
+    w(0, "RIFF"); dv.setUint32(4, len - 8, true); w(8, "WAVE"); w(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, ch, true); dv.setUint32(24, buf.sampleRate, true); dv.setUint32(28, buf.sampleRate * ch * 2, true); dv.setUint16(32, ch * 2, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, len - 44, true);
+    var data = []; for (var c2 = 0; c2 < ch; c2++) data.push(buf.getChannelData(c2)); var off = 44; for (var i = 0; i < buf.length; i++) for (c2 = 0; c2 < ch; c2++) { var smp = Math.max(-1, Math.min(1, data[c2][i])); dv.setInt16(off, smp < 0 ? smp * 32768 : smp * 32767, true); off += 2; } return new Blob([ab], { type: "audio/wav" }); }
+  function spokenText(s2) { return String(s2.narration || "").replace(/\[S\d+\]/g, "").replace(/\s+/g, " ").trim(); }
+  function makeVoice(c, voice, model, say) {
+    var B = c.board || [], ac = audioGraph(), gap = .3; V.vcache = V.vcache || {}; var need = B.filter(function (s2) { return spokenText(s2) && !V.vcache[voice + model + spokenText(s2)]; }).length, done = 0;
+    return pool(B.slice(), 3, function (s2) { sid(s2); var t = spokenText(s2), key = voice + model + t; if (!t || V.vcache[key]) return Promise.resolve();
+      return window.stockspotSocial.filingsPost("tts", { text: t, voice: voice, model: model }).then(function (r) { if (!r || !r.blob) throw new Error((r && r.error) || "Voice failed"); return r.blob.arrayBuffer(); }).then(function (ab) { return ac.decodeAudioData(ab); }).then(function (buf) { V.vcache[key] = buf; done++; say("Recording the voice… " + done + "/" + need); }); })
+      .then(function () { var sr = ac.sampleRate, parts = B.map(function (s2) { var t = spokenText(s2); return t ? V.vcache[voice + model + t] : null; }), total = parts.reduce(function (a, b) { return a + (b ? b.duration + gap : 0); }, 0) + .5;
+        var out = ac.createBuffer(1, Math.ceil(total * sr), sr), d = out.getChannelData(0), pos = 0, map = { starts: {}, durs: {}, texts: {}, cik: c.cik, total: total };
+        B.forEach(function (s2, i) { var b = parts[i]; if (!b) return; var src = b.getChannelData(0), off = Math.round(pos * sr); for (var j = 0; j < src.length && off + j < d.length; j++) d[off + j] = src[j]; map.starts[s2.id] = pos; map.durs[s2.id] = b.duration; map.texts[s2.id] = spokenText(s2); pos += b.duration + gap; });
+        var blob = wavFromBuffer(out), a = new Audio(URL.createObjectURL(blob)); a.preload = "auto"; V.audio = a; V.audioName = "AI voice (" + Math.round(total) + " sec)"; V.src = null; V.vmap = map; V.vblob = blob;
+        return new Promise(function (res) { a.onloadedmetadata = function () { res(total); }; setTimeout(function () { res(total); }, 1500); }); });
+  }
+
   function pMake(el) {
     if (needCase(el)) return; var c = C(), B = c.board || []; c.vopt = c.vopt || { vertical: false, from: 1, to: B.length, title: "", pos: "" };
     var o = c.vopt; if (cleanBoard(B)) save(); if (!o.to || o.to > B.length) o.to = B.length; if (o.music == null) o.music = true; if (!o.musicMood) o.musicMood = c.fmt === "built" ? "upbeat" : "tense"; if (o.photos == null) o.photos = true;
@@ -1132,7 +1311,8 @@
     el.innerHTML = '<div class="ff-card"><h2>🎥 Make Video</h2><p class="ff-sub">Turns your storyboard into a cinematic video: real photos with slow zooms, filing pages flying in with highlights and red circles, giant numbers that slam in, RED FLAG stamps, the stock chart drawing itself, an evidence board with red strings, word-by-word captions, music and sound effects. You only add the voiceover.</p>' +
       (!B.length ? '<div class="ff-warn">No storyboard yet. Go to <b>🎞️ Storyboard</b> and click <b>🎬 Build storyboard from script</b> first.</div>' : '') +
       '<div class="ff-grid ff-g2"><div>' +
-      '<h3>1️⃣ Voiceover (MP3 from ElevenLabs or your recording)</h3><div class="ff-row"><label class="ff-btn red" style="cursor:pointer">Choose voiceover file<input type="file" id="vAud" accept="audio/*" style="display:none"></label><span class="ff-sub" style="margin:0" id="vAudN">' + (V.audio ? "✅ " + esc(V.audioName) : "No file yet (you can preview without it)") + '</span></div>' +
+      '<h3>1️⃣ Voiceover</h3><div class="ff-gauge" style="margin-bottom:8px"><div class="lab">🤖 Automatic AI voice (ElevenLabs)</div><div class="ff-row" style="margin-top:6px"><select id="vVoice" style="width:auto;max-width:260px;padding:7px 10px"><option value="">Loading voices…</option></select><select id="vModel" style="width:auto;padding:7px 10px"><option value="flash"' + (S.vmodel !== "v2" ? " selected" : "") + '>Fast & cheaper</option><option value="v2"' + (S.vmodel === "v2" ? " selected" : "") + '>Best quality</option></select><button class="ff-btn red" id="vAI">🤖 Make AI voice</button></div><div class="ff-sub" id="vAIMsg" style="margin:6px 0 0"></div></div>' +
+      '<div class="ff-row"><label class="ff-btn ghost" style="cursor:pointer">…or choose your own MP3<input type="file" id="vAud" accept="audio/*" style="display:none"></label><span class="ff-sub" style="margin:0" id="vAudN">' + (V.audio ? "✅ " + esc(V.audioName) : "No voice yet (you can preview without it)") + '</span>' + (V.vblob ? ' <a class="ff-btn ghost sm" id="vSaveV" href="#">⬇ Save voice file</a>' : '') + '</div>' +
       '<h3>2️⃣ Size</h3><div class="ff-chips"><button data-vz="0" class="' + (o.vertical ? "" : "on") + '">🖥️ YouTube video (wide)</button><button data-vz="1" class="' + (o.vertical ? "on" : "") + '">📱 Short (vertical)</button></div>' +
       '<h3>3️⃣ Music & photos</h3><div class="ff-chips"><button data-mu="tense" class="' + (o.music && o.musicMood === "tense" ? "on" : "") + '">🕵️ Tense investigation music</button><button data-mu="upbeat" class="' + (o.music && o.musicMood === "upbeat" ? "on" : "") + '">🚀 Upbeat (great company)</button><button data-mu="off" class="' + (o.music ? "" : "on") + '">🔇 No music</button></div><label class="ff-row" style="margin-top:6px"><input type="checkbox" id="vPh"' + (o.photos ? " checked" : "") + '> Add real photos automatically (free, from Pixabay)</label><div class="ff-sub" id="vPhNote" style="margin:4px 0 0"></div>' +
       '<h3>4️⃣ Which scenes</h3><div class="ff-row"><span>From scene</span><input type="number" id="vFrom" min="1" max="' + B.length + '" value="' + o.from + '" style="width:90px"><span>to</span><input type="number" id="vTo" min="1" max="' + B.length + '" value="' + o.to + '" style="width:90px"><span class="ff-sub" style="margin:0">of ' + B.length + ' (all = full video; ~6–9 scenes = a Short)</span></div>' +
@@ -1174,7 +1354,16 @@
     $$("[data-hold]").forEach(function (t2) { t2.onchange = function () { var sc2 = B[+t2.getAttribute("data-hold")]; sc2.hold = t2.value === "" ? null : +t2.value; save(); P = plan(c, o, audDur); $("#vScrub").max = P.total; msg(); }; });
     $$("[data-see]").forEach(function (b2) { b2.onclick = function () { var i = +b2.getAttribute("data-see"), q = P.scenes.filter(function (z) { return z.i === i; })[0]; if (!q) return toast("That scene is outside the From/To range."); window.scrollTo({ top: 0, behavior: "smooth" }); seek(q.start + .01); }; });
     $$("[data-st]").forEach(function (sel) { sel.onchange = function () { B[+sel.getAttribute("data-st")].type = sel.value; save(); P = plan(c, o, audDur); var q = P.scenes.filter(function (z) { return z.i === +sel.getAttribute("data-st"); })[0]; if (q) show(q.start + q.dur * .7); }; });
-    $("#vAud").onchange = function () { var f = this.files[0]; if (!f) return; var a = new Audio(URL.createObjectURL(f)); a.preload = "auto"; a.onloadedmetadata = function () { V.audio = a; V.audioName = f.name; V.src = null; audDur = a.duration; P = plan(c, o, audDur); $("#vAudN").textContent = "✅ " + f.name + " (" + Math.round(a.duration) + " sec)"; msg(); }; };
+    (function () { var sel = $("#vVoice"), m2 = $("#vAIMsg"); function fill(r) { if (!r || r.error) { sel.innerHTML = '<option value="">—</option>'; m2.innerHTML = /ELEVENLABS_KEY/.test(r && r.error || "") ? '⚠️ One-time setup: add your ElevenLabs key to Vercel. <a href="#" id="vKeyHelp">Show me how</a>' : esc((r && r.error) || "Couldn't load voices."); var h = $("#vKeyHelp"); if (h) h.onclick = function (e) { e.preventDefault(); m2.innerHTML = '<ol style="margin:4px 0 0;padding-left:18px;line-height:1.7"><li>Go to <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener"><b>elevenlabs.io/app/settings/api-keys</b></a> (log in) and click <b>Create API Key</b>. Name it <b>revatour</b>, leave permissions as they are, click <b>Create</b>, then <b>Copy</b>.</li><li>Go to <a href="https://vercel.com/dashboard" target="_blank" rel="noopener"><b>vercel.com/dashboard</b></a> → <b>Revatour</b> → <b>Settings</b> → <b>Environment Variables</b>. Key: <code>ELEVENLABS_KEY</code>, Value: paste → <b>Save</b>.</li><li><b>Deployments</b> → <b>⋯</b> on the top row → <b>Redeploy</b> → wait for <b>Ready</b>, then click the browser\'s refresh button.</li></ol>'; }; return; }
+      MEM.voices = r; sel.innerHTML = r.voices.map(function (vv) { return '<option value="' + esc(vv.id) + '"' + (S.voiceId === vv.id ? " selected" : "") + '>' + esc(vv.name) + (vv.desc ? " · " + esc(vv.desc.slice(0, 40)) : "") + '</option>'; }).join(""); if (!S.voiceId && r.voices[0]) S.voiceId = r.voices[0].id;
+      if (V.vmap && V.vmap.cik === c.cik && !P.exact) m2.innerHTML = "⚠️ You changed some spoken words. Click 🤖 Make AI voice again (only the changed scenes cost credits)."; }
+      if (MEM.voices) fill(MEM.voices); else api("voices").then(fill).catch(function () { fill({ error: "Couldn't load voices." }); });
+      sel.onchange = function () { S.voiceId = sel.value; save(); }; $("#vModel").onchange = function () { S.vmodel = this.value; save(); };
+      $("#vAI").onclick = function () { if (!B.length) return toast("Build the storyboard first."); if (!sel.value) return toast("Pick a voice first (or finish the one-time setup)."); stopAll(); var bt = $("#vAI"); bt.disabled = true; m2.innerHTML = '<span class="ff-spin"></span> Recording the voice…';
+        makeVoice(c, sel.value, S.vmodel === "v2" ? "v2" : "flash", function (t) { m2.innerHTML = '<span class="ff-spin"></span> ' + esc(t); }).then(function (tot) { bt.disabled = false; audDur = V.audio.duration || tot; P = plan(c, o, audDur); $("#vScrub").max = P.total; m2.innerHTML = "✅ Voice ready (" + Math.round(tot) + " sec). Scene timing now matches the voice exactly. Click ▶ Play."; $("#vAudN").textContent = "✅ " + V.audioName; msg(); show(0); }).catch(function (e) { bt.disabled = false; m2.textContent = "Voice failed: " + e.message; }); };
+      var sv = $("#vSaveV"); if (sv) sv.onclick = function (e) { e.preventDefault(); var a2 = document.createElement("a"); a2.href = URL.createObjectURL(V.vblob); a2.download = (c.ticker || "video") + "-voice.wav"; document.body.appendChild(a2); a2.click(); a2.remove(); };
+    })();
+    $("#vAud").onchange = function () { V.vmap = null; V.vblob = null; var f = this.files[0]; if (!f) return; var a = new Audio(URL.createObjectURL(f)); a.preload = "auto"; a.onloadedmetadata = function () { V.audio = a; V.audioName = f.name; V.src = null; audDur = a.duration; P = plan(c, o, audDur); $("#vAudN").textContent = "✅ " + f.name + " (" + Math.round(a.duration) + " sec)"; msg(); }; };
     $$("[data-vm]").forEach(function (inp) { inp.onchange = function () { var f = inp.files[0]; if (!f) return; var sc2 = B[+inp.getAttribute("data-vm")], url = URL.createObjectURL(f), vid = /^video/.test(f.type), m = vid ? document.createElement("video") : new Image(); if (vid) { m.muted = true; m.loop = true; m.playsInline = true; } m.src = url; V.media[sid(sc2)] = { el: m, name: f.name, vid: vid }; toast("Added to scene " + (+inp.getAttribute("data-vm") + 1)); setTimeout(paint, 300); }; });
     /* ---- player: play/pause, scrub, ±5s, speed, scene jumps; export always renders from 0 at 1× ---- */
     var PL = V.pl = { T: 0, playing: false, speed: 1, rec: null };
@@ -1182,7 +1371,7 @@
     function setBtn() { var b = $("#vPlay"); if (b) b.innerHTML = PL.playing ? "⏸ Pause" : "▶ Play"; }
     function fmtT(t) { t = Math.max(0, t); return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); }
     function show(T) { PL.T = Math.max(0, Math.min(P.total, T)); drawFrame(x, W, H, c, P, PL.T, o); var sc = $("#vScrub"); if (sc && !PL.dragging) sc.value = PL.T; var tl = $("#vTime"); if (tl) tl.textContent = fmtT(PL.T) + " / " + fmtT(P.total); $$("[data-jump]").forEach(function (j) { var q = P.scenes[+j.getAttribute("data-jump")]; j.classList.toggle("on", !!q && PL.T >= q.start && PL.T < q.start + q.dur); }); }
-    function voiceAt(T) { var o2 = null; P.scenes.forEach(function (q) { if (T >= q.start && T < q.start + q.dur) o2 = q; }); if (!o2) return null; var tl = T - o2.start; return { o: o2, tl: tl, inV: tl < o2.vd, at: P.aStart + o2.vstart + Math.min(tl, o2.vd) }; }
+    function voiceAt(T) { var o2 = null; P.scenes.forEach(function (q) { if (T >= q.start && T < q.start + q.dur) o2 = q; }); if (!o2) return null; var tl = T - o2.start; return { o: o2, tl: tl, inV: !o2.silent && tl < o2.vd, at: P.aStart + o2.vstart + Math.min(tl, o2.vd) }; }
     function syncAudio(force) { var a = V.audio; if (!a) return; var v = voiceAt(PL.T); if (PL.playing && v && v.inV) { a.playbackRate = PL.speed; if (force || Math.abs(a.currentTime - v.at) > .3) { try { a.currentTime = v.at; } catch (e) {} } if (a.paused) a.play(); } else if (!a.paused) a.pause(); }
     function startMusic() { V.stopSound && V.stopSound(); V.stopSound = null; if (!o.music || PL.speed !== 1) return; var ac = audioGraph(); ac.resume(); var nodes = scheduleSound(ac, P, o, ac.currentTime + .05 - PL.T, PL.T); V.stopSound = function () { nodes.forEach(function (n) { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} }); try { nodes[0] && nodes[0].disconnect(); } catch (e) {} }; }
     function hookVoice() { var a = V.audio; if (a && !V.src) { try { var ac = audioGraph(); V.src = ac.createMediaElementSource(a); V.src.connect(V.master); } catch (e) {} } }
