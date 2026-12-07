@@ -530,6 +530,9 @@ body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
   <button class="nav" id="navmov" type="button">Parabolic movers</button>
   <button class="nav" id="navpulse" type="button">Market pulse</button>
   <button class="nav" id="navguru" type="button">Mark Minervini</button>
+  <button class="nav" id="navgdux" type="button">Steven Dux</button>
+  <button class="nav" id="navgbonde" type="button">Pradeep Bonde</button>
+  <button class="nav" id="navgfab" type="button">Fabio Valentini</button>
   <button class="nav" id="navmplan" type="button">My Monthly Plan</button>
   <button class="nav" id="navbudget" type="button">Budget Review</button>
   <button class="nav" id="navwhatif" type="button">What If…</button>
@@ -576,6 +579,9 @@ body.grabbing,body.grabbing *{cursor:grabbing!important;user-select:none}
 <div class="wrap" id="movv" hidden></div>
 <div class="wrap" id="pulsev" hidden></div>
 <div class="wrap" id="guruv" hidden></div>
+<div class="wrap" id="gduxv" hidden></div>
+<div class="wrap" id="gbondev" hidden></div>
+<div class="wrap" id="gfabv" hidden></div>
 <div class="wrap" id="mplanv" hidden></div>
 <div class="wrap" id="volv" hidden></div>
 <div class="wrap" id="botv" hidden></div>
@@ -2975,6 +2981,10 @@ function showPulse(){hideViews();$("navpulse").classList.add("on");$("pulsev").h
 $("navpulse").addEventListener("click",showPulse);
 function showGuru(){hideViews();$("navguru").classList.add("on");$("guruv").hidden=false;if(window.Gurus)window.Gurus.mount($("guruv"));else $("guruv").textContent="Gurus could not load. Refresh the page.";window.scrollTo(0,0)}
 $("navguru").addEventListener("click",showGuru);
+function showGuruX(nav,view,mod,name){hideViews();$(nav).classList.add("on");$(view).hidden=false;if(window[mod])window[mod].mount($(view));else $(view).textContent=name+" could not load. Click the browser's refresh button (the circular arrow at the top left).";window.scrollTo(0,0)}
+$("navgdux").addEventListener("click",function(){showGuruX("navgdux","gduxv","GuruDux","Steven Dux")});
+$("navgbonde").addEventListener("click",function(){showGuruX("navgbonde","gbondev","GuruBonde","Pradeep Bonde")});
+$("navgfab").addEventListener("click",function(){showGuruX("navgfab","gfabv","GuruFabio","Fabio Valentini")});
 function showBudget(){hideViews();$("navbudget").classList.add("on");$("budgetv").hidden=false;if(window.Budget)window.Budget.mount($("budgetv"));else $("budgetv").textContent="Budget Review could not load. Click the browser's refresh button.";window.scrollTo(0,0)}
 $("navbudget").addEventListener("click",showBudget);
 function showMonthlyPlan(){hideViews();$("navmplan").classList.add("on");$("mplanv").hidden=false;if(window.Plan)window.Plan.mount($("mplanv"));else $("mplanv").textContent="My Monthly Plan could not load. Click the browser's refresh button.";window.scrollTo(0,0)}
@@ -3299,8 +3309,8 @@ async function saveProfile(){if(store.db)await store.db.doc("meta/profile").set(
 function myAvUrl(){return prof.src||(prof.aid?blobUrl(prof.aid):"")}
 function avatarHTML(cls,url,name){var A=window.stockspotAuth||{},u=url!=null?url:myAvUrl(),nm=name||A.username||A.email||"?";
  return '<div class="pf-av'+(cls?" "+cls:"")+'">'+(u?'<img alt="" src="'+esc(u)+'">':esc((nm.charAt(0)||"?").toUpperCase()))+'</div>'}
-function hideViews(){["fbsv","home","studio","entry","pagev","settingsv","profilev","tickerv","pubv","notifv","planv","alv","scv","labv","zonev","pracv","futv","optv","trafficv","chartsv","movv","pulsev","guruv","mplanv","volv","botv","ailabv","ffv","budgetv","whatifv","invv","flipv","gdv","rlv","newsv","dayv"].forEach(function(i){$(i).hidden=true});
- ["navfbhome","navfbex","navfbbuild","navfbclear","navfbproof","navfbprice","navfbgoals","navfbideas","navfbcoach","navfbprop","navmplan","navvol","navbot","navailab","navff","navbudget","navwhatif","navday","navhome","navstudio","navset","navprofile","navpub","navcoach","navnotif","navplan","navinv","navgd","navrl","navnews","navsc","navlab","navzone","navprac","navfut","navopt","navtraffic","navcharts","navmov","navpulse","navguru","navmplan","navvol","navbudget","navwhatif","navflip"].forEach(function(i){$(i).classList.remove("on")});curDate="";curPage=""}
+function hideViews(){["fbsv","home","studio","entry","pagev","settingsv","profilev","tickerv","pubv","notifv","planv","alv","scv","labv","zonev","pracv","futv","optv","trafficv","chartsv","movv","pulsev","guruv","gduxv","gbondev","gfabv","mplanv","volv","botv","ailabv","ffv","budgetv","whatifv","invv","flipv","gdv","rlv","newsv","dayv"].forEach(function(i){$(i).hidden=true});
+ ["navfbhome","navfbex","navfbbuild","navfbclear","navfbproof","navfbprice","navfbgoals","navfbideas","navfbcoach","navfbprop","navmplan","navvol","navbot","navailab","navff","navbudget","navwhatif","navday","navhome","navstudio","navset","navprofile","navpub","navcoach","navnotif","navplan","navinv","navgd","navrl","navnews","navsc","navlab","navzone","navprac","navfut","navopt","navtraffic","navcharts","navmov","navpulse","navguru","navgdux","navgbonde","navgfab","navmplan","navvol","navbudget","navwhatif","navflip"].forEach(function(i){$(i).classList.remove("on")});curDate="";curPage=""}
 function paintProfNav(){$("navprofile").classList.toggle("on",profTab!=="coach");$("navcoach").classList.toggle("on",profTab==="coach")}
 function tipTile(v,l,c,tip){return '<div class="hm-tile tipw" tabindex="0"><b'+(c?' class="'+c+'"':'')+'>'+v+'</b><span>'+l+' <i class="tipq" aria-hidden="true">?</i></span><div class="tipb" role="tooltip">'+tip+'</div></div>'}
 function recordBlock(){var all=allTrades();if(!all.length)return '<div class="pf-panel hint" style="margin:8px 0">No saved trades yet. Save a day in Studio and your record shows here.</div>';
@@ -4085,6 +4095,10 @@ restore();try{vidPaint()}catch(e){}loadImgs();showStats();renderImgs();initStore
 <script src="movers.js"></script>
 <script src="pulse.js"></script>
 <script src="gurus.js"></script>
+<script src="gurus-core.js"></script>
+<script src="guru-dux.js"></script>
+<script src="guru-bonde.js"></script>
+<script src="guru-fabio.js"></script>
 <script src="budget.js"></script>
 <script src="plan.js"></script>
 <script src="volume.js"></script>
