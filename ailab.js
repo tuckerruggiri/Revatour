@@ -75,6 +75,12 @@
     { e: "🏆", t: "Graduation: you're an AI builder", b: ["You know models, prompts, automations, agents, deployment and validation.", "Keep a daily 10-minute habit: one new tool, one experiment, one customer conversation.", "Repeat the loop: idea → test → learn."], q: ["The habit that matters most now?", ["Talking to customers every week", "Reading AI news all day", "Waiting for the perfect idea"], 0, "Customers tell you what to build."], tr: "Write a one-paragraph pitch for your business and post it to the Partner Board." }
   ];
 
+  /* ================= Opportunity Scanner (ai-opps.js) ================= */
+  function pOpps(el) {
+    if (!window.AIOpps) { el.innerHTML = '<div class="al-card">The Opportunity Scanner could not load. Click the browser\'s refresh button (the circular arrow at the top left).</div>'; return; }
+    if (!document.getElementById("op-css")) { var st = document.createElement("style"); st.id = "op-css"; st.textContent = window.AIOpps.css; document.head.appendChild(st); }
+    window.AIOpps.render(el, { S: S, save: save, esc: esc, md: md, ai: ai, toast: toast });
+  }
   /* ================= Idea Lab ================= */
   // m = money potential, e = Tucker's edge, c = cost fit for $40k (5 = cheap), s = speed to first $, d = build difficulty (1 easy … 5 hard)
   var IDEAS = [
@@ -135,7 +141,7 @@
     '.al-toasts{position:fixed;right:18px;bottom:18px;z-index:10000;display:grid;gap:8px}.al-toast{background:#111827;color:#fff;padding:11px 16px;border-radius:12px;font:800 .86rem sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}.al-toast.out{opacity:0;transform:translateY(8px)}.al-conf{position:fixed;inset:0;pointer-events:none;z-index:10001;overflow:hidden}.al-conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:alfall 2.3s linear forwards}@keyframes alfall{to{transform:translateY(105vh) rotate(720deg)}}';
 
   /* ================= shell ================= */
-  var TABS = [["today", "☀️ Today"], ["learn", "🎓 Learn path"], ["play", "🧪 Playground"], ["ideas", "💡 Idea Lab"], ["panama", "🚆 Panama Corridor"], ["res", "📚 Resources"], ["partner", "🤝 Partner Board"]];
+  var TABS = [["today", "☀️ Today"], ["learn", "🎓 Learn path"], ["play", "🧪 Playground"], ["opps", "🌍 Opportunity Scanner"], ["ideas", "💡 Idea Lab"], ["panama", "🚆 Panama Corridor"], ["res", "📚 Resources"], ["partner", "🤝 Partner Board"]];
   function mount(el) {
     host = el;
     if (!document.getElementById("al-css")) { var st = document.createElement("style"); st.id = "al-css"; st.textContent = CSS; document.head.appendChild(st); }
@@ -148,7 +154,7 @@
       '<div class="al-stats"><div class="al-stat"><b>🔥 ' + streak() + '</b><small>day streak</small></div><div class="al-stat"><b id="alXp">' + S.xp + '</b><small>XP</small></div><div class="al-stat"><b style="font-size:1rem;padding:6px 0">' + lv.name + '</b><small>level</small></div><div class="al-stat"><b>' + done + '/30</b><small>lessons</small></div></div></div>' +
       '<div class="al-tabs">' + TABS.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? "on" : "") + '">' + t[1] + '</button>'; }).join("") + '</div><div id="alBody"></div></div>';
     $$(".al-tabs button").forEach(function (b) { b.onclick = function () { S.tab = b.getAttribute("data-tab"); save(); paint(); window.scrollTo(0, 0); }; });
-    ({ today: pToday, learn: pLearn, play: pPlay, ideas: pIdeas, panama: pPanama, res: pRes, partner: pPartner }[S.tab] || pToday)($("#alBody"));
+    ({ today: pToday, learn: pLearn, play: pPlay, opps: pOpps, ideas: pIdeas, panama: pPanama, res: pRes, partner: pPartner }[S.tab] || pToday)($("#alBody"));
   }
   function curLesson() { for (var i = 0; i < L.length; i++) if (!S.done[i]) return i; return L.length - 1; }
 
