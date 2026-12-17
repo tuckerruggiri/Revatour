@@ -1,45 +1,41 @@
 {
- "asof": "Dec 16, 2026",
+ "asof": "Dec 17, 2026",
  "tape": [
   {
-   "l": "SPY (S&P 500 ETF) Dec 15",
-   "v": "688.57",
-   "d": -1.27
+   "l": "SPY (S&P 500 ETF) Dec 16",
+   "v": "696.15",
+   "d": 1.1
   },
   {
-   "l": "Dow Dec 15",
-   "v": "47,713.51",
-   "d": -1.62
+   "l": "Dow Dec 16",
+   "v": "47,916.42",
+   "d": 0.43
   },
   {
-   "l": "S&P 500 Dec 15",
-   "v": "6,893.46",
-   "d": -1.3
+   "l": "S&P 500 Dec 16",
+   "v": "6,974.08",
+   "d": 1.17
   },
   {
-   "l": "Nasdaq Dec 15",
-   "v": "23,106.43",
-   "d": -0.87
+   "l": "Nasdaq Dec 16",
+   "v": "23,448.50",
+   "d": 1.48
   },
   {
-   "l": "VIX Dec 15, 3:59pm ET",
-   "v": "25.42",
-   "d": 3.29
+   "l": "VIX Dec 16",
+   "v": "23.77",
+   "d": -6.4
   }
  ],
- "tapeSrc": "https://eurasiabusinessnews.com/2026/12/16/stock-market-today-december-15-2026-dow-erases-2026-gains-as-oracles-rally-fails-to-lift-wall-street-gold-at-3695/",
+ "tapeSrc": "https://eurasiabusinessnews.com/2026/12/17/stock-market-at-close-december-16-2026-nasdaq-jumps-1-5-as-micron-apple-deal-sparks-tech-rebound",
  "events": [
   {
-   "d": "2026-12-16",
-   "l": "Retail sales, flash PMIs; Lennar earnings"
-  },
-  {
    "d": "2026-12-17",
-   "l": "Jobless claims, housing starts, BoE and ECB; Micron earnings"
+   "l": "Jobless claims, housing starts, ECB; Micron, Nike, BlackBerry"
   },
   {
    "d": "2026-12-18",
-   "l": "Bank of Japan decision, options expiry; Carnival earnings"
+   "l": "Bank of Japan, options expiry; Carnival earnings"
   },
   {
    "d": "2026-12-21",
@@ -51,7 +47,7 @@
   },
   {
    "d": "2026-12-23",
-   "l": "PCE, Q3 GDP, durable goods"
+   "l": "PCE, Q3 GDP, durable goods; FDA: Gilead anito-cel"
   },
   {
    "d": "2026-12-24",
@@ -77,7 +73,7 @@
     "base": -1,
     "cat": -1
    },
-   "why": "10% owner Braden Leonard's fund bought 975,424 shares on Dec 11 at about $2.57 to $2.59, roughly $2.5M, after smaller buys in November. Volume that day was 4.6 million shares against a few hundred thousand on the days before.",
+   "why": "10% owner Braden Leonard's fund bought 975,424 shares on Dec 11 at $2.57 to $2.59, roughly $2.5M, after 138,620 shares on Nov 24 and 25. No dated catalyst is stated.",
    "risk": "Product sales were only $2.6M in Q3, and another 10% holder (RA Capital) reported selling about 2.7 million shares on Oct 29.",
    "src": "https://www.sec.gov/Archives/edgar/data/0001815776/000137360426000091/form4.xml",
    "srcN": "SEC Form 4, signed Dec 14",
@@ -87,20 +83,14 @@
     {
      "f": "Form 4",
      "d": "Dec 14",
-     "s": "10% owner Leonard bought 475,424 and 500,000 shares (code P) on Dec 11 at average $2.5707 and $2.59, held indirectly; 4,304,312 held by the fund after.",
+     "s": "10% owner Leonard bought 475,424 and 500,000 shares (code P) on Dec 11 at average $2.5707 and $2.59, held through BML Investment Partners; 4,304,312 held after.",
      "u": "https://www.sec.gov/Archives/edgar/data/0001815776/000137360426000091/form4.xml"
     },
     {
-     "f": "13G/A",
+     "f": "Form 4/A",
      "d": "Dec 14",
-     "s": "Leonard reports 4,404,312 shares, 14.0% of the company.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001815776/000137360426000093/primary_doc.xml"
-    },
-    {
-     "f": "Form 4",
-     "d": "Nov 27",
-     "s": "The same holder bought 50,000 and 88,620 shares (code P) on Nov 24 and 25 at about $2.90 and $2.83.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001815776/000137360426000085/form4.xml"
+     "s": "The amendment restates his Nov 24 and 25 buys of 50,000 and 88,620 shares (code P) to correct the share total.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001815776/000137360426000089/form4a.xml"
     },
     {
      "f": "10-Q",
@@ -122,34 +112,241 @@
   },
   {
    "kind": "radar",
-   "t": "HOOD",
-   "n": "Robinhood Markets",
-   "theme": "Retail trading platform",
+   "t": "API",
+   "n": "Agora",
+   "theme": "Real-time video software",
    "cat": "No dated catalyst stated",
-   "setup": "Director made a second $15M purchase",
+   "setup": "CEO buying ADS most days under a preset plan",
    "v": {
     "inst": -1,
     "ins": 1,
-    "vol": 0,
+    "vol": -1,
     "base": -1,
     "cat": -1
    },
-   "why": "Director Meyer Malka bought 222,000 shares on Dec 11 at about $67.31, roughly $14.9M, after buying 240,500 shares on Nov 25. The stock closed at $63.93 on Dec 15, near the low of its $61.26 to $126.74 range.",
-   "risk": "Another director (Baiju Bhatt) and the CFO reported sales this month, and the stock fell 4.5% on Dec 15.",
-   "src": "https://www.marketbeat.com/instant-alerts/insider-insider-buying-robinhood-markets-nasdaq-hood-director-purchases-1494282000-in-stock-2026-12-15/",
-   "srcN": "MarketBeat, Dec 15",
+   "why": "CEO Bin Zhao bought about 38,000 ADS at $3.36 on Dec 10 and 21,769 at $3.53 on Dec 11, and MarketBeat lists further buys on Dec 14 and 15.",
+   "risk": "The Form 4s mark these as Rule 10b5-1 plan purchases adopted in June, which is weaker evidence than a discretionary buy.",
+   "src": "https://www.marketbeat.com/instant-alerts/insider-insider-buying-agora-nasdaq-api-ceo-buys-20057-shares-of-stock-2026-12-16/",
+   "srcN": "MarketBeat, Dec 16",
+   "dd": [
+    {
+     "f": "Form 4",
+     "d": "Dec 11",
+     "s": "CEO bought 38,311 ADS at $3.362 on Dec 10 and 21,769 at $3.5268 on Dec 11 (code P, indirect via YY TZ Limited), with the 10b5-1 box checked.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001802883/000119312526494930/ownership.xml"
+    },
+    {
+     "f": "Form 4",
+     "d": "Dec 7",
+     "s": "He bought 39,673 ADS on Dec 4 and 37,741 on Dec 7 at about $3.32 to $3.36 under the same plan.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001802883/000119312526489991/ownership.xml"
+    },
+    {
+     "f": "Filings",
+     "d": "",
+     "s": "The latest quarterly report, 13D/G and share-sale registrations were not opened this run."
+    }
+   ],
+   "ddv": "watch",
+   "px": 3.51,
+   "pxN": "Dec 16 price (MarketBeat)",
    "stage": 1,
-   "stageN": "Director buying while the price is near its low",
+   "stageN": "Insider accumulation; price range-bound",
+   "ins": "CEO Zhao, code P under 10b5-1: 21,769 ADS at $3.53 on Dec 11; MarketBeat reports 20,057 at $3.54 on Dec 14."
+  },
+  {
+   "kind": "radar",
+   "t": "BZUN",
+   "n": "Baozun",
+   "theme": "China e-commerce services",
+   "cat": "No dated catalyst stated",
+   "setup": "CEO buying small lots on consecutive days",
+   "v": {
+    "inst": -1,
+    "ins": 1,
+    "vol": -1,
+    "base": -1,
+    "cat": -1
+   },
+   "why": "CEO Wenbin Qiu bought 6,050 ADS at $3.25 on Dec 14 and 6,050 at $3.30 on Dec 15, extending a run of buys since Dec 1.",
+   "risk": "Each buy is only about $20,000, and the company is a China-based filer whose original forms were not opened.",
+   "src": "https://www.marketbeat.com/instant-alerts/insider-insider-buying-baozun-nasdaq-bzun-ceo-acquires-6050-shares-of-stock-2026-12-16/",
+   "srcN": "MarketBeat, Dec 16",
+   "dd": [
+    {
+     "f": "Form 4 (mirror)",
+     "d": "Dec 16",
+     "s": "CEO Qiu bought 6,050 ADS on Dec 14 and 6,050 on Dec 15 (code P, indirect via JESFUND), no 10b5-1 flag; the reported $3.25 sits outside the footnoted $3.30 to $3.32 range (themarketlog; form not opened)."
+    },
+    {
+     "f": "Filings",
+     "d": "",
+     "s": "The company's annual and interim reports were not opened this run."
+    }
+   ],
+   "ddv": "watch",
+   "px": 3.31,
+   "pxN": "Dec 16 open (MarketBeat)",
+   "stage": 1,
+   "stageN": "Steady insider buying, small size",
+   "ins": "CEO Qiu, code P: 6,050 ADS at $3.30 on Dec 15."
+  },
+  {
+   "kind": "radar",
+   "t": "USAS",
+   "n": "Americas Gold and Silver",
+   "theme": "Silver miner",
+   "cat": "New Cosala drill results Dec 16",
+   "setup": "Call volume jumped with the shares near a 52-week low",
+   "v": {
+    "inst": -1,
+    "ins": -1,
+    "vol": 1,
+    "base": 1,
+    "cat": 1
+   },
+   "why": "Traders bought 10,731 calls on Dec 14, up 529% from a typical 1,705, with the stock near the low of its $1.70 to $10.50 one-year range. Drill results with grades up to 971 g/t silver came out Dec 16.",
+   "risk": "Gold and silver are under pressure from rate-hike bets, Q3 showed a $5.6M net loss, and option buying is not proof of informed buying.",
+   "src": "https://www.dailypolitical.com/2026/12/16/investors-purchase-large-volume-of-call-options-on-americas-gold-and-silver-nyseamericanusas.html",
+   "srcN": "Daily Political, Dec 16",
+   "dd": [
+    {
+     "f": "Company release (Q3)",
+     "d": "Nov 13",
+     "s": "$63.3M cash at Sep 30 and $113M available liquidity, part of it conditional on a term loan; Q3 net loss $5.6M."
+    },
+    {
+     "f": "Filings",
+     "d": "",
+     "s": "The SEC 6-K and any share-sale registrations were not opened this run."
+    }
+   ],
+   "ddv": "watch",
+   "px": 1.72,
+   "pxN": "Dec 16 midday (Daily Political)",
+   "hi": 10.5,
+   "lo": 1.7,
+   "hiN": "1-year range (Daily Political)",
+   "stage": 1,
+   "stageN": "Near the lows",
+   "opt": "10,731 calls on Dec 14, up 529% (Daily Political, Dec 16)."
+  },
+  {
+   "kind": "radar",
+   "t": "VG",
+   "n": "Venture Global",
+   "theme": "LNG exporter",
+   "cat": "No dated catalyst stated",
+   "setup": "Call volume more than tripled on Dec 15",
+   "v": {
+    "inst": -1,
+    "ins": -1,
+    "vol": 1,
+    "base": -1,
+    "cat": -1
+   },
+   "why": "Traders bought 30,729 calls on Dec 15, up 234% from a typical 9,212. Q3 revenue was $4.756B with $2.546B net income to common holders.",
+   "risk": "The company carries many billions of project debt, and Jefferies rates it Hold with a $13 target.",
+   "src": "https://www.marketbeat.com/instant-alerts/options-traders-purchase-high-volume-of-call-options-on-venture-global-nyse-vg-2026-12-16/",
+   "srcN": "MarketBeat, Dec 16",
+   "dd": [
+    {
+     "f": "8-K Items 1.01, 2.03",
+     "d": "Jun 11",
+     "s": "A subsidiary issued $2.25B of secured notes due 2034 and 2036 to redeem 8.125% notes.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0002007855/000200785526000051/vg-20260611.htm"
+    },
+    {
+     "f": "8-K list (mirror)",
+     "d": "Sep to Nov",
+     "s": "A $3.0B 364-day revolver was signed Sep 2 and Q3 net income to common was $2.546B (StockTitan list; filings not opened)."
+    },
+    {
+     "f": "Filings",
+     "d": "",
+     "s": "Form 4s were not opened this run."
+    }
+   ],
+   "ddv": "watch",
+   "px": 10.12,
+   "pxN": "Dec 16 open (MarketBeat)",
+   "hi": 17.62,
+   "lo": 5.72,
+   "hiN": "12-month range (MarketBeat)",
+   "stage": 2,
+   "stageN": "Options interest rising",
+   "opt": "30,729 calls on Dec 15, up 234% (MarketBeat)."
+  },
+  {
+   "kind": "radar",
+   "t": "SIRI",
+   "n": "Sirius XM",
+   "theme": "Satellite radio",
+   "cat": "No dated catalyst stated",
+   "setup": "Call volume up sharply; Berkshire added shares",
+   "v": {
+    "inst": 1,
+    "ins": 1,
+    "vol": 1,
+    "base": 0,
+    "cat": -1
+   },
+   "why": "Calls traded 66,563 on Dec 15, up 554% from a typical 10,175. Berkshire bought about 924,000 shares in the open market from Oct 30 to Nov 3.",
+   "risk": "Consensus is Hold with a $33.18 target against a $31.31 price, and Berkshire's buys are now six weeks old.",
+   "src": "https://www.marketbeat.com/instant-alerts/options-traders-buy-high-volume-of-sirius-xm-call-options-nasdaq-siri-2026-12-16/",
+   "srcN": "MarketBeat, Dec 16",
+   "dd": [
+    {
+     "f": "Form 4",
+     "d": "Nov 3",
+     "s": "Berkshire Hathaway bought 743,965, 66,968 and 113,348 shares (code P) from Oct 30 to Nov 3 at about $28.89 to $30.23, held indirectly.",
+     "u": "https://investor.siriusxm.com/sec-filings/all-sec-filings/content/0001193125-26-445930/0001193125-26-445930.pdf"
+    },
+    {
+     "f": "Filings",
+     "d": "",
+     "s": "The latest 10-Q and 8-Ks were not opened this run."
+    }
+   ],
+   "ddv": "watch",
+   "px": 31.31,
+   "pxN": "Dec 16 open (MarketBeat)",
+   "hi": 34.45,
+   "lo": 19.76,
+   "hiN": "1-year range (MarketBeat)",
+   "stage": 2,
+   "stageN": "Options spike mid-range",
+   "opt": "66,563 calls on Dec 15, up 554% (MarketBeat).",
+   "ins": "Berkshire (holder), code P: about 924,000 shares Oct 30 to Nov 3."
+  },
+  {
+   "kind": "radar",
+   "t": "MTDR",
+   "n": "Matador Resources",
+   "theme": "Oil and gas producer",
+   "cat": "No dated catalyst stated",
+   "setup": "Cluster of insider buys after a drop",
+   "v": {
+    "inst": -1,
+    "ins": 1,
+    "vol": -1,
+    "base": 1,
+    "cat": -1
+   },
+   "why": "CEO Joseph Foran bought 14,500 shares for $641,640 on Dec 10 and 11, and EdgarHawk lists several other officers and directors buying between Dec 9 and 14.",
+   "risk": "It is an oil producer, so the shares follow crude, and sources disagree on whether part of the CEO's shares came through the employee purchase plan.",
+   "src": "https://insider.callisto.ventures/news/2026/12/14/mtdr-matador-resources-co-ceo-joseph-wm-foran-buys-641-640-in-shares-0a7ea0",
+   "srcN": "Callisto, Dec 14",
    "dd": [
     {
      "f": "Form 4 (digest)",
-     "d": "Dec 15",
-     "s": "Malka bought 222,000 Class A shares on Dec 11 at a $67.31 average, held indirectly (Kalkine; filing not opened)."
+     "d": "Dec 14",
+     "s": "CEO bought 2,500 shares at $47.28 and 12,000 at $43.62 (code P), 41,042 held directly after, no 10b5-1 flag (Callisto; form not opened)."
     },
     {
      "f": "Form 4 (digest)",
      "d": "Dec",
-     "s": "Director Bhatt sold about 72,255 shares on Dec 11 at $67.10 to $68.58, and the CFO sold about 5,000 shares on Dec 3 (Alpha Vantage)."
+     "s": "EdgarHawk shows 17 insiders with buy filings and no sells, including a $239,500 director buy on Dec 9; forms not opened."
     },
     {
      "f": "Filings",
@@ -158,290 +355,52 @@
     }
    ],
    "ddv": "watch",
-   "px": 63.93,
-   "pxN": "Dec 15 close (Alpha Vantage)",
-   "chg": -4.51,
-   "hi": 126.74,
-   "lo": 61.26,
-   "hiN": "52-week range (MarketBeat)",
-   "ins": "Director Malka, code P: 222,000 shares at $67.31 on Dec 11; 235,119 at $62.35 and 5,381 at $62.89 on Nov 25 (Alpha Vantage)."
+   "stage": 2,
+   "stageN": "Buying into weakness",
+   "ins": "CEO Foran, code P: 14,500 shares at about $44.25 on Dec 10 and 11; other insiders also bought."
   },
   {
    "kind": "radar",
-   "t": "MTDR",
-   "n": "Matador Resources",
-   "theme": "Oil and gas producer",
+   "t": "PRPO",
+   "n": "Precipio",
+   "theme": "Diagnostics",
    "cat": "No dated catalyst stated",
-   "setup": "CEO and a director buying as the stock falls",
+   "setup": "Director added shares on Dec 15",
    "v": {
-    "inst": 1,
+    "inst": -1,
     "ins": 1,
     "vol": -1,
     "base": -1,
     "cat": -1
    },
-   "why": "CEO Joseph Foran bought 12,000 shares at $43.62 on Dec 11 and director Susan Ward bought 5,000 at $47.90 on Dec 9. American Century raised its stake 42.6% in Q3, and Q3 revenue rose 33.9%.",
-   "risk": "UBS cut its price target on Dec 11, Morgan Stanley reduced its stake, and the company carries several billion dollars of debt.",
-   "src": "https://www.defenseworld.net/2026/12/15/morgan-stanley-sells-574150-shares-of-matador-resources-company-mtdr.html",
-   "srcN": "Defense World, Dec 15",
-   "stage": 1,
-   "stageN": "Insiders buying near the 52-week low",
+   "why": "Director David Cohen bought 4,880 shares for $115,895 at $23.51 to $24.00 on Dec 15, lifting his direct stake to 65,781.",
+   "risk": "It is a small, thinly covered company, and the filing was an amendment that corrected an earlier share count.",
+   "src": "https://www.investing.com/news/insider-trading-news/precipio-director-david-seth-cohen-buys-115895-in-stock-93CH-5091704",
+   "srcN": "Investing.com, Dec 17",
    "dd": [
     {
-     "f": "Form 4 (digest)",
-     "d": "Dec 10",
-     "s": "Foran bought 2,000 shares at $47.74 on Dec 9 through the employee stock purchase plan (Kalkine; filing not opened)."
+     "f": "Form 4/A (digest)",
+     "d": "Dec 17",
+     "s": "Director bought 2,380 shares at $24.00 and 2,500 at $23.51 on Dec 15; 65,781 held after (Investing.com; form not opened)."
     },
     {
-     "f": "Form 4 (digest)",
-     "d": "Dec 15",
-     "s": "Foran bought 12,000 shares at $43.62 on Dec 11 and Ward 5,000 at $47.90 on Dec 9 (Defense World; filings not opened)."
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "About $2.37B senior notes, $951M credit borrowings and $1.0B San Mateo revolver, plus a $647M current term loan; unrestricted cash $11.8M.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001520006/000152000626000058/mtdr-20260930.htm"
+     "f": "Filings",
+     "d": "",
+     "s": "The company's 10-Q was not opened this run, so cash and dilution are unchecked."
     }
    ],
    "ddv": "watch",
-   "px": 42.58,
-   "pxN": "Price cited Dec 15 (Defense World)",
-   "hi": 66.84,
-   "lo": 39.72,
-   "hiN": "12-month range (Defense World)",
-   "ins": "CEO Foran, open-market or ESPP purchases: 12,000 at $43.62 (Dec 11), 2,000 at $47.74 (Dec 9, ESPP). Director Ward: 5,000 at $47.90."
-  },
-  {
-   "kind": "radar",
-   "t": "SVRA",
-   "n": "Savara",
-   "theme": "Rare lung drug awaiting FDA",
-   "cat": "FDA decision postponed; no new date given",
-   "setup": "Heavy call buying while the decision is pending",
-   "v": {
-    "inst": 1,
-    "ins": -1,
-    "vol": -1,
-    "base": -1,
-    "cat": -1
-   },
-   "why": "Traders bought 13,287 calls on Dec 15, 667% above the 1,732 average. BlackRock reported a new stake in Q2, and the average analyst target is $10.25 against a $4.36 price.",
-   "risk": "The FDA missed the Nov 22 action date with no new one, and approval could be delayed further or refused.",
-   "src": "https://www.marketbeat.com/instant-alerts/options-savara-nasdaq-svra-stock-sees-heavy-call-option-buying-2026-12-16/",
-   "srcN": "MarketBeat, Dec 16",
-   "stage": 1,
-   "stageN": "Options interest up; shares still near the low",
-   "dd": [
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "$29.8M cash plus $99.8M short-term investments, $30.2M Hercules loan, $105.3M operating cash use in nine months and no going-concern doubt stated.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001160308/000119312526453535/svra-20260930.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "48,678,005 warrants were outstanding, mostly at $0.001, against 220.6M shares on Nov 9.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001160308/000119312526453535/svra-20260930.htm"
-    },
-    {
-     "f": "News",
-     "d": "Nov 20",
-     "s": "The FDA postponed the Nov 22 action date without a new one (RTTNews)."
-    }
-   ],
-   "ddv": "watch",
-   "px": 4.36,
-   "pxN": "Price cited Dec 16 pre-open (MarketBeat)",
-   "hi": 6.74,
-   "lo": 3.74,
-   "hiN": "12-month range (MarketBeat)",
-   "opt": "13,287 calls on Dec 15, up 667% from a 1,732 average (MarketBeat)."
-  },
-  {
-   "kind": "radar",
-   "t": "EROC",
-   "n": "ERock",
-   "theme": "Generators for AI data centers",
-   "cat": "486 MW data center supply deal announced Dec 3",
-   "setup": "Call volume jumped after a large order",
-   "v": {
-    "inst": 1,
-    "ins": -1,
-    "vol": -1,
-    "base": -1,
-    "cat": 1
-   },
-   "why": "Traders bought 10,592 calls on Dec 15, 849% above usual, and Wellington and Morgan Stanley raised their stakes in Q3. Q3 revenue was $152.8M against $39.9M the quarter before, with about $1.6B of backlog.",
-   "risk": "The company reports unremedied material weaknesses, and officers have 10b5-1 selling plans that can start between December 2026 and March 2027.",
-   "src": "https://www.marketbeat.com/instant-alerts/options-stock-traders-purchase-large-volume-of-call-options-on-erock-nyse-eroc-2026-12-16/",
-   "srcN": "MarketBeat, Dec 16",
    "stage": 2,
-   "stageN": "Options interest rising off a low base",
-   "dd": [
-    {
-     "f": "8-K Ex. 99.1",
-     "d": "Nov 12",
-     "s": "Q3 net income $8.9M, $548.7M cash, no debt and about $1.6B backlog.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0002110029/000119312526456998/eroc-ex99_1.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "Material weaknesses not remediated; five officers have 10b5-1 plans to sell up to 100,000 to 400,000 shares each.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0002110029/000119312526458698/eroc-20260930.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "48.2M Class A and 171.2M Class B shares as of Nov 9; lock-up terms were not found in the pages read.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0002110029/000119312526458698/eroc-20260930.htm"
-    }
-   ],
-   "ddv": "watch",
-   "px": 7.13,
-   "pxN": "Price cited Dec 16 pre-open (MarketBeat)",
-   "hi": 20.7,
-   "lo": 5.24,
-   "hiN": "1-year range (MarketBeat)",
-   "opt": "10,592 calls on Dec 15, up 849% from a 1,116 average (MarketBeat)."
-  },
-  {
-   "kind": "radar",
-   "t": "LPTH",
-   "n": "LightPath Technologies",
-   "theme": "Optics for drone defense",
-   "cat": "$19.9M counter-drone order reported Dec 15",
-   "setup": "Largest order from this customer; chatter jumping",
-   "v": {
-    "inst": -1,
-    "ins": -1,
-    "vol": -1,
-    "base": -1,
-    "cat": 1
-   },
-   "why": "LightPath won a $19.9M follow-on order for counter-drone optics, and Stocktwits message volume rose 466% in a day. Q1 revenue rose 37.9% to $20.8M with a record backlog of about $132.9M.",
-   "risk": "The company still loses money, delivery on the new order is in fiscal 2028, and the stock is down about 45% this year.",
-   "src": "https://finance.yahoo.com/markets/stocks/articles/lpth-stock-rises-overnight-retail-043755873.html",
-   "srcN": "Stocktwits via Yahoo Finance, Dec 15",
-   "stage": 2,
-   "stageN": "News is in; price had not broken out at the Dec 15 close",
-   "dd": [
-    {
-     "f": "8-K Ex. 99.1",
-     "d": "Nov 10",
-     "s": "Q1 net loss $1.7M, cash $82.9M, backlog about $132.9M.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000889971/000143774926036165/ex_1018621.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "$8.9M of Series G convertible preferred is outstanding and a $9M earnout due after Jan 1 includes $2.7M in shares.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000889971/000143774926036178/lpth20260922_10q.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "The liquidity section says capital is sufficient in the short term; past stock offerings are described.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000889971/000143774926036178/lpth20260922_10q.htm"
-    }
-   ],
-   "ddv": "watch",
-   "px": 5.76,
-   "pxN": "Dec 15 close (Alpha Vantage)",
-   "chg": -1.87,
-   "soc": "Retail sentiment moved to 'bullish' from 'neutral' on Stocktwits, message volume up 466% in 24 hours (Dec 15)."
-  },
-  {
-   "kind": "radar",
-   "t": "RLAY",
-   "n": "Relay Therapeutics",
-   "theme": "Targeted drug maker",
-   "cat": "Phase 2 vascular anomaly data; topline due by end of 2027",
-   "setup": "Multi-year high on trial data and target raises",
-   "v": {
-    "inst": -1,
-    "ins": 0,
-    "vol": -1,
-    "base": 0,
-    "cat": 1
-   },
-   "why": "Shares rose more than 15% on Dec 15 to their highest since February 2023 after data showed 75% of 32 patients had at least a 20% lesion shrinkage. BofA and Citizens raised targets to $30.",
-   "risk": "The stock is up nearly 180% this year, a stock sale program of up to $213M is on file, and executives have been selling under preset plans.",
-   "src": "https://stocktwits.com/news-articles/markets/equity/rlay-stock-surges-to-near-4-year-highs-bof-a-sees-best-in-class-potential-in-zovegalisib-for-vascular-anomalies/cN5yJPORabN",
-   "srcN": "Stocktwits, Dec 15",
-   "stage": 3,
-   "stageN": "Breaking out on news",
-   "dd": [
-    {
-     "f": "424B5",
-     "d": "Aug 6",
-     "s": "At-the-market program of up to about $213M more stock through TD Cowen.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001812364/000119312526338292/d151325d424b5.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "About $848.6M cash and investments, no debt, no going-concern doubt; no at-the-market sales appeared in Q3.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001812364/000119312526447294/rlay-20260930.htm"
-    },
-    {
-     "f": "Form 4 (digest)",
-     "d": "Nov 20",
-     "s": "CEO sold 48,202 shares at $16.13 and CFO 32,717 at $16.51, labeled 10b5-1 (insidertradealerts; filings not opened)."
-    }
-   ],
-   "ddv": "watch",
-   "ins": "Only sales found: CEO Patel 48,202 shares at $16.13 on Nov 19 (10b5-1, per aggregator).",
-   "soc": "Retail sentiment 'extremely bullish' amid 'extremely high' message volume on Stocktwits (Dec 15)."
-  },
-  {
-   "kind": "radar",
-   "t": "KOD",
-   "n": "Kodiak Sciences",
-   "theme": "Eye drug developer",
-   "cat": "Stock offering launched Dec 15; filing for approval planned Q2 2027",
-   "setup": "Already ran; now selling new shares",
-   "v": {
-    "inst": -1,
-    "ins": -1,
-    "vol": -1,
-    "base": 0,
-    "cat": 1
-   },
-   "why": "The stock is up more than 370% this year after a fourth Phase 3 win, and the company launched a 3 million share offering on Dec 15. The last price before the offering filing was $123.09.",
-   "risk": "Too late for most: a new share sale follows a very large run and the drug is not yet approved.",
-   "src": "https://www.investing.com/news/company-news/kodiak-sciences-launches-public-offering-of-3m-shares-93CH-5088536",
-   "srcN": "Investing.com, Dec 15",
-   "stage": 4,
-   "stageN": "Too late: the run is done and new shares are coming",
-   "dd": [
-    {
-     "f": "424B5",
-     "d": "Dec 15",
-     "s": "Preliminary prospectus for 3,000,000 shares plus a 450,000 option; last sale $123.09 on Dec 15 and shares would rise from 64.3M to about 67.3M.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001468748/000119312526498119/d184221d424b5.htm"
-    },
-    {
-     "f": "424B5",
-     "d": "Dec 15",
-     "s": "Final offering price was blank in the draft; cash and debt figures were not found in the pages read.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001468748/000119312526498119/d184221d424b5.htm"
-    }
-   ],
-   "ddv": "red",
-   "px": 123.09,
-   "pxN": "Dec 15 last sale (SEC 424B5)",
-   "soc": "Stocktwits retail sentiment 'extremely bullish' from 'bearish', message volume up 800% (Dec 15)."
+   "stageN": "Insider buying",
+   "ins": "Director Cohen: 4,880 shares at $23.51 to $24.00 on Dec 15."
   },
   {
    "kind": "day",
-   "t": "STM",
-   "n": "STMicroelectronics",
-   "theme": "AI data center optics",
-   "cat": "Second multibillion-dollar laser supply deal with Amazon Web Services",
-   "setup": "Up about 5% premarket on the AWS agreement",
+   "t": "MRNA",
+   "n": "Moderna",
+   "theme": "Cancer vaccine data",
+   "cat": "Early bladder-cancer vaccine signal, Dec 17",
+   "setup": "Gapping up on trial news after a huge year",
    "v": {
     "news": 1,
     "gap": 1,
@@ -449,166 +408,69 @@
     "iv": -1,
     "liq": 1
    },
-   "why": "STM signed a multiyear, multibillion-dollar deal to supply AI data center lasers to AWS, and shares were up 5.56% at $42.18 premarket.",
-   "risk": "AWS received warrants for up to 13.6M shares at $40.7966 that vest as it buys, and the stock is already up about 55% this year.",
-   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64194306/stmicroelectronics-lands-another-multibillion-dollar-amazon-ai-deal",
-   "srcN": "Benzinga, Dec 16",
+   "why": "Premarket shares were $244.47, up 10.7% from $220.83, after an interim look at a mid-stage trial of its cancer vaccine with Keytruda; other snapshots showed gains up to 40%.",
+   "risk": "No formal statistical test was run, the trial continues, and the stock is already up about 649% this year.",
+   "src": "https://unusualwhales.com/news/moderna-stock-jumps-premarket-2026-12-17",
+   "srcN": "Unusual Whales, Dec 17",
    "dd": [
     {
-     "f": "6-K",
-     "d": "Q3",
-     "s": "At Sep 26: $3.21B financial debt, including $1.5B of 2031/2033 convertibles with conversion prices of $119.98 and $121.92.",
-     "u": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000094/stm-6k_q3x2026.htm"
-    },
-    {
-     "f": "6-K release",
-     "d": "Oct 29",
-     "s": "Q3 revenue $3.76B (up 17.9%), net income $291M and net financial position $2.11B.",
-     "u": "https://www.sec.gov/Archives/edgar/data/932787/000093278726000086/c3419c-q326earningspressre.htm"
-    },
-    {
-     "f": "Warrants",
-     "d": "Dec 16",
-     "s": "AWS warrants for up to 13.6M shares, seven-year term; the deal filing itself was not opened (Benzinga)."
+     "f": "Filings",
+     "s": "Could not open the SEC filings this run; digest only."
     }
    ],
    "ddv": "watch",
-   "px": 42.18,
-   "pxN": "Dec 16 premarket (Benzinga)",
-   "chg": 5.56,
-   "soc": "Stocktwits sentiment 'neutral', unchanged over the past week (Stocktwits, Dec 16)."
+   "px": 244.47,
+   "pxN": "Dec 17 premarket, 6:47 am ET (Unusual Whales)",
+   "chg": 10.7,
+   "hi": 280.8,
+   "lo": 29.06,
+   "hiN": "52-week range (Unusual Whales)"
   },
   {
    "kind": "day",
-   "t": "WOR",
-   "n": "Worthington Enterprises",
-   "theme": "Earnings gap",
-   "cat": "Fiscal Q2 2027 beat",
-   "setup": "Up about 12% premarket after results",
+   "t": "ACN",
+   "n": "Accenture",
+   "theme": "IT services earnings",
+   "cat": "Fiscal Q1 2027 results, Dec 17",
+   "setup": "Premarket bounce on results",
    "v": {
     "news": 1,
     "gap": 1,
     "vol": -1,
     "iv": 1,
-    "liq": -1
+    "liq": 1
    },
-   "why": "Sales rose 16% to $381.1M against a $356.0M estimate and adjusted EPS was $0.90 (from $0.65); shares were up 12.5% at $61.10 premarket.",
-   "risk": "Free cash flow fell to $27.5M from $39.1M a year earlier, and a 12% gap can fade after the open.",
-   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64194276/why-worthington-enterprises-shares-are-trading-higher-by-over-12-here-are-20-stocks-moving-premarket",
-   "srcN": "Benzinga, Dec 16",
+   "why": "Revenue was $19.44B, up 5% in local currency, with $21.45B of bookings and EPS of $4.06. Shares were $232.75 premarket, up 5.4%.",
+   "risk": "It cut fiscal 2027 EPS guidance to $14.11 to $14.53 from $14.39 to $14.81 because of currency.",
+   "src": "https://unusualwhales.com/news/accenture-q1-fiscal-2027-earnings-revenue-guidance-stock-2026-12-17",
+   "srcN": "Unusual Whales, Dec 17",
    "dd": [
     {
      "f": "8-K Ex. 99.1",
-     "d": "Dec 15",
-     "s": "Debt $298.8M, cash $75.8M and an undrawn $500M revolver at Nov 30.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000108516/000119312526497549/wor-ex99_1.htm"
+     "d": "Dec 17",
+     "s": "Q1 revenue $19.44B, bookings $21.45B, diluted EPS $4.06; full-year growth guide of 3% to 6% kept.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001467373/000146737326000056/q1fy27earnings8-kexhibit.htm"
     },
     {
      "f": "8-K Ex. 99.1",
-     "d": "Dec 15",
-     "s": "Bought back 50,000 shares for $3.1M, with 4.18M still authorized; Form 4s were not checked.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000108516/000119312526497549/wor-ex99_1.htm"
+     "d": "Dec 17",
+     "s": "Cash fell to $7.39B from $12.83B at Aug 31 and debt is about $11.0B.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001467373/000146737326000056/q1fy27earnings8-kexhibit.htm"
     }
    ],
    "ddv": "watch",
-   "px": 61.1,
-   "pxN": "Dec 16 premarket (Benzinga)",
-   "chg": 12.5,
-   "opt": "About a 7.5% earnings move was implied (Earnings Watcher, Dec 14)."
+   "px": 232.75,
+   "pxN": "Dec 17 premarket, 6:43 am ET (Unusual Whales)",
+   "chg": 5.4,
+   "opt": "Options implied about a 9% move (Unusual Whales)."
   },
   {
    "kind": "day",
-   "t": "PRAX",
-   "n": "Praxis Precision Medicines",
-   "theme": "FDA rejection",
-   "cat": "FDA complete response letter for relutrigine",
-   "setup": "Down about 17% premarket, ahead of the old Dec 27 decision date",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": -1
-   },
-   "why": "The FDA declined to approve relutrigine, saying the EMBOLD study was not adequate and well-controlled; shares were down 17.1% at $322.06 premarket.",
-   "risk": "The supporting EMERALD readout slipped to Q1 2027, and the next FDA decision (ulixacaltamide) is not until Jan 29.",
-   "src": "https://www.fool.com/investing/2026/12/16/the-fda-just-rejected-praxis-first-drug-and-its-stock-is-plunging-15-here-s-what-investors-need-to-know/",
-   "srcN": "Motley Fool, Dec 16",
-   "dd": [
-    {
-     "f": "8-K Ex. 99.1",
-     "d": "Nov 9",
-     "s": "About $1.3B of cash and securities at Sep 30, expected to last into 2028; Q3 net loss $94.2M.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000086/praxisq32026pr.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Nov 9",
-     "s": "The quarterly report is on file; only its index page was opened.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000089/0001689548-26-000089-index.htm"
-    },
-    {
-     "f": "Form 4 (mirror)",
-     "d": "Nov 13",
-     "s": "Small officer transactions of 3 to 72 shares at $278.91; codes not shown and Form 4s not opened (insiders-trades)."
-    }
-   ],
-   "ddv": "watch",
-   "px": 322.06,
-   "pxN": "Dec 16 premarket (Benzinga)",
-   "chg": -17.1
-  },
-  {
-   "kind": "day",
-   "t": "ANNX",
-   "n": "Annexon",
-   "theme": "Trial setback",
-   "cat": "Phase 3 ARCHER II missed the Month 15 threshold",
-   "setup": "Down about 35% premarket",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": -1
-   },
-   "why": "The data monitoring committee said the Month 15 threshold was not reached, the trial continues to Month 24, and shares were down 34.6% at $1.81 premarket.",
-   "risk": "Month 24 data are not due until Q3 2027 and the company is selling stock through an at-the-market program.",
-   "src": "https://www.globenewswire.com/news-release/2026/12/15/3422135/0/en/annexon-announces-vonaprument-phase-3-archer-ii-trial-in-geographic-atrophy-continues-to-month-24-primary-endpoint.html",
-   "srcN": "Company release via GlobeNewswire, Dec 15",
-   "dd": [
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "About $213.4M of cash and short-term investments; Q3 net loss $51.2M; runway stated as at least 12 months.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1528115/000119312526453585/annx-20260930.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "A $150M ATM had about $115.2M left, about 14.7M pre-funded warrants are outstanding and a $50M term loan was drawn in July.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1528115/000119312526453585/annx-20260930.htm"
-    },
-    {
-     "f": "Form 4 (mirror)",
-     "d": "Dec 8",
-     "s": "A director is listed with 17,000 shares at $3.44 (and 34,000 at $3.58 on Nov 19); transaction codes not shown, so not counted as buys."
-    }
-   ],
-   "ddv": "red",
-   "px": 1.81,
-   "pxN": "Dec 16 premarket (Benzinga)",
-   "chg": -34.6,
-   "soc": "Stocktwits sentiment 'extremely bullish' with 'extremely high' message volume (Stocktwits, Dec 15).",
-   "ins": "Director Carson: 17,000 shares at $3.44, Dec 8; code not verified."
-  },
-  {
-   "kind": "day",
-   "t": "TMC",
-   "n": "TMC The Metals Company",
-   "theme": "Critical minerals",
-   "cat": "NOAA certified the USA-A deep-sea mining application",
-   "setup": "Up about 12% premarket on the certification",
+   "t": "LEN",
+   "n": "Lennar",
+   "theme": "Homebuilder earnings miss",
+   "cat": "Fiscal Q4 results and lower 2027 delivery outlook",
+   "setup": "Gapping down after a miss",
    "v": {
     "news": 1,
     "gap": 1,
@@ -616,36 +478,73 @@
     "iv": -1,
     "liq": 1
    },
-   "why": "NOAA certified the application covering about 65,000 square kilometers, and shares were up 11.7% at $2.10 premarket.",
-   "risk": "Certification is not approval to mine, an environmental review still follows, and Q3 net loss was $28.4M.",
-   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64195585/tmc-metals-moves-closer-to-deep-sea-mining-after-major-noaa-milestone",
-   "srcN": "Benzinga, Dec 16",
+   "why": "Adjusted Q4 EPS of $0.79 on $7.65B revenue missed estimates and the company forecast fewer deliveries in 2027. Shares were $64.44 premarket, down 7.9%.",
+   "risk": "Q4 gross margin was 12.2% and new orders fell 20%; a bounce after a gap down often fails.",
+   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64236943/why-autonomix-medical-shares-are-trading-higher-by-around-40-here-are-20-stocks-moving-premarket",
+   "srcN": "Benzinga, Dec 17",
    "dd": [
     {
      "f": "8-K Ex. 99.1",
-     "d": "Nov 12",
-     "s": "Cash $79.3M and about $123M of liquidity at Sep 30; management says it covers at least 12 months.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001798562/000110465926126230/tm2629328d2_ex99-1.htm"
+     "d": "Dec 16",
+     "s": "Q4 net earnings $14M ($0.06 a share), new orders down 20%, deliveries down 16%, Q1 gross margin guided near 11%.",
+     "u": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/ex991-20261130x8kq4.htm"
     },
     {
      "f": "8-K Ex. 99.1",
-     "d": "Nov 12",
-     "s": "Issued shares rose to 441.3M from 423.0M at Dec 31, 2025; the 10-Q and Form 4s were not opened.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001798562/000110465926126230/tm2629328d2_ex99-1.htm"
+     "d": "Dec 16",
+     "s": "Homebuilding cash fell to $1.3B from $3.4B; no revolver borrowings and debt-to-capital 16.6%.",
+     "u": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/ex991-20261130x8kq4.htm"
     }
    ],
    "ddv": "watch",
-   "px": 2.1,
-   "pxN": "Dec 16 premarket (Benzinga)",
-   "chg": 11.7
+   "px": 64.44,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": -7.9
   },
   {
    "kind": "day",
-   "t": "NVDA",
-   "n": "Nvidia",
-   "theme": "AI chips",
-   "cat": "Chip rebound and reported Nscale financing talks",
-   "setup": "Bouncing premarket after a 3.6% drop on Tuesday",
+   "t": "MLKN",
+   "n": "MillerKnoll",
+   "theme": "Office furniture guide cut",
+   "cat": "Fiscal Q2 results and lower FY27 guidance",
+   "setup": "Gapping down on a guidance cut",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": -1
+   },
+   "why": "The company cut FY27 sales guidance to $3.76B-$3.86B and adjusted EPS to $1.65-$1.85. Shares were $13.92 premarket, down 15.9%.",
+   "risk": "Debt is about $1.29B against $168M of cash, and large gaps can keep sliding.",
+   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64236943/why-autonomix-medical-shares-are-trading-higher-by-around-40-here-are-20-stocks-moving-premarket",
+   "srcN": "Benzinga, Dec 17",
+   "dd": [
+    {
+     "f": "8-K Ex. 99.1",
+     "d": "Dec 16",
+     "s": "FY27 adjusted EPS guide lowered from $1.85-$2.15 to $1.65-$1.85; Q2 sales $940.1M, down 1.6%.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0000066382/000006638226000180/mlkn8k_11282026ex991.htm"
+    },
+    {
+     "f": "8-K Ex. 99.1",
+     "d": "Dec 16",
+     "s": "Cash $167.9M, debt about $1.29B, net debt 2.84x covenant EBITDA.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0000066382/000006638226000180/mlkn8k_11282026ex991.htm"
+    }
+   ],
+   "ddv": "watch",
+   "px": 13.92,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": -15.9
+  },
+  {
+   "kind": "day",
+   "t": "GIS",
+   "n": "General Mills",
+   "theme": "Packaged food earnings",
+   "cat": "Fiscal Q2 2027 results, Dec 17",
+   "setup": "Adjusted EPS beat, sales slightly light",
    "v": {
     "news": 1,
     "gap": -1,
@@ -653,160 +552,136 @@
     "iv": -1,
     "liq": 1
    },
-   "why": "Shares closed at $119.22 on Dec 15 (down 3.56%) and were higher premarket amid reports Nscale is seeking a Nvidia loan guarantee and Trump's public backing of the CEO.",
-   "risk": "Outlets disagree on the size of the bounce (about 1.5% to 6%), and H200 shipments to China have stopped.",
-   "src": "https://www.tipranks.com/news/stock-market-today-dec-16-futures-rise-as-chip-stocks-rally-ahead-of-retail-sales",
-   "srcN": "TipRanks, Dec 16",
+   "why": "Adjusted EPS was $1.06 against a $0.94 estimate, while sales of $4.66B were just under the $4.71B estimate. Guidance was reaffirmed.",
+   "risk": "Sales fell 4% and results are expected toward the low end of the full-year range.",
+   "src": "https://www.sec.gov/Archives/edgar/data/0000040704/000162828026079908/a20261217ex99.htm",
+   "srcN": "Company release (8-K exhibit), Dec 17",
    "dd": [
     {
-     "f": "10-Q",
-     "d": "Oct 25 qtr",
-     "s": "Maximum gross exposure on credit support and guarantees is $118.0B, and supply and capacity commitments are $390B.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Oct 25 qtr",
-     "s": "$29.1B cash plus $24.4B of debt securities against $32.4B of long-term debt; $62.1B of buybacks in nine months.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Oct 25 qtr",
-     "s": "The company said in November it would stop shipping H200 chips into China; Form 4s were not checked.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+     "f": "8-K Ex. 99.1",
+     "d": "Dec 17",
+     "s": "Net sales down 4% and operating profit down 21%; FY27 adjusted EPS guide of $3.00-$3.20 kept, toward the low end.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0000040704/000162828026079908/a20261217ex99.htm"
     }
    ],
    "ddv": "watch",
-   "px": 119.22,
-   "pxN": "Dec 15 close (TipRanks)",
-   "chg": -3.56
+   "px": 30.66,
+   "pxN": "Dec 16, 3:16 pm ET (Investing.com)"
   },
   {
    "kind": "day",
-   "t": "LAES",
-   "n": "SEALSQ",
-   "theme": "Quantum security offering",
-   "cat": "$150M registered direct offering priced at $3.00",
-   "setup": "Down about 24% premarket to near the offering price",
+   "t": "GRAL",
+   "n": "GRAIL",
+   "theme": "Cancer blood test offering",
+   "cat": "Upsized $350M stock offering priced Dec 17",
+   "setup": "Offering after an FDA approval rally",
    "v": {
     "news": 1,
-    "gap": 1,
+    "gap": 0,
     "vol": -1,
     "iv": -1,
-    "liq": -1
+    "liq": 1
    },
-   "why": "SEALSQ is selling 50M shares or pre-funded warrants at $3.00, and shares were down 23.8% at $3.05 premarket.",
-   "risk": "The deal adds heavy dilution and also cuts the strike on up to 53.3M existing warrants from $9.25 to $5.60.",
-   "src": "https://www.globenewswire.com/news-release/2026/12/16/3422310/0/en/sealsq-announces-150-0-million-registered-direct-offering.html",
-   "srcN": "Company release via GlobeNewswire, Dec 16",
+   "why": "GRAIL priced shares at $91 in an upsized $350M offering a day after a 14% rally; the Galleri test won FDA approval Tuesday.",
+   "risk": "New shares dilute holders, and TD Cowen cut its target to $150 from $175.",
+   "src": "https://stocktwits.com/news-articles/markets/equity/grail-prices-upsized-350-m-offering-of-common-stock-and-pre-funded-warrants-here-s-where-the-proceeds-will-go/cNdcWGoRa2J",
+   "srcN": "Stocktwits, Dec 17",
    "dd": [
     {
-     "f": "S-3ASR (per release)",
-     "d": "Oct 2025",
-     "s": "The sale comes off shelf 333-290963, with closing expected about Dec 17; SEC filings were not opened."
+     "f": "Form 4",
+     "d": "Oct 7",
+     "s": "Chief Growth Officer sold 7,873 shares at $146.39 on Oct 5 (code S), an automatic sale to cover taxes.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001699031/000162828026065365/wk-form4_1791412587.xml"
     },
     {
-     "f": "Offering release",
-     "d": "Dec 16",
-     "s": "50M shares at $3.00 for $150M gross, plus repricing of up to 53.3M Class D warrants to $5.60."
+     "f": "Offering",
+     "d": "Dec 17",
+     "s": "A $350M common stock and pre-funded warrant offering was priced, per Stocktwits; the prospectus was not opened."
     }
    ],
    "ddv": "red",
-   "px": 3.05,
-   "pxN": "Dec 16 premarket (Benzinga)",
-   "chg": -23.8
+   "px": 99.33,
+   "pxN": "Dec 16 price (AltIndex)",
+   "soc": "'Extremely bullish' with 'extremely high' message volume (Stocktwits, Dec 17)."
   },
   {
    "kind": "swing",
    "t": "MU",
    "n": "Micron",
    "theme": "AI memory",
-   "cat": "Fiscal Q1 results Dec 17 after the close",
+   "cat": "Fiscal Q1 results today, Dec 17, after the close",
    "catDate": "2026-12-17",
-   "setup": "About 40% below the high going into the report",
+   "setup": "Rallied into the report",
    "v": {
     "cat": 1,
-    "low": 1,
-    "sel": 1,
-    "mom": 0,
+    "low": 0,
+    "sel": -1,
+    "mom": 1,
     "thm": 1
    },
-   "why": "Shares closed at $743.26 on Dec 15, about 41% below the 52-week high, with company guidance of $61.5B revenue and $38.15 EPS.",
-   "risk": "Options imply a move of 10% to 14%, and several brokers cut price targets this week.",
-   "src": "https://invezz.com/news/2026/12/16/why-micron-sandisk-stocks-surging-premarket/",
-   "srcN": "Invezz, Dec 16",
+   "why": "Micron rose 7.9% on Dec 16 on an $8.5B US memory deal with Apple; consensus is about $38.20-$38.32 EPS on roughly $62B revenue.",
+   "risk": "A large move in either direction is likely after the report, and banks' caution on AI lending has been weighing on memory names.",
+   "src": "https://www.fxleaders.com/news/2026/12/16/forex-signals-dec-17-earnings-preview-for-micron-nike-and-blackberry-today/",
+   "srcN": "FX Leaders, Dec 16",
    "dd": [
     {
      "f": "Form 4",
+     "d": "Aug",
+     "s": "CEO Mehrotra sold shares on Aug 21 at about $959 to $990 (code S) under a 10b5-1 plan adopted Jan 30.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0000723125/000124265426000015/primarydocument.xml"
+    },
+    {
+     "f": "Form 4",
      "d": "Oct 15",
-     "s": "CEO Mehrotra's Oct 13 form shows awards, conversions and tax withholding at $989.04 (codes A, M, F), no open-market sale; 10b5-1 box unchecked.",
+     "s": "His Oct 13 form shows awards, conversions and tax withholding, no open-market sale.",
      "u": "https://www.sec.gov/Archives/edgar/data/0000723125/000124265426000016/primarydocument.xml"
-    },
-    {
-     "f": "Form 4 (mirror)",
-     "d": "Oct",
-     "s": "TraceFour lists officer sales through Oct 20 and says 4 of 7 sales in 90 days were under 10b5-1 plans; those forms were not opened."
-    },
-    {
-     "f": "8-K Ex. 99.1",
-     "d": "FY26",
-     "s": "$73.48B cash and investments against about $5.18B of debt, as read in an earlier run and not re-opened today.",
-     "u": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
     }
    ],
    "ddv": "watch",
-   "px": 743.26,
-   "pxN": "Dec 15 close (Invezz)",
-   "opt": "About 10% to 14% earnings move implied (Earnings Watcher; Chip Dispatch).",
-   "soc": "Retail sentiment shifted to 'neutral' from 'bullish' on Stocktwits (Yahoo/Stocktwits, Dec 15).",
-   "ins": "Officer sales listed Oct 16 and Oct 20 (TraceFour)."
+   "soc": "'Bullish' on Stocktwits (Stocktwits, Dec 17).",
+   "ins": "CEO sold shares on Aug 21 under a 10b5-1 plan (Form 4)."
   },
   {
    "kind": "swing",
-   "t": "LEN",
-   "n": "Lennar",
-   "theme": "Housing",
-   "cat": "Fiscal Q4 results today, Dec 16, after the close",
-   "catDate": "2026-12-16",
-   "setup": "About 42% below the 52-week high into the report",
+   "t": "NKE",
+   "n": "Nike",
+   "theme": "Apparel earnings",
+   "cat": "Fiscal Q2 2027 results today, Dec 17, after the close",
+   "setup": "Reports into low expectations",
    "v": {
     "cat": 1,
-    "low": 1,
+    "low": -1,
     "sel": -1,
     "mom": 0,
-    "thm": 0
+    "thm": -1
    },
-   "why": "The stock was $72.50 on Dec 15, down 29.5% this year, with consensus EPS of $1.44 (from $2.03) on $8.73B revenue.",
-   "risk": "Estimates call for lower earnings and sales, the cited analyst consensus is Sell, and results can gap the stock overnight.",
-   "src": "https://www.benzinga.com/news/26/12/64185240/jabil-lennar-on-deck-wednesday-as-ai-growth-housing-demand-face-test",
-   "srcN": "Benzinga, Dec 15",
+   "why": "Consensus is $0.34-$0.38 EPS on about $11.1B revenue, down 9% to 11% from a year ago. Options imply a move of about 7% to 9%.",
+   "risk": "Sales are shrinking and the company flagged about $1.0B of pre-tax program charges.",
+   "src": "https://www.fxleaders.com/news/2026/12/16/forex-signals-dec-17-earnings-preview-for-micron-nike-and-blackberry-today/",
+   "srcN": "FX Leaders, Dec 16",
    "dd": [
     {
-     "f": "8-K Ex. 99.1",
-     "d": "Sep 16",
-     "s": "Q3 EPS $1.19, orders down 9% and home sales gross margin 15.8%.",
-     "u": "https://www.sec.gov/Archives/edgar/data/920760/000162828026062287/ex991-2026831x8kq3.htm"
+     "f": "10-Q",
+     "d": "Aug 31 qtr",
+     "s": "Q1 revenue $11.21B (down about 4%), EPS $0.48, cash $6.9B, debt about $7.9B.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000193/nke-20260831.htm"
     },
     {
-     "f": "8-K Ex. 99.1",
-     "d": "Sep 16",
-     "s": "Homebuilding cash $1.15B against $4.30B of debt; 3M shares repurchased for $256M. Form 4s were not checked.",
-     "u": "https://www.sec.gov/Archives/edgar/data/920760/000162828026062287/ex991-2026831x8kq3.htm"
+     "f": "10-Q",
+     "d": "Aug 31 qtr",
+     "s": "A restructuring program carries about $1.0B of expected pre-tax charges, about $0.3B in fiscal 2027.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000193/nke-20260831.htm"
     }
    ],
    "ddv": "watch",
-   "px": 72.5,
-   "pxN": "Dec 15, 3:30pm ET (Benzinga)",
-   "chg": -0.52,
-   "opt": "About a 6.5% earnings move implied (Earnings Watcher, Dec 14)."
+   "opt": "Options imply about a 7% to 9% move (FX Leaders)."
   },
   {
    "kind": "swing",
    "t": "BB",
    "n": "BlackBerry",
    "theme": "Automotive software",
-   "cat": "Fiscal Q3 results Dec 17 after the close",
+   "cat": "Fiscal Q3 results today, Dec 17, after the close",
    "catDate": "2026-12-17",
    "setup": "Strong run into the report",
    "v": {
@@ -816,7 +691,7 @@
     "mom": 1,
     "thm": -1
    },
-   "why": "Consensus is $0.05 EPS on $148.5M revenue, the shares are up about 179% this year and options imply a 13.8% move.",
+   "why": "Consensus EPS is $0.05 and full-year revenue guidance stands at $616M-$636M going into tonight's report; shares were up about 179% this year as of Dec 14.",
    "risk": "The 14-day RSI of 76.6 reads overbought, so even a good report could be sold.",
    "src": "https://finviz.com/news/433299/earnings-preview-can-blackberry-stock-keep-up-momentum",
    "srcN": "Finviz, Dec 14",
@@ -842,83 +717,6 @@
   },
   {
    "kind": "swing",
-   "t": "KMX",
-   "n": "CarMax",
-   "theme": "Used cars",
-   "cat": "Fiscal Q3 results Dec 17 before the open",
-   "catDate": "2026-12-17",
-   "setup": "Large earnings move priced in",
-   "v": {
-    "cat": 1,
-    "low": -1,
-    "sel": -1,
-    "mom": -1,
-    "thm": 0
-   },
-   "why": "CarMax reports Dec 17 before the open and options imply an 11.9% move, among the larger ones this week.",
-   "risk": "A move that size can go either way, and the last quarterly release read showed net earnings down 11.8%.",
-   "src": "https://earnings-watcher.com/wiki/earnings-implied-moves-2026-12-14",
-   "srcN": "Earnings Watcher, Dec 14",
-   "dd": [
-    {
-     "f": "Presentation",
-     "d": "Nov",
-     "s": "Total debt about $17.4B at Aug 31, including about $15.7B of non-recourse notes; net leverage 1.9x.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1170010/000117001026000110/strategicupdatepresentat.htm"
-    },
-    {
-     "f": "8-K Ex. 99.1",
-     "d": "Jun",
-     "s": "Fiscal Q1 net earnings $185.6M (down 11.8%), with $1.31B left on the buyback; the Q2 report and Form 4s were not read.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1170010/000117001026000053/q1fy27earningsrelease.htm"
-    }
-   ],
-   "ddv": "watch",
-   "opt": "About an 11.9% earnings move implied (Earnings Watcher, Dec 14)."
-  },
-  {
-   "kind": "swing",
-   "t": "CCL",
-   "n": "Carnival",
-   "theme": "Travel demand",
-   "cat": "Fiscal Q4 results Dec 18 before the open",
-   "catDate": "2026-12-18",
-   "setup": "Mid-range stock into a dated report",
-   "v": {
-    "cat": 1,
-    "low": 0,
-    "sel": 0,
-    "mom": -1,
-    "thm": -1
-   },
-   "why": "Consensus is about $0.22 EPS on $6.47B revenue after record Q3 customer deposits of $7.6B.",
-   "risk": "A director sold 25,000 shares in October and several brokers trimmed targets.",
-   "src": "https://baseballnewssource.com/2026/12/16/carnival-ccl-expected-to-post-earnings-on-friday/11384326.html",
-   "srcN": "BBNS (MarketBeat data), Dec 16",
-   "dd": [
-    {
-     "f": "8-K Ex. 99.1",
-     "d": "Sep 29",
-     "s": "Total debt $23.9B (from $26.6B) with no secured debt, and $1.22B of cash.",
-     "u": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000104/a20263qearningsrelease8-k.htm"
-    },
-    {
-     "f": "Form 4 (mirror)",
-     "d": "Oct 28",
-     "s": "Director Helen Deeble sold 25,000 shares at $27.75, cutting her holding 28% (MarketBeat data; Form 4 not opened)."
-    }
-   ],
-   "ddv": "watch",
-   "px": 28.34,
-   "pxN": "Latest open cited Dec 16 (BBNS)",
-   "hi": 34.03,
-   "lo": 21.45,
-   "hiN": "52-week range (BBNS)",
-   "opt": "About a 5% to 6% earnings move implied (Investing.com; Earnings Watcher).",
-   "ins": "Director Deeble, sale, 25,000 shares at $27.75, Oct 28."
-  },
-  {
-   "kind": "swing",
    "t": "MLYS",
    "n": "Mineralys Therapeutics",
    "theme": "FDA decision",
@@ -932,10 +730,10 @@
     "mom": 0,
     "thm": 0
    },
-   "why": "The FDA decision on the blood pressure drug is due Dec 22, and the last price read was $13.99 against a 52-week high of $39.15.",
+   "why": "The FDA decision on the blood pressure drug lorundrostat is due Dec 22, and the stock closed at $12.90 on Dec 16, near its low.",
    "risk": "A rejection could cut the stock sharply (PRAX received one this week), and UBS cut its target to $19.",
-   "src": "https://stockanalysis.com/stocks/mlys/",
-   "srcN": "StockAnalysis, Dec 10",
+   "src": "https://lifesciencedaily.news/fda-drug-approval-decisions/",
+   "srcN": "Life Science Daily calendar, Nov 28; Alpha Vantage quote",
    "dd": [
     {
      "f": "8-K Ex. 99.1",
@@ -950,18 +748,70 @@
     }
    ],
    "ddv": "watch",
-   "px": 13.99,
-   "pxN": "Dec 9 close (StockAnalysis)",
-   "hi": 39.15,
-   "lo": 13.21,
-   "hiN": "52-week range (StockAnalysis)"
+   "px": 12.9,
+   "pxN": "Dec 16 close (Alpha Vantage)",
+   "chg": -2.57
+  },
+  {
+   "kind": "swing",
+   "t": "GILD",
+   "n": "Gilead",
+   "theme": "FDA decision",
+   "cat": "FDA target date Dec 23 for anito-cel",
+   "setup": "Large cap with a dated decision",
+   "v": {
+    "cat": 1,
+    "low": -1,
+    "sel": -1,
+    "mom": -1,
+    "thm": 0
+   },
+   "why": "The FDA action date for anito-cel in relapsed multiple myeloma is Dec 23. Q3 product sales rose 13% to $8.3B.",
+   "risk": "For a company this size one approval may move the shares only a little.",
+   "src": "https://lifesciencedaily.news/fda-drug-approval-decisions/",
+   "srcN": "Life Science Daily calendar, Nov 28",
+   "dd": [
+    {
+     "f": "Filings",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch",
+   "catDate": "2026-12-23"
+  },
+  {
+   "kind": "swing",
+   "t": "VTRS",
+   "n": "Viatris",
+   "theme": "FDA decision",
+   "cat": "FDA target date Dec 27 for a fast-acting pain drug",
+   "setup": "Decision date falls on a Sunday over the holiday",
+   "v": {
+    "cat": 1,
+    "low": -1,
+    "sel": -1,
+    "mom": -1,
+    "thm": -1
+   },
+   "why": "The FDA target date for MR-107A-02 in acute pain is Dec 27. Q3 revenue was flat at $3.75B.",
+   "risk": "The date comes from calendar sites, not an FDA or company document, and it could shift.",
+   "src": "https://www.newswire.ca/news-releases/a-run-of-fda-target-dates-fills-the-biotech-calendar-from-late-november-to-year-end-884182862.html",
+   "srcN": "CNW commentary, Nov 12",
+   "dd": [
+    {
+     "f": "Filings",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch",
+   "catDate": "2026-12-27"
   },
   {
    "kind": "invest",
    "t": "COST",
    "n": "Costco",
    "theme": "Membership warehouse retailer",
-   "cat": "November sales up 11.9%",
+   "cat": "Expansion to 1,000 warehouses by fiscal 2028",
    "setup": "Fell 2.4% on Dec 15",
    "v": {
     "gro": 1,
@@ -970,202 +820,179 @@
     "mar": -1,
     "dur": 1
    },
-   "why": "November net sales rose 11.9% to $26.45B and membership renewal rates are above 90%. BofA rates it Buy with a $1,260 target.",
-   "risk": "It trades at about 46 times forward earnings and several firms rate it Hold on valuation.",
-   "src": "https://www.fool.com/investing/2026/12/15/cheap-stocks-nervous-market-big-opportunity-where-to-put-10000-before-2027/",
-   "srcN": "Motley Fool, Dec 15",
+   "why": "Costco targets 1,000 warehouses by fiscal 2028 and TD Cowen raised its target and kept a Buy; the shares closed at $1,011.81 on Dec 15.",
+   "risk": "Momentum is weak, with a daily RSI near 32 after a 2.4% drop, and the valuation is high.",
+   "src": "https://en.cryptonomist.ch/2026/12/16/costco-stock-analysis-closes-1011-81/",
+   "srcN": "Cryptonomist, Dec 16",
    "dd": [
     {
-     "f": "Company release",
-     "d": "Dec 2",
-     "s": "Q1 (12 weeks to Nov 22) net sales rose 12.7% to $74.36B."
-    },
-    {
      "f": "Filings",
-     "d": "",
      "s": "Could not open the SEC filings this run; digest only."
     }
    ],
    "ddv": "watch",
    "px": 1011.81,
    "pxN": "Dec 15 close (Motley Fool)",
-   "chg": -2.39,
-   "hi": 1118.45,
-   "lo": 823.66,
-   "hiN": "52-week range (Motley Fool)"
-  },
-  {
-   "kind": "invest",
-   "t": "AMZN",
-   "n": "Amazon",
-   "theme": "Online retail and cloud",
-   "cat": "TD Cowen raised its target to $360 on Dec 7",
-   "setup": "Lower forward multiple than two years ago",
-   "v": {
-    "gro": 1,
-    "moat": -1,
-    "val": 1,
-    "mar": -1,
-    "dur": 1
-   },
-   "why": "Trailing revenue was $797.46B, up 15.4%, and the forward earnings multiple is about 26 versus about 45 two years earlier. TD Cowen projects cloud growth of 36.9% in 2026.",
-   "risk": "AI spending is heavy and AI-linked stocks have been falling.",
-   "src": "https://www.fool.com/investing/2026/12/15/cheap-stocks-nervous-market-big-opportunity-where-to-put-10000-before-2027/",
-   "srcN": "Motley Fool, Dec 15",
-   "dd": [
-    {
-     "f": "Filings",
-     "d": "",
-     "s": "Could not open the SEC filings this run; digest only."
-    }
-   ],
-   "ddv": "watch",
-   "px": 250.87,
-   "pxN": "Dec 15 price (Motley Fool)",
-   "chg": -0.95
+   "chg": -2.39
   },
   {
    "kind": "invest",
    "t": "TSM",
    "n": "Taiwan Semiconductor",
-   "theme": "Contract chip maker",
+   "theme": "Chip foundry",
    "cat": "Goldman raised its ADR target to $700 on Dec 15",
-   "setup": "Down about a third from October to Dec 10",
+   "setup": "Recovering after a pullback",
    "v": {
     "gro": 1,
-    "moat": -1,
+    "moat": 1,
     "val": 1,
-    "mar": 1,
+    "mar": -1,
     "dur": 1
    },
-   "why": "Q3 revenue rose 41.2% to $46.7B with a gross margin near 65%, and November revenue was up 63.5%. Goldman kept a Buy rating.",
-   "risk": "Chip stocks are under pressure over AI spending worries and November revenue fell 4.3% from October.",
-   "src": "https://www.fool.com/investing/2026/12/15/2027-ai-stock-playbook-what-buy-hold-avoid-tsmc-nvda-pltr/",
-   "srcN": "Motley Fool, Dec 15",
+   "why": "November revenue was NT$561.91B, up 63.5% from a year earlier, and Goldman kept Buy while lifting its target from $660 to $700.",
+   "risk": "It depends on AI capital spending and carries Taiwan geopolitical risk.",
+   "src": "https://www.tradingpedia.com/2026/12/17/tsmc-advances-on-700-target-hike-eyes-recovery/",
+   "srcN": "TradingPedia, Dec 17",
    "dd": [
     {
      "f": "Filings",
-     "d": "",
      "s": "Could not open the SEC filings this run; digest only."
     }
    ],
    "ddv": "watch",
-   "px": 317.41,
-   "pxN": "Dec 15 close (Motley Fool)",
-   "chg": -1.79,
-   "hi": 487.47,
-   "lo": 275.08,
-   "hiN": "52-week range (Motley Fool)"
+   "px": 341.39,
+   "pxN": "Dec 17 article quote (TradingPedia)"
   },
   {
    "kind": "invest",
    "t": "ISRG",
    "n": "Intuitive Surgical",
    "theme": "Surgical robots",
-   "cat": "Q3 revenue up 22%",
-   "setup": "Low in its 52-week range",
+   "cat": "JPMorgan kept Overweight with a $475 target on Dec 15",
+   "setup": "Down about 28% this year",
    "v": {
     "gro": 1,
-    "moat": -1,
-    "val": -1,
+    "moat": 1,
+    "val": 0,
     "mar": -1,
     "dur": 1
    },
-   "why": "Q3 revenue rose 22% to $3.05B, procedures grew about 15% and the installed base of da Vinci systems rose 12% to 12,094.",
-   "risk": "A $450M antitrust settlement charge cut reported profit and the stock is well below its $603.88 high.",
-   "src": "https://www.fool.com/investing/2026/12/06/the-best-3-healthcare-stocks-to-buy-for-2027/",
-   "srcN": "Motley Fool, Dec 6",
-   "dd": [
-    {
-     "f": "8-K Ex. 99.1",
-     "d": "Q3",
-     "s": "Revenue $3.05B, GAAP EPS $1.49 versus $1.95, including a $450M settlement charge.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000067/q326ex-991earningsrelease.htm"
-    },
-    {
-     "f": "8-K Ex. 99.1",
-     "d": "Q3",
-     "s": "$6.80B cash and investments; 7.8M shares were repurchased for $2.94B in the quarter.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000067/q326ex-991earningsrelease.htm"
-    }
-   ],
-   "ddv": "watch",
-   "px": 401.79,
-   "pxN": "Dec 15 price (Motley Fool)"
-  },
-  {
-   "kind": "invest",
-   "t": "DIS",
-   "n": "Walt Disney",
-   "theme": "Media and theme parks",
-   "cat": "Q4 revenue up 16%",
-   "setup": "Hit a 52-week high",
-   "v": {
-    "gro": 1,
-    "moat": -1,
-    "val": 1,
-    "mar": -1,
-    "dur": -1
-   },
-   "why": "Fiscal Q4 revenue rose 16% to $25.9B and Experiences operating income rose 20%. The stock hit a 52-week high of $134.13 and price targets cited run from $135 to $170.",
-   "risk": "One firm downgraded it on valuation and parks in Hong Kong and Shanghai are expected to stay soft.",
-   "src": "https://www.investing.com/news/company-news/disney-stock-hits-52week-high-at-13413-93CH-5087746",
-   "srcN": "Investing.com, Dec 15",
+   "why": "Revenue for the first three quarters rose 21% to $8.71B. JPMorgan kept a $475 target while trimming its 2027 estimates about 1%.",
+   "risk": "Net profit grew only 4.7% over the same period and the valuation is still high at about 33 times 2028 estimates.",
+   "src": "https://longbridge.com/en/news/308893178",
+   "srcN": "Longbridge, Dec 16",
    "dd": [
     {
      "f": "Filings",
-     "d": "",
      "s": "Could not open the SEC filings this run; digest only."
     }
    ],
    "ddv": "watch",
-   "px": 128.72,
-   "pxN": "Dec 15 price (Motley Fool)"
+   "px": 401.79,
+   "pxN": "Dec 15 close (Longbridge)",
+   "chg": -2.09,
+   "hi": 603.88,
+   "lo": 328.57,
+   "hiN": "52-week range (Longbridge)"
+  },
+  {
+   "kind": "invest",
+   "t": "DIS",
+   "n": "Disney",
+   "theme": "Media and parks",
+   "cat": "Avengers: Doomsday opens Dec 18",
+   "setup": "Dipped on ex-dividend day and early reviews",
+   "v": {
+    "gro": 1,
+    "moat": 1,
+    "val": -1,
+    "mar": -1,
+    "dur": -1
+   },
+   "why": "The annual dividend rose 33% to $2.00, Erste upgraded to Buy and Morgan Stanley raised its opening-weekend film estimate to $375M.",
+   "risk": "TD Cowen keeps a Hold with a $123 target and cites weak early film reviews.",
+   "src": "https://www.nacionale.com/en/articles/why-is-disney-stock-down-today-avengers-doomsday-reviews-ex-dividend-td-cowen",
+   "srcN": "Nacionale, Dec 16",
+   "dd": [
+    {
+     "f": "Filings",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch",
+   "px": 125.56,
+   "pxN": "Dec 16 morning (Nacionale)",
+   "chg": -2.5
   },
   {
    "kind": "penny",
-   "t": "RZLT",
-   "n": "Rezolute",
-   "theme": "Rare disease data",
-   "px": 4.11,
-   "pxN": "Dec 14 close (MarketScreener)",
-   "cat": "Phase 3 upLIFT topline results call today, 5:30 pm ET",
-   "catDate": "2026-12-16",
-   "setup": "Dated data call for a funded Nasdaq biotech",
+   "t": "XPON",
+   "n": "Expion Energy",
+   "theme": "Battery unit sale",
+   "cat": "Agreed to sell its battery business to a Solidion unit",
+   "setup": "Deal news after a 31% drop",
    "v": {
     "news": 1,
     "vol": -1,
-    "list": 1,
-    "cash": 1,
-    "dil": 1
+    "list": -1,
+    "cash": -1,
+    "dil": -1
    },
-   "why": "Preliminary data released Nov 13 showed 13 of 16 patients met the response goal in tumor hyperinsulinism, and the full topline and statistics are due on today's call. Cash and marketable securities were about $90.0M at Sep 30.",
-   "risk": "Much of the result is already public, an earlier Phase 3 (sunRIZE) is on record in another indication, quarterly cash use was $18.8M and a vote to raise authorized shares from 165M to 225M was on the proxy.",
-   "src": "https://www.stocktitan.net/news/RZLT/rezolute-to-host-conference-call-to-review-topline-results-from-the-e0kbr1osj3lm.html",
-   "srcN": "Company release via StockTitan, Dec 9",
-   "stage": 1,
-   "stageN": "Real dated catalyst",
+   "why": "The buyer pays about $2.0M at close plus up to $4M in earnouts for a business with about $8.0M of trailing revenue; shares were $1.24 premarket, up 24%.",
+   "risk": "It is selling its operating business, the earnout depends on 2027-2028 results, and its own cash position was not checked.",
+   "src": "https://www.sec.gov/Archives/edgar/data/0001894954/000190359626000456/xpon_8k.htm",
+   "srcN": "SEC 8-K, Dec 11",
    "dd": [
     {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "Cash $8.15M plus $81.85M of marketable debt securities; Q1 FY27 net loss $18.5M and operating cash use $18.8M.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001509261/000110465926123364/rzlt-20260930x10q.htm"
+     "f": "8-K Item 1.01",
+     "d": "Dec 11",
+     "s": "Asset sale for about $2.0M plus up to $4M contingent; closing expected in December.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001894954/000190359626000456/xpon_8k.htm"
     },
     {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "96.7M common shares on Nov 2, plus 8.17M pre-funded warrants; management states cash covers at least 12 months.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001509261/000110465926123364/rzlt-20260930x10q.htm"
-    },
-    {
-     "f": "DEF 14A",
-     "d": "Dec",
-     "s": "Proposal to raise authorized common shares from 165M to 225M; no reverse split in the part read.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001509261/000110465926117868/rzlt-20261202xdef14a.htm"
+     "f": "Filings",
+     "d": "",
+     "s": "Expion's 10-Q was not opened, so cash, debt and going concern are unchecked."
     }
    ],
-   "ddv": "watch"
+   "ddv": "watch",
+   "px": 1.24,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": 24,
+   "stage": 1,
+   "stageN": "Real deal news"
+  },
+  {
+   "kind": "penny",
+   "t": "AMIX",
+   "n": "Autonomix Medical",
+   "theme": "Patent spike",
+   "cat": "New US patent announced Dec 16",
+   "setup": "Study example: tiny company spiking on a patent",
+   "v": {
+    "news": 0,
+    "vol": -1,
+    "list": -1,
+    "cash": -1,
+    "dil": -1
+   },
+   "why": "Shares were $1.46 premarket, up 39.7%, after news of patent 12,828,213 on nerve-sensing technology.",
+   "risk": "Trap risk: a patent brings no revenue, market value is about $2M and the stock is down about 91% this year.",
+   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64236943/why-autonomix-medical-shares-are-trading-higher-by-around-40-here-are-20-stocks-moving-premarket",
+   "srcN": "Benzinga, Dec 17",
+   "dd": [
+    {
+     "f": "Filings",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch",
+   "px": 1.46,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": 39.7,
+   "stage": 4,
+   "stageN": "Likely trap: small patent spike",
+   "soc": "On premarket mover lists; no sentiment label stated."
   },
   {
    "kind": "penny",
@@ -1174,9 +1001,9 @@
    "theme": "ALS science day",
    "px": 2.36,
    "pxN": "Dec 15 close (StockTitan)",
-   "cat": "GeNeuro Science Day and annual meeting Thursday, Dec 17",
+   "cat": "GeNeuro Science Day and annual meeting today, Dec 17",
    "catDate": "2026-12-17",
-   "setup": "Company event tomorrow after a CEO purchase",
+   "setup": "Company event today after a CEO purchase",
    "v": {
     "news": 1,
     "vol": -1,
@@ -1184,7 +1011,7 @@
     "cash": 0,
     "dil": 0
    },
-   "why": "The science day is set for Dec 17 and MarketBeat reports the CEO bought 28,240 shares at $1.80 on Dec 8. The stock closed at $2.36, up 6.31%.",
+   "why": "The science day is today and MarketBeat reported the CEO bought 28,240 shares at $1.80 on Dec 8.",
    "risk": "The 10-Q states substantial doubt about going concern, the company sells stock through an ATM and shares rose from about 31.7M at end-2025 to 44.3M in mid-November; a science day is not an FDA decision.",
    "src": "https://finance.yahoo.com/healthcare/articles/nrx-pharmaceuticals-nasdaq-nrxp-announces-120000152.html",
    "srcN": "Company release via Yahoo Finance, Dec 16",
@@ -1194,395 +1021,241 @@
     {
      "f": "10-Q",
      "d": "Sep 30 qtr",
-     "s": "Management concluded substantial doubt exists about going concern; cash $19.8M with a $7.0M working capital deficit.",
+     "s": "Substantial doubt about going concern; cash $19.8M and nine-month operating cash use $19.9M.",
      "u": "https://www.sec.gov/Archives/edgar/data/0001719406/000143774926037198/nrxp20260930_10q.htm"
     },
     {
      "f": "10-Q",
      "d": "Sep 30 qtr",
-     "s": "Nine-month net loss about $20.1M and operating cash use $19.9M; ATM net proceeds $11.8M.",
+     "s": "ATM and offering sales continue; shares rose to 44.3M by Nov 16 and about 9M warrants are outstanding.",
      "u": "https://www.sec.gov/Archives/edgar/data/0001719406/000143774926037198/nrxp20260930_10q.htm"
-    },
-    {
-     "f": "Form 4 (secondary)",
-     "d": "Dec",
-     "s": "CEO Jonathan Javitt bought 28,240 shares at an average $1.80 on Dec 8 (MarketBeat); the Form 4 itself could not be opened."
     }
    ],
    "ddv": "red",
-   "chg": 6.31,
    "ins": "CEO Javitt bought 28,240 shares at $1.80 on Dec 8 (MarketBeat; Form 4 not opened)."
   },
   {
    "kind": "penny",
    "t": "CAN",
    "n": "Canaan",
-   "theme": "Insider buying, bitcoin miner hardware",
-   "px": 1.74,
-   "pxN": "Dec 15 trade (Quantcha alert)",
-   "cat": "CEO open-market buys filed Dec 11 and 15, plus buyback",
-   "catDate": "2026-12-15",
-   "setup": "Insider buying after a price reset, already jumped",
+   "theme": "Bitcoin miner hardware",
+   "cat": "Buyback and planned insider purchases announced Dec 9",
+   "setup": "Buyback running after a ratio change",
    "v": {
     "news": 1,
     "vol": -1,
-    "list": 0,
+    "list": 1,
     "cash": -1,
     "dil": 0
    },
-   "why": "CEO Nangeng Zhang bought about 195,800 ADSs at $1.16 to $1.30 from Dec 9 to 11, and the company had $72.8M of cash (including $50.0M restricted) and 1,875.5 bitcoin at Sep 30. The stock was up 38.1% on Dec 15.",
-   "risk": "A 1-for-25 reverse ADS split took effect Dec 4 to address a Nasdaq minimum bid price deficiency, most of the cash is restricted and the business swings with bitcoin.",
-   "src": "https://www.sec.gov/Archives/edgar/data/0001780652/000180299326000007/form4-12112026_041201.xml",
-   "srcN": "SEC Form 4, Dec 2026",
-   "stage": 3,
-   "stageN": "Spike already ran",
+   "why": "Canaan repurchased about 446,000 ADS for $1.08M from Nov 20 to Dec 8, and the CEO and CFO said they intend to buy shares personally.",
+   "risk": "Stated intent is not a completed purchase; Q3 operating loss was $42.9M and a 1-for-25 ADS ratio change took effect Dec 4 to meet Nasdaq's price rule.",
+   "src": "https://www.sec.gov/Archives/edgar/data/0001780652/000110465926135797/tm2631565d1_ex99-1.htm",
+   "srcN": "Company release (SEC exhibit), Dec 9",
    "dd": [
     {
-     "f": "Form 4",
-     "d": "Dec 11",
-     "s": "CEO bought (code P) 103,100 ADSs at $1.30 on Dec 9 and 76,896 at $1.23 on Dec 10, direct.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001780652/000180299326000007/form4-12112026_041201.xml"
-    },
-    {
-     "f": "Form 4",
-     "d": "Dec 15",
-     "s": "CEO bought (code P) 15,808 ADSs at $1.16 on Dec 11, holding 327,869 ADSs after.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001780652/000180299326000009/form4-12152026_041205.xml"
-    },
-    {
-     "f": "6-K Ex. 99.1",
+     "f": "6-K exhibit",
      "d": "Dec 9",
-     "s": "About 445,945 ADSs repurchased for $1.08M from Nov 20 to Dec 8; CEO and CFO say they intend to buy more.",
+     "s": "About 445,945 ADS bought back; CEO and CFO state intent to buy with personal funds, no completed trades stated.",
      "u": "https://www.sec.gov/Archives/edgar/data/0001780652/000110465926135797/tm2631565d1_ex99-1.htm"
     },
     {
-     "f": "6-K Ex. 99.1",
+     "f": "6-K exhibit",
      "d": "Nov 10",
-     "s": "Cash $22.8M plus $50.0M restricted and 1,875.5 BTC at Sep 30; Q3 net income $8.0M came mainly from a $51.9M crypto fair value gain.",
+     "s": "Cash $22.8M plus $50M restricted at Sep 30, about $68M of loans, 1,875 bitcoin held.",
      "u": "https://www.sec.gov/Archives/edgar/data/0001780652/000110465926124805/tm2629460d1_ex99-1.htm"
     }
    ],
    "ddv": "watch",
-   "chg": 38.1,
-   "ins": "CEO Zhang, code P: 103,100 ADSs at $1.30 (Dec 9), 76,896 at $1.23 (Dec 10), 15,808 at $1.16 (Dec 11)."
+   "px": 1.74,
+   "pxN": "Dec 15 trade (Quantcha alert)",
+   "stage": 2,
+   "stageN": "Speculative",
+   "ins": "CEO and CFO stated intent to buy; earlier CEO buys reported Dec 11 and 15."
   },
   {
    "kind": "penny",
-   "t": "PPCB",
-   "n": "Propanc Biopharma",
-   "theme": "Study example: no-news spike",
-   "px": 3.625,
-   "pxN": "Dec 15 close (Kalkine)",
-   "cat": "No company news found for a 94% jump",
-   "catDate": "2026-12-15",
-   "setup": "Study example of a tiny-float spike with toxic financing",
-   "v": {
-    "news": 0,
-    "vol": 1,
-    "list": 1,
-    "cash": 0,
-    "dil": 0
-   },
-   "why": "The stock closed up 93.92% on about 77M shares, while the company reported only about 1.05M shares outstanding in November and no news.",
-   "risk": "Cash was $258,366 at Sep 30 with a going-concern warning, two reverse splits this year (1:25 and 1:10) and preferred stock that converts at a discount to market.",
-   "src": "https://kalkine.com/news/healthcare/a-surge-for-propanc-biopharma-nasdaqppcb-on-a-red-ink-tuesday",
-   "srcN": "Kalkine, Dec 15",
-   "stage": 4,
-   "stageN": "Likely trap: no news",
-   "dd": [
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "Cash $258,366, operating cash use $1.97M in the quarter and substantial doubt about going concern.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001517681/000149315226051699/form10-q.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "1:25 reverse split May 18 and 1:10 on Oct 26; 1,048,247 shares outstanding on Nov 12.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001517681/000149315226051699/form10-q.htm"
-    },
-    {
-     "f": "S-1",
-     "d": "Oct 5",
-     "s": "Resale of up to 6.5M pre-split shares tied to Series C preferred converting at the lower of a fixed price or 85% of the lowest price, floor reset to $0.05.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1517681/000149315226045770/forms-1.htm"
-    }
-   ],
-   "ddv": "red",
-   "chg": 93.92
-  },
-  {
-   "kind": "penny",
-   "t": "YAAS",
-   "n": "Youxin Technology",
-   "theme": "Study example: offering then spike",
-   "px": 3.95,
-   "pxN": "Dec 15 close (Kalkine)",
-   "cat": "Spike with no disclosed catalyst days after a $0.80 offering",
-   "catDate": "2026-12-15",
-   "setup": "Study example of a reverse split, cheap offering and wild swing",
-   "v": {
-    "news": 0,
-    "vol": 1,
-    "list": 1,
-    "cash": 0,
-    "dil": 0
-   },
-   "why": "The stock closed up 66.67% after falling 29.5% premarket, just after agreeing to sell 2.5M shares plus 2.5M warrants at $0.80.",
-   "risk": "The warrants last five years with a floor as low as $0.10, a 1-for-6 reverse split took effect Nov 27 and a $100M shelf was filed in May.",
-   "src": "https://kalkine.com/news/technology/youxin-technology-nasdaqyaas-sank-before-the-bell-and-finished-among-the-days-biggest-winners",
-   "srcN": "Kalkine, Dec 15",
-   "stage": 4,
-   "stageN": "Likely trap: spike above a fresh cheap offering",
-   "dd": [
-    {
-     "f": "6-K",
-     "d": "Dec 11",
-     "s": "2,500,000 shares and 2,500,000 warrants at $0.80 for about $2M gross; warrant price adjustable, cash exercise floor $0.10.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1964946/000149315226056456/form6-k.htm"
-    },
-    {
-     "f": "6-K (mirror)",
-     "d": "Nov 23",
-     "s": "1-for-6 Class A share consolidation effective Nov 27 (Wiseek filing feed; filing not opened)."
-    },
-    {
-     "f": "F-3 (mirror)",
-     "d": "May 11",
-     "s": "$100M universal shelf registration (Wiseek filing feed; filing not opened)."
-    }
-   ],
-   "ddv": "red",
-   "chg": 66.67
-  },
-  {
-   "kind": "penny",
-   "t": "LAES",
-   "n": "SEALSQ",
-   "theme": "Study example: discounted offering",
-   "px": 4.02,
-   "pxN": "Dec 15 evening snapshot (Wiseek)",
-   "cat": "$150M registered direct at $3.00, closing about Dec 17",
-   "catDate": "2026-12-17",
-   "setup": "Study example of heavy dilution into crowd excitement",
+   "t": "TARA",
+   "n": "Protara Therapeutics",
+   "theme": "Dilution study example",
+   "cat": "$75M offering priced at $2.05 with warrants",
+   "setup": "Study example: heavy dilution financing",
    "v": {
     "news": 1,
-    "vol": 1,
+    "vol": -1,
     "list": 1,
     "cash": 1,
     "dil": 0
    },
-   "why": "The company agreed to sell 50M shares at $3.00, about 25% below the $4.02 market snapshot, and Stocktwits reported a 21% overnight drop.",
-   "risk": "Heavy dilution: 50M new shares plus 53.3M Class D warrants whose exercise price falls from $9.25 to $5.60.",
-   "src": "https://finance.yahoo.com/technology/articles/sealsq-announces-150-0-million-021000997.html",
-   "srcN": "Company release via Yahoo Finance, Dec 15",
-   "stage": 4,
-   "stageN": "Likely trap: offering priced far below market",
+   "why": "Protara sold 36.6M shares and pre-funded warrants at $2.05, each with half a warrant, and shares were $2.11 premarket, down 18.9%.",
+   "risk": "Trap risk: about 18.3M extra warrants at $2.05 sit over the price.",
+   "src": "https://www.biospace.com/press-releases/protara-announces-pricing-of-75-million-public-offering-december-16-2026",
+   "srcN": "Company release, Dec 16",
    "dd": [
     {
-     "f": "Press release",
-     "d": "Dec 15",
-     "s": "50,000,000 shares or pre-funded warrants at $3.00 for $150M gross; Class D warrants (53.3M) repriced from $9.25 to $5.60 at closing."
+     "f": "Offering release",
+     "d": "Dec 16",
+     "s": "27.0M shares plus 9.6M pre-funded warrants and 0.5 warrant each at $2.05; about $75M gross, closing about Dec 18."
     },
     {
-     "f": "6-K",
-     "d": "Dec 11",
-     "s": "Received extra WISeSat.Space shares under a price-protection clause in a PIPE; no cash figure in this filing.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1951222/000121390026128952/ea0315190-6k_sealsq.htm"
+     "f": "Filings",
+     "d": "",
+     "s": "The prospectus supplement and 10-Q were not opened this run."
     }
    ],
    "ddv": "red",
-   "soc": "Stocktwits sentiment 'extremely bullish'; message volume up 662% over the past year (Stocktwits, Dec 16)."
+   "px": 2.11,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": -18.9,
+   "stage": 4,
+   "stageN": "Dilution overhang"
   },
   {
-   "kind": "micro",
-   "t": "BZAI",
-   "n": "Blaize Holdings",
-   "theme": "Edge AI chips",
-   "px": 0.26,
-   "pxN": "Dec 16 premarket, 7:05 am ET (Benzinga)",
-   "chg": 22.76,
-   "hi": 0.33,
-   "lo": 0.15,
-   "hiN": "Dec 15 intraday range (Benzinga)",
-   "cat": "Provisional entry into the U.S. Army drone marketplace",
-   "setup": "Real news, but the first spike already ran on huge volume",
+   "kind": "penny",
+   "t": "RZAI",
+   "n": "Roze AI",
+   "theme": "No-news spike",
+   "cat": "No company news found",
+   "setup": "Study example: two days of gains with no stated reason",
    "v": {
-    "news": 1,
-    "vol": 1,
-    "buzz": 1,
-    "buy": -1,
-    "dil": 0
+    "news": 0,
+    "vol": -1,
+    "list": -1,
+    "cash": -1,
+    "dil": -1
    },
-   "why": "Its AI accelerator got provisional approval for the U.S. Army drone marketplace; shares closed Dec 15 at about $0.21, up about 155% on roughly 983 million shares, and were $0.26 premarket.",
-   "risk": "Going-concern doubt, a late Q3 10-Q, an approved reverse split of 1-for-10 to 1-for-35 and a CEO resignation.",
-   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64168616/why-is-blaize-stock-surging-tuesday",
-   "srcN": "Benzinga, Dec 15",
-   "stage": 3,
-   "stageN": "Spike already ran",
-   "soc": "Stocktwits symbol page showed 'Extremely Bullish' sentiment (captured Dec 15); no message-volume figure.",
+   "why": "Shares were $1.63 premarket, up 42.9%, after a 32% rise Wednesday, and no reason was given.",
+   "risk": "Trap risk: a spike with no disclosed catalyst can reverse quickly.",
+   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64236943/why-autonomix-medical-shares-are-trading-higher-by-around-40-here-are-20-stocks-moving-premarket",
+   "srcN": "Benzinga, Dec 17",
    "dd": [
     {
-     "f": "10-Q",
-     "d": "Jun 30 qtr",
-     "s": "Substantial doubt about going concern; $36.8M cash, $41.3M operating cash outflow in six months; a $15.5M equity facility cannot be used below $1.00.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001871638/000187163826000046/blz-20260630.htm"
-    },
-    {
-     "f": "8-K",
-     "d": "Dec 7",
-     "s": "Holders approved a 1-for-10 to 1-for-35 reverse split; the CEO resigned effective Dec 3.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001871638/000110465926135246/tm2631388d1_8k.htm"
-    },
-    {
-     "f": "Nasdaq notice (article)",
-     "d": "Dec 2",
-     "s": "Q3 10-Q is late; a compliance plan is due Jan 25, 2027 (Briefs Finance)."
+     "f": "Filings",
+     "s": "Could not open the SEC filings this run; digest only."
     }
    ],
-   "ddv": "red"
+   "ddv": "watch",
+   "px": 1.63,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": 42.9,
+   "stage": 4,
+   "stageN": "Likely trap"
   },
   {
    "kind": "micro",
-   "t": "CELZ",
-   "n": "Creative Medical Technology",
-   "theme": "Cell therapy biotech",
-   "px": 0.58,
-   "pxN": "Dec 16 premarket, 7:05 am ET (Benzinga)",
-   "chg": 12.77,
-   "cat": "CEO open-market buying disclosed in a 13D/A",
-   "setup": "CEO bought on the way up; small debt-free company",
+   "t": "MIRA",
+   "n": "Mira Pharmaceuticals",
+   "theme": "Obesity drug lab data",
+   "cat": "Blood stability data for SKNY-1 filed Dec 16",
+   "setup": "Small preclinical update, after-hours pop",
+   "v": {
+    "news": 1,
+    "vol": -1,
+    "buzz": -1,
+    "buy": -1,
+    "dil": -1
+   },
+   "why": "The company reported that its oral obesity candidate SKNY-1 was stable in human blood and targets an IND filing in 2027; shares were $0.12, up 17.4% after hours.",
+   "risk": "These are early lab results with no figures given, and the company is years from any approval.",
+   "src": "https://www.sec.gov/Archives/edgar/data/0001904286/000149315226057027/form8-k.htm",
+   "srcN": "SEC 8-K, Dec 16",
+   "dd": [
+    {
+     "f": "8-K Item 7.01",
+     "d": "Dec 16",
+     "s": "Lab results showed favorable SKNY-1 stability; IND submission targeted for 2027.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001904286/000149315226057027/form8-k.htm"
+    },
+    {
+     "f": "Filings",
+     "d": "",
+     "s": "The 10-Q and share-sale filings were not opened, so cash and dilution are unchecked."
+    }
+   ],
+   "ddv": "watch",
+   "px": 0.12,
+   "pxN": "Dec 16 after hours (Benzinga)",
+   "chg": 17.4,
+   "stage": 2,
+   "stageN": "Speculative early data"
+  },
+  {
+   "kind": "micro",
+   "t": "HYFT",
+   "n": "MindWalk Holdings",
+   "theme": "AI drug discovery",
+   "cat": "Fiscal Q2 earnings reported about three days ago",
+   "setup": "Premarket rise after results",
    "v": {
     "news": 0,
     "vol": -1,
     "buzz": -1,
-    "buy": 1,
-    "dil": 0
+    "buy": -1,
+    "dil": -1
    },
-   "why": "CEO Timothy Warbington reported buying 98,022 shares for $42,877 from Nov 23 to Dec 4; shares were up about 13% premarket with no reason stated.",
-   "risk": "About 5.58 million warrants at $1.60 compare with 7.6 million shares, and the company burned $4.5M of cash in nine months against $6.8M on hand.",
-   "src": "https://www.stocktitan.net/sec-filings/CELZ/schedule-13d-a-creative-medical-technology-holdings-inc-amended-major-bbf36cd1c294.html",
-   "srcN": "StockTitan filing page, Dec 7",
-   "stage": 2,
-   "stageN": "Insider signal, no company catalyst",
-   "ins": "CEO Warbington: 98,022 shares bought in the open market Nov 23 to Dec 4 at $0.43 to $0.60; 14.8% beneficial stake (13D/A; Form 4 not opened).",
+   "why": "Shares were $0.65 premarket, up 16%, with Benzinga noting quarterly results came out three days earlier.",
+   "risk": "No specific new release was found for today's move.",
+   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64239393/12-health-care-stocks-moving-thursday-s-pre-market-session",
+   "srcN": "Benzinga, Dec 17",
    "dd": [
     {
-     "f": "13D/A (mirror)",
-     "d": "Dec 7",
-     "s": "98,022 shares bought in the open market for $42,877; beneficial ownership 14.8% (StockTitan)."
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "Cash $6.8M, no debt on the balance sheet, $4.46M nine-month operating cash use; no going-concern note found in the parts read.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001187953/000147793226006758/celz_10q.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30 qtr",
-     "s": "A June warrant inducement added 5,580,680 warrants at $1.60.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001187953/000147793226006758/celz_10q.htm"
+     "f": "Filings",
+     "s": "Could not open the SEC filings this run; digest only."
     }
    ],
-   "ddv": "watch"
-  },
-  {
-   "kind": "micro",
-   "t": "RDZN",
-   "n": "Roadzen",
-   "theme": "Insurance and auto AI",
-   "px": 0.81,
-   "pxN": "Dec 14 director purchase price (Kalkine)",
-   "cat": "Director and CEO open-market buying",
-   "setup": "Insiders buying near the 52-week low",
-   "v": {
-    "news": 1,
-    "vol": -1,
-    "buzz": -1,
-    "buy": 1,
-    "dil": 0
-   },
-   "why": "A director bought shares at $0.81 on Dec 14 after the CEO's November buys, and September-quarter revenue rose 28.6% to $17.6M.",
-   "risk": "The 10-Q raises substantial doubt about going concern, with $3.8M cash and $25.8M of long-term debt now current.",
-   "src": "https://kalkine.com/news/announcements/roadzen-director-carlson-buys-23000-shares-at-081",
-   "srcN": "Kalkine, Dec 15",
+   "ddv": "watch",
+   "px": 0.65,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": 16.07,
    "stage": 2,
-   "stageN": "Insider signal, weak balance sheet",
-   "ins": "Director Steven Carlson, code P, $0.81 on Dec 14 (Kalkine says 23,000 shares, Investing.com says 20,000). CEO Rohan Malhotra bought 20,000 at $1.16 on Nov 30.",
-   "dd": [
-    {
-     "f": "Form 4 (digest)",
-     "d": "Dec 15",
-     "s": "Director open-market purchase at $0.81; sources differ on 20,000 or 23,000 shares and the Form 4 was not opened."
-    },
-    {
-     "f": "Form 4 (mirror)",
-     "d": "Dec 1",
-     "s": "CEO bought 20,000 shares at $1.16 on Nov 30, after 19,835 at $0.88 filed Nov 19 (StockTitan)."
-    },
-    {
-     "f": "10-Q",
-     "d": "Nov 16",
-     "s": "Going-concern doubt; $3.8M cash, $8.7M operating cash use in six months and $80.2M current liabilities against $27.4M current assets.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001868640/000149315226052405/form10-q.htm"
-    },
-    {
-     "f": "S-3 (mirror)",
-     "d": "Nov 27",
-     "s": "Registers 1,024,822 shares for resale by holders; no money to the company (StockTitan)."
-    }
-   ],
-   "ddv": "red"
+   "stageN": "Speculative"
   },
   {
    "kind": "micro",
    "t": "ECX",
-   "n": "ECARX",
-   "theme": "Auto tech",
-   "px": 0.9,
-   "pxN": "Dec 14 open (MarketBeat)",
-   "cat": "CEO bought about 1.56 million shares in two purchases",
-   "setup": "Large CEO buying in a sub-$1 stock",
+   "n": "ECARX Holdings",
+   "theme": "Auto software",
+   "cat": "CEO open-market purchases reported Dec 9 to 11",
+   "setup": "Large CEO buying under $1",
    "v": {
-    "news": 1,
+    "news": 0,
     "vol": -1,
     "buzz": -1,
     "buy": 1,
     "dil": -1
    },
-   "why": "CEO Shen Ziyu bought 539,900 shares at $0.96 on Dec 10 and 1,019,300 at $0.93 on Dec 11, about $1.47M together.",
-   "risk": "The last quarter missed estimates, with revenue of $240.8M against $315.2M expected.",
+   "why": "MarketBeat reports the CEO bought about 1.0M shares at $0.93 on Dec 11 and about 995,000 on Dec 9 and 10, and the board authorized a $20M buyback.",
+   "risk": "The balance sheet is weak: a $567M shareholders' deficit, current liabilities above current assets and a $48.6M Q3 loss.",
    "src": "https://www.marketbeat.com/instant-alerts/insider-ecarx-nasdaq-ecx-ceo-buys-1019300-shares-of-stock-2026-12-14/",
    "srcN": "MarketBeat, Dec 14",
-   "stage": 2,
-   "stageN": "Insider buying, weak results",
-   "ins": "CEO Shen Ziyu: 539,900 shares at $0.96 (Dec 10) and 1,019,300 at $0.93 (Dec 11). Yesterday's digest said the Dec 11 buy was under a 10b5-1 plan; Form 4 not opened.",
    "dd": [
     {
-     "f": "Form 4 (digest)",
-     "d": "Dec 11",
-     "s": "539,900 Class A shares bought on Dec 10 at a $0.96 average (Kalkine)."
+     "f": "6-K exhibit",
+     "d": "Nov 4",
+     "s": "Cash fell to $53.7M from $165.5M in the quarter; bank borrowings about $549M and shareholders' deficit $567M.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001861974/000162828026069787/q3266-kpressrelease.htm"
     },
     {
-     "f": "Filings",
-     "d": "",
-     "s": "The SEC filings on convertible notes and cash could not be opened this run."
+     "f": "Form 4 (digest)",
+     "d": "Dec 14",
+     "s": "CEO purchases, the Dec 11 one under a 10b5-1 plan (MarketBeat; form not opened)."
     }
    ],
-   "ddv": "watch"
+   "ddv": "red",
+   "px": 0.79,
+   "pxN": "Dec 16 after hours (Benzinga)",
+   "chg": 4.15,
+   "stage": 2,
+   "stageN": "Insider support, weak balance sheet",
+   "ins": "CEO Ziyu Shen: 1,019,300 shares at $0.93 on Dec 11 under 10b5-1 (MarketBeat)."
   },
   {
    "kind": "micro",
-   "t": "LVWR",
-   "n": "LiveWire Group",
-   "theme": "Study example: bankruptcy pop",
-   "px": 0.21,
-   "pxN": "Dec 16 premarket, 7:05 am ET (Benzinga)",
-   "chg": 8.75,
-   "cat": "Chapter 11 filed Dec 9; NYSE delisting proceedings",
-   "setup": "Premarket bounce in a bankrupt company",
+   "t": "BZAI",
+   "n": "Blaize Holdings",
+   "theme": "AI chips, going concern",
+   "cat": "No new company news today",
+   "setup": "Study example: going concern and price-rule notice",
    "v": {
     "news": 0,
     "vol": -1,
@@ -1590,39 +1263,114 @@
     "buy": -1,
     "dil": 0
    },
-   "why": "Shares were up about 9% premarket although the company filed for Chapter 11 on Dec 9 and the NYSE has moved to delist it.",
-   "risk": "The company warns holders could lose everything; the proposed Harley-Davidson bid is $25M in credit plus $2.5M cash against about $79.9M of accelerated loan principal.",
-   "src": "https://www.financialcontent.com/article/bizwire-2026-12-10-nyse-to-commence-delisting-proceedings-against-livewire-group-inc-lvwr",
-   "srcN": "NYSE release via Business Wire, Dec 10",
+   "why": "Shares were $0.30 after hours, down 6.3%; the company has a going-concern warning and a Nasdaq minimum-price notice.",
+   "risk": "Trap risk: preliminary Q3 revenue was only about $0.5M, subpoenas are disclosed and the stock must regain $1.00 by Mar 29, 2027.",
+   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64231703/12-information-technology-stocks-moving-wednesday-s-after-market-session",
+   "srcN": "Benzinga, Dec 16",
+   "dd": [
+    {
+     "f": "10-Q",
+     "d": "Jun 30 qtr",
+     "s": "Going-concern doubt; cash $36.8M and six-month operating cash use about $41.3M.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001871638/000187163826000046/blz-20260630.htm"
+    },
+    {
+     "f": "424B3 (mirror)",
+     "d": "Oct 6",
+     "s": "Nasdaq minimum-bid notice, staff cuts and DOJ subpoenas disclosed (StockTitan summary; filing not opened)."
+    }
+   ],
+   "ddv": "red",
+   "px": 0.3,
+   "pxN": "Dec 16 after hours (Benzinga)",
+   "chg": -6.32,
    "stage": 4,
-   "stageN": "Likely trap: bankruptcy",
+   "stageN": "Likely trap"
+  },
+  {
+   "kind": "micro",
+   "t": "LVWR",
+   "n": "LiveWire Group",
+   "theme": "Bankruptcy spike",
+   "cat": "Chapter 11; bidding procedures approved Dec 16",
+   "setup": "Study example: bankrupt stock spiking",
+   "v": {
+    "news": 1,
+    "vol": 1,
+    "buzz": -1,
+    "buy": -1,
+    "dil": 0
+   },
+   "why": "Shares were $0.55 premarket, up 276%, while the company is in Chapter 11 with Harley-Davidson as the lead bidder for its assets.",
+   "risk": "Trap risk: the company warns holders could lose everything and NYSE delisting is starting.",
+   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64236943/why-autonomix-medical-shares-are-trading-higher-by-around-40-here-are-20-stocks-moving-premarket",
+   "srcN": "Benzinga, Dec 17",
    "dd": [
     {
      "f": "8-K",
-     "d": "Dec 9",
-     "s": "Chapter 11 petitions filed; about $79.9M of loan principal accelerated; equity may be cancelled.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000141/lvwr-20261209.htm"
+     "d": "Dec 16",
+     "s": "Court set bids due Jan 25, auction Jan 28 and sale hearing Feb 4, 2027, with up to $9M of bankruptcy financing.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001898795/000189879526000148/lvwr-20261210.htm"
+    },
+    {
+     "f": "8-K Item 2.04",
+     "d": "Dec 10",
+     "s": "The filing accelerated about $79.9M of debt; equity could be cancelled.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001898795/000189879526000141/lvwr-20261209.htm"
+    }
+   ],
+   "ddv": "red",
+   "px": 0.55,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": 276,
+   "stage": 4,
+   "stageN": "Likely trap"
+  },
+  {
+   "kind": "micro",
+   "t": "AMOD",
+   "n": "Alpha Modus Holdings",
+   "theme": "No-news spike reversing",
+   "cat": "No reason given for the swing",
+   "setup": "Study example: up 132% then down 46%",
+   "v": {
+    "news": 0,
+    "vol": 1,
+    "buzz": 0,
+    "buy": -1,
+    "dil": 0
+   },
+   "why": "Shares were $0.057 premarket, down 46%, after jumping 132% Wednesday without a stated reason.",
+   "risk": "Trap risk: the company has a going-concern warning, about $36,000 of cash at March 31 and heavy dilution.",
+   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64236943/why-autonomix-medical-shares-are-trading-higher-by-around-40-here-are-20-stocks-moving-premarket",
+   "srcN": "Benzinga, Dec 17",
+   "dd": [
+    {
+     "f": "424B3 (mirror)",
+     "d": "Jun 15",
+     "s": "Going-concern doubt, $35,508 cash at Mar 31 and notes convertible at 80% of a 5-day average price (StockTitan copy)."
     },
     {
      "f": "8-K",
      "d": "Dec 9",
-     "s": "Harley-Davidson is stalking horse bidder ($25.0M credit bid plus $2.5M cash) and proposed a $9M bankruptcy loan.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000141/lvwr-20261209.htm"
+     "s": "A new financial obligation is listed; the terms could not be read."
     }
    ],
-   "ddv": "red"
+   "ddv": "red",
+   "px": 0.057,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": -46,
+   "stage": 4,
+   "stageN": "Likely trap",
+   "soc": "On AltIndex's Reddit penny list with 1 mention (AltIndex, Dec 17)."
   },
   {
    "kind": "micro",
-   "t": "AZI",
-   "n": "Autozi Internet Technology",
-   "theme": "Study example: reverse split",
-   "px": 0.11,
-   "pxN": "Dec 16 premarket, 7:05 am ET (Benzinga)",
-   "chg": -25.4,
-   "catDate": "2026-12-18",
-   "cat": "50-for-1 share consolidation Dec 18",
-   "setup": "Falling hard ahead of a 50-for-1 reverse split",
+   "t": "ZYN",
+   "n": "PTL Limited",
+   "theme": "Reverse split",
+   "cat": "12-for-1 reverse split effective Dec 18",
+   "setup": "Study example: reverse split tomorrow",
    "v": {
     "news": 1,
     "vol": -1,
@@ -1630,120 +1378,62 @@
     "buy": -1,
     "dil": 0
    },
-   "why": "The company announced a 50-for-1 consolidation on Dec 15 and shares were down about 25% premarket at $0.11.",
-   "risk": "About 67.5 million shares become about 1.35 million, and a senior secured convertible note remains.",
-   "src": "https://www.globenewswire.com/news-release/2026/12/15/3422139/0/en/autozi-internet-technology-global-ltd-announces-50-for-1-share-consolidation-effective-december-18-2026.html",
-   "srcN": "Company release via GlobeNewswire, Dec 15",
-   "stage": 4,
-   "stageN": "Likely trap: reverse split",
+   "why": "Shares were $0.16 premarket, down 30%, after the company announced a 12-for-1 reverse split.",
+   "risk": "Trap risk: this follows a 1-for-80 consolidation in February.",
+   "src": "https://www.globenewswire.com/news-release/2026/12/16/3422525/0/en/ptl-limited-announces-12-for-1-reverse-stock-split.html",
+   "srcN": "Company release, Dec 16",
    "dd": [
     {
-     "f": "Press release",
-     "d": "Dec 15",
-     "s": "50-for-1 consolidation effective Dec 18; 57.46M Class A and 10.06M Class B shares before it."
+     "f": "20-F",
+     "d": "FY2025",
+     "s": "An earlier 1-for-80 share consolidation is disclosed, dated late February 2026.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0002016337/000121390026050289/ea0287294-20f_ptl.htm"
     },
     {
-     "f": "Press release",
-     "d": "Dec 15",
-     "s": "A senior secured convertible note held by JAK AZI Opportunities will be adjusted for the split."
-    },
-    {
-     "f": "Filings",
-     "d": "",
-     "s": "SEC filings were not opened this run; company release only."
+     "f": "Company release",
+     "d": "Dec 16",
+     "s": "New 12-for-1 split to keep the Nasdaq $1.00 minimum; Class A falls to about 512,000 shares."
     }
    ],
-   "ddv": "red"
+   "ddv": "red",
+   "px": 0.16,
+   "pxN": "Dec 17 premarket (Benzinga)",
+   "chg": -30,
+   "stage": 4,
+   "stageN": "Likely trap",
+   "catDate": "2026-12-18"
   },
   {
    "kind": "micro",
-   "t": "ZBAO",
-   "n": "Zhibao Technology",
-   "theme": "Study example: no-news spike",
-   "px": 0.149,
-   "pxN": "Dec 15 close (Kalkine)",
-   "chg": 54.37,
-   "cat": "No company news",
-   "setup": "Up 54% on nothing, with convertible notes outstanding",
+   "t": "CSTE",
+   "n": "Caesarstone",
+   "theme": "Bankruptcy",
+   "cat": "Chapter 11 filed Dec 16",
+   "setup": "Study example: bankrupt, delisting expected",
    "v": {
-    "news": 0,
-    "vol": -1,
+    "news": 1,
+    "vol": 1,
     "buzz": -1,
     "buy": -1,
     "dil": 0
    },
-   "why": "Shares jumped 54% to $0.149 on Dec 15 with no announcement or filing on Dec 14 or 15.",
-   "risk": "Convertible notes had their floor price removed in September, so conversions can add many shares.",
-   "src": "https://kalkine.com/news/financial/inside-the-sub-20-cent-surge-that-lifted-zhibao-technology-nasdaqzbao",
-   "srcN": "Kalkine, Dec 16",
-   "stage": 4,
-   "stageN": "Likely trap: no news",
+   "why": "Caesarstone filed for Chapter 11 with up to $35M of financing; shares fell 56% to $0.16 during the day and were $0.18 after hours.",
+   "risk": "Trap risk: the company says holders are likely to get little or no recovery and Nasdaq delisting is expected.",
+   "src": "https://finance.yahoo.com/markets/stocks/articles/caesarstone-files-voluntary-chapter-11-074400894.html",
+   "srcN": "Company release, Dec 16",
    "dd": [
     {
      "f": "6-K",
-     "d": "Sep 17",
-     "s": "Up to $6.67M of senior secured convertible notes; the Sep 17 amendment removed the floor price.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001966750/000121390026100775/ea0305825-6k_zhibao.htm"
-    },
-    {
-     "f": "6-K",
-     "d": "Sep 17",
-     "s": "Third note of $1.0M has no floor, a cap of 35.9M Class A shares and 12 monthly installments.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001966750/000121390026100775/ea0305825-6k_zhibao.htm"
+     "d": "Dec 16",
+     "s": "Chapter 11 filed in Delaware to run a sale, with a $47.7M silica judgment cited in the release.",
+     "u": "https://www.sec.gov/Archives/edgar/data/1504379/000117891326005736/zk2636649.htm"
     }
    ],
-   "ddv": "red"
-  },
-  {
-   "kind": "micro",
-   "t": "FBLG",
-   "n": "FibroBiologics",
-   "theme": "Study example: delisting",
-   "px": 0.08,
-   "pxN": "Dec 15 after-hours, 4:05 pm ET (Benzinga)",
-   "chg": 19.3,
-   "cat": "Board resignations and Nasdaq delisting risk",
-   "setup": "After-hours bounce following a collapse",
-   "v": {
-    "news": 0,
-    "vol": -1,
-    "buzz": -1,
-    "buy": -1,
-    "dil": 0
-   },
-   "why": "Shares rose about 19% after hours to $0.08 after closing near $0.058, down 45% on the day, with no company news.",
-   "risk": "Four directors resigned on Dec 11, and ten straight closes at $0.10 or less would trigger suspension with no compliance period.",
-   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64187664/12-health-care-stocks-moving-tuesday-s-after-market-session",
-   "srcN": "Benzinga, Dec 15",
+   "ddv": "red",
+   "px": 0.18,
+   "pxN": "Dec 16 after hours (Benzinga)",
    "stage": 4,
-   "stageN": "Likely trap: delisting",
-   "dd": [
-    {
-     "f": "8-K/A",
-     "d": "Dec 14",
-     "s": "Four directors and the general counsel resigned; the company links the director exits to disagreement over spending.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1958777/000119312526496211/fblg-20261210.htm"
-    },
-    {
-     "f": "8-K/A",
-     "d": "Dec 14",
-     "s": "Closed at $0.1063 on Dec 14; a $0.10-or-less close for ten days means suspension.",
-     "u": "https://www.sec.gov/Archives/edgar/data/1958777/000119312526496211/fblg-20261210.htm"
-    },
-    {
-     "f": "8-K Item 3.01",
-     "d": "Nov 30",
-     "s": "Stockholders' equity of $1.8M is below the $2.5M Nasdaq minimum.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001958777/000119312526482057/fblg-20261123.htm"
-    },
-    {
-     "f": "8-K Item 1.01",
-     "d": "Dec 4",
-     "s": "Small private sale of shares with warrants at $0.705.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001958777/000119312526488383/fblg-20261130.htm"
-    }
-   ],
-   "ddv": "red"
+   "stageN": "Likely trap"
   }
  ]
 }
