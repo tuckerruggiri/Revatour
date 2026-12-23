@@ -1,28 +1,28 @@
 {
- "asof": "Dec 21, 2026 (before the open; closes are Dec 18)",
- "headline": "Futures edge up (Nasdaq 100 about +0.6%) after a three-day rally took the VIX to 17.39; the House votes on China chip curbs today, PCE inflation is due Wednesday and a January Fed hike is about 83% priced.",
- "regime": "Hiking regime: Fed funds 4.00-4.25%, a January hike about 83% priced; 10-year about 4.98%; VIX down to 17.39; S&P 500 about 6.6% below its high; Brent near $90.",
+ "asof": "Dec 23, 2026 (before the open; closes are Dec 22)",
+ "headline": "Chip export curbs and an Nvidia credit downgrade ended a four-day rally (S&P 500 -0.42%, Nasdaq -1.08%); the 10-year sits at about 5.01% and November PCE inflation is due at 8:30am today.",
+ "regime": "Hiking regime: Fed funds 4.00-4.25%, a January hike about 85% priced (Dec 21); 10-year about 5.01%; S&P 500 about 6.6% below its high; WTI $84.34 and Brent $93.90 after Hormuz tanker attacks.",
  "lean": [
   {
    "h": "Today",
    "sub": "day trades",
-   "s": 20,
-   "t": "Rally continues, thin week",
-   "why": "Futures are higher (S&P +0.44% at 6:24am ET), but the chip export vote and holiday liquidity add risk."
+   "s": -25,
+   "t": "PCE day after a chip selloff",
+   "why": "Chips fell 4.7% (SMH), confidence dropped to 92.2 and oil jumped 3.5%; PCE at 8:30am can move yields and the early close is Thursday."
   },
   {
    "h": "Next 2-4 weeks",
    "sub": "swing trades",
-   "s": -10,
-   "t": "Seasonal help vs hike risk",
-   "why": "The Santa window has often been positive, but a January hike is about 83% priced, the 10-year is near 5% and Brent near $90."
+   "s": -15,
+   "t": "Hike risk plus China retaliation",
+   "why": "The 10-year is above 5%, a January hike is about 85% priced, and the US-China trade truce expires Jan 10."
   },
   {
    "h": "6-12 months",
    "sub": "investing",
    "s": -10,
-   "t": "Tight policy, AI spending in question",
-   "why": "Fed officials signal more hikes in 2027 and Williams sees 2% inflation only in 2029."
+   "t": "Tight policy, AI supply chain at risk",
+   "why": "Fed officials signal more hikes through 2027 and the export bill could cut China sales for chip and design-software firms."
   }
  ],
  "rates": [
@@ -33,38 +33,38 @@
   },
   {
    "l": "Jan hike odds",
-   "v": "25bp about 83%",
-   "n": "CME FedWatch as reported by Reuters Dec 21; meeting is Jan 26-27"
+   "v": "25bp about 85%",
+   "n": "CME FedWatch as reported by TheStreet Dec 21; no newer figure found Dec 22; meeting is Jan 26-27"
   },
   {
    "l": "10-year yield",
-   "v": "4.98%",
-   "n": "Dec 18 close, about -1bp; 2-year 4.81%. Little changed early Dec 21"
+   "v": "5.01%",
+   "n": "Dec 22 close, +0.1bp; 2-year 4.85%, 30-year 5.41% (Strategitz, JournalArta)"
   },
   {
    "l": "30-yr mortgage",
    "v": "7.15%",
-   "n": "Freddie Mac survey of Dec 17; 7.23% a week earlier"
+   "n": "Freddie Mac survey of Dec 17; next survey due this week (holiday schedule not verified)"
   },
   {
    "l": "Dollar index",
-   "v": "106.27",
-   "n": "Early Dec 21, -0.2% (Business Recorder); off last week's 21-month high"
+   "v": "106.13",
+   "n": "Dec 22 page ticker, -0.02% (JournalArta)"
   },
   {
    "l": "Gold",
-   "v": "$3,644",
-   "n": "Spot Dec 21, 6:00am ET, -0.8% (Yahoo Finance)"
+   "v": "$3,601",
+   "n": "Spot about 6pm ET Dec 22 (StockTitan); day range $3,567-$3,631; early low was the lowest since Nov 27"
   },
   {
    "l": "WTI oil",
-   "v": "$80.91",
-   "n": "Futures early Dec 21, about 6:24am ET (The Company Chronicle); quotes vary by contract"
+   "v": "$84.34",
+   "n": "Feb settle Dec 22, +$2.86 (Eurasia); Brent $93.90"
   },
   {
    "l": "VIX",
-   "v": "17.39",
-   "n": "Dec 18 close, -14.7%"
+   "v": "17.00",
+   "n": "Dec 21 close, -2.2% (TheStreet); Dec 22 close not found"
   }
  ],
  "sectors": [
@@ -72,21 +72,21 @@
    "s": "AI chips and data centers",
    "etf": "SMH XLK",
    "d": [
-    0,
-    0,
+    -1,
+    -1,
     0
    ],
-   "why": "Nvidia +2.6% premarket and SOX +11.2% last week, but Micron fell 6.2% and the House votes on export curbs today."
+   "why": "SMH fell 4.74% Dec 22 on the House-passed chip export bill; Nvidia -4.60% after an S&P Global downgrade; AMD -5.80%, Lam -5.78%."
   },
   {
    "s": "Software, internet and media",
    "etf": "IGV XLC",
    "d": [
-    1,
+    -1,
     0,
     0
    ],
-   "why": "Communication services led Friday at +2.6%; Alphabet was up 3.6% premarket."
+   "why": "Cadence -13.86% and Synopsys -10.68% on export-curb fears; S&P tech sector -2.1% (Eurasia)."
   },
   {
    "s": "Banks",
@@ -102,11 +102,11 @@
    "s": "Homebuilders and mortgage",
    "etf": "ITB XHB",
    "d": [
-    0,
+    -1,
     -1,
     0
    ],
-   "why": "Mortgages eased to 7.15%, but pending home sales were down 18.8% from a year earlier; KB Home reports Tuesday."
+   "why": "KB Home Q4 orders -24% and revenue $1.54B (-9%); stock -3.56%, -4.24% after hours; mortgages 7.15%."
   },
   {
    "s": "Health care and biotech",
@@ -116,7 +116,7 @@
     0,
     1
    ],
-   "why": "Health care rose only 0.16% Friday; Mineralys announced FDA approval today and Gilead has an FDA date Wednesday."
+   "why": "Gilead +3.76% on an FDA accelerated approval; Cullinan -15.69% on Phase 1 data."
   },
   {
    "s": "Energy",
@@ -126,7 +126,7 @@
     1,
     0
    ],
-   "why": "Energy rose 2.35% Friday and Brent is near $90 after a weekly gain of more than 6%."
+   "why": "XLE +1.46% Dec 22; WTI +3.5% to $84.34 and Brent $93.90 after tanker attacks near Hormuz."
   },
   {
    "s": "Gold and miners",
@@ -136,17 +136,17 @@
     -1,
     0
    ],
-   "why": "Spot gold -0.8% to $3,644 early Monday with the dollar near a 21-month high."
+   "why": "Spot gold ended near $3,601, its third straight daily loss at the early low, lowest since Nov 27; yields above 5%."
   },
   {
    "s": "Consumer discretionary and retail",
    "etf": "XLY XRT",
    "d": [
-    0,
+    -1,
     0,
     0
    ],
-   "why": "Sector +2.0% Friday: Carnival +6.5% on results, Nike -6.7% on a China-driven miss."
+   "why": "Conference Board confidence fell 10.2 points to 92.2 (consensus about 101.8); GM +7.4% but Target -4.6%."
   },
   {
    "s": "Consumer staples",
@@ -162,383 +162,304 @@
    "s": "Airlines and travel",
    "etf": "JETS",
    "d": [
-    0,
+    -1,
     -1,
     0
    ],
-   "why": "Fuel cost risk with Brent near $90; Berkshire raised its Delta stake to about 10.6%."
+   "why": "Brent near $94 raises fuel-cost risk after the Hormuz tanker attacks."
   },
   {
    "s": "Small caps",
    "etf": "IWM",
    "d": [
-    0,
+    -1,
     -1,
     0
    ],
-   "why": "Russell 2000 rose 0.72% Friday vs 1.46% for the S&P 500; more hikes are expected."
+   "why": "Russell 2000 -0.70% Dec 22; more Fed hikes expected."
   },
   {
    "s": "Crypto and miners",
    "etf": "IBIT",
    "d": [
-    -1,
+    1,
     -1,
     0
    ],
-   "why": "Bitcoin about $44,940 early Monday, down 3.3% over 24 hours."
+   "why": "Bitcoin sources conflict ($44.8K-$48.7K) Dec 22; IBIT +5.22% and Strategy +6.09% in regular trading (Strategitz, StockTitan)."
   }
  ],
  "news": [
   {
-   "id": "futures-dec21",
-   "cat": "stocks",
-   "head": "Futures edge up as chips and megacaps extend the rally",
-   "when": "Dec 21",
-   "src": "https://thecompanychronicle.com/story/before-the-bell-december-21-2026",
-   "srcN": "The Company Chronicle, Dec 21",
-   "mean": "About 6:24am ET: S&P 500 futures +0.44%, Nasdaq 100 +0.58%, Dow +0.21%. Nvidia was about $144.90 premarket, up 2.6%.",
+   "id": "chipbill-dec22",
+   "cat": "politics",
+   "head": "House-passed chip export bill hits chip stocks",
+   "when": "Dec 22",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan, Dec 22",
+   "mean": "The House passed S. 6088 331-0 on Dec 21 (not law yet). SMH fell 4.74%; AMD -5.80%, Lam -5.78%, Applied Materials -5.60%, ASML -4.16%. China vowed countermeasures.",
    "react": [
     [
-     "Stocks",
-     1,
-     "Futures higher"
+     "Chip equipment",
+     -1,
+     "China sales at risk"
     ],
     [
-     "Chips",
+     "Rare earths",
      1,
-     "Nvidia leads premarket"
+     "MP +13.95% on retaliation worry"
     ]
    ],
-   "hist": "Since 1950 the S&P 500 rose in 58 of 76 Santa Claus rally windows (average +1.25%); this year's window runs Dec 24 to Jan 5.",
-   "histN": "Investing.com analysis",
-   "histU": "https://www.investing.com/analysis/santa-claus-rally-2026-what-76-years-of-sp-500-data-say-about-this-years-window-200692681",
-   "today": "See whether gains hold in thin holiday-week trading.",
-   "later": "Wednesday's PCE report and the year-end window.",
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
+   "histN": "",
+   "histU": "",
+   "today": "Watch whether chips bounce or extend losses; White House action is next.",
+   "later": "Trade-truce expiry on Jan 10 is the next date for China risk.",
    "conf": 3
   },
   {
-   "id": "chip-bill",
-   "cat": "politics",
-   "head": "House votes today on AI chip export curbs aimed at China",
-   "when": "Dec 21",
-   "src": "https://rollcall.com/2026/12/21/this-week-house-seeks-to-wrap-up-its-year-with-curbs-on-chip-exports-to-china",
-   "srcN": "Roll Call, Dec 21",
-   "mean": "The Senate passed the package early Dec 20. The House takes it up Monday under suspension, which needs a two-thirds majority. It includes chip security features such as location trackers.",
-   "react": [
-    [
-     "NVDA",
-     -1,
-     "Tighter export controls"
-    ],
-    [
-     "SMH",
-     0,
-     "Vote outcome pending"
-    ]
-   ],
-   "hist": "Rule of thumb: export-policy headlines can move chip stocks more than the near-term sales effect.",
-   "histN": "",
-   "histU": "",
-   "today": "Watch the vote and China's response.",
-   "later": "How verification rules are written and enforced.",
-   "conf": 2
-  },
-  {
-   "id": "ndx-changes",
+   "id": "nvda-dec22",
    "cat": "stocks",
-   "head": "Anthropic joins the Nasdaq-100 as index changes take effect",
-   "when": "Dec 21",
-   "src": "https://www.stocktitan.net/articles/nasdaq-100-reconstitution-december-2026-stocks-added-removed",
-   "srcN": "StockTitan",
-   "mean": "Effective before today's open: Anthropic, GM, Hilton, Kimberly-Clark and Medline are added; Old Dominion, Microchip, DexCom, CoreWeave and Alnylam leave. The S&P 500 adds Cheniere and Roivant.",
+   "head": "S&P Global cuts Nvidia credit rating to AA-",
+   "when": "Dec 22",
+   "src": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
+   "srcN": "Eurasia Business News, Dec 22",
+   "mean": "One-notch cut with a negative outlook, citing internal-control weaknesses and export-control investigations. Nvidia closed -4.60% at $134.93 and was about +0.67% after hours.",
    "react": [
     [
-     "ANT",
-     0,
-     "Index buying largely anticipated"
+     "Nvidia",
+     -1,
+     "Rating cut"
     ],
     [
-     "CRWV",
+     "AI chips",
      -1,
-     "Leaves the Nasdaq-100"
+     "Sentiment"
     ]
    ],
-   "hist": "Rule of thumb: stocks added to an index often run up before the effective date and cool afterward.",
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
    "histN": "",
    "histU": "",
-   "today": "Expect index-related flows to fade after Friday's heavy close.",
-   "later": "Whether new members hold gains without index demand.",
+   "today": "Watch the after-hours rebound.",
+   "later": "Investigations have not established a violation, per S&P.",
+   "conf": 3
+  },
+  {
+   "id": "close-dec22",
+   "cat": "stocks",
+   "head": "Wall Street ends four-day rally",
+   "when": "Dec 22",
+   "src": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
+   "srcN": "Eurasia Business News, Dec 22",
+   "mean": "S&P 500 -0.42% to 7,318.07, Nasdaq -1.08% to 24,745.98, Dow -0.04% to 49,781.23, Russell 2000 -0.70%. Most S&P sectors rose; tech -2.1%.",
+   "react": [
+    [
+     "Tech",
+     -1,
+     "Chip selloff"
+    ],
+    [
+     "Energy",
+     1,
+     "Oil rally"
+    ]
+   ],
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
+   "histN": "",
+   "histU": "",
+   "today": "Breadth was better than the index, so rotation, not broad selling.",
+   "later": "Santa Claus window starts Dec 24.",
+   "conf": 3
+  },
+  {
+   "id": "yields-dec22",
+   "cat": "fed",
+   "head": "10-year yield holds above 5%",
+   "when": "Dec 22",
+   "src": "https://strategitz.substack.com/p/global-markets-close-122226-chip",
+   "srcN": "Strategitz, Dec 22",
+   "mean": "10-year about 5.01-5.02%, 2-year 4.85%, 30-year 5.41%. The Fed hiked in December and its median path points to further hikes through 2027.",
+   "react": [
+    [
+     "Bank stocks",
+     0,
+     "Mixed"
+    ],
+    [
+     "Homebuilders",
+     -1,
+     "Mortgage costs"
+    ]
+   ],
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
+   "histN": "",
+   "histU": "",
+   "today": "PCE at 8:30am can move the 10-year.",
+   "later": "Hike odds near 85% for January (as of Dec 21).",
+   "conf": 3
+  },
+  {
+   "id": "conf-dec22",
+   "cat": "economy",
+   "head": "Consumer confidence falls to 92.2",
+   "when": "Dec 22",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan, Dec 22",
+   "mean": "Conference Board index fell 10.2 points to 92.2 against a consensus near 101.8; commentary cited labor-market worries, inflation and higher rates.",
+   "react": [
+    [
+     "Retail",
+     -1,
+     "Weak demand signal"
+    ]
+   ],
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
+   "histN": "",
+   "histU": "",
+   "today": "Confidence rarely moves markets much alone.",
+   "later": "Jobs report on Jan 8 will test the labor-market worry.",
    "conf": 2
   },
   {
-   "id": "oil-dec21",
+   "id": "oil-dec22",
    "cat": "commodities",
-   "head": "Brent holds near $90 as tanker attacks keep supply fears high",
-   "when": "Dec 21",
-   "src": "https://sundayguardianlive.com/world/brent-crude-oil-price-today-december-21-brent-crosses-90-for-fourth-straight-session-irans-tanker-attacks-raise-supply-fears-goldman-sachs-2027-forecast-adds-another-twist-339077/",
-   "srcN": "Sunday Guardian, Dec 21",
-   "mean": "Brent was about $90.53 in early trading, up roughly 0.6%, after settling at $90.01 Friday; WTI settled at $81.25. Quotes differ by contract and time.",
+   "head": "Oil jumps on Hormuz tanker attacks",
+   "when": "Dec 22",
+   "src": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
+   "srcN": "Eurasia Business News, Dec 22",
+   "mean": "WTI Feb settled $84.34 (+$2.86), Brent $93.90 (+$3.34, +3.7%) after reported tanker attacks near the Strait of Hormuz and at Basra.",
    "react": [
     [
-     "XLE",
+     "Energy",
      1,
      "Higher crude"
     ],
     [
-     "JETS",
+     "Airlines",
      -1,
      "Fuel cost"
     ]
    ],
-   "hist": "Rule of thumb: supply-risk premiums can unwind quickly if shipping flows recover.",
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
    "histN": "",
    "histU": "",
-   "today": "Watch Strait of Hormuz headlines.",
-   "later": "Pass-through into inflation and Fed odds.",
+   "today": "Oil headlines can reverse fast.",
+   "later": "Energy inflation feeds Fed hike odds.",
    "conf": 2
   },
   {
-   "id": "gold-dec21",
+   "id": "gold-dec22",
    "cat": "commodities",
-   "head": "Gold slips with the dollar still near a 21-month high",
-   "when": "Dec 21",
-   "src": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-21-111002601.html",
-   "srcN": "Yahoo Finance, Dec 21",
-   "mean": "Spot gold was $3,643.84 at 6:00am ET, down $29.86 (0.81%) from the previous close of $3,673.70.",
+   "head": "Gold slides to its lowest since Nov 27",
+   "when": "Dec 22",
+   "src": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
+   "srcN": "Eurasia Business News, Dec 22",
+   "mean": "Spot gold touched $3,567.10 and recovered to about $3,601; silver fell as much as 2.5% early.",
    "react": [
     [
-     "GDX",
+     "Gold miners",
      -1,
-     "Lower bullion"
-    ],
-    [
-     "GLD",
-     -1,
-     "Rate and dollar pressure"
+     "Yields above 5%"
     ]
    ],
-   "hist": "Rule of thumb: higher rate expectations weigh on metals that pay no income.",
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
    "histN": "",
    "histU": "",
-   "today": "Watch the dollar and the 10-year yield.",
-   "later": "PCE inflation on Wednesday and real yields.",
+   "today": "Range is $3,567-$3,631.",
+   "later": "Higher real yields weigh on gold.",
    "conf": 2
   },
   {
-   "id": "close-dec18",
+   "id": "cdns-dec22",
    "cat": "stocks",
-   "head": "Stocks rise a third day; VIX drops to 17.39",
-   "when": "Dec 18",
-   "src": "https://ndaq.com/market-close-friday-december-18-2026/",
-   "srcN": "NDAQ.com market close, Dec 18",
-   "mean": "S&P 500 7,301.33 (+1.46%), Dow 49,574.63 (+1.23%), Nasdaq 24,888.18 (+1.92%). All 11 sectors rose on a record roughly $7.6 trillion options expiry; the S&P is still about 6.6% below its high.",
+   "head": "Cadence and Synopsys drop on export-curb fears",
+   "when": "Dec 22",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan, Dec 22",
+   "mean": "Cadence -13.86% (largest drop since Dec 2008) and Synopsys -10.68%; China was 16% of Cadence's Q3 revenue.",
    "react": [
+    [
+     "Chip design software",
+     -1,
+     "China exposure"
+    ]
+   ],
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
+   "histN": "",
+   "histU": "",
+   "today": "Watch for a rebound attempt.",
+   "later": "Whether the bill's scope reaches design software.",
+   "conf": 2
+  },
+  {
+   "id": "kbh-dec22",
+   "cat": "housing",
+   "head": "KB Home orders fall 24%",
+   "when": "Dec 22",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan, Dec 22",
+   "mean": "Q4 revenue $1.54B (-9% y/y); Q1 gross-margin guide 11.2%-12.8%; shares -3.56%, -4.24% after hours.",
+   "react": [
+    [
+     "Homebuilders",
+     -1,
+     "Weak orders"
+    ]
+   ],
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
+   "histN": "",
+   "histU": "",
+   "today": "Read-through to other builders.",
+   "later": "Mortgage rates near 7% limit demand.",
+   "conf": 3
+  },
+  {
+   "id": "pce-dec23",
+   "cat": "economy",
+   "head": "November PCE and Q3 GDP due at 8:30am",
+   "when": "Dec 22",
+   "src": "https://journalarta.com/en/2026/12/23/stock-market-today-nasdaq-and-sp-500-fall-after-congress-backs-chip-export-curbs/",
+   "srcN": "JournalArta, Dec 22",
+   "mean": "Consensus: headline PCE flat m/m and +3.7% y/y, core +0.2% m/m; Q3 GDP third estimate 4.3%.",
+   "react": [
+    [
+     "Bonds",
+     0,
+     "Depends on core"
+    ],
     [
      "Stocks",
-     1,
-     "Broad rally"
-    ],
-    [
-     "VIX",
-     -1,
-     "Fell 14.67%"
+     0,
+     "Depends on core"
     ]
    ],
-   "hist": "Rule of thumb: expiry-day volume can exaggerate moves that partly reverse the next week.",
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
    "histN": "",
    "histU": "",
-   "today": "Friday's close is the level to hold.",
-   "later": "Breadth after expiry and rebalancing.",
+   "today": "A core print above 0.3% would raise hike worries.",
+   "later": "Next: FOMC minutes Dec 30.",
    "conf": 3
   },
   {
-   "id": "micron-results",
+   "id": "fmc-dec22",
    "cat": "stocks",
-   "head": "Micron beats but falls 6% on a thinner guidance beat",
-   "when": "Dec 18",
-   "src": "https://www.truthsayer.com/insights/why-micron-stock-fell-after-earnings-december-2026",
-   "srcN": "Truthsayer",
-   "mean": "Revenue $63.61B vs $62.12B expected, adjusted EPS $39.93 vs $38.34. Next-quarter midpoint of $68B was only 0.53% above consensus; shares closed at $806.37 (-6.22%).",
+   "head": "FMC suspends dividend, pulls guidance",
+   "when": "Dec 22",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan, Dec 22",
+   "mean": "FMC -12.34% after suspending its quarterly dividend, withdrawing 2026 free-cash-flow guidance and amending its credit facility.",
    "react": [
     [
-     "MU",
+     "Ag chemicals",
      -1,
-     "High expectations"
-    ],
-    [
-     "SNDK",
-     -1,
-     "Fell 4.38% on NAND worry"
+     "Debt stress"
     ]
    ],
-   "hist": "Micron's first close after its 2026 reports moved -3.78% (March), +15.74% (June), +3.03% (September) and -6.22% (December).",
-   "histN": "Truthsayer",
-   "histU": "https://www.truthsayer.com/insights/why-micron-stock-fell-after-earnings-december-2026",
-   "today": "Micron was up about 1.4% premarket; see if it holds.",
-   "later": "Memory pricing and NAND demand.",
-   "conf": 3
-  },
-  {
-   "id": "boj-hike",
-   "cat": "economy",
-   "head": "Bank of Japan raises rates to 1.5%, yen stays weak",
-   "when": "Dec 18",
-   "src": "https://www.poundsterlinglive.com/yen/24070-japanese-yen-forecast-bank-of-japan-december-rate-rise-1-5-percent",
-   "srcN": "Pound Sterling Live, Dec 18",
-   "mean": "The policy rate went to 1.5% from 1.25% in a 7-2 vote. The yen was little changed near 161.15 per dollar.",
-   "react": [
-    [
-     "Yen",
-     0,
-     "Hike was expected"
-    ],
-    [
-     "Dollar",
-     1,
-     "Yen did not rally"
-    ]
-   ],
-   "hist": "Rule of thumb: a fully expected hike tends to move the currency little unless guidance changes.",
+   "hist": "Rule of thumb: one-day policy shocks often overshoot, then settle as details emerge.",
    "histN": "",
    "histU": "",
-   "today": "Watch the yen near recent lows.",
-   "later": "Pace of further Japanese hikes and any currency intervention.",
-   "conf": 2
-  },
-  {
-   "id": "nike-results",
-   "cat": "stocks",
-   "head": "Nike misses as China sales fall sharply",
-   "when": "Dec 17",
-   "src": "https://kelo.com/2026/12/17/nike-misses-quarterly-revenue-estimates-as-china-weakness-drags-turnaround/",
-   "srcN": "Reuters via KELO, Dec 17",
-   "mean": "Revenue $11.02B vs $11.10B expected, EPS 37 cents (one cent short), China down 32% in constant currency. Annual outlook unchanged; shares fell 6.65% Friday.",
-   "react": [
-    [
-     "NKE",
-     -1,
-     "Miss and China"
-    ],
-    [
-     "XRT",
-     0,
-     "Company-specific"
-    ]
-   ],
-   "hist": "Rule of thumb: turnarounds usually need several quarters of better sales before shares re-rate.",
-   "histN": "",
-   "histU": "",
-   "today": "See whether selling continues.",
-   "later": "China demand and margin recovery.",
-   "conf": 3
-  },
-  {
-   "id": "mortgage-dec17",
-   "cat": "housing",
-   "head": "30-year mortgage rate eases to 7.15%",
-   "when": "Dec 17",
-   "src": "https://www.globenewswire.com/news-release/2026/12/17/3423926/0/en/mortgage-rates-fall-to-7-15.html",
-   "srcN": "Freddie Mac via GlobeNewswire, Dec 17",
-   "mean": "Down from 7.23% a week earlier but above 6.21% a year ago; the 15-year rose to 6.55% from 6.51%.",
-   "react": [
-    [
-     "ITB",
-     1,
-     "Slightly cheaper loans"
-    ],
-    [
-     "Housing demand",
-     -1,
-     "Rates still high"
-    ]
-   ],
-   "hist": "The lowest 30-year rate on record was 2.65% in January 2021.",
-   "histN": "Political.org",
-   "histU": "https://political.org/2026/12/18/mortgage-rates-dip-to-7-15-but-buyers-still-face-historically-low-housing-affordability/",
-   "today": "Little direct market effect today.",
-   "later": "New home sales Wednesday and the 10-year yield.",
-   "conf": 3
-  },
-  {
-   "id": "fed-speakers",
-   "cat": "fed",
-   "head": "Fed officials stress inflation; Hammack sees a few more hikes",
-   "when": "Dec 17",
-   "src": "https://kfgo.com/2026/12/17/feds-hammack-says-a-few-more-rate-hikes-needed/",
-   "srcN": "Reuters via KFGO, Dec 17",
-   "mean": "Hammack wants a few more hikes in 2027 and Williams expects further tightening, pushing 2% inflation to 2029. Goolsbee did not commit; Bowman said policy is not on a preset course.",
-   "react": [
-    [
-     "Small caps",
-     -1,
-     "Borrowing costs"
-    ],
-    [
-     "Dollar",
-     1,
-     "Rate support"
-    ]
-   ],
-   "hist": "Rule of thumb: once a hike is mostly priced, data surprises move markets more than speeches.",
-   "histN": "",
-   "histU": "",
-   "today": "Little Fed speech scheduled; data lead this week.",
-   "later": "Minutes on Dec 30 and the Jan 26-27 meeting.",
-   "conf": 3
-  },
-  {
-   "id": "trump-fed",
-   "cat": "politics",
-   "head": "Trump says the Fed under Warsh is disappointing so far",
-   "when": "Dec 17",
-   "src": "https://en.bloomingbit.io/feed/news/126917",
-   "srcN": "Bloomingbit, Dec 18",
-   "mean": "Asked about the Fed under Chair Kevin Warsh, Trump said: \"So far, it's disappointing.\" The Fed raised rates to 4.00-4.25% on Dec 9.",
-   "react": [
-    [
-     "Treasuries",
-     0,
-     "No policy change"
-    ],
-    [
-     "Dollar",
-     0,
-     "Limited reaction expected"
-    ]
-   ],
-   "hist": "Rule of thumb: political criticism of the Fed matters to markets mainly if it changes expected policy.",
-   "histN": "",
-   "histU": "",
-   "today": "Watch for further comments.",
-   "later": "Any pressure on Fed independence.",
-   "conf": 2
-  },
-  {
-   "id": "banks-slide",
-   "cat": "banks",
-   "head": "Banks bounced after a record losing streak but stay far off highs",
-   "when": "Dec 16",
-   "src": "https://pomegra.io/news/us-bank-stocks-bounce-after-record-12-day-slide",
-   "srcN": "Pomegra, Dec 21",
-   "mean": "After 12 straight down sessions, banks rose Dec 16. The KBW bank index was about 23.4% below its August peak, with a 2-to-10-year gap of about 0.20 point and cyber-risk worries cited.",
-   "react": [
-    [
-     "KRE",
-     -1,
-     "Flat curve"
-    ],
-    [
-     "XLF",
-     0,
-     "Oversold bounce"
-    ]
-   ],
-   "hist": "Rule of thumb: an oversold bounce needs a steeper yield curve or better earnings to last.",
-   "histN": "",
-   "histU": "",
-   "today": "Watch whether banks follow the broad market.",
-   "later": "Q4 bank earnings in January and the yield curve.",
+   "today": "Credit-stress names can gap again.",
+   "later": "Watch lender terms.",
    "conf": 2
   }
  ],
@@ -577,16 +498,6 @@
   ]
  ],
  "calendar": [
-  {
-   "d": "2026-12-21",
-   "t": "S&P 500 and Nasdaq-100 changes in effect; Chicago Fed activity index (8:30am ET); House vote on chip export curbs",
-   "usual": "Index trading clusters around Friday's close; policy votes can move chips."
-  },
-  {
-   "d": "2026-12-22",
-   "t": "Consumer confidence (10am ET); Paychex before the open, KB Home after the close",
-   "usual": "Confidence rarely moves markets much."
-  },
   {
    "d": "2026-12-23",
    "t": "November PCE, income and spending, Q3 GDP third estimate, durable goods, jobless claims (8:30am ET); new home sales (10am ET); FDA target date: Gilead anito-cel",

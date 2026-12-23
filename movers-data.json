@@ -1,45 +1,37 @@
 {
- "asof": "Dec 21, 2026",
+ "asof": "Dec 23, 2026",
  "tape": [
   {
-   "l": "SPY (S&P 500 ETF) Dec 18",
-   "v": "727.39",
-   "d": 1.47
+   "l": "SPY (S&P 500 ETF) Dec 22",
+   "v": "728.70",
+   "d": -0.38
   },
   {
-   "l": "Dow Dec 18",
-   "v": "49,574.63",
-   "d": 1.23
+   "l": "Dow Dec 22",
+   "v": "49,781.23",
+   "d": -0.04
   },
   {
-   "l": "S&P 500 Dec 18",
-   "v": "7,301.33",
-   "d": 1.46
+   "l": "S&P 500 Dec 22",
+   "v": "7,318.07",
+   "d": -0.42
   },
   {
-   "l": "Nasdaq Dec 18",
-   "v": "24,888.18",
-   "d": 1.92
+   "l": "Nasdaq Dec 22",
+   "v": "24,745.98",
+   "d": -1.08
   },
   {
-   "l": "VIX Dec 18",
-   "v": "17.39",
-   "d": -14.67
+   "l": "Russell 2000 Dec 22",
+   "v": "2,676.87",
+   "d": -0.7
   }
  ],
- "tapeSrc": "https://ndaq.com/market-close-friday-december-18-2026/",
+ "tapeSrc": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
  "events": [
   {
-   "d": "2026-12-21",
-   "l": "S&P 500, Nasdaq-100 changes; chip export vote"
-  },
-  {
-   "d": "2026-12-22",
-   "l": "Consumer confidence; Paychex, KB Home"
-  },
-  {
    "d": "2026-12-23",
-   "l": "PCE, Q3 GDP, durable goods; FDA: Gilead anito-cel"
+   "l": "PCE, Q3 GDP, durable goods, claims"
   },
   {
    "d": "2026-12-24",
@@ -56,9 +48,251 @@
   {
    "d": "2027-01-01",
    "l": "Markets closed"
+  },
+  {
+   "d": "2027-01-04",
+   "l": "ISM manufacturing (expected)"
+  },
+  {
+   "d": "2027-01-08",
+   "l": "December jobs report"
   }
  ],
  "picks": [
+  {
+   "kind": "day",
+   "t": "GILD",
+   "n": "Gilead Sciences",
+   "theme": "FDA approval / cell therapy",
+   "pxN": "Dec 22 close",
+   "chg": 3.76,
+   "cat": "FDA accelerated approval of Zenddmya, Dec 22",
+   "setup": "Approval-day gain",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": 1
+   },
+   "why": "FDA granted accelerated approval to the CAR T therapy Zenddmya for relapsed or refractory multiple myeloma (announced 7:00am ET Dec 22); Gilead closed up 3.76%.",
+   "risk": "Accelerated approval can carry confirmatory-trial requirements; the stock moved against a weak tape.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan live blog, Dec 22",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 23",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "CDNS",
+   "n": "Cadence Design Systems",
+   "theme": "Chip software / export curbs",
+   "pxN": "Dec 22 close",
+   "chg": -13.86,
+   "cat": "Chip export bill fallout, Dec 22",
+   "setup": "Largest one-day drop since Dec 2008",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": 1
+   },
+   "why": "Cadence fell 13.86% (Synopsys -10.68%) after Congress passed the chip export bill; Benzinga said the bill targets chips and equipment, not design software, and China was 16% of Cadence's Q3 revenue.",
+   "risk": "The link from the bill to design software is investor fear, not stated in the bill; sharp drops can rebound or extend.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan live blog, Dec 22",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 23",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "NVDA",
+   "n": "Nvidia",
+   "theme": "AI chips / credit rating",
+   "px": 134.93,
+   "pxN": "Dec 22 close",
+   "chg": -4.6,
+   "cat": "S&P Global cut credit rating to AA-, Dec 22",
+   "setup": "Rating cut plus export bill",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": 1
+   },
+   "why": "S&P Global lowered Nvidia's issuer rating one notch to AA- with a negative outlook, citing internal-control weaknesses and export-control investigations; the stock closed down 4.60% at $134.93.",
+   "risk": "S&P said investigations have not established a violation; export rules could still change.",
+   "src": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
+   "srcN": "Eurasia Business News, Dec 22",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 23",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "FLO",
+   "n": "Flowers Foods",
+   "theme": "Activist investor",
+   "pxN": "Dec 22 close",
+   "chg": 16.89,
+   "cat": "Investor Hestia Capital seeks new directors, Dec 22",
+   "setup": "Activist-driven gap up",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": 0
+   },
+   "why": "Flowers Foods closed up 16.89% after investor Hestia Capital asked for new independent directors; the company said its board regularly reviews strategic options.",
+   "risk": "Activist pops often fade if no deal or board change follows.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan live blog, Dec 22",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 23",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "FMC",
+   "n": "FMC Corp",
+   "theme": "Agriculture chemicals / dividend",
+   "pxN": "Dec 22 close",
+   "chg": -12.34,
+   "cat": "Dividend suspended, guidance withdrawn (announced Dec 21 evening)",
+   "setup": "Balance-sheet stress gap down",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": 0
+   },
+   "why": "FMC fell 12.34% after suspending its quarterly dividend, withdrawing 2026 free-cash-flow guidance and agreeing a credit-facility amendment with lenders.",
+   "risk": "Debt and covenant stress; further downside or a rescue financing are both possible.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan live blog, Dec 22",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 23",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "CGEM",
+   "n": "Cullinan Therapeutics",
+   "theme": "Small-cap biotech",
+   "pxN": "Dec 22 close",
+   "chg": -15.69,
+   "cat": "Preliminary Phase 1 data for CLN-978, Dec 22",
+   "setup": "Data reversal (up 16.95% at 6:40am, then down)",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": 0
+   },
+   "why": "Cullinan closed down 15.69% after preliminary lupus data (remission in 3 of 6 at several doses versus 8 of 22 at one dose) and one severe ICANS case in arthritis that resolved after steroids.",
+   "risk": "Small sample sizes and a safety signal; biotech data days can swing both ways.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan live blog, Dec 22",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 23",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "UAMY",
+   "n": "United States Antimony",
+   "theme": "Critical minerals",
+   "pxN": "Dec 22 close",
+   "chg": 36.24,
+   "cat": "Fear of Chinese rare-earth export retaliation, Dec 22",
+   "setup": "Theme spike",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": 0
+   },
+   "why": "United States Antimony rose 36.24% (MP Materials +13.95%) on concern China could restrict rare-earth magnet exports after the chip bill; Benzinga tied the move to that concern.",
+   "risk": "A sympathy move on a possible event; no company news was cited and such spikes can reverse quickly.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan live blog, Dec 22",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 23",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "GM",
+   "n": "General Motors",
+   "theme": "Autos / Nasdaq-100 inclusion",
+   "px": 91.43,
+   "pxN": "Dec 22 close",
+   "chg": 7.4,
+   "cat": "Nasdaq-100 inclusion, Brazil plant plans and $20B buyback",
+   "setup": "Index inclusion gap",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": 1
+   },
+   "why": "GM rose 7.4% to $91.43 on Nasdaq-100 inclusion, Brazil plant plans and a $20B buyback authorization.",
+   "risk": "Index-inclusion buying is one-time; a buyback is not a commitment to buy at any price.",
+   "src": "https://journalarta.com/en/2026/12/23/stock-market-today-nasdaq-and-sp-500-fall-after-congress-backs-chip-export-curbs/",
+   "srcN": "JournalArta, Dec 22",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 23",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
   {
    "kind": "radar",
    "t": "LFMD",
@@ -451,308 +685,20 @@
    "hiN": "52-week low per Benzinga Dec 8; high Dec 18 (Alpha Vantage)"
   },
   {
-   "kind": "day",
-   "t": "CSBR",
-   "n": "Champions Oncology",
-   "theme": "Cancer drug licensing",
-   "px": 6.75,
-   "pxN": "Dec 18 close (Alpha Vantage)",
-   "chg": 4.01,
-   "cat": "Subsidiary Corellia licenses a cancer drug to Ipsen, Dec 21",
-   "catDate": "2026-12-21",
-   "setup": "Gapping up premarket on a licensing deal",
-   "why": "Wholly owned Corellia licensed an antibody drug conjugate to Ipsen in a deal worth up to $880M including milestones; Benzinga showed premarket prices from $9.51 to $12.42 against a $6.75 close.",
-   "risk": "The upfront amount is not disclosed, most of the headline value depends on milestones, and only 9,594 shares traded Friday, so price swings can be extreme.",
-   "src": "https://www.biospace.com/press-releases/champions-oncology-announces-corellia-ais-exclusive-licensing-agreement-with-ipsen-in-a-deal-worth-up-to-880-million",
-   "srcN": "Company release via BioSpace, Dec 21",
-   "dd": [
-    {
-     "f": "10-Q",
-     "d": "Oct 31",
-     "s": "Cash was $5.4M with no bank debt, six-month operating cash flow was $217K, equity was $5.5M, controls were rated effective and the parts read had no going-concern language.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000771856/000162828026079040/csbr-20261031.htm"
-    },
-    {
-     "f": "Form 4",
-     "d": "Nov 5",
-     "s": "A director received 31,216 options at $4.76 (code A, a grant, not a buy).",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000771856/000162828026072283/wk-form4_1794260671.xml"
-    },
-    {
-     "f": "Form 4",
-     "d": "Nov 5",
-     "s": "A second director received the same 31,216-option grant; no open-market buy or sale in these two forms.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000771856/000162828026072233/wk-form4_1794259324.xml"
-    }
-   ],
-   "ddv": "watch",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 0
-   }
-  },
-  {
-   "kind": "day",
-   "t": "MLYS",
-   "n": "Mineralys Therapeutics",
-   "theme": "FDA drug approval",
-   "px": 12.64,
-   "pxN": "Dec 18 close (Alpha Vantage)",
-   "chg": -5.88,
-   "cat": "FDA approved blood pressure drug Lohypto, announced Dec 21",
-   "catDate": "2026-12-21",
-   "setup": "Gapping up premarket on approval, after a long slide",
-   "why": "The FDA approved Lohypto (lorundrostat) for hypertension, with U.S. availability expected in early January 2027; Benzinga showed shares up 18.3% premarket at $14.98.",
-   "risk": "The company now has to launch commercially, has a term loan and an active stock sales program, and insiders sold shares in September.",
-   "src": "https://www.investing.com/news/company-news/fda-approves-mineralys-hypertension-drug-lohypto-93CH-5098007",
-   "srcN": "Investing.com (Reuters), Dec 21",
-   "dd": [
-    {
-     "f": "8-K Item 8.01",
-     "d": "Dec 21",
-     "s": "Reports the FDA approval and a wholesale price of $900 per 30-tablet bottle.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001933414/000193341426000146/mlys-20261217.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "Cash and investments were $624.7M, $100M of a term loan of up to $500M was drawn, and about $187.2M remained on a $300M at-the-market program.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001933414/000193341426000144/mlys-20260930.htm"
-    },
-    {
-     "f": "Form 4",
-     "d": "Sep 22",
-     "s": "A director reported an indirect fund sale of 104,320 shares at about $28.81 (code S, not under 10b5-1); 7.8M shares remained.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001933414/000196390126000003/wk-form4_1790300978.xml"
-    },
-    {
-     "f": "Form 4",
-     "d": "Sep 21",
-     "s": "The chief commercial officer exercised and sold 7,438 shares at about $28.12 under a 10b5-1 plan.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001933414/000191604826000014/wk-form4_1790117313.xml"
-    }
-   ],
-   "ddv": "watch",
-   "ins": "A director-linked fund sold 104,320 shares on Sep 22 (Form 4); no open-market buys seen.",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 1
-   }
-  },
-  {
-   "kind": "day",
-   "t": "DH",
-   "n": "Definitive Healthcare",
-   "theme": "Take-private deal",
-   "px": 1.21,
-   "pxN": "Dec 21 premarket (Benzinga)",
-   "cat": "Advent agreed to buy the company for $1.15 per share, Dec 21",
-   "catDate": "2026-12-21",
-   "setup": "Gapping down to the buyout price",
-   "why": "Advent will pay $1.15 a share in cash, about 27% above the $0.90 price before its September proposal but below where the stock traded on Friday; shares were about $1.21 premarket.",
-   "risk": "The cash offer is below Friday's level, closing is not expected until the first half of 2027 and needs a vote including unaffiliated holders.",
-   "src": "https://www.globenewswire.com/news-release/2026/12/21/3425002/0/en/definitive-healthcare-agrees-to-be-acquired-by-advent.html",
-   "srcN": "Company release, Dec 21",
-   "hi": 2.88,
-   "lo": 0.61,
-   "hiN": "12-month range (MarketBeat, Dec 19)",
-   "dd": [
-    {
-     "f": "DEFA14A",
-     "d": "Dec 21",
-     "s": "Merger at $1.15 cash, founder rolls over equity, Spectrum funds agreed to vote in favor; the shares would be delisted at closing.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001861795/000119312526503986/d145756ddefa14a.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "Q3 revenue fell about 9% to $54.7M, goodwill was written off ($197.2M in nine months), cash was $177.1M against a $158.5M term loan.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001861795/000119312526449839/dh-20260930.htm"
-    }
-   ],
-   "ddv": "watch",
-   "v": {
-    "news": 1,
-    "gap": 0,
-    "vol": -1,
-    "iv": -1,
-    "liq": 0
-   },
-   "chg": -14.79
-  },
-  {
-   "kind": "day",
-   "t": "ONDS",
-   "n": "Ondas",
-   "theme": "Counter-drone contract",
-   "px": 4.68,
-   "pxN": "Dec 18 close (StockAnalysis)",
-   "chg": 10.9,
-   "cat": "Unit won a $500M ceiling counter-drone contract",
-   "setup": "Up again premarket after a 10.9% Friday",
-   "why": "Its DZYNE unit won an IDIQ contract with a $500M ceiling and Cyberhawk received an FAA waiver; shares were $4.97 premarket, up 6.2%.",
-   "risk": "The first order is only $865,716, and share count and warrants have grown sharply, so dilution is a major issue.",
-   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64330941/whats-going-on-with-ondas-stock-monday-2",
-   "srcN": "Benzinga, Dec 21",
-   "hi": 15.28,
-   "lo": 3.48,
-   "hiN": "52-week range (StockAnalysis)",
-   "dd": [
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "Shares outstanding rose from 380.8M at Dec 31, 2025 to 590.2M, with about 196M potentially dilutive warrants.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001646188/000119312526458517/onds-20260930.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "Nine-month operating cash use was $278.0M, funded by $959.1M of stock and warrant sales; cash was $262.8M plus $526.1M short-term investments.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001646188/000119312526458517/onds-20260930.htm"
-    }
-   ],
-   "ddv": "red",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 1
-   }
-  },
-  {
-   "kind": "day",
-   "t": "RCAT",
-   "n": "Red Cat",
-   "theme": "Drone maker acquisition",
-   "px": 2.66,
-   "pxN": "Dec 21 premarket (Benzinga)",
-   "cat": "Steyr Motors offer passed the 50% plus one share threshold",
-   "catDate": "2026-12-22",
-   "setup": "Premarket rise on weekend deal news",
-   "why": "Red Cat's 39 euro per share cash offer for Austria's Steyr Motors (about $230M) reached minimum acceptance; final results are expected Dec 22 or 23.",
-   "risk": "The deal still needs four countries' investment approvals, and the company is burning cash and has issued many new shares.",
-   "src": "https://www.benzinga.com/m-a/26/12/64329993/why-is-red-cat-stock-surging-monday",
-   "srcN": "Benzinga, Dec 21",
-   "dd": [
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "Nine-month operating cash use was $156.8M (vs $52.7M a year earlier); cash was $242.7M.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000748268/000162828026074175/rcat-20260930.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "Shares outstanding rose from 120.1M to 152.9M, helped by $258.8M of public stock offerings.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000748268/000162828026074175/rcat-20260930.htm"
-    }
-   ],
-   "ddv": "red",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": -1
-   },
-   "chg": 5.98
-  },
-  {
-   "kind": "day",
-   "t": "GOOGL",
-   "n": "Alphabet",
-   "theme": "New AI model and Army cloud deal",
-   "cat": "Gemini Helium launch and $395.9M Army contract extension",
-   "setup": "Gapping up premarket",
-   "why": "Shares were up more than 3% premarket after the Friday launch of the Gemini Helium model and a $395.9M extension of a U.S. Army cloud contract.",
-   "risk": "Capital spending exceeded operating cash flow over nine months and the company has raised new debt and equity to fund it.",
-   "src": "https://en.oninvest.com/article/morning-in-new-york-buyers-remain-in-the-majority",
-   "srcN": "Oninvest, Dec 21",
-   "dd": [
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "Nine-month capex of $132.0B exceeded $127.1B of operating cash flow; cash and securities were $265.1B and long-term debt $125.1B.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "Raised $42.9B of common stock and $19.1B of mandatory convertible preferred this year; Google Cloud revenue rose about 84% over nine months.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000084/goog-20260930.htm"
-    }
-   ],
-   "ddv": "watch",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 1
-   }
-  },
-  {
-   "kind": "day",
-   "t": "RKLB",
-   "n": "Rocket Lab",
-   "theme": "Space Force launch and Iridium deal",
-   "cat": "First mission flown under a $266M Space Force launch contract",
-   "setup": "Small premarket rise, below longer-term averages",
-   "why": "The Dec 16 mission met its objectives under a $266M, 12-launch contract and the Iridium acquisition closed last week; shares were up 2.5% premarket at $61.43.",
-   "risk": "The company sold about 51M new shares through its at-the-market program this year and is still loss-making.",
-   "src": "https://www.benzinga.com/trading-ideas/movers/26/12/64330351/rocket-lab-executes-first-mission-under-its-largest-launch-contract-ever",
-   "srcN": "Benzinga, Dec 21",
-   "dd": [
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "About 51.3M shares were sold at the market for about $3.9B net; shares outstanding rose about 17.6% to 639.2M.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000074/rklb-20260930.htm"
-    },
-    {
-     "f": "10-Q",
-     "d": "Sep 30",
-     "s": "Cash was $4.45B and nine-month operating cash use $127.3M; convertible notes were nearly all settled in stock.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000074/rklb-20260930.htm"
-    },
-    {
-     "f": "8-K exhibit",
-     "d": "Nov 9",
-     "s": "Q3 revenue rose 73% to $267.8M, net loss was $79.7M and backlog about $3.6B.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000073/rklb-11092026ex991.htm"
-    }
-   ],
-   "ddv": "red",
-   "v": {
-    "news": 1,
-    "gap": 0,
-    "vol": -1,
-    "iv": -1,
-    "liq": 1
-   }
-  },
-  {
    "kind": "swing",
    "t": "KBH",
    "n": "KB Home",
    "theme": "Homebuilder near 52-week low",
    "px": 39.62,
-   "pxN": "Dec 18 close (MarketBeat)",
-   "chg": -2.36,
-   "cat": "Fiscal Q4 results Dec 22 after the close",
+   "pxN": "Dec 18 close (MarketBeat); chg is Dec 22",
+   "chg": -3.56,
+   "cat": "Fiscal Q4 results Dec 22: orders -24%, stock -3.56%",
    "catDate": "2026-12-22",
    "setup": "Sits near its 52-week low into earnings",
-   "why": "KB Home reports Tuesday with consensus EPS of $1.19 against $1.92 a year ago, and shares closed at $39.62, near the $39.08 low.",
-   "risk": "Nine-month operating cash flow was negative and analyst ratings lean cautious, so a weak outlook could push to new lows.",
-   "src": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-21-2026",
-   "srcN": "Stock Titan, Dec 2026",
+   "why": "KB Home reported Q4 revenue of $1.54B (-9% y/y) and net orders down 24%, with Q1 FY27 gross-margin guidance of 11.2%-12.8%; shares fell 3.56% in regular trading and 4.24% after hours.",
+   "risk": "Orders are falling and mortgage rates are about 7%; the results are now known, so the catalyst has passed.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+   "srcN": "StockTitan live blog, Dec 22",
    "hi": 67.57,
    "lo": 39.08,
    "hiN": "52-week range (MarketBeat)",
@@ -782,45 +728,6 @@
     "low": 1,
     "sel": -1,
     "mom": 0,
-    "thm": 0
-   }
-  },
-  {
-   "kind": "swing",
-   "t": "PAYX",
-   "n": "Paychex",
-   "theme": "Payroll earnings",
-   "px": 109.81,
-   "pxN": "Dec 18 close (AskTraders)",
-   "chg": 1.83,
-   "cat": "Fiscal Q2 results Dec 22 before the open",
-   "catDate": "2026-12-22",
-   "setup": "About 14% below its August high into results",
-   "why": "Paychex reports Tuesday with consensus adjusted EPS of $1.29 versus $1.26 a year ago; shares are about 14% below the Aug 31 closing high of $127.34.",
-   "risk": "Growth is modest and the stock fell 8.77% on its last report day.",
-   "src": "https://www.asktraders.com/analysis/paychex-faces-tuesday-results-with-shares-14-below-august-high/",
-   "srcN": "AskTraders, Dec 2026",
-   "dd": [
-    {
-     "f": "10-Q",
-     "d": "Aug 31",
-     "s": "Cash fell to $600.9M from $1.09B, long-term borrowings were $4.56B and operating cash flow was $413.5M vs $718.4M.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000723531/000072353126000006/payx-20260831.htm"
-    },
-    {
-     "f": "Form 144",
-     "d": "Nov 16",
-     "s": "A 10% holder (B. Thomas Golisano trust) filed notice to sell 26,670 shares worth about $3.13M.",
-     "u": "https://www.sec.gov/Archives/edgar/data/0000723531/000162828026074285/xsl144X01/primary_doc.xml"
-    }
-   ],
-   "ddv": "watch",
-   "ins": "10% holder filed to sell about $3.1M on Nov 16 (Form 144).",
-   "v": {
-    "cat": 1,
-    "low": 0,
-    "sel": -1,
-    "mom": -1,
     "thm": 0
    }
   },
