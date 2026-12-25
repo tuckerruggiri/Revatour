@@ -1,45 +1,41 @@
 {
- "asof": "Dec 23, 2026",
+ "asof": "Dec 25, 2026",
  "tape": [
   {
-   "l": "SPY (S&P 500 ETF) Dec 22",
-   "v": "728.70",
-   "d": -0.38
+   "l": "SPY (S&P 500 ETF) Dec 24",
+   "v": "740.23",
+   "d": 0.79
   },
   {
-   "l": "Dow Dec 22",
-   "v": "49,781.23",
-   "d": -0.04
+   "l": "Dow Dec 24",
+   "v": "50,539.15",
+   "d": 0.86
   },
   {
-   "l": "S&P 500 Dec 22",
-   "v": "7,318.07",
-   "d": -0.42
+   "l": "S&P 500 Dec 24",
+   "v": "7,430.93",
+   "d": 0.71
   },
   {
-   "l": "Nasdaq Dec 22",
-   "v": "24,745.98",
-   "d": -1.08
+   "l": "Nasdaq Dec 24",
+   "v": "25,187.15",
+   "d": 0.63
   },
   {
-   "l": "Russell 2000 Dec 22",
-   "v": "2,676.87",
-   "d": -0.7
+   "l": "Russell 2000 Dec 24",
+   "v": "2,701.40",
+   "d": 0.5
   }
  ],
- "tapeSrc": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
+ "tapeSrc": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026",
  "events": [
   {
-   "d": "2026-12-23",
-   "l": "PCE, Q3 GDP, durable goods, claims"
-  },
-  {
-   "d": "2026-12-24",
-   "l": "Market closes early, 1pm ET"
-  },
-  {
    "d": "2026-12-25",
-   "l": "Markets closed"
+   "l": "Markets closed (Christmas)"
+  },
+  {
+   "d": "2026-12-28",
+   "l": "Regular trading resumes"
   },
   {
    "d": "2026-12-30",
@@ -54,245 +50,19 @@
    "l": "ISM manufacturing (expected)"
   },
   {
+   "d": "2027-01-05",
+   "l": "JOLTS job openings"
+  },
+  {
    "d": "2027-01-08",
    "l": "December jobs report"
+  },
+  {
+   "d": "2027-01-10",
+   "l": "China rare-earth notice date cited by StockTitan"
   }
  ],
  "picks": [
-  {
-   "kind": "day",
-   "t": "GILD",
-   "n": "Gilead Sciences",
-   "theme": "FDA approval / cell therapy",
-   "pxN": "Dec 22 close",
-   "chg": 3.76,
-   "cat": "FDA accelerated approval of Zenddmya, Dec 22",
-   "setup": "Approval-day gain",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 1
-   },
-   "why": "FDA granted accelerated approval to the CAR T therapy Zenddmya for relapsed or refractory multiple myeloma (announced 7:00am ET Dec 22); Gilead closed up 3.76%.",
-   "risk": "Accelerated approval can carry confirmatory-trial requirements; the stock moved against a weak tape.",
-   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
-   "srcN": "StockTitan live blog, Dec 22",
-   "dd": [
-    {
-     "f": "Filings",
-     "d": "Dec 23",
-     "s": "Could not open the SEC filings this run; digest only."
-    }
-   ],
-   "ddv": "watch"
-  },
-  {
-   "kind": "day",
-   "t": "CDNS",
-   "n": "Cadence Design Systems",
-   "theme": "Chip software / export curbs",
-   "pxN": "Dec 22 close",
-   "chg": -13.86,
-   "cat": "Chip export bill fallout, Dec 22",
-   "setup": "Largest one-day drop since Dec 2008",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 1
-   },
-   "why": "Cadence fell 13.86% (Synopsys -10.68%) after Congress passed the chip export bill; Benzinga said the bill targets chips and equipment, not design software, and China was 16% of Cadence's Q3 revenue.",
-   "risk": "The link from the bill to design software is investor fear, not stated in the bill; sharp drops can rebound or extend.",
-   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
-   "srcN": "StockTitan live blog, Dec 22",
-   "dd": [
-    {
-     "f": "Filings",
-     "d": "Dec 23",
-     "s": "Could not open the SEC filings this run; digest only."
-    }
-   ],
-   "ddv": "watch"
-  },
-  {
-   "kind": "day",
-   "t": "NVDA",
-   "n": "Nvidia",
-   "theme": "AI chips / credit rating",
-   "px": 134.93,
-   "pxN": "Dec 22 close",
-   "chg": -4.6,
-   "cat": "S&P Global cut credit rating to AA-, Dec 22",
-   "setup": "Rating cut plus export bill",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 1
-   },
-   "why": "S&P Global lowered Nvidia's issuer rating one notch to AA- with a negative outlook, citing internal-control weaknesses and export-control investigations; the stock closed down 4.60% at $134.93.",
-   "risk": "S&P said investigations have not established a violation; export rules could still change.",
-   "src": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
-   "srcN": "Eurasia Business News, Dec 22",
-   "dd": [
-    {
-     "f": "Filings",
-     "d": "Dec 23",
-     "s": "Could not open the SEC filings this run; digest only."
-    }
-   ],
-   "ddv": "watch"
-  },
-  {
-   "kind": "day",
-   "t": "FLO",
-   "n": "Flowers Foods",
-   "theme": "Activist investor",
-   "pxN": "Dec 22 close",
-   "chg": 16.89,
-   "cat": "Investor Hestia Capital seeks new directors, Dec 22",
-   "setup": "Activist-driven gap up",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 0
-   },
-   "why": "Flowers Foods closed up 16.89% after investor Hestia Capital asked for new independent directors; the company said its board regularly reviews strategic options.",
-   "risk": "Activist pops often fade if no deal or board change follows.",
-   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
-   "srcN": "StockTitan live blog, Dec 22",
-   "dd": [
-    {
-     "f": "Filings",
-     "d": "Dec 23",
-     "s": "Could not open the SEC filings this run; digest only."
-    }
-   ],
-   "ddv": "watch"
-  },
-  {
-   "kind": "day",
-   "t": "FMC",
-   "n": "FMC Corp",
-   "theme": "Agriculture chemicals / dividend",
-   "pxN": "Dec 22 close",
-   "chg": -12.34,
-   "cat": "Dividend suspended, guidance withdrawn (announced Dec 21 evening)",
-   "setup": "Balance-sheet stress gap down",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 0
-   },
-   "why": "FMC fell 12.34% after suspending its quarterly dividend, withdrawing 2026 free-cash-flow guidance and agreeing a credit-facility amendment with lenders.",
-   "risk": "Debt and covenant stress; further downside or a rescue financing are both possible.",
-   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
-   "srcN": "StockTitan live blog, Dec 22",
-   "dd": [
-    {
-     "f": "Filings",
-     "d": "Dec 23",
-     "s": "Could not open the SEC filings this run; digest only."
-    }
-   ],
-   "ddv": "watch"
-  },
-  {
-   "kind": "day",
-   "t": "CGEM",
-   "n": "Cullinan Therapeutics",
-   "theme": "Small-cap biotech",
-   "pxN": "Dec 22 close",
-   "chg": -15.69,
-   "cat": "Preliminary Phase 1 data for CLN-978, Dec 22",
-   "setup": "Data reversal (up 16.95% at 6:40am, then down)",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 0
-   },
-   "why": "Cullinan closed down 15.69% after preliminary lupus data (remission in 3 of 6 at several doses versus 8 of 22 at one dose) and one severe ICANS case in arthritis that resolved after steroids.",
-   "risk": "Small sample sizes and a safety signal; biotech data days can swing both ways.",
-   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
-   "srcN": "StockTitan live blog, Dec 22",
-   "dd": [
-    {
-     "f": "Filings",
-     "d": "Dec 23",
-     "s": "Could not open the SEC filings this run; digest only."
-    }
-   ],
-   "ddv": "watch"
-  },
-  {
-   "kind": "day",
-   "t": "UAMY",
-   "n": "United States Antimony",
-   "theme": "Critical minerals",
-   "pxN": "Dec 22 close",
-   "chg": 36.24,
-   "cat": "Fear of Chinese rare-earth export retaliation, Dec 22",
-   "setup": "Theme spike",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 0
-   },
-   "why": "United States Antimony rose 36.24% (MP Materials +13.95%) on concern China could restrict rare-earth magnet exports after the chip bill; Benzinga tied the move to that concern.",
-   "risk": "A sympathy move on a possible event; no company news was cited and such spikes can reverse quickly.",
-   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
-   "srcN": "StockTitan live blog, Dec 22",
-   "dd": [
-    {
-     "f": "Filings",
-     "d": "Dec 23",
-     "s": "Could not open the SEC filings this run; digest only."
-    }
-   ],
-   "ddv": "watch"
-  },
-  {
-   "kind": "day",
-   "t": "GM",
-   "n": "General Motors",
-   "theme": "Autos / Nasdaq-100 inclusion",
-   "px": 91.43,
-   "pxN": "Dec 22 close",
-   "chg": 7.4,
-   "cat": "Nasdaq-100 inclusion, Brazil plant plans and $20B buyback",
-   "setup": "Index inclusion gap",
-   "v": {
-    "news": 1,
-    "gap": 1,
-    "vol": -1,
-    "iv": -1,
-    "liq": 1
-   },
-   "why": "GM rose 7.4% to $91.43 on Nasdaq-100 inclusion, Brazil plant plans and a $20B buyback authorization.",
-   "risk": "Index-inclusion buying is one-time; a buyback is not a commitment to buy at any price.",
-   "src": "https://journalarta.com/en/2026/12/23/stock-market-today-nasdaq-and-sp-500-fall-after-congress-backs-chip-export-curbs/",
-   "srcN": "JournalArta, Dec 22",
-   "dd": [
-    {
-     "f": "Filings",
-     "d": "Dec 23",
-     "s": "Could not open the SEC filings this run; digest only."
-    }
-   ],
-   "ddv": "watch"
-  },
   {
    "kind": "radar",
    "t": "LFMD",
@@ -544,7 +314,7 @@
    "ddv": "watch",
    "ins": "10% owner bought $2.1M Dec 15-16",
    "lo": 4.88,
-   "hi": 29.0,
+   "hi": 29,
    "hiN": "52-week range as of Oct 23 (StockAnalysis)"
   },
   {
@@ -1662,6 +1432,213 @@
    "ddv": "red",
    "stage": 4,
    "stageN": "Likely trap"
+  },
+  {
+   "kind": "day",
+   "t": "XIFR",
+   "n": "XPLR Infrastructure",
+   "theme": "Take-private deal",
+   "pxN": "Dec 24 close",
+   "chg": 95.64,
+   "cat": "An Ares fund agreed to buy all public units for $11.00 cash, Dec 24",
+   "setup": "Deal-driven gap that trades near the cash offer price",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": -1
+   },
+   "why": "Units closed up 95.64% after the cash offer of $11.00 each; they were about $10.69 at 8:00am ET. The deal is expected to close in Q2 2027 if approved.",
+   "risk": "Upside is capped near $11.00, approval is needed, and the company has 45 days to seek other offers.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026",
+   "srcN": "StockTitan, Dec 24",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 25",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "CMRC",
+   "n": "Commerce.com",
+   "theme": "Take-private deal",
+   "pxN": "Dec 24 close",
+   "chg": 28,
+   "cat": "Haveli Investments agreed to buy for $4.15 cash a share, Dec 24",
+   "setup": "Buyout gap; offer is about 28% above the Dec 23 close",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": -1
+   },
+   "why": "Shares closed up 28.00% on the $4.15 cash offer, which StockTitan says is about 28% above Wednesday's close. The deal is expected to close in Q1 2027.",
+   "risk": "Price is pinned near the offer; a failed vote or financing would remove the support.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026",
+   "srcN": "StockTitan, Dec 24",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 25",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "LIS",
+   "n": "LIS Technologies",
+   "theme": "Nuclear fuel",
+   "px": 9.825,
+   "pxN": "Dec 24 close (Alpha Vantage)",
+   "chg": 25.16,
+   "hi": 9.97,
+   "lo": 7.91,
+   "hiN": "Dec 24 day range (Alpha Vantage)",
+   "cat": "NRC granted an exemption to file its environmental report early, Dec 24",
+   "setup": "Regulatory-news gap on a small uranium-enrichment developer",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": -1
+   },
+   "why": "LIS closed up 25.16% at $9.825 after the NRC let it submit the environmental report for its Oak Ridge, TN enrichment plant early; it was up 17.20% at 11:33am. StockTitan notes the exemption is not a license.",
+   "risk": "A license application is still due within six months of the NRC receiving the report; early-stage names can reverse quickly.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026",
+   "srcN": "StockTitan, Dec 24; Alpha Vantage quote",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 25",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "RGP",
+   "n": "Resources Connection",
+   "theme": "Asset sale",
+   "pxN": "Dec 24 close",
+   "chg": 42.08,
+   "cat": "$74 million asset sale, Dec 24",
+   "setup": "Corporate-action gap",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": -1
+   },
+   "why": "Resources Connection rose 42.08% on a $74 million asset sale (Motley Fool, Dec 24); the price was not stated.",
+   "risk": "The source gives no terms or use of proceeds beyond the headline figure; big one-day pops often fade.",
+   "src": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/",
+   "srcN": "Motley Fool, Dec 24",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 25",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "MP",
+   "n": "MP Materials",
+   "theme": "Rare earths and China risk",
+   "pxN": "Dec 24 close",
+   "chg": 3.69,
+   "cat": "Trump said he will sign the chip export bill; China threatened countermeasures, Dec 24",
+   "setup": "Policy-headline swing: fell Dec 23, rebounded Dec 24, higher after hours",
+   "v": {
+    "news": 1,
+    "gap": 0,
+    "vol": -1,
+    "iv": -1,
+    "liq": 1
+   },
+   "why": "MP closed up 3.69% and gained 3.44% after hours; USA Rare Earth rose 4.73% and Critical Metals 2.08%. They had fallen sharply Dec 23 when the truce extension was announced.",
+   "risk": "The group trades on headlines about China export limits and can reverse on any statement.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026",
+   "srcN": "StockTitan, Dec 24",
+   "dd": [
+    {
+     "f": "Filings",
+     "d": "Dec 25",
+     "s": "Could not open the SEC filings this run; digest only."
+    }
+   ],
+   "ddv": "watch"
+  },
+  {
+   "kind": "day",
+   "t": "WYFI",
+   "n": "WhiteFiber",
+   "theme": "AI cloud, dilution worry",
+   "pxN": "Dec 24 close",
+   "chg": -11.23,
+   "cat": "Cut annualized cloud revenue outlook and filed to sell up to $500M of securities, Dec 24",
+   "setup": "Downside mover; study example of a shelf filing plus lowered outlook",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": -1
+   },
+   "why": "WhiteFiber fell 11.23% (market cap about $417 million at the Dec 23 close). StockTitan says it also has a $200 million at-market program and that parent Bit Digital holds about 59.5%.",
+   "risk": "A $500 million shelf is larger than the market cap, so future selling could dilute holders; nothing can be sold until the registration is effective.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026",
+   "srcN": "StockTitan, Dec 24 (cites company 8-K)",
+   "dd": [
+    {
+     "f": "8-K (per StockTitan)",
+     "d": "Dec 24",
+     "s": "Digest says WhiteFiber lowered its cloud revenue outlook and filed to sell up to $500 million of securities; the 8-K itself was not opened."
+    }
+   ],
+   "ddv": "red"
+  },
+  {
+   "kind": "day",
+   "t": "GSHD",
+   "n": "Goosehead Insurance",
+   "theme": "Late results, restated accounts",
+   "pxN": "Dec 24 close",
+   "chg": -6.65,
+   "cat": "Delayed Q3 results after the Dec 23 close, with corrected 2023 to H1 2026 accounts, Dec 24",
+   "setup": "Downside mover; study example of a late filing with restatements",
+   "v": {
+    "news": 1,
+    "gap": 1,
+    "vol": -1,
+    "iv": -1,
+    "liq": -1
+   },
+   "why": "Goosehead fell 6.65%. Q3 revenue was $110.1 million (up 17% from the restated year-earlier quarter) and net income $12.4 million versus $13.9 million.",
+   "risk": "Restated prior periods and a delayed report are accounting red flags that can weigh on the stock until the filings are reviewed.",
+   "src": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026",
+   "srcN": "StockTitan, Dec 24",
+   "dd": [
+    {
+     "f": "Late filing and restatement (per StockTitan)",
+     "d": "Dec 24",
+     "s": "Digest says Q3 results were delayed and accounts for 2023 through H1 2026 were corrected; the filings were not opened."
+    }
+   ],
+   "ddv": "red"
   }
  ]
 }

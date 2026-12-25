@@ -1,9 +1,9 @@
 {
  "started": "2026-11-04",
- "asof": "2026-12-23",
+ "asof": "2026-12-25",
  "bench": "SPY",
- "spyLast": 728.7,
- "spyLastD": "2026-12-22",
+ "spyLast": 740.23,
+ "spyLastD": "2026-12-24",
  "horizon": {
   "day": 1,
   "radar": 10,
@@ -4743,7 +4743,7 @@
    "entry": 267.8,
    "entryN": "Dec 1 10:41 AM ET (Motley Fool)",
    "spy": 739.05,
-   "last": 273.0,
+   "last": 273,
    "lastD": "2026-12-15",
    "status": "open"
   },
@@ -6465,10 +6465,10 @@
    "entry": 0.9571,
    "entryN": "Dec 10 close (Alpha Vantage)",
    "spy": 703.5,
-   "last": 1.0,
+   "last": 1,
    "lastD": "2026-12-15",
    "status": "closed",
-   "closed": 1.0,
+   "closed": 1,
    "closedD": "2026-12-16",
    "spyClosed": 688.57
   },
@@ -7491,10 +7491,10 @@
    "entry": 3.05,
    "entryN": "Dec 16 premarket (Benzinga)",
    "spy": 688.57,
-   "last": 3.0,
+   "last": 3,
    "lastD": "2026-12-16",
    "status": "closed",
-   "closed": 3.0,
+   "closed": 3,
    "closedD": "2026-12-17",
    "spyClosed": 696.15
   },
@@ -8549,7 +8549,10 @@
    "spy": 728.7,
    "last": null,
    "lastD": "2026-12-23",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-25",
+   "spyClosed": 740.23
   },
   {
    "id": "day-CDNS-20261223",
@@ -8561,7 +8564,10 @@
    "spy": 728.7,
    "last": null,
    "lastD": "2026-12-23",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-25",
+   "spyClosed": 740.23
   },
   {
    "id": "day-NVDA-20261223",
@@ -8585,7 +8591,10 @@
    "spy": 728.7,
    "last": null,
    "lastD": "2026-12-23",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-25",
+   "spyClosed": 740.23
   },
   {
    "id": "day-FMC-20261223",
@@ -8597,7 +8606,10 @@
    "spy": 728.7,
    "last": null,
    "lastD": "2026-12-23",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-25",
+   "spyClosed": 740.23
   },
   {
    "id": "day-CGEM-20261223",
@@ -8609,7 +8621,10 @@
    "spy": 728.7,
    "last": null,
    "lastD": "2026-12-23",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-25",
+   "spyClosed": 740.23
   },
   {
    "id": "day-UAMY-20261223",
@@ -8621,7 +8636,10 @@
    "spy": 728.7,
    "last": null,
    "lastD": "2026-12-23",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-25",
+   "spyClosed": 740.23
   },
   {
    "id": "day-GM-20261223",
@@ -8631,8 +8649,95 @@
    "entry": 91.43,
    "entryN": "Dec 22 close",
    "spy": 728.7,
-   "last": 91.43,
-   "lastD": "2026-12-23",
+   "last": 91.67,
+   "lastD": "2026-12-24",
+   "status": "closed",
+   "closed": 91.67,
+   "closedD": "2026-12-25",
+   "spyClosed": 740.23
+  },
+  {
+   "id": "day-XIFR-20261225",
+   "t": "XIFR",
+   "kind": "day",
+   "posted": "2026-12-25",
+   "entry": null,
+   "entryN": "not stated",
+   "spy": 740.23,
+   "last": null,
+   "lastD": "2026-12-25",
+   "status": "open"
+  },
+  {
+   "id": "day-CMRC-20261225",
+   "t": "CMRC",
+   "kind": "day",
+   "posted": "2026-12-25",
+   "entry": null,
+   "entryN": "not stated",
+   "spy": 740.23,
+   "last": null,
+   "lastD": "2026-12-25",
+   "status": "open"
+  },
+  {
+   "id": "day-LIS-20261225",
+   "t": "LIS",
+   "kind": "day",
+   "posted": "2026-12-25",
+   "entry": 9.825,
+   "entryN": "Dec 24 close (Alpha Vantage)",
+   "spy": 740.23,
+   "last": 9.825,
+   "lastD": "2026-12-25",
+   "status": "open"
+  },
+  {
+   "id": "day-RGP-20261225",
+   "t": "RGP",
+   "kind": "day",
+   "posted": "2026-12-25",
+   "entry": null,
+   "entryN": "not stated",
+   "spy": 740.23,
+   "last": null,
+   "lastD": "2026-12-25",
+   "status": "open"
+  },
+  {
+   "id": "day-MP-20261225",
+   "t": "MP",
+   "kind": "day",
+   "posted": "2026-12-25",
+   "entry": null,
+   "entryN": "not stated",
+   "spy": 740.23,
+   "last": null,
+   "lastD": "2026-12-25",
+   "status": "open"
+  },
+  {
+   "id": "day-WYFI-20261225",
+   "t": "WYFI",
+   "kind": "day",
+   "posted": "2026-12-25",
+   "entry": null,
+   "entryN": "not stated",
+   "spy": 740.23,
+   "last": null,
+   "lastD": "2026-12-25",
+   "status": "open"
+  },
+  {
+   "id": "day-GSHD-20261225",
+   "t": "GSHD",
+   "kind": "day",
+   "posted": "2026-12-25",
+   "entry": null,
+   "entryN": "not stated",
+   "spy": 740.23,
+   "last": null,
+   "lastD": "2026-12-25",
    "status": "open"
   }
  ]
