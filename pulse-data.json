@@ -1,5 +1,5 @@
 {
- "asof": "Dec 25, 2026 (markets closed; closes are Dec 24, a 1:00pm half-day)",
+ "asof": "Dec 28, 2026 (premarket; latest closes are Dec 24, markets were shut Dec 25)",
  "headline": "Stocks rose in the Dec 24 half-day (S&P 500 +0.71% to 7,430.93, Dow +0.86% to 50,539.15) after the US and China extended their trade truce to July 10, 2027; the 10-year sits near 5.03% and markets reopen Monday Dec 28.",
  "regime": "Hiking regime: Fed funds 4.00-4.25%, a January hike about 85% priced (Trading Economics headlines, Dec 23-24); 10-year about 5.03%; S&P 500 about 5% below its Oct 6 high; WTI $80.60 and VIX 14.86 (lowest close since Sept 22 per TheStreet).",
  "lean": [
@@ -200,6 +200,33 @@
   }
  ],
  "news": [
+  {
+   "id": "weekahead-dec24",
+   "cat": "fed",
+   "head": "Week ahead: USD 183B of Treasury auctions and the Fed minutes on Dec 30",
+   "when": "Dec 24",
+   "src": "https://kalkine.com/news/general-news/what-does-the-week-ahead-hold-after-christmas-with-usd-183-billion-of-treasury-auctions-and-fed-minutes",
+   "srcN": "Kalkine, Dec 24",
+   "mean": "USD 69B 2-year and USD 70B 5-year notes sell Dec 28 and USD 44B 7-year notes Dec 29; the Dec 8-9 FOMC minutes come Dec 30 at 2pm ET. Futures priced about 80-85% odds of a January hike; the 10-year was near 5.03%, the 2-year near 4.86% and the 30-year near 5.43%.",
+   "react": [
+    [
+     "Rate-sensitive stocks",
+     0,
+     "Depend on auction demand"
+    ],
+    [
+     "Banks",
+     0,
+     "Minutes could change hike odds"
+    ]
+   ],
+   "hist": "Rule of thumb: heavy auction weeks make yields jumpy when demand is weak.",
+   "histN": "",
+   "histU": "",
+   "today": "Watch the 2-year and 5-year auction results on Monday.",
+   "later": "The Jan 8 jobs report and the Jan 26-27 FOMC decide whether a hike is delivered.",
+   "conf": 2
+  },
   {
    "id": "close-dec24",
    "cat": "stocks",
@@ -588,14 +615,19 @@
  ],
  "calendar": [
   {
-   "d": "2026-12-25",
-   "t": "U.S. markets closed for Christmas",
-   "usual": "No trading."
-  },
-  {
    "d": "2026-12-28",
    "t": "Regular trading resumes",
    "usual": "Post-holiday sessions are often thin."
+  },
+  {
+   "d": "2026-12-28",
+   "t": "USD 69B 2-year and USD 70B 5-year Treasury auctions; goods trade balance 8:30am ET; Dallas Fed survey 10:30am ET",
+   "usual": "Weak auction demand can push yields up and weigh on rate-sensitive stocks."
+  },
+  {
+   "d": "2026-12-29",
+   "t": "USD 44B 7-year Treasury auction",
+   "usual": "Same read as other auctions: demand sets the tone for yields."
   },
   {
    "d": "2026-12-30",
