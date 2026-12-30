@@ -1,38 +1,34 @@
 {
-  "asof": "Dec 29, 2026",
+  "asof": "Dec 30, 2026",
   "tape": [
     {
-      "l": "SPY (S&P 500 ETF) Dec 28",
-      "v": "738.58",
-      "d": -0.22
+      "l": "SPY (S&P 500 ETF) Dec 29",
+      "v": "736.27",
+      "d": -0.31
     },
     {
-      "l": "Dow Dec 28",
-      "v": "50,481.92",
-      "d": -0.11
+      "l": "Dow Dec 29",
+      "v": "50,455.94",
+      "d": -0.05
     },
     {
-      "l": "S&P 500 Dec 28",
-      "v": "7,418.97",
-      "d": -0.16
+      "l": "S&P 500 Dec 29",
+      "v": "7,393.40",
+      "d": -0.34
     },
     {
-      "l": "Nasdaq Dec 28",
-      "v": "25,090.63",
-      "d": -0.38
+      "l": "Nasdaq Dec 29",
+      "v": "24,936.33",
+      "d": -0.61
     },
     {
-      "l": "Russell 2000 Dec 28 (approx.)",
-      "v": "2,692.19",
-      "d": -0.3
+      "l": "10-year yield Dec 29 (close)",
+      "v": "5.06%",
+      "d": 0.02
     }
   ],
-  "tapeSrc": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026",
+  "tapeSrc": "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/",
   "events": [
-    {
-      "d": "2026-12-29",
-      "l": "7-year Treasury auction (USD 44B)"
-    },
     {
       "d": "2026-12-30",
       "l": "FOMC minutes"
@@ -1232,8 +1228,8 @@
       "t": "NFE",
       "n": "New Fortress Energy",
       "theme": "LNG restart",
-      "pxN": "Dec 28 close",
-      "chg": 26.65,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": 21.4,
       "cat": "FLNG 1 unit resumed LNG production",
       "setup": "Restart headline spike",
       "v": {
@@ -1255,7 +1251,7 @@
         }
       ],
       "ddv": "watch",
-      "px": 5.56
+      "px": 6.75
     },
     {
       "kind": "day",
@@ -1291,8 +1287,8 @@
       "t": "USAR",
       "n": "USA Rare Earth",
       "theme": "Rare earths / China",
-      "pxN": "Dec 28 close",
-      "chg": 13.1,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": 5,
       "cat": "Traders weighed possible Chinese retaliation to the new U.S. chip export law",
       "setup": "Theme move on China headlines",
       "v": {
@@ -1313,15 +1309,16 @@
           "s": "Could not open the SEC filings this run; digest only."
         }
       ],
-      "ddv": "watch"
+      "ddv": "watch",
+      "px": 7.24
     },
     {
       "kind": "day",
       "t": "CRML",
       "n": "Critical Metals",
       "theme": "Rare earths / China",
-      "pxN": "Dec 28 close",
-      "chg": 19.4,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": 19.09,
       "cat": "Same China-retaliation theme as USA Rare Earth",
       "setup": "Theme move on China headlines",
       "v": {
@@ -1342,15 +1339,16 @@
           "s": "Could not open the SEC filings this run; digest only."
         }
       ],
-      "ddv": "watch"
+      "ddv": "watch",
+      "px": 4.18
     },
     {
       "kind": "day",
       "t": "MRNA",
       "n": "Moderna",
       "theme": "Profit-taking",
-      "pxN": "Dec 28 close",
-      "chg": -8,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": 6.89,
       "cat": "Fell about 8% as holders took profits",
       "setup": "Large pullback after a big 2026 run",
       "v": {
@@ -1360,7 +1358,7 @@
         "iv": -1,
         "liq": 1
       },
-      "why": "Vista Partners said Moderna fell about 8% on profit-taking and is still up 682% for the year.",
+      "why": "Vista Partners said Moderna fell about 8% on profit-taking and is still up 682% for the year. On Dec 29 it rose 6.9% after an appeals court ruling spared it a $1.3B patent settlement payment (Motley Fool, Dec 29).",
       "risk": "The reason is the article's characterization; no company news was cited.",
       "src": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/",
       "srcN": "Vista Partners, Dec 28",
@@ -1371,7 +1369,8 @@
           "s": "Could not open the SEC filings this run; digest only."
         }
       ],
-      "ddv": "watch"
+      "ddv": "watch",
+      "px": 251
     },
     {
       "kind": "day",
@@ -1436,9 +1435,9 @@
       "t": "TNXP",
       "n": "Tonix Pharmaceuticals",
       "theme": "Biotech launch",
-      "px": 2.7,
-      "pxN": "Dec 28 intraday (HDFC Sky digest)",
-      "chg": 4.65,
+      "px": 2.67,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": -0.74,
       "stage": 1,
       "stageN": "Real catalyst",
       "cat": "PBM coverage agreement adds about 16M lives for TONMYA",
@@ -1468,9 +1467,9 @@
       "t": "NRXP",
       "n": "NRx Pharmaceuticals",
       "theme": "Government research",
-      "px": 2.6,
-      "pxN": "Dec 28 intraday (HDFC Sky digest)",
-      "chg": 4,
+      "px": 2.47,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": -3.52,
       "stage": 2,
       "stageN": "Speculative",
       "cat": "Three-year CRADA with the US government for military depression research",
@@ -1500,9 +1499,9 @@
       "t": "CNDT",
       "n": "Conduent",
       "theme": "Financing",
-      "px": 0.9672,
-      "pxN": "Dec 28 (see source)",
-      "chg": 25.07,
+      "px": 0.93,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": -3.63,
       "stage": 2,
       "stageN": "Speculative",
       "cat": "$225M committed receivables sale facility with Sound Point Capital, through Dec 2029",
@@ -1532,9 +1531,9 @@
       "t": "GPRO",
       "n": "GoPro",
       "theme": "Merger",
-      "px": 0.9,
-      "pxN": "Dec 28 (see source)",
-      "chg": 25.86,
+      "px": 0.7792,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": -13.07,
       "stage": 2,
       "stageN": "Speculative",
       "cat": "Preparing to merge with Starman Optical",
@@ -1596,9 +1595,9 @@
       "t": "ONCY",
       "n": "Oncolytics Biotech",
       "theme": "Reverse split (study example)",
-      "px": 0.1699,
-      "pxN": "Dec 28 (see source)",
-      "chg": -27.52,
+      "px": 0.1848,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": 1.54,
       "stage": 4,
       "stageN": "Likely trap",
       "cat": "1-for-40 reverse split effective Dec 30",
@@ -1628,9 +1627,9 @@
       "t": "CHGG",
       "n": "Chegg",
       "theme": "Reverse split (study example)",
-      "px": 0.4802,
-      "pxN": "Dec 28 (see source)",
-      "chg": -17.14,
+      "px": 0.4369,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": -7.48,
       "stage": 4,
       "stageN": "Likely trap",
       "cat": "1-for-10 reverse split effective Jan 8, 2027",
@@ -1660,9 +1659,9 @@
       "t": "VRAX",
       "n": "Virax Biolabs",
       "theme": "Delisting risk (study example)",
-      "px": 0.3809,
-      "pxN": "Dec 28 (see source)",
-      "chg": -20.78,
+      "px": 0.406,
+      "pxN": "Dec 29 close (Alpha Vantage)",
+      "chg": 9.43,
       "stage": 4,
       "stageN": "Likely trap",
       "cat": "1-for-4 consolidation effective Dec 30; Nasdaq delisting determination under appeal",
