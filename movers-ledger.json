@@ -1,9 +1,9 @@
 {
  "started": "2026-11-04",
- "asof": "2026-12-30",
+ "asof": "2026-12-31",
  "bench": "SPY",
- "spyLast": 736.27,
- "spyLastD": "2026-12-29",
+ "spyLast": 729.61,
+ "spyLastD": "2026-12-30",
  "horizon": {
   "day": 1,
   "radar": 10,
@@ -246,8 +246,8 @@
    "entry": 206.69,
    "entryN": "Nov 3 close",
    "spy": 766.81,
-   "last": 141.83,
-   "lastD": "2026-12-24",
+   "last": 136.67,
+   "lastD": "2026-12-30",
    "status": "open"
   },
   {
@@ -270,8 +270,8 @@
    "entry": 803.71,
    "entryN": "Nov 4, 11:22 am ET",
    "spy": 766.81,
-   "last": 806.37,
-   "lastD": "2026-12-18",
+   "last": 698.22,
+   "lastD": "2026-12-30",
    "status": "open"
   },
   {
@@ -3915,8 +3915,8 @@
    "entry": 358.54,
    "entryN": "Nov 27 close $358.54 per 247 Wall St (52-week high); not re-checked",
    "spy": 728.32,
-   "last": 327.68,
-   "lastD": "2026-12-15",
+   "last": 339.98,
+   "lastD": "2026-12-30",
    "status": "open"
   },
   {
@@ -4410,8 +4410,8 @@
    "entry": 235.67,
    "entryN": "Motley Fool list price (data as of Nov 30)",
    "spy": 732.92,
-   "last": 231.75,
-   "lastD": "2026-12-15",
+   "last": 272.1,
+   "lastD": "2026-12-30",
    "status": "open"
   },
   {
@@ -4731,8 +4731,8 @@
    "entry": 474.68,
    "entryN": "Dec 1 12:41 PM ET (Motley Fool)",
    "spy": 739.05,
-   "last": 422.27,
-   "lastD": "2026-12-15",
+   "last": 462.17,
+   "lastD": "2026-12-30",
    "status": "open"
   },
   {
@@ -7388,7 +7388,10 @@
    "spy": 688.57,
    "last": 2.87,
    "lastD": "2026-12-16",
-   "status": "open"
+   "status": "closed",
+   "closed": 2.87,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "radar-HOOD-20261216",
@@ -7400,7 +7403,10 @@
    "spy": 688.57,
    "last": 63.93,
    "lastD": "2026-12-16",
-   "status": "open"
+   "status": "closed",
+   "closed": 63.93,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "radar-SVRA-20261216",
@@ -7412,7 +7418,10 @@
    "spy": 688.57,
    "last": 4.36,
    "lastD": "2026-12-16",
-   "status": "open"
+   "status": "closed",
+   "closed": 4.36,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "radar-EROC-20261216",
@@ -7424,7 +7433,10 @@
    "spy": 688.57,
    "last": 7.13,
    "lastD": "2026-12-16",
-   "status": "open"
+   "status": "closed",
+   "closed": 7.13,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "radar-LPTH-20261216",
@@ -7436,7 +7448,10 @@
    "spy": 688.57,
    "last": 5.76,
    "lastD": "2026-12-16",
-   "status": "open"
+   "status": "closed",
+   "closed": 5.76,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "radar-RLAY-20261216",
@@ -7448,7 +7463,10 @@
    "spy": null,
    "last": null,
    "lastD": "2026-12-16",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "radar-KOD-20261216",
@@ -7460,7 +7478,10 @@
    "spy": 688.57,
    "last": 123.09,
    "lastD": "2026-12-16",
-   "status": "open"
+   "status": "closed",
+   "closed": 123.09,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-STM-20261216",
@@ -7577,7 +7598,10 @@
    "spy": 688.57,
    "last": 64.44,
    "lastD": "2026-12-17",
-   "status": "open"
+   "status": "closed",
+   "closed": 64.44,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "swing-BB-20261216",
@@ -7589,7 +7613,10 @@
    "spy": 688.57,
    "last": 10.57,
    "lastD": "2026-12-16",
-   "status": "open"
+   "status": "closed",
+   "closed": 10.57,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "swing-KMX-20261216",
@@ -7601,7 +7628,10 @@
    "spy": null,
    "last": null,
    "lastD": "2026-12-16",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "invest-DIS-20261216",
@@ -8364,8 +8394,8 @@
    "entry": 393.33,
    "entryN": "Dec 18 close (Bullish Gator)",
    "spy": 727.39,
-   "last": 385.83,
-   "lastD": "2026-12-28",
+   "last": 387.54,
+   "lastD": "2026-12-30",
    "status": "open"
   },
   {
@@ -8792,7 +8822,10 @@
    "spy": 740.23,
    "last": null,
    "lastD": "2026-12-25",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-CMRC-20261225",
@@ -8804,7 +8837,10 @@
    "spy": 740.23,
    "last": null,
    "lastD": "2026-12-25",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-LIS-20261225",
@@ -8831,7 +8867,10 @@
    "spy": 740.23,
    "last": null,
    "lastD": "2026-12-25",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-MP-20261225",
@@ -8843,7 +8882,10 @@
    "spy": 740.23,
    "last": null,
    "lastD": "2026-12-25",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-WYFI-20261225",
@@ -8855,7 +8897,10 @@
    "spy": 740.23,
    "last": null,
    "lastD": "2026-12-25",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-GSHD-20261225",
@@ -8867,7 +8912,10 @@
    "spy": 740.23,
    "last": null,
    "lastD": "2026-12-25",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-NFE-20261229",
@@ -8877,9 +8925,12 @@
    "entry": 5.56,
    "entryN": "Dec 28 close",
    "spy": 738.58,
-   "last": 6.75,
-   "lastD": "2026-12-29",
-   "status": "open"
+   "last": 4.97,
+   "lastD": "2026-12-30",
+   "status": "closed",
+   "closed": 4.97,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-DLTR-20261229",
@@ -8891,7 +8942,10 @@
    "spy": 738.58,
    "last": null,
    "lastD": "2026-12-29",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-USAR-20261229",
@@ -8901,9 +8955,12 @@
    "entry": 7.24,
    "entryN": "Dec 29 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 7.24,
-   "lastD": "2026-12-29",
-   "status": "open"
+   "last": 6.63,
+   "lastD": "2026-12-30",
+   "status": "closed",
+   "closed": 6.63,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-CRML-20261229",
@@ -8913,9 +8970,12 @@
    "entry": 4.18,
    "entryN": "Dec 29 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 4.18,
-   "lastD": "2026-12-29",
-   "status": "open"
+   "last": 3.63,
+   "lastD": "2026-12-30",
+   "status": "closed",
+   "closed": 3.63,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-MRNA-20261229",
@@ -8925,9 +8985,12 @@
    "entry": 251,
    "entryN": "Dec 29 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 251,
-   "lastD": "2026-12-29",
-   "status": "open"
+   "last": 259.88,
+   "lastD": "2026-12-30",
+   "status": "closed",
+   "closed": 259.88,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-MSTR-20261229",
@@ -8939,7 +9002,10 @@
    "spy": 738.58,
    "last": null,
    "lastD": "2026-12-29",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "day-COIN-20261229",
@@ -8951,7 +9017,10 @@
    "spy": 738.58,
    "last": null,
    "lastD": "2026-12-29",
-   "status": "open"
+   "status": "closed",
+   "closed": null,
+   "closedD": "2026-12-31",
+   "spyClosed": 729.61
   },
   {
    "id": "penny-TNXP-20261229",
@@ -8961,8 +9030,8 @@
    "entry": 2.7,
    "entryN": "Dec 28 intraday (HDFC Sky digest)",
    "spy": 738.58,
-   "last": 2.67,
-   "lastD": "2026-12-29",
+   "last": 2.71,
+   "lastD": "2026-12-30",
    "status": "open"
   },
   {
@@ -8997,8 +9066,8 @@
    "entry": 0.9,
    "entryN": "Dec 28 (see source)",
    "spy": 738.58,
-   "last": 0.7792,
-   "lastD": "2026-12-29",
+   "last": 0.7534,
+   "lastD": "2026-12-30",
    "status": "open"
   },
   {
@@ -9155,6 +9224,42 @@
    "spy": 736.27,
    "last": 0.0498,
    "lastD": "2026-12-30",
+   "status": "open"
+  },
+  {
+   "id": "day-FRMI-20261231",
+   "t": "FRMI",
+   "kind": "day",
+   "posted": "2026-12-31",
+   "entry": 1.74,
+   "entryN": "Dec 30 close (Alpha Vantage)",
+   "spy": 729.61,
+   "last": 1.74,
+   "lastD": "2026-12-30",
+   "status": "open"
+  },
+  {
+   "id": "day-RBRK-20261231",
+   "t": "RBRK",
+   "kind": "day",
+   "posted": "2026-12-31",
+   "entry": 164.62,
+   "entryN": "Dec 30 close (Alpha Vantage)",
+   "spy": 729.61,
+   "last": 164.62,
+   "lastD": "2026-12-30",
+   "status": "open"
+  },
+  {
+   "id": "day-S-20261231",
+   "t": "S",
+   "kind": "day",
+   "posted": "2026-12-31",
+   "entry": null,
+   "entryN": "",
+   "spy": null,
+   "last": null,
+   "lastD": "2026-12-31",
    "status": "open"
   }
  ]
