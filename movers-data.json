@@ -1,10 +1,10 @@
 {
- "asof": "Dec 31, 2026 (premarket; latest closes are Dec 30)",
+ "asof": "Jan 1, 2027 (market holiday; prices refreshed to Dec 31 closes, picks carried from Dec 31)",
  "tape": [
   {
-   "l": "SPY (S&P 500 ETF) Dec 30",
-   "v": "729.61",
-   "d": -0.9
+   "l": "SPY (S&P 500 ETF) Dec 31",
+   "v": "723.41",
+   "d": -0.85
   },
   {
    "l": "Dow Dec 30",
@@ -34,10 +34,6 @@
  ],
  "tapeSrc": "https://thecompanychronicle.com/story/stocks-close-sp500-down-0-8-percent-fed-minutes-hike-vix-december-30-2026",
  "events": [
-  {
-   "d": "2026-12-31",
-   "l": "Jobless claims (8:30am ET); last trading day of 2026"
-  },
   {
    "d": "2027-01-01",
    "l": "Markets closed"
@@ -859,9 +855,9 @@
    "t": "MAIA",
    "n": "MAIA Biotechnology",
    "theme": "Director buying",
-   "px": 1.01,
-   "pxN": "Dec 28 close (Alpha Vantage)",
-   "chg": -1.94,
+   "px": 0.9704,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": -3.9208,
    "cat": "Director open-market buy during a Phase 3 lung cancer trial",
    "setup": "Repeat insider buying near $1; no dated trial readout found",
    "v": {
@@ -905,12 +901,9 @@
    "t": "DGXX",
    "n": "Digi Power X",
    "theme": "AI compute contract",
-   "px": 2.14,
-   "pxN": "Dec 28 close (Alpha Vantage)",
-   "chg": -2.73,
-   "lo": 1.66,
-   "hi": 9.2,
-   "hiN": "12-month range (MarketBeat, Dec 18)",
+   "px": 1.79,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": 1.7045,
    "cat": "Five-year, $171.6M AI inference compute contract",
    "setup": "Contract news on about 18.8M shares against 2.6M the day before",
    "v": {
@@ -954,9 +947,9 @@
    "t": "LAES",
    "n": "SEALSQ",
    "theme": "Post-quantum chips",
-   "px": 3.26,
-   "pxN": "Dec 18 close (Alpha Vantage)",
-   "chg": 12.41,
+   "px": 2.0,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": 3.6269,
    "cat": "CEO letter with 2027 revenue guidance and a planned Texas move",
    "setup": "Bounce on about 117M shares after a $3.00 offering",
    "v": {
@@ -994,9 +987,9 @@
    "t": "CTSO",
    "n": "CytoSorbents",
    "theme": "Listing fix",
-   "px": 3.46,
-   "pxN": "Dec 18 close (Alpha Vantage)",
-   "chg": 0.87,
+   "px": 3.32,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": 9.3904,
    "cat": "Regained Nasdaq stockholders' equity compliance",
    "setup": "Quiet, thin trading after a November raise and debt cut; no dated catalyst",
    "v": {
@@ -1039,9 +1032,9 @@
    "t": "ELDN",
    "n": "Eledon Pharmaceuticals",
    "theme": "Offering overhang",
-   "px": 1.41,
-   "pxN": "Dec 18 close (Alpha Vantage)",
-   "chg": -15.06,
+   "px": 1.14,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": 0.0,
    "cat": "$110M share-and-warrant offering at $1.25",
    "setup": "Study example: big raise priced under the market with layers of warrants",
    "v": {
@@ -1078,9 +1071,9 @@
    "t": "JUNS",
    "n": "Jupiter Neurosciences",
    "theme": "Deal spike",
-   "px": 3.2,
-   "pxN": "Dec 18 close (Business News Today)",
-   "chg": 219.7,
+   "px": 3.87,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": -2.0253,
    "cat": "Vibes Therapeutics acquisition with an $80M preferred placement",
    "setup": "Study example: triple in a day ahead of massive conversion dilution",
    "v": {
@@ -1116,9 +1109,9 @@
    "t": "XTIA",
    "n": "XTI Aerospace",
    "theme": "Director buying, drones",
-   "px": 1.02,
-   "pxN": "Dec 28 close (Alpha Vantage)",
-   "chg": 0,
+   "px": 0.8733,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": -0.7614,
    "cat": "Director Allan Evans bought 100,000 shares on Dec 18",
    "setup": "Second round of open-market buying after a 57% jump with no company news",
    "v": {
@@ -1161,9 +1154,9 @@
    "t": "WBUY",
    "n": "Webuy Global",
    "theme": "Space-balloon headline",
-   "px": 0.4921,
-   "pxN": "Dec 28 close (Alpha Vantage)",
-   "chg": -0.81,
+   "px": 0.4245,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": -8.4932,
    "cat": "Travel agency tie-up with stratospheric balloon firm Zephalto",
    "setup": "Novelty headline released this morning with no guaranteed revenue",
    "v": {
@@ -1199,8 +1192,8 @@
    "t": "BURU",
    "n": "Nuburu",
    "theme": "Defense headlines",
-   "px": 0.0498,
-   "pxN": "Dec 28 close (Alpha Vantage)",
+   "px": 0.0368,
+   "pxN": "Dec 31 close (Alpha Vantage)",
    "cat": "Tekne unit named a finalist in a U.S. Army electronic warfare competition",
    "catDate": "2026-12-29",
    "setup": "Run of defense announcements ahead of the Dec 29 annual meeting",
@@ -1230,7 +1223,7 @@
    "ddv": "red",
    "stage": 2,
    "stageN": "Real headlines, heavy dilution",
-   "chg": -9.36
+   "chg": -7.2697
   },
   {
    "kind": "day",
@@ -1358,8 +1351,8 @@
    "n": "Tonix Pharmaceuticals",
    "theme": "Biotech launch",
    "px": 2.71,
-   "pxN": "Dec 30 close (Alpha Vantage)",
-   "chg": 1.5,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": 0.0,
    "stage": 1,
    "stageN": "Real catalyst",
    "cat": "PBM coverage agreement adds about 16M lives for TONMYA",
@@ -1389,9 +1382,9 @@
    "t": "NRXP",
    "n": "NRx Pharmaceuticals",
    "theme": "Government research",
-   "px": 2.47,
-   "pxN": "Dec 29 close (Alpha Vantage)",
-   "chg": -3.52,
+   "px": 2.32,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": -3.7344,
    "stage": 2,
    "stageN": "Speculative",
    "cat": "Three-year CRADA with the US government for military depression research",
@@ -1421,9 +1414,9 @@
    "t": "CNDT",
    "n": "Conduent",
    "theme": "Financing",
-   "px": 0.93,
-   "pxN": "Dec 29 close (Alpha Vantage)",
-   "chg": -3.63,
+   "px": 0.8254,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": -3.9674,
    "stage": 2,
    "stageN": "Speculative",
    "cat": "$225M committed receivables sale facility with Sound Point Capital, through Dec 2029",
@@ -1453,9 +1446,9 @@
    "t": "GPRO",
    "n": "GoPro",
    "theme": "Merger",
-   "px": 0.7534,
-   "pxN": "Dec 30 close (Alpha Vantage)",
-   "chg": -3.31,
+   "px": 0.695,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": -7.7515,
    "stage": 2,
    "stageN": "Speculative",
    "cat": "Preparing to merge with Starman Optical",
@@ -1549,9 +1542,9 @@
    "t": "CHGG",
    "n": "Chegg",
    "theme": "Reverse split (study example)",
-   "px": 0.4369,
-   "pxN": "Dec 29 close (Alpha Vantage)",
-   "chg": -7.48,
+   "px": 0.4275,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": -0.5814,
    "stage": 4,
    "stageN": "Likely trap",
    "cat": "1-for-10 reverse split effective Jan 8, 2027",
@@ -1613,9 +1606,9 @@
    "t": "FRMI",
    "n": "Fermi",
    "theme": "AI data-center power",
-   "px": 1.74,
-   "pxN": "Dec 30 close (Alpha Vantage)",
-   "chg": -16.35,
+   "px": 1.595,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": -8.3333,
    "cat": "Hyperscaler sublease: +10% premarket, then -16% on terms",
    "setup": "Gap up that reversed",
    "v": {
@@ -1643,9 +1636,9 @@
    "t": "RBRK",
    "n": "Rubrik",
    "theme": "Cybersecurity",
-   "px": 164.62,
-   "pxN": "Dec 30 close (Alpha Vantage)",
-   "chg": 10.17,
+   "px": 167.97,
+   "pxN": "Dec 31 close (Alpha Vantage)",
+   "chg": 2.035,
    "cat": "Cybersecurity group rally after Google said Gemini model code was copied",
    "setup": "Sector-news gap",
    "v": {
@@ -1675,7 +1668,7 @@
    "theme": "Cybersecurity",
    "cat": "Cybersecurity group rally after Google said Gemini model code was copied",
    "setup": "Sector-news gap",
-   "chg": 7.74,
+   "chg": -0.3045,
    "v": {
     "news": 1,
     "gap": 1,
@@ -1694,7 +1687,9 @@
      "s": "Could not open the SEC filings this run; digest only."
     }
    ],
-   "ddv": "watch"
+   "ddv": "watch",
+   "px": 39.29,
+   "pxN": "Dec 31 close (Alpha Vantage)"
   }
  ]
 }

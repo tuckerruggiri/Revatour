@@ -1,9 +1,9 @@
 {
  "started": "2026-11-04",
- "asof": "2026-12-31",
+ "asof": "2027-01-01",
  "bench": "SPY",
- "spyLast": 729.61,
- "spyLastD": "2026-12-30",
+ "spyLast": 723.41,
+ "spyLastD": "2026-12-31",
  "horizon": {
   "day": 1,
   "radar": 10,
@@ -9031,7 +9031,7 @@
    "entryN": "Dec 28 intraday (HDFC Sky digest)",
    "spy": 738.58,
    "last": 2.71,
-   "lastD": "2026-12-30",
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9042,8 +9042,8 @@
    "entry": 2.6,
    "entryN": "Dec 28 intraday (HDFC Sky digest)",
    "spy": 738.58,
-   "last": 2.47,
-   "lastD": "2026-12-29",
+   "last": 2.32,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9054,8 +9054,8 @@
    "entry": 0.9672,
    "entryN": "Dec 28 (see source)",
    "spy": 738.58,
-   "last": 0.93,
-   "lastD": "2026-12-29",
+   "last": 0.8254,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9066,8 +9066,8 @@
    "entry": 0.9,
    "entryN": "Dec 28 (see source)",
    "spy": 738.58,
-   "last": 0.7534,
-   "lastD": "2026-12-30",
+   "last": 0.695,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9090,8 +9090,8 @@
    "entry": 0.1699,
    "entryN": "Dec 28 (see source)",
    "spy": 738.58,
-   "last": 0.1848,
-   "lastD": "2026-12-29",
+   "last": 0.1527,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9102,8 +9102,8 @@
    "entry": 0.4802,
    "entryN": "Dec 28 (see source)",
    "spy": 738.58,
-   "last": 0.4369,
-   "lastD": "2026-12-29",
+   "last": 0.4275,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9114,8 +9114,8 @@
    "entry": 0.3809,
    "entryN": "Dec 28 (see source)",
    "spy": 738.58,
-   "last": 0.406,
-   "lastD": "2026-12-29",
+   "last": 0.5725,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9126,8 +9126,8 @@
    "entry": 1.01,
    "entryN": "Dec 28 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 1.01,
-   "lastD": "2026-12-30",
+   "last": 0.9704,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9138,8 +9138,8 @@
    "entry": 2.14,
    "entryN": "Dec 28 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 2.14,
-   "lastD": "2026-12-30",
+   "last": 1.79,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9150,8 +9150,8 @@
    "entry": 3.26,
    "entryN": "Dec 18 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 3.26,
-   "lastD": "2026-12-30",
+   "last": 2.0,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9162,8 +9162,8 @@
    "entry": 3.46,
    "entryN": "Dec 18 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 3.46,
-   "lastD": "2026-12-30",
+   "last": 3.32,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9174,8 +9174,8 @@
    "entry": 1.41,
    "entryN": "Dec 18 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 1.41,
-   "lastD": "2026-12-30",
+   "last": 1.14,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9186,8 +9186,8 @@
    "entry": 3.2,
    "entryN": "Dec 18 close (Business News Today)",
    "spy": 736.27,
-   "last": 3.2,
-   "lastD": "2026-12-30",
+   "last": 3.87,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9198,8 +9198,8 @@
    "entry": 1.02,
    "entryN": "Dec 28 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 1.02,
-   "lastD": "2026-12-30",
+   "last": 0.8733,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9210,8 +9210,8 @@
    "entry": 0.4921,
    "entryN": "Dec 28 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 0.4921,
-   "lastD": "2026-12-30",
+   "last": 0.4245,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9222,8 +9222,8 @@
    "entry": 0.0498,
    "entryN": "Dec 28 close (Alpha Vantage)",
    "spy": 736.27,
-   "last": 0.0498,
-   "lastD": "2026-12-30",
+   "last": 0.0368,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9234,8 +9234,8 @@
    "entry": 1.74,
    "entryN": "Dec 30 close (Alpha Vantage)",
    "spy": 729.61,
-   "last": 1.74,
-   "lastD": "2026-12-30",
+   "last": 1.595,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9246,8 +9246,8 @@
    "entry": 164.62,
    "entryN": "Dec 30 close (Alpha Vantage)",
    "spy": 729.61,
-   "last": 164.62,
-   "lastD": "2026-12-30",
+   "last": 167.97,
+   "lastD": "2026-12-31",
    "status": "open"
   },
   {
@@ -9255,10 +9255,10 @@
    "t": "S",
    "kind": "day",
    "posted": "2026-12-31",
-   "entry": null,
-   "entryN": "",
-   "spy": null,
-   "last": null,
+   "entry": 39.29,
+   "entryN": "Dec 31 close (Alpha Vantage)",
+   "spy": 723.41,
+   "last": 39.29,
    "lastD": "2026-12-31",
    "status": "open"
   }
